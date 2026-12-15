@@ -7,7 +7,7 @@ import {
   Dropdown,
   LabeledList,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import {
@@ -196,7 +196,7 @@ export const MutationInfo = (props) => {
                 <Stack>
                   <Stack.Item>
                     <Button
-                      icon="syringe"
+                      startIcon="syringe"
                       disabled={
                         !isInjectorReady ||
                         !mutation.Active ||
@@ -215,7 +215,7 @@ export const MutationInfo = (props) => {
                   </Stack.Item>
                   <Stack.Item>
                     <Button
-                      icon="syringe"
+                      startIcon="syringe"
                       disabled={
                         !isInjectorReady ||
                         !mutation.Active ||
@@ -234,7 +234,7 @@ export const MutationInfo = (props) => {
                   </Stack.Item>
                   <Stack.Item>
                     <Button
-                      icon="syringe"
+                      startIcon="syringe"
                       disabled={!mutation.Active || !isCrisprReady}
                       onClick={() =>
                         act('crispr', {
@@ -256,26 +256,24 @@ export const MutationInfo = (props) => {
             {['disk', 'occupant'].includes(mutation.Source) && (
               <Stack.Item>
                 <Button
-                  icon="save"
+                  startIcon="save"
                   disabled={
                     savedToConsole ||
                     !mutation.Active ||
                     mutation.Class === MUT_OTHER
                   }
-                  content="Сохранить в консоль"
                   onClick={() =>
                     act('save_console', {
                       mutref: mutation.ByondRef,
                       source: mutation.Source,
                     })
-                  }
-                />
+                  }>Сохранить в консоль</Button>
               </Stack.Item>
             )}
             {['console', 'occupant'].includes(mutation.Source) && (
               <Stack.Item>
                 <Button
-                  icon="save"
+                  startIcon="save"
                   disabled={
                     savedToDisk ||
                     !hasDisk ||
@@ -284,47 +282,39 @@ export const MutationInfo = (props) => {
                     !mutation.Active ||
                     mutation.Class === MUT_OTHER
                   }
-                  content="Записать на диск"
                   onClick={() =>
                     act('save_disk', {
                       mutref: mutation.ByondRef,
                       source: mutation.Source,
                     })
-                  }
-                />
+                  }>Записать на диск</Button>
               </Stack.Item>
             )}
             {['console', 'disk', 'injector'].includes(mutation.Source) && (
               <Stack.Item>
                 <Button
-                  icon="times"
+                  startIcon="times"
                   color="red"
-                  content={
-                    {
-                      console: 'Удалить из консоли',
-                      disk: 'Удалить с диска',
-                      injector: 'Удалить из инъектора',
-                    }[mutation.Source]
-                  }
                   onClick={() =>
                     act(`delete_${mutation.Source}_mut`, {
                       mutref: mutation.ByondRef,
                     })
-                  }
-                />
+                  }>{{
+                    console: 'Удалить из консоли',
+                    disk: 'Удалить с диска',
+                    injector: 'Удалить из инъектора',
+                  }[mutation.Source]}</Button>
               </Stack.Item>
             )}
             {(mutation.Class === MUT_EXTRA ||
               (!!mutation.Scrambled && mutation.Source === 'occupant')) && (
               <Stack.Item>
                 <Button
-                  content="Подавить"
                   onClick={() =>
                     act('nullify', {
                       mutref: mutation.ByondRef,
                     })
-                  }
-                />
+                  }>Подавить</Button>
               </Stack.Item>
             )}
           </Stack>

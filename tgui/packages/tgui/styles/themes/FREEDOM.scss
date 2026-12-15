@@ -1,14 +1,15 @@
+// TODO(tgui-modern): check by hand: no equivalent for classes .ProgressBar--color--default; no equivalent for variables --base-gradient-spread, --color-action; tgui-core component variables left as is, they do not exist in tgui-modern: --section-separator-color, --tab-color, --tab-color-selected, --button-background-default, --button-background-selected, --input-background-lightness, --notice-box-background, --tooltip-background-lightness, --progress-bar-background
 $freedom-emblem-dim: 0.77;
 
 :root.theme-FREEDOM {
   --freedom-accent-rgb: 174, 128, 79;
   --freedom-rivet-rgb: 198, 156, 100;
-  --color-base: #1d1916;
-  --color-secondary: #3c3027;
-  --color-primary: #96704b;
-  --color-text: #e8dfcf;
-  --color-text-translucent: rgba(232, 223, 207, 0.7);
-  --color-section: rgba(29, 23, 18, 0.82);
+  --background-color: #1d1916;
+  --secondary-color: #3c3027;
+  --primary-color: #96704b;
+  --text-color: #e8dfcf;
+  --text-color-translucent: rgba(232, 223, 207, 0.7);
+  --section-background: rgba(29, 23, 18, 0.82);
   --color-label: #cab9a1;
   --base-gradient-spread: 1;
   --color-action: #d8b482;
@@ -16,7 +17,7 @@ $freedom-emblem-dim: 0.77;
   --section-separator-color: #8c6744;
   --tab-color: #d8c6ac;
   --tab-color-selected: #f4dfb9;
-  --color-border: rgba(174, 126, 78, 0.43);
+  --border-color: rgba(174, 126, 78, 0.43);
   --border-primary-saturation: 31;
   --border-primary-lightness: 58;
   --border-primary-alpha: 0.72;
@@ -28,12 +29,12 @@ $freedom-emblem-dim: 0.77;
   --progress-bar-background: rgba(17, 13, 10, 0.8);
   --candystripe-odd: rgba(195, 149, 90, 0.047);
 
-  --color-scrollbar-thumb: rgba(var(--freedom-accent-rgb), 0.36);
-  --color-scrollbar-base: var(--color-section);
+  --scrollbar-thumb: rgba(var(--freedom-accent-rgb), 0.36);
+  --scrollbar-track: var(--section-background);
 
-  color: var(--color-text);
+  color: var(--text-color);
 
-  .Layout__content {
+  .layout-content {
     background-color: #1d1916;
     background-image:
       linear-gradient(90deg, rgba(7, 5, 4, 0.42), transparent 15%, transparent 85%, rgba(7, 5, 4, 0.42)),
@@ -64,7 +65,7 @@ $freedom-emblem-dim: 0.77;
       0 4px 9px rgba(0, 0, 0, 0.32);
   }
 
-  .Section {
+  .section {
     background-color: rgba(30, 23, 18, 0.83);
     background-image:
       radial-gradient(circle at 6px 6px, rgba(var(--freedom-rivet-rgb), 0.52) 0 1px, rgba(13, 9, 7, 0.8) 1px 2px, transparent 2px),
@@ -80,13 +81,13 @@ $freedom-emblem-dim: 0.77;
       0 2px 5px rgba(0, 0, 0, 0.24);
   }
 
-  .Section .Section {
+  .section .section {
     background-color: rgba(16, 12, 10, 0.53);
     background-image: linear-gradient(180deg, rgba(211, 169, 118, 0.03), transparent 60%);
     box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.20);
   }
 
-  .Section__title {
+  .section-title {
     color: var(--section-title-color);
     background-color: rgba(69, 46, 30, 0.54);
     background-image:
@@ -98,7 +99,7 @@ $freedom-emblem-dim: 0.77;
     box-shadow: inset 0 1px 0 rgba(255, 215, 162, 0.09), inset 0 -1px 0 rgba(9, 6, 5, 0.39);
   }
 
-  .Section__titleText {
+  .section-title .left-side {
     font-family: 'Trebuchet MS', Verdana, sans-serif;
     font-weight: 700;
     letter-spacing: 0.045em;
@@ -112,11 +113,11 @@ $freedom-emblem-dim: 0.77;
     box-shadow: 0 1px 0 rgba(8, 6, 5, 0.43);
   }
 
-  .LabeledList__label {
+  .labeledlist-cell.label {
     color: var(--color-label);
   }
 
-  .Button:not(.Button--disabled):not(.Button--color--transparent) {
+  .button:not(.disabled):not(.transparent) {
     border-radius: 3px;
     outline: 1px solid rgba(32, 22, 14, 0.8);
     outline-offset: -1px;
@@ -139,7 +140,7 @@ $freedom-emblem-dim: 0.77;
     }
 
     &:active,
-    &.Button--selected {
+    &.button.selected {
       box-shadow:
         inset 0 2px 5px rgba(4, 3, 2, 0.78),
         inset 0 -1px 0 rgba(238, 192, 130, 0.15),
@@ -147,7 +148,7 @@ $freedom-emblem-dim: 0.77;
     }
   }
 
-  .Button--color--default:not(.Button--disabled) {
+  .button.pal-primary:not(.disabled) {
     color: #f3e8d7;
     background-color: #594532;
     background-image:
@@ -165,42 +166,41 @@ $freedom-emblem-dim: 0.77;
     }
 
     &:active,
-    &.Button--selected {
+    &.button.selected {
       background-image: linear-gradient(180deg, #3b2b21 0%, #63482f 100%);
       color: #f2d5a6;
     }
   }
 
-  .Button--color--transparent.Button--selected {
+  .button.transparent.selected {
     color: #e3c28e;
 
-    .Icon {
+    .icon {
       color: #8cbf7b;
     }
   }
 
-  .Button--color--transparent:hover:not(.Button--disabled) {
+  .button.transparent:hover:not(.disabled) {
     box-shadow: inset 0 0 0 1px rgba(209, 155, 91, 0.43);
   }
 
-  .Button--disabled {
+  .button.disabled {
     opacity: 0.68;
   }
 
-  .Tab {
+  .tab {
     border-radius: 3px 3px 1px 1px;
   }
 
-  .Tab--selected {
+  .tab.selected {
     background-image: linear-gradient(180deg, rgba(150, 99, 50, 0.25), rgba(40, 27, 17, 0.17));
     box-shadow: inset 0 -2px 0 rgba(var(--freedom-accent-rgb), 0.68), inset 0 1px 0 rgba(244, 204, 154, 0.13);
   }
 
-  .Input,
-  .TextArea,
-  .NumberInput__input {
+  .input,
+  .input-textarea {
     background-color: rgba(16, 12, 10, 0.94);
-    color: var(--color-text);
+    color: var(--text-color);
     border: 1px solid rgba(170, 125, 80, 0.45);
     border-radius: 2px;
     box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.67), inset 0 0 0 1px rgba(220, 174, 117, 0.055);
@@ -211,12 +211,12 @@ $freedom-emblem-dim: 0.77;
     }
   }
 
-  .Input::placeholder,
-  .TextArea::placeholder {
+  .input::placeholder,
+  .input-textarea::placeholder {
     color: rgba(229, 211, 184, 0.42);
   }
 
-  .ProgressBar {
+  .progressbar {
     background: rgba(10, 7, 5, 0.7);
     border-radius: 2px;
     box-shadow: inset 1px 2px 4px rgba(0, 0, 0, 0.59);
@@ -225,23 +225,23 @@ $freedom-emblem-dim: 0.77;
   .ProgressBar--color--default {
     border-color: rgba(172, 122, 72, 0.39);
 
-    .ProgressBar__fill {
+    .progressbar-fill {
       background-image: linear-gradient(180deg, #dcc18f 0%, #ab7845 100%);
     }
   }
 
-  .ProgressBar__fill {
+  .progressbar-fill {
     border-radius: 1px;
   }
 
-  .Table__row:nth-child(even) {
+  .table-row:nth-child(even) {
     background-color: rgba(215, 177, 119, 0.037);
   }
 
-  .Tooltip,
-  .Modal {
+  .tooltip,
+  .modal {
     background-color: rgba(28, 21, 17, 0.96);
-    color: var(--color-text);
+    color: var(--text-color);
     border: 1px solid rgba(var(--freedom-accent-rgb), 0.38);
   }
 }

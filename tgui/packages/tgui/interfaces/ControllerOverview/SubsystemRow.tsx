@@ -6,7 +6,7 @@ import {
   Stack,
   Table,
   Tooltip,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { SORTING_TYPES } from './contants';
@@ -95,7 +95,7 @@ export function SubsystemRow(props: Props) {
       </Table.Cell>
       <Table.Cell collapsing verticalAlign="top">
         <Button
-          icon="wrench"
+          startIcon="wrench"
           tooltip="View Variables"
           onClick={() => {
             act('view_variables', { ref: ref });

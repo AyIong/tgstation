@@ -1,4 +1,4 @@
-import type { BooleanLike } from 'tgui-core/react';
+import type { BooleanLike } from 'tgui-modern/react';
 import type { BodyZone } from '../common/BodyZoneSelector';
 import type { ExperimentData, Techweb } from '../ExperimentConfigure';
 

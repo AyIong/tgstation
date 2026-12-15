@@ -1,12 +1,12 @@
 /* Some themes have bad contrast on primary color */
 .NtosChatMessage {
   .theme-ntOS95 & {
-    --color-primary: var(--color-section);
-    border: var(--border-thickness-small) outset var(--95-outline);
+    --primary-color: var(--section-background);
+    border: var(--border-width-2) outset var(--95-outline);
   }
 
   .theme-ntos_terminal & {
-    --color-primary: hsl(from var(--terminal-color) h s calc(l - 40));
+    --primary-color: hsl(from var(--terminal-color) h s calc(l - 40));
   }
 }
 
@@ -16,12 +16,12 @@
   max-width: 25rem;
   margin: 0;
   padding: var(--space-sm) var(--space-ml);
-  border-radius: var(--border-radius-small);
-  background-color: hsl(from var(--color-primary) h s calc(l - 12.5));
+  border-radius: var(--border-radius-2);
+  background-color: hsl(from var(--primary-color) h s calc(l - 12.5));
 
   &_outgoing {
     @extend .NtosChatMessage;
-    background-color: hsl(from var(--color-primary) h s calc(l + 7.5));
+    background-color: hsl(from var(--primary-color) h s calc(l + 7.5));
     text-align: right;
     float: right;
   }
@@ -87,7 +87,7 @@
   & > div {
     display: inline-flex;
     flex: 1;
-    border-bottom: var(--border-thickness-small) solid var(--color-red);
+    border-bottom: var(--border-width-2) solid var(--color-red);
     height: 50%;
 
     &:last-child {

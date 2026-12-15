@@ -9,7 +9,7 @@ import {
   Section,
   Slider,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { musicDecimal, musicInteger } from './format';
 import {
   download,
@@ -285,7 +285,7 @@ export function MidiEditor({
           <Stack wrap align="center">
             <Stack.Item>
               <Button
-                icon="file"
+                startIcon="file"
                 tooltip="New MIDI"
                 disabled={disabled}
                 onClick={() => change(empty)}
@@ -293,7 +293,7 @@ export function MidiEditor({
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="folder-open"
+                startIcon="folder-open"
                 tooltip="Import MIDI / JSON"
                 disabled={disabled}
                 onClick={() => fileInput.current?.click()}
@@ -301,7 +301,7 @@ export function MidiEditor({
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="save"
+                startIcon="save"
                 tooltip="Apply to instrument"
                 disabled={disabled}
                 onClick={() => commit()}
@@ -309,21 +309,21 @@ export function MidiEditor({
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="download"
+                startIcon="download"
                 tooltip="Export MIDI"
                 onClick={() => exportDocument('midi')}
               />
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="file-export"
+                startIcon="file-export"
                 tooltip="Export project"
                 onClick={() => exportDocument('json')}
               />
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="undo"
+                startIcon="undo"
                 tooltip="Undo"
                 disabled={disabled || !history.length}
                 onClick={undo}
@@ -331,7 +331,7 @@ export function MidiEditor({
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="redo"
+                startIcon="redo"
                 tooltip="Redo"
                 disabled={disabled || !future.length}
                 onClick={redo}
@@ -341,7 +341,7 @@ export function MidiEditor({
               <>
                 <Stack.Item>
                   <Button
-                    icon="copy"
+                    startIcon="copy"
                     tooltip="Copy selection"
                     disabled={!selection.length}
                     onClick={() =>
@@ -351,7 +351,7 @@ export function MidiEditor({
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    icon="paste"
+                    startIcon="paste"
                     tooltip="Paste at cursor"
                     disabled={disabled || !clipboard.length}
                     onClick={() => {
@@ -372,7 +372,7 @@ export function MidiEditor({
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    icon="trash"
+                    startIcon="trash"
                     tooltip="Delete selection"
                     disabled={disabled || !selection.length}
                     onClick={() => {
@@ -392,7 +392,7 @@ export function MidiEditor({
           {!pianoRoll && (
             <Box mt={0.5}>
               <Button
-                icon="keyboard"
+                startIcon="keyboard"
                 disabled={uploading}
                 onClick={() =>
                   disabled
@@ -456,7 +456,7 @@ export function MidiEditor({
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    icon="magnet"
+                    startIcon="magnet"
                     tooltip="Quantize selection"
                     disabled={disabled || !selection.length}
                     onClick={() =>
@@ -499,7 +499,7 @@ export function MidiEditor({
                 fluid
                 aria-label={`Select track ${item.id + 1}`}
                 selected={track === item.id}
-                icon={item.muted ? 'volume-mute' : undefined}
+                startIcon={item.muted ? 'volume-mute' : undefined}
                 onClick={() => {
                   const view = midiView(doc, item.id);
                   setTrack(item.id);
@@ -527,7 +527,7 @@ export function MidiEditor({
             </Stack.Item>
             <Stack.Item grow basis="45%" style={{ minWidth: 0 }}>
               <Dropdown
-                fluid
+                width="100%"
                 selected={
                   item.instrument
                     ? instruments.find(
@@ -557,7 +557,7 @@ export function MidiEditor({
             </Stack.Item>
             <Stack.Item shrink={0}>
               <Button
-                icon={item.muted ? 'volume-mute' : 'volume-up'}
+                startIcon={item.muted ? 'volume-mute' : 'volume-up'}
                 aria-label={`Toggle track ${item.id + 1}`}
                 tooltip={item.muted ? 'Enable track' : 'Mute track'}
                 selected={!!item.muted}
@@ -565,7 +565,7 @@ export function MidiEditor({
                 onClick={() => updateTrack({ muted: !item.muted }, item.id)}
               />
               <Button.Confirm
-                icon="trash"
+                startIcon="trash"
                 aria-label={`Delete track ${item.id + 1}`}
                 tooltip="Delete track and its notes"
                 disabled={disabled}
@@ -586,7 +586,7 @@ export function MidiEditor({
       </Box>
       <Box mt={0.5}>
         <Button
-          icon="plus"
+          startIcon="plus"
           tooltip="Add track"
           disabled={disabled || doc.tracks.length >= 128}
           onClick={() => {
@@ -634,7 +634,7 @@ export function MidiEditor({
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="search-minus"
+                startIcon="search-minus"
                 tooltip="Zoom out"
                 onClick={() => {
                   setZoom(Math.max(0.4, zoom / 1.5));
@@ -646,7 +646,7 @@ export function MidiEditor({
                   );
                 }}
               />
-              <Button icon="expand" tooltip="Fit composition" onClick={fit} />
+              <Button startIcon="expand" tooltip="Fit composition" onClick={fit} />
               <Button.Checkbox
                 checked={follow}
                 onClick={() => setFollow(!follow)}
@@ -654,7 +654,7 @@ export function MidiEditor({
                 Follow
               </Button.Checkbox>
               <Button
-                icon="search-plus"
+                startIcon="search-plus"
                 tooltip="Zoom in"
                 onClick={() => setZoom(Math.min(400, zoom * 1.5))}
               />
@@ -729,7 +729,7 @@ export function MidiEditor({
             step={0.1}
             format={musicDecimal}
             disabled={maxViewTime === 0}
-            onChange={(_, value) => {
+            onChange={value => {
               setFollow(false);
               setViewTime(Math.min(maxViewTime, value));
             }}
@@ -1024,7 +1024,7 @@ export function MidiEditor({
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    icon="trash"
+                    startIcon="trash"
                     tooltip="Delete tempo marker"
                     disabled={disabled || i === 0}
                     onClick={() => change(editTempo(doc, i, tempo.time, null))}
@@ -1033,7 +1033,7 @@ export function MidiEditor({
               </Stack>
             ))}
             <Button
-              icon="plus"
+              startIcon="plus"
               tooltip="Add tempo marker at cursor"
               disabled={disabled || doc.tempos.length >= 1024}
               onClick={() =>
@@ -1055,7 +1055,7 @@ export function MidiEditor({
             maxValue={maxTime}
             step={0.1}
             format={musicDecimal}
-            onChange={(_, value) => act('sequence_seek', { seconds: value })}
+            onChange={value => act('sequence_seek', { seconds: value })}
           />
           <Stack mt={1} wrap>
             {Array.from({ length: 16 }, (_, i) => (

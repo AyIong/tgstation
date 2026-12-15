@@ -1,4 +1,4 @@
-import { Button, Section, Stack } from 'tgui-core/components';
+import { Button, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { ReagentLookup } from '../common/ReagentLookup';
@@ -19,7 +19,7 @@ export function Lookup() {
           buttons={
             <>
               <Button
-                icon="atom"
+                startIcon="atom"
                 color={beakerSync ? 'green' : 'red'}
                 tooltip="When enabled the displayed reaction will automatically display ongoing reactions in the associated beaker."
                 onClick={() => act('beaker_sync')}
@@ -27,7 +27,7 @@ export function Lookup() {
                 Beaker Sync
               </Button>
               <Button
-                icon="search"
+                startIcon="search"
                 color="purple"
                 tooltip="Search for a recipe by product name"
                 onClick={() => act('search_recipe')}
@@ -35,7 +35,7 @@ export function Lookup() {
                 Search
               </Button>
               <Button
-                icon="times"
+                startIcon="times"
                 color="red"
                 disabled={!reagent_mode_recipe}
                 onClick={() =>
@@ -60,7 +60,7 @@ export function Lookup() {
           buttons={
             <>
               <Button
-                icon="search"
+                startIcon="search"
                 tooltip="Search for a reagent by name"
                 tooltipPosition="left"
                 onClick={() => act('search_reagents')}
@@ -68,7 +68,7 @@ export function Lookup() {
                 Search
               </Button>
               <Button
-                icon="times"
+                startIcon="times"
                 color="red"
                 disabled={!reagent_mode_reagent}
                 onClick={() =>

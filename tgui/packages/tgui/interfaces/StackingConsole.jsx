@@ -4,7 +4,7 @@ import {
   LabeledList,
   NoticeBox,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -44,14 +44,12 @@ export const StackingConsoleContent = (props) => {
             label="Input"
             buttons={
               <Button
-                icon="rotate"
-                content="Rotate"
+                startIcon="rotate"
                 onClick={() =>
                   act('rotate', {
                     input: 1,
                   })
-                }
-              />
+                }>Rotate</Button>
             }
           >
             <Box style={{ textTransform: 'capitalize' }}>{input_direction}</Box>
@@ -60,14 +58,12 @@ export const StackingConsoleContent = (props) => {
             label="Output"
             buttons={
               <Button
-                icon="rotate"
-                content="Rotate"
+                startIcon="rotate"
                 onClick={() =>
                   act('rotate', {
                     input: 0,
                   })
-                }
-              />
+                }>Rotate</Button>
             }
           >
             <Box style={{ textTransform: 'capitalize' }}>
@@ -87,14 +83,12 @@ export const StackingConsoleContent = (props) => {
                 label={sheet.name}
                 buttons={
                   <Button
-                    icon="eject"
-                    content="Release"
+                    startIcon="eject"
                     onClick={() =>
                       act('release', {
                         type: sheet.type,
                       })
-                    }
-                  />
+                    }>Release</Button>
                 }
               >
                 {sheet.amount || 'Unknown'}

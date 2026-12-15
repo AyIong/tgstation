@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from 'react';
-import { Button, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Button, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 import { useBackend } from '../../backend';
 import { TICKET_STATE } from './constants';
 import { toLocalTime } from './helpers';
@@ -60,7 +60,7 @@ export function TicketInteractions(props: TicketInteractionsProps) {
       {ticketState !== TICKET_STATE.Open ? (
         <Stack.Item>
           <Button
-            icon="eye"
+            startIcon="eye"
             tooltip="Открыть закрытый/решённый ранее тикет"
             onClick={() => act('reopen', { ticketId: ticketId })}
           />
@@ -69,7 +69,7 @@ export function TicketInteractions(props: TicketInteractionsProps) {
         <>
           <Stack.Item>
             <Button
-              icon="check"
+              startIcon="check"
               color="good"
               tooltip="Пометить тикет как решённый"
               onClick={() => act('resolve', { ticketId: ticketId })}
@@ -77,7 +77,7 @@ export function TicketInteractions(props: TicketInteractionsProps) {
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="trash-can"
+              startIcon="trash-can"
               color="bad"
               tooltip="Закрыть тикет"
               onClick={() => act('close', { ticketId: ticketId })}
@@ -86,7 +86,7 @@ export function TicketInteractions(props: TicketInteractionsProps) {
           {isLinkedToCurrentAdmin && (
             <Stack.Item>
               <Button.Confirm
-                icon="link-slash"
+                startIcon="link-slash"
                 color="gray"
                 tooltip="Отказаться от тикета"
                 onClick={() => act('unlink', { ticketId: ticketId })}
@@ -95,7 +95,7 @@ export function TicketInteractions(props: TicketInteractionsProps) {
           )}
           <Stack.Item>
             <Button
-              icon="exchange"
+              startIcon="exchange"
               tooltip="Изменить тип тикета"
               onClick={() => {
                 act('convert', { ticketId: ticketId });
@@ -141,7 +141,7 @@ export function TicketAdminInteractions(props: { ticketId: number }) {
       <Stack.Item>
         <Button
           color="pink"
-          icon="exclamation"
+          startIcon="exclamation"
           tooltip="Вывести вообщение на экран владельца тикета"
           onClick={() => act('popup', { ticketId: ticketId })}
         />
@@ -149,7 +149,7 @@ export function TicketAdminInteractions(props: { ticketId: number }) {
       <Stack.Item>
         <Button
           color="purple"
-          icon="phone"
+          startIcon="phone"
           tooltip="Голос в голове"
           onClick={() => act('subtlepm', { ticketId: ticketId })}
         />
@@ -157,7 +157,7 @@ export function TicketAdminInteractions(props: { ticketId: number }) {
       <Stack.Item>
         <Button
           color="red"
-          icon="hand-fist"
+          startIcon="hand-fist"
           tooltip="Наказать"
           onClick={() => act('smite', { ticketId: ticketId })}
         />
@@ -165,7 +165,7 @@ export function TicketAdminInteractions(props: { ticketId: number }) {
       <Stack.Item>
         <Button
           color="blue"
-          icon="scroll"
+          startIcon="scroll"
           tooltip="Логи"
           onClick={() => act('logs', { ticketId: ticketId })}
         />
@@ -173,7 +173,7 @@ export function TicketAdminInteractions(props: { ticketId: number }) {
       <Stack.Item>
         <Button
           color="grey"
-          icon="ghost"
+          startIcon="ghost"
           tooltip="Наблюдать"
           onClick={() => act('follow', { ticketId: ticketId })}
         />

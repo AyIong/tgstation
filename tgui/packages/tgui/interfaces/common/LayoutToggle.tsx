@@ -1,4 +1,4 @@
-import { Button, Stack } from 'tgui-core/components';
+import { Button, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 
@@ -38,7 +38,7 @@ export function LayoutToggle(props: Props) {
   return (
     <Stack.Item>
       <Button
-        icon={state === LAYOUT.Grid ? 'list' : 'border-all'}
+        startIcon={state === LAYOUT.Grid ? 'list' : 'border-all'}
         tooltip={state === LAYOUT.Grid ? 'View as List' : 'View as Grid'}
         tooltipPosition={'bottom-end'}
         onClick={handleClick}

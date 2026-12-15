@@ -5,8 +5,8 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Button, Section, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Button, Section, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import { ChatInput } from '../common/ChatInput';
@@ -141,7 +141,7 @@ export function TicketPanel(props: TicketPanelProps) {
             showScrollButton && 'TicketPanel__ScrollButton--active',
           ])}
         >
-          <Button icon="arrow-down" onClick={() => scrollToBottom(true)}>
+          <Button startIcon="arrow-down" onClick={() => scrollToBottom(true)}>
             К последним сообщениям
           </Button>
         </Stack.Item>
@@ -210,7 +210,7 @@ function TicketTitle(props: TitcketTitleProps) {
         <Stack fill align="center">
           <Stack.Item fontSize={1}>
             <Button
-              icon="arrow-left"
+              startIcon="arrow-left"
               onClick={() => setSelectedTicketId(null)}
             />
           </Stack.Item>

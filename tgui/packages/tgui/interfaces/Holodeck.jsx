@@ -1,4 +1,4 @@
-import { Button, Section } from 'tgui-core/components';
+import { Button, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -15,28 +15,24 @@ export const Holodeck = (props) => {
           title="Default Programs"
           buttons={
             <Button
-              icon={emagged ? 'unlock' : 'lock'}
-              content="Safeties"
+              startIcon={emagged ? 'unlock' : 'lock'}
               color="bad"
               disabled={!can_toggle_safety}
               selected={!emagged}
-              onClick={() => act('safety')}
-            />
+              onClick={() => act('safety')}>Safeties</Button>
           }
         >
           {default_programs.map((def_program) => (
             <Button
               fluid
               key={def_program.id}
-              content={def_program.name.substring(11)}
               textAlign="center"
               selected={def_program.id === program}
               onClick={() =>
                 act('load_program', {
                   id: def_program.id,
                 })
-              }
-            />
+              }>{def_program.name.substring(11)}</Button>
           ))}
         </Section>
         {!!emagged && (
@@ -45,7 +41,6 @@ export const Holodeck = (props) => {
               <Button
                 fluid
                 key={emag_program.id}
-                content={emag_program.name.substring(11)}
                 color="bad"
                 textAlign="center"
                 selected={emag_program.id === program}
@@ -53,8 +48,7 @@ export const Holodeck = (props) => {
                   act('load_program', {
                     id: emag_program.id,
                   })
-                }
-              />
+                }>{emag_program.name.substring(11)}</Button>
             ))}
           </Section>
         )}

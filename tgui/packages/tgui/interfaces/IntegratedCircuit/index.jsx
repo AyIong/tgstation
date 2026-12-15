@@ -1,5 +1,5 @@
 import { Component } from 'react';
-import { Box, Button, InfinitePlane, Input, Stack } from 'tgui-core/components';
+import { Box, Button, InfinitePlane, Input, Stack } from 'tgui-modern/components';
 
 import { resolveAsset } from '../../assets';
 import { useBackend } from '../../backend';
@@ -452,6 +452,7 @@ export class IntegratedCircuit extends Component {
       });
     }
 
+    // TODO(tgui-modern): InfinitePlane API changed completely (minScale/maxScale/background/planeImage/storageKey/buttons...); migrate by hand.
     return (
       <Window
         width={1200}
@@ -469,9 +470,9 @@ export class IntegratedCircuit extends Component {
             </Stack.Item>
             <Stack.Item>
               <Button
-                color="transparent"
+                variant="transparent"
                 tooltip="Show Variables Menu"
-                icon="cog"
+                startIcon="cog"
                 selected={variableMenuOpen}
                 onClick={() =>
                   this.setState((state) => ({
@@ -482,9 +483,9 @@ export class IntegratedCircuit extends Component {
             </Stack.Item>
             <Stack.Item>
               <Button
-                color="transparent"
+                variant="transparent"
                 tooltip="Show Components Menu"
-                icon="plus"
+                startIcon="plus"
                 selected={componentMenuOpen}
                 onClick={() =>
                   this.setState((state) => ({
@@ -495,9 +496,9 @@ export class IntegratedCircuit extends Component {
             </Stack.Item>
             <Stack.Item>
               <Button
-                color="transparent"
+                variant="transparent"
                 tooltip="Enable Grid Aligning"
-                icon="th-large"
+                startIcon="th-large"
                 selected={grid_mode}
                 onClick={() => act('toggle_grid_mode')}
               />
@@ -505,9 +506,9 @@ export class IntegratedCircuit extends Component {
             {!!is_admin && (
               <Stack.Item>
                 <Button
-                  color="transparent"
+                  variant="transparent"
                   onClick={() => act('save_circuit')}
-                  icon="save"
+                  startIcon="save"
                 />
               </Stack.Item>
             )}

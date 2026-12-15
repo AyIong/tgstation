@@ -1,3 +1,4 @@
+// TODO(tgui-modern): check by hand: no equivalent for variables --base-gradient-spread
 /**
  * Copyright (c) 2020 Aleksej Komarov
  * SPDX-License-Identifier: MIT
@@ -7,17 +8,18 @@
 @use 'sass:color';
 
 // Components
-@use '~tgui-core/styles';
+@use '~tgui-modern/styles';
+@use '~tgui-modern/styles/components';
 
 // Core styles
 @include meta.load-css('~tgui/styles/reset.scss');
 
 // Atomic classes
-@include meta.load-css('~tgui-core/styles/atomic/candystripe.scss');
-@include meta.load-css('~tgui-core/styles/atomic/color.scss');
-@include meta.load-css('~tgui-core/styles/atomic/debug-layout.scss');
-@include meta.load-css('~tgui-core/styles/atomic/outline.scss');
-@include meta.load-css('~tgui-core/styles/atomic/text.scss');
+@include meta.load-css('~tgui-modern/styles/atomic/candystripe.scss');
+@include meta.load-css('~tgui-modern/styles/atomic/color.scss');
+@include meta.load-css('~tgui-modern/styles/atomic/debug-layout.scss');
+@include meta.load-css('~tgui-modern/styles/atomic/outline.scss');
+@include meta.load-css('~tgui-modern/styles/atomic/text.scss');
 
 // Components specific to tgui-panel
 @include meta.load-css('./components/Chat.scss');
@@ -40,7 +42,7 @@
 :root {
   --chat-text-color: hsl(210, 50%, 80%);
 
-  --color-base: hsl(0, 0%, 12.5%);
-  --color-section: hsl(from var(--color-base) h s calc(l - 4.2));
+  --background-color: hsl(0, 0%, 12.5%);
+  --section-background: hsl(from var(--background-color) h s calc(l - 4.2));
   --base-gradient-spread: 0;
 }

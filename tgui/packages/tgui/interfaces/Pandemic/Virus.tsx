@@ -6,8 +6,8 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import { capitalizeFirst, decodeHtmlEntities } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalizeFirst, decodeHtmlEntities } from 'tgui-modern/string';
 
 import { getColor } from './helpers';
 import type { Data } from './types';

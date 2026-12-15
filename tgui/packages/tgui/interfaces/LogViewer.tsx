@@ -6,7 +6,7 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -68,7 +68,7 @@ export const LogViewer = (_: any) => {
     <Window width={720} height={720}>
       <Window.Content scrollable>
         <Section>
-          <Button icon="sync" onClick={() => act('refresh')} />
+          <Button startIcon="sync" onClick={() => act('refresh')} />
         </Section>
         <CategoryBar
           options={data.tree.enabled}
@@ -94,15 +94,13 @@ const CategoryBar = (props: CategoryBarProps) => {
   return (
     <Section
       title="Categories"
-      scrollableHorizontal
       buttons={
         <Input
           placeholder="Search"
           value={categorySearch}
           onChange={setCategorySearch}
         />
-      }
-    >
+      }>
       <Stack>
         {/** these are not in stack items to have them directly next to eachother */}
         <Button
@@ -174,19 +172,19 @@ const CategoryViewer = (props: CategoryViewerProps) => {
         <>
           <Input placeholder="Search" value={search} onChange={setSearch} />
           <Button
-            icon="code"
+            startIcon="code"
             tooltip="RegEx Search"
             selected={searchRegex}
             onClick={() => setSearchRegex(!searchRegex)}
           />
           <Button
-            icon="font"
+            startIcon="font"
             selected={caseSensitive}
             tooltip="Case Sensitive"
             onClick={() => setCaseSensitive(!caseSensitive)}
           />
           <Button
-            icon="trash"
+            startIcon="trash"
             tooltip="Clear Search"
             color="bad"
             onClick={() => {

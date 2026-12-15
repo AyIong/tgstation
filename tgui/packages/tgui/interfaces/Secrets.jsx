@@ -1,14 +1,6 @@
 import { useState } from 'react';
-import {
-  Button,
-  Flex,
-  LabeledControls,
-  NoticeBox,
-  RoundGauge,
-  Section,
-  Stack,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+import { Button, LabeledControls, NoticeBox, RoundGauge, Section, Stack } from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -52,31 +44,25 @@ const DebuggingTab = (props) => {
         <Button
           color="average"
           lineHeight={lineHeightDebug}
-          icon="question"
+          startIcon="question"
           fluid
-          content="Change all maintenance doors to engie/brig access only"
-          onClick={() => act('maint_access_engiebrig')}
-        />
+          onClick={() => act('maint_access_engiebrig')}>Change all maintenance doors to engie/brig access only</Button>
       </Stack.Item>
       <Stack.Item>
         <Button
           color="average"
           lineHeight={lineHeightDebug}
-          icon="question"
+          startIcon="question"
           fluid
-          content="Change all maintenance doors to brig access only"
-          onClick={() => act('maint_access_brig')}
-        />
+          onClick={() => act('maint_access_brig')}>Change all maintenance doors to brig access only</Button>
       </Stack.Item>
       <Stack.Item>
         <Button
           color="average"
           lineHeight={lineHeightDebug}
-          icon="question"
+          startIcon="question"
           fluid
-          content="Remove cap on security officers"
-          onClick={() => act('infinite_sec')}
-        />
+          onClick={() => act('infinite_sec')}>Remove cap on security officers</Button>
       </Stack.Item>
     </Stack>
   );
@@ -99,21 +85,17 @@ const HelpfulTab = (props) => {
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="plus"
+              startIcon="plus"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Cure all diseases"
-              onClick={() => act('clear_virus')}
-            />
+              onClick={() => act('clear_virus')}>Cure all diseases</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="biohazard"
+              startIcon="biohazard"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Trigger Outbreak"
-              onClick={() => act('virus')}
-            />
+              onClick={() => act('virus')}>Trigger Outbreak</Button>
           </Stack.Item>
         </Stack>
       </Stack.Item>
@@ -121,30 +103,24 @@ const HelpfulTab = (props) => {
         <Stack fill>
           <Stack.Item>
             <Button
-              icon="plane-slash"
+              startIcon="plane-slash"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Fix station gravity"
-              onClick={() => act('fix_gravity')}
-            />
+              onClick={() => act('fix_gravity')}>Fix station gravity</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="grin-beam-sweat"
+              startIcon="grin-beam-sweat"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Break all lights"
-              onClick={() => act('blackout')}
-            />
+              onClick={() => act('blackout')}>Break all lights</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="magic"
+              startIcon="magic"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Fix all lights"
-              onClick={() => act('whiteout')}
-            />
+              onClick={() => act('whiteout')}>Fix all lights</Button>
           </Stack.Item>
         </Stack>
       </Stack.Item>
@@ -152,30 +128,24 @@ const HelpfulTab = (props) => {
         <Stack fill>
           <Stack.Item>
             <Button
-              icon="bomb"
+              startIcon="bomb"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="List Bombers"
-              onClick={() => act('list_bombers')}
-            />
+              onClick={() => act('list_bombers')}>List Bombers</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="signal"
+              startIcon="signal"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="List Signalers"
-              onClick={() => act('list_signalers')}
-            />
+              onClick={() => act('list_signalers')}>List Signalers</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="robot"
+              startIcon="robot"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="List laws"
-              onClick={() => act('list_lawchanges')}
-            />
+              onClick={() => act('list_lawchanges')}>List laws</Button>
           </Stack.Item>
         </Stack>
       </Stack.Item>
@@ -183,30 +153,24 @@ const HelpfulTab = (props) => {
         <Stack fill>
           <Stack.Item>
             <Button
-              icon="address-book"
+              startIcon="address-book"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Show Manifest"
-              onClick={() => act('manifest')}
-            />
+              onClick={() => act('manifest')}>Show Manifest</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="dna"
+              startIcon="dna"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Show DNA"
-              onClick={() => act('dna')}
-            />
+              onClick={() => act('dna')}>Show DNA</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="fingerprint"
+              startIcon="fingerprint"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Show Fingerprints"
-              onClick={() => act('fingerprints')}
-            />
+              onClick={() => act('fingerprints')}>Show Fingerprints</Button>
           </Stack.Item>
         </Stack>
       </Stack.Item>
@@ -214,21 +178,17 @@ const HelpfulTab = (props) => {
         <Stack fill>
           <Stack.Item>
             <Button
-              icon="flag"
+              startIcon="flag"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Toggle CTF"
-              onClick={() => act('ctfbutton')}
-            />
+              onClick={() => act('ctfbutton')}>Toggle CTF</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="sync-alt"
+              startIcon="sync-alt"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Reset Thunderdome"
-              onClick={() => act('tdomereset')}
-            />
+              onClick={() => act('tdomereset')}>Reset Thunderdome</Button>
           </Stack.Item>
           <Stack.Item>
             <NoticeBox
@@ -245,31 +205,25 @@ const HelpfulTab = (props) => {
         <Stack fill>
           <Stack.Item>
             <Button
-              icon="pencil-alt"
+              startIcon="pencil-alt"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Rename Station"
-              onClick={() => act('set_name')}
-            />
+              onClick={() => act('set_name')}>Rename Station</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="eraser"
+              startIcon="eraser"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Default Station Name"
-              onClick={() => act('reset_name')}
-            />
+              onClick={() => act('reset_name')}>Default Station Name</Button>
           </Stack.Item>
           <Stack.Item>
             {/* BANDASTATION EDIT START - Gamma Shuttle */}
             <Button
-              icon="shuttle-space"
+              startIcon="shuttle-space"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Move Gamma Shuttle"
-              onClick={() => act('move_gamma_shuttle')}
-            />
+              onClick={() => act('move_gamma_shuttle')}>Move Gamma Shuttle</Button>
             {/* BANDASTATION EDIT END - Gamma Shuttle */}
           </Stack.Item>
         </Stack>
@@ -286,30 +240,24 @@ const FunTab = (props) => {
         <Stack fill>
           <Stack.Item>
             <Button
-              icon="robot"
+              startIcon="robot"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Make N.E.R.D."
-              onClick={() => act('makeNerd')}
-            />
+              onClick={() => act('makeNerd')}>Make N.E.R.D.</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="flag"
+              startIcon="flag"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="CTF Instagib Mode"
-              onClick={() => act('ctf_instagib')}
-            />
+              onClick={() => act('ctf_instagib')}>CTF Instagib Mode</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="plus"
+              startIcon="plus"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Mass Heal everyone"
-              onClick={() => act('mass_heal')}
-            />
+              onClick={() => act('mass_heal')}>Mass Heal everyone</Button>
           </Stack.Item>
         </Stack>
       </Stack.Item>
@@ -317,30 +265,24 @@ const FunTab = (props) => {
         <Stack fill>
           <Stack.Item>
             <Button
-              icon="bolt"
+              startIcon="bolt"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="All areas powered"
-              onClick={() => act('power')}
-            />
+              onClick={() => act('power')}>All areas powered</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="moon"
+              startIcon="moon"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="All areas unpowered"
-              onClick={() => act('unpower')}
-            />
+              onClick={() => act('unpower')}>All areas unpowered</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="plug"
+              startIcon="plug"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="recharge SMESs"
-              onClick={() => act('quickpower')}
-            />
+              onClick={() => act('quickpower')}>recharge SMESs</Button>
           </Stack.Item>
         </Stack>
       </Stack.Item>
@@ -348,30 +290,24 @@ const FunTab = (props) => {
         <Stack fill>
           <Stack.Item>
             <Button
-              icon="user-ninja"
+              startIcon="user-ninja"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Anonymous Names"
-              onClick={() => act('anon_name')}
-            />
+              onClick={() => act('anon_name')}>Anonymous Names</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="robot"
+              startIcon="robot"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Triple AI mode"
-              onClick={() => act('tripleAI')}
-            />
+              onClick={() => act('tripleAI')}>Triple AI mode</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="bullhorn"
+              startIcon="bullhorn"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="THERE CAN ONLY BE-"
-              onClick={() => act('onlyone')}
-            />
+              onClick={() => act('onlyone')}>THERE CAN ONLY BE-</Button>
           </Stack.Item>
         </Stack>
       </Stack.Item>
@@ -379,30 +315,24 @@ const FunTab = (props) => {
         <Stack fill>
           <Stack.Item>
             <Button
-              icon="grin-beam-sweat"
+              startIcon="grin-beam-sweat"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Summon Guns"
-              onClick={() => act('guns')}
-            />
+              onClick={() => act('guns')}>Summon Guns</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="magic"
+              startIcon="magic"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Summon Magic"
-              onClick={() => act('magic')}
-            />
+              onClick={() => act('magic')}>Summon Magic</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="meteor"
+              startIcon="meteor"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Summon Events"
-              onClick={() => act('events')}
-            />
+              onClick={() => act('events')}>Summon Events</Button>
           </Stack.Item>
         </Stack>
       </Stack.Item>
@@ -410,30 +340,24 @@ const FunTab = (props) => {
         <Stack fill>
           <Stack.Item>
             <Button
-              icon="hammer"
+              startIcon="hammer"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Egalitarian Station"
-              onClick={() => act('eagles')}
-            />
+              onClick={() => act('eagles')}>Egalitarian Station</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="house"
+              startIcon="house"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Send Shuttle Back"
-              onClick={() => act('send_shuttle_back')}
-            />
+              onClick={() => act('send_shuttle_back')}>Send Shuttle Back</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="oil-well"
+              startIcon="oil-well"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Tap Ore Vents"
-              onClick={() => act('ore_vents')}
-            />
+              onClick={() => act('ore_vents')}>Tap Ore Vents</Button>
           </Stack.Item>
         </Stack>
       </Stack.Item>
@@ -441,30 +365,24 @@ const FunTab = (props) => {
         <Stack fill>
           <Stack.Item>
             <Button
-              icon="bullseye"
+              startIcon="bullseye"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Custom Portal Storm"
-              onClick={() => act('customportal')}
-            />
+              onClick={() => act('customportal')}>Custom Portal Storm</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="bomb"
+              startIcon="bomb"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Change Bomb Cap"
-              onClick={() => act('changebombcap')}
-            />
+              onClick={() => act('changebombcap')}>Change Bomb Cap</Button>
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="dollar-sign"
+              startIcon="dollar-sign"
               lineHeight={lineHeightNormal}
               width={buttonWidthNormal}
-              content="Dpt Order Cooldown"
-              onClick={() => act('department_cooldown_override')}
-            />
+              onClick={() => act('department_cooldown_override')}>Dpt Order Cooldown</Button>
           </Stack.Item>
         </Stack>
       </Stack.Item>
@@ -482,22 +400,18 @@ const FunForYouTab = (props) => {
             <NoticeBox danger mb={0} width={19.6}>
               <Button
                 color="red"
-                icon="user-secret"
+                startIcon="user-secret"
                 fluid
-                content="Everyone is the antag"
-                onClick={() => act('antag_all')}
-              />
+                onClick={() => act('antag_all')}>Everyone is the antag</Button>
             </NoticeBox>
           </Stack.Item>
           <Stack.Item>
             <NoticeBox danger width={19.6} mb={0}>
               <Button
                 color="red"
-                icon="brain"
+                startIcon="brain"
                 fluid
-                content="Everyone gets brain damage"
-                onClick={() => act('massbraindamage')}
-              />
+                onClick={() => act('massbraindamage')}>Everyone gets brain damage</Button>
             </NoticeBox>
           </Stack.Item>
         </Stack>
@@ -508,70 +422,42 @@ const FunForYouTab = (props) => {
             <NoticeBox danger mb={0} width={19.6}>
               <Button
                 color="red"
-                icon="hand-lizard"
+                startIcon="hand-lizard"
                 fluid
-                content="Change everyone's species"
-                onClick={() => act('allspecies')}
-              />
+                onClick={() => act('allspecies')}>Change everyone's species</Button>
             </NoticeBox>
           </Stack.Item>
           <Stack.Item>
             <NoticeBox danger width={19.6} mb={0}>
-              <Button
-                color="red"
-                icon="paw"
-                fluid
-                content="Change everyone to monkeys"
-                onClick={() => act('monkey')}
-              />
+              <Button color="red" startIcon="paw" fluid onClick={() => act('monkey')}>Change everyone to monkeys</Button>
             </NoticeBox>
           </Stack.Item>
         </Stack>
       </Stack.Item>
       <Stack.Item>
         <NoticeBox danger mb={0}>
-          <Button
-            color="black"
-            icon="fire"
-            fluid
-            content="The floor is lava! (DANGEROUS: extremely lame)"
-            onClick={() => act('floorlava')}
-          />
+          <Button color="black" startIcon="fire" fluid onClick={() => act('floorlava')}>The floor is lava! (DANGEROUS: extremely lame)</Button>
         </NoticeBox>
       </Stack.Item>
       <Stack.Item>
         <NoticeBox danger mb={0}>
-          <Button
-            color="black"
-            icon="fire"
-            fluid
-            content="Chinese Cartoons! (DANGEROUS: no going back, also fuck you)"
-            onClick={() => act('anime')}
-          />
+          <Button color="black" startIcon="fire" fluid onClick={() => act('anime')}>Chinese Cartoons! (DANGEROUS: no going back, also fuck you)</Button>
         </NoticeBox>
       </Stack.Item>
       <Stack.Item>
         <Stack fill>
           <Stack.Item>
             <NoticeBox danger width={19.6} mb={0}>
-              <Button
-                color="red"
-                icon="cat"
-                fluid
-                content="Mass Purrbation"
-                onClick={() => act('masspurrbation')}
-              />
+              <Button color="red" startIcon="cat" fluid onClick={() => act('masspurrbation')}>Mass Purrbation</Button>
             </NoticeBox>
           </Stack.Item>
           <Stack.Item>
             <NoticeBox info width={19.6} mb={0}>
               <Button
                 color="blue"
-                icon="user"
+                startIcon="user"
                 fluid
-                content="Cure Purrbation"
-                onClick={() => act('massremovepurrbation')}
-              />
+                onClick={() => act('massremovepurrbation')}>Cure Purrbation</Button>
             </NoticeBox>
           </Stack.Item>
         </Stack>
@@ -580,26 +466,14 @@ const FunForYouTab = (props) => {
         <Stack fill>
           <Stack.Item>
             <NoticeBox danger width={19.6} mb={0}>
-              <Button
-                color="red"
-                icon="explosion"
-                fluid
-                content="CASCAAADE"
-                onClick={() => act('cascade')}
-              />
+              <Button color="red" startIcon="explosion" fluid onClick={() => act('cascade')}>CASCAAADE</Button>
             </NoticeBox>
           </Stack.Item>
           <Stack.Item>
             <Stack fill>
               <Stack.Item>
                 <NoticeBox danger width={19.6} mb={0}>
-                  <Button
-                    color="red"
-                    icon="burst"
-                    fluid
-                    content="Toggle Meteor Mode"
-                    onClick={() => act('meteormode')}
-                  />
+                  <Button color="red" startIcon="burst" fluid onClick={() => act('meteormode')}>Toggle Meteor Mode</Button>
                 </NoticeBox>
               </Stack.Item>
             </Stack>
@@ -610,24 +484,16 @@ const FunForYouTab = (props) => {
         <Stack>
           <Stack.Item>
             <NoticeBox danger width={19.6} mb={0}>
-              <Button
-                color="red"
-                icon="flushed"
-                fluid
-                content="Fully Immerse Everyone"
-                onClick={() => act('massimmerse')}
-              />
+              <Button color="red" startIcon="flushed" fluid onClick={() => act('massimmerse')}>Fully Immerse Everyone</Button>
             </NoticeBox>
           </Stack.Item>
           <Stack.Item>
             <NoticeBox info width={19.6} mb={0}>
               <Button
                 color="blue"
-                icon="sync-alt"
+                startIcon="sync-alt"
                 fluid
-                content="Shatter the Immersion"
-                onClick={() => act('unmassimmerse')}
-              />
+                onClick={() => act('unmassimmerse')}>Shatter the Immersion</Button>
             </NoticeBox>
           </Stack.Item>
         </Stack>
@@ -638,22 +504,18 @@ const FunForYouTab = (props) => {
             <NoticeBox danger width={19.6} mb={0}>
               <Button
                 color="red"
-                icon="comment-slash"
+                startIcon="comment-slash"
                 fluid
-                content="Tower of Babel"
-                onClick={() => act('towerOfBabel')}
-              />
+                onClick={() => act('towerOfBabel')}>Tower of Babel</Button>
             </NoticeBox>
           </Stack.Item>
           <Stack.Item>
             <NoticeBox info width={19.6} mb={0}>
               <Button
                 color="blue"
-                icon="comment"
+                startIcon="comment"
                 fluid
-                content="Undo Tower of Babel"
-                onClick={() => act('cureTowerOfBabel')}
-              />
+                onClick={() => act('cureTowerOfBabel')}>Undo Tower of Babel</Button>
             </NoticeBox>
           </Stack.Item>
         </Stack>
@@ -671,70 +533,54 @@ export const Secrets = (props) => {
   return (
     <Window title="Secrets Panel" width={500} height={520} theme="admin">
       <Window.Content>
-        <Flex direction="column" height="100%">
-          <Flex.Item mb={1}>
+        <Stack direction="column" height="100%">
+          <Stack.Item mb={1}>
             <Section
               title="Secrets"
               buttons={
                 <>
-                  <Button
-                    color="blue"
-                    icon="address-card"
-                    content="Admin Log"
-                    onClick={() => act('admin_log')}
-                  />
-                  <Button
-                    color="blue"
-                    icon="eye"
-                    content="Show Admins"
-                    onClick={() => act('show_admins')}
-                  />
+                  <Button color="blue" startIcon="address-card" onClick={() => act('admin_log')}>Admin Log</Button>
+                  <Button color="blue" startIcon="eye" onClick={() => act('show_admins')}>Show Admins</Button>
                 </>
               }
             >
-              <Flex mx={-0.5} align="stretch" justify="center">
-                <Flex.Item bold>
+              <Stack mx={-0.5} align="stretch" justify="center">
+                <Stack.Item bold>
                   <NoticeBox color="black">
                     &quot;The first rule of adminbuse is: you don&apos;t talk
                     about the adminbuse.&quot;
                   </NoticeBox>
-                </Flex.Item>
-              </Flex>
-              <Flex
+                </Stack.Item>
+              </Stack>
+              <Stack
                 textAlign="center"
                 mx={-0.5}
                 align="stretch"
                 justify="center"
               >
-                <Flex.Item ml={-10} mr={1}>
+                <Stack.Item ml={-10} mr={1}>
                   <Button
                     selected={tabIndex === 2}
-                    icon="check-circle"
-                    content="Helpful"
-                    onClick={() => setTabIndex(2)}
-                  />
-                </Flex.Item>
-                <Flex.Item ml={1}>
+                    startIcon="check-circle"
+                    onClick={() => setTabIndex(2)}>Helpful</Button>
+                </Stack.Item>
+                <Stack.Item ml={1}>
                   <Button
                     disabled={is_funmin === 0}
                     selected={tabIndex === 3}
-                    icon="smile"
-                    content="Fun"
-                    onClick={() => setTabIndex(3)}
-                  />
-                </Flex.Item>
-              </Flex>
-              <Flex mx={-0.5} align="stretch" justify="center">
-                <Flex.Item mt={1}>
+                    startIcon="smile"
+                    onClick={() => setTabIndex(3)}>Fun</Button>
+                </Stack.Item>
+              </Stack>
+              <Stack mx={-0.5} align="stretch" justify="center">
+                <Stack.Item mt={1}>
                   <Button
                     disabled={is_debugger === 0}
                     selected={tabIndex === 1}
-                    icon="glasses"
-                    content="Debugging"
-                    onClick={() => setTabIndex(1)}
-                  />
-                </Flex.Item>
-                <Flex.Item>
+                    startIcon="glasses"
+                    onClick={() => setTabIndex(1)}>Debugging</Button>
+                </Stack.Item>
+                <Stack.Item>
                   <LabeledControls>
                     <LabeledControls.Item
                       minWidth="66px"
@@ -755,20 +601,18 @@ export const Secrets = (props) => {
                       />
                     </LabeledControls.Item>
                   </LabeledControls>
-                </Flex.Item>
-                <Flex.Item mt={1}>
+                </Stack.Item>
+                <Stack.Item mt={1}>
                   <Button
                     disabled={is_funmin === 0}
                     selected={tabIndex === 4}
-                    icon="smile-wink"
-                    content="Only Fun For You"
-                    onClick={() => setTabIndex(4)}
-                  />
-                </Flex.Item>
-              </Flex>
+                    startIcon="smile-wink"
+                    onClick={() => setTabIndex(4)}>Only Fun For You</Button>
+                </Stack.Item>
+              </Stack>
             </Section>
-          </Flex.Item>
-          <Flex.Item grow={1}>
+          </Stack.Item>
+          <Stack.Item grow={1}>
             <Section
               fill={false}
               title={
@@ -779,8 +623,8 @@ export const Secrets = (props) => {
             >
               <TabComponent />
             </Section>
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       </Window.Content>
     </Window>
   );

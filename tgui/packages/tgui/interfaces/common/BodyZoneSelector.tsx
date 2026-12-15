@@ -1,5 +1,5 @@
 import { Component, createRef } from 'react';
-import { Image } from 'tgui-core/components';
+import { Image } from 'tgui-modern/components';
 
 import { resolveAsset } from '../../assets';
 

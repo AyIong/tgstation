@@ -11,8 +11,8 @@ import {
   Slider,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -230,7 +230,7 @@ function Reaction({ data, act }: { data: ReactorData; act: ReactorAct }) {
       }
       buttons={
         <Button
-          icon="power-off"
+          startIcon="power-off"
           color={data.active ? 'bad' : 'good'}
           disabled={!!data.tripped}
           onClick={() => act('power')}
@@ -324,7 +324,7 @@ function Reaction({ data, act }: { data: ReactorData; act: ReactorAct }) {
                 maxValue={100}
                 step={5}
                 unit="%"
-                onChange={(_, value) => act('level', { value })}
+                onChange={value => act('level', { value })}
               />
             </Stack.Item>
             <Stack.Item>
@@ -590,9 +590,9 @@ function Safety({ data, act }: { data: ReactorData; act: ReactorAct }) {
       title="Защита ядра"
       buttons={
         <Button.Confirm
-          icon="shield-halved"
+          startIcon="shield-halved"
           color={data.interlock ? 'good' : 'bad'}
-          confirmContent={data.interlock ? 'Снять защиту?' : 'Включить защиту?'}
+          confirmedContent={data.interlock ? 'Снять защиту?' : 'Включить защиту?'}
           onClick={() => act('interlock')}
         >
           {data.interlock ? 'Блокировка включена' : 'Блокировка выключена'}

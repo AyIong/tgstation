@@ -1,4 +1,4 @@
-import { DmIcon, Icon } from 'tgui-core/components';
+import { DmIcon, Icon } from 'tgui-modern/components';
 
 import type { Antagonist, Observable } from './types';
 

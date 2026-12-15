@@ -1,8 +1,9 @@
+// TODO(tgui-modern): check by hand: tgui-core component variables left as is, they do not exist in tgui-modern: --section-separator-color, --tabs-container-background, --tab-background-hover, --tab-background-selected, --tab-color, --tab-color-selected, --button-background-default, --button-background-selected, --button-color, --button-color-transparent, --notice-box-background, --notice-box-color, ... (+1)
 .KhaarootHivemind .Window {
-  --color-text: #eadac4;
+  --text-color: #eadac4;
   --color-label: #bea699;
-  --color-scrollbar-thumb: #6d414b;
-  --color-scrollbar-base: #110b0e;
+  --scrollbar-thumb: #6d414b;
+  --scrollbar-track: #110b0e;
   --titlebar-background: #29141c;
   --titlebar-text: #f3e0c7;
   --titlebar-shadow-core: #583039;
@@ -29,23 +30,23 @@
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
-    scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-base);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
 
   .TitleBar {
     box-shadow: none;
   }
 
-  .Button--color--good {
+  .button.pal-good {
     --color: #3d572c;
   }
 
-  .Button--color--bad {
+  .button.pal-bad {
     --color: #8b303c;
   }
 
-  .Button:focus-visible,
-  .Tab:focus-visible {
+  .button:focus-visible,
+  .tab:focus-visible {
     outline: 2px solid #e9c5a4;
     outline-offset: 2px;
   }

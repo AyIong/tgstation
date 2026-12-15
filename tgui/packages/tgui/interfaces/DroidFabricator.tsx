@@ -1,4 +1,4 @@
-import { Icon } from 'tgui-core/components';
+import { Icon } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

@@ -1,5 +1,5 @@
 import { useAtom } from 'jotai';
-import { Box, Button, Section, Stack } from 'tgui-core/components';
+import { Box, Button, Section, Stack } from 'tgui-modern/components';
 import { heightSection, tabAtom, widthSection } from '.';
 import { CategoryDisplay } from './CategoryDisplay';
 import { TAB2NAME } from './constants';
@@ -25,7 +25,7 @@ export function SpellResults() {
               <Button
                 mr={57}
                 disabled={tabIndex === 1}
-                icon="arrow-left"
+                startIcon="arrow-left"
                 onClick={() => setTabIndex(tabIndex - 2)}
               >
                 Предыдущая страница
@@ -51,7 +51,7 @@ export function SpellResults() {
             <>
               <Button
                 mr={0}
-                icon="arrow-right"
+                startIcon="arrow-right"
                 disabled={tabIndex === 11}
                 onClick={() => setTabIndex(tabIndex + 2)}
               >

@@ -5,9 +5,9 @@ import {
   NumberInput,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { getGasColor } from '../constants';
@@ -58,29 +58,24 @@ const Controls = (props) => {
       <LabeledList>
         <LabeledList.Item label="Power">
           <Button
-            icon={on ? 'power-off' : 'times'}
-            content={on ? 'On' : 'Off'}
+            startIcon={on ? 'power-off' : 'times'}
             selected={on}
-            onClick={() => act('power')}
-          />
+            onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
         </LabeledList.Item>
         <LabeledList.Item label="Recipe">
           {selected_recipes.map(({ id, name }) => (
             <Button
               key={id}
               selected={id === selected}
-              content={name}
               onClick={() =>
                 act('recipe', {
                   mode: id,
                 })
-              }
-            />
+              }>{name}</Button>
           ))}
         </LabeledList.Item>
         <LabeledList.Item label="Gas Input">
           <NumberInput
-            animated
             tickWhileDragging
             step={0.1}
             value={gas_input}
@@ -92,8 +87,7 @@ const Controls = (props) => {
               act('gas_input', {
                 gas_input: value,
               })
-            }
-          />
+            } />
         </LabeledList.Item>
       </LabeledList>
     </Section>

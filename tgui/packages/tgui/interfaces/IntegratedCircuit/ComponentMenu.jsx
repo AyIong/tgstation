@@ -6,9 +6,9 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { fetchRetry } from 'tgui-core/http';
-import { shallowDiffers } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { fetchRetry } from 'tgui-modern/http';
+import { shallowDiffers } from 'tgui-modern/react';
 
 import { resolveAsset } from '../../assets';
 import { DEFAULT_COMPONENT_MENU_LIMIT } from './constants';
@@ -101,7 +101,7 @@ export class ComponentMenu extends Component {
         {...rest}
         fill
         buttons={
-          <Button icon="times" color="transparent" mr={2} onClick={onClose} />
+          <Button startIcon="times" variant="transparent" mr={2} onClick={onClose} />
         }
         onMouseUp={(event) => {
           event.preventDefault();
@@ -167,14 +167,12 @@ export class ComponentMenu extends Component {
                     textAlign="center"
                     py={1}
                     mb={1}
-                    content="Show More"
                     onClick={() =>
                       this.setState({
                         currentLimit: currentLimit + 5,
                       })
                     }
-                    fluid
-                  />
+                    fluid>Show More</Button>
                 </Stack.Item>
               )}
             </Stack>

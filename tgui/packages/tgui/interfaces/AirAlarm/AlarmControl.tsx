@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Section } from 'tgui-core/components';
+import { Button, Section } from 'tgui-modern/components';
 
 import { AirAlarmControlHome } from './screens/Home';
 import { AirAlarmControlModes } from './screens/Modes';
@@ -45,7 +45,7 @@ export function AirAlarmControl(props) {
       title={route.title}
       buttons={
         <Button
-          icon="arrow-left"
+          startIcon="arrow-left"
           onClick={() => setScreen('home')}
           disabled={isHome}
         >

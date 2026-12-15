@@ -1,4 +1,4 @@
-import { Button } from 'tgui-core/components';
+import { Button } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import type { SCREENS } from './types';
 
@@ -17,7 +17,6 @@ export const FakeToolbarButton = (props: FakeToolbarButtonProps) => {
     <Button
       height="100%"
       width="120px"
-      ellipsis
       lineHeight="28px"
       textColor={currentScreenMode === ownerScreenMode ? 'black' : undefined}
       backgroundColor={
@@ -26,8 +25,7 @@ export const FakeToolbarButton = (props: FakeToolbarButtonProps) => {
       onClick={() => {
         setScreenmode(ownerScreenMode);
         act('typesound');
-      }}
-    >
+      }}>
       {name}
     </Button>
   );

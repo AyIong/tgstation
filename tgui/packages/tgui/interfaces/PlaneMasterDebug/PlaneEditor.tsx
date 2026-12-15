@@ -1,11 +1,4 @@
-import {
-  Box,
-  Button,
-  LabeledList,
-  Section,
-  Slider,
-  Tooltip,
-} from 'tgui-core/components';
+import { Box, Button, LabeledList, Section, Slider, Tooltip, Divider } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { Plane } from './types';
@@ -32,7 +25,7 @@ export function PlaneEditor() {
       title={`Plane Master: ${currentPlane.name}`}
       buttons={
         <Button
-          icon="times"
+          startIcon="times"
           tooltip="Close"
           onClick={() => setPlaneOpen(false)}
         />
@@ -42,7 +35,7 @@ export function PlaneEditor() {
         <Box dangerouslySetInnerHTML={doc_html} />
         <br />
         <LabeledList>
-          <LabeledList.Divider />
+          <Divider />
           <Tooltip
             content="Any atoms in the world with the same plane will be drawn to this plane master"
             position="right"
@@ -129,11 +122,8 @@ export function PlaneEditor() {
             minValue={0}
             maxValue={255}
             step={1}
-            stepPixelSize={1.9}
-            onChange={(_event, value) =>
-              act('set_alpha', { edit: currentPlane.plane, alpha: value })
-            }
-          >
+            onChange={value => act('set_alpha', { edit: currentPlane.plane, alpha: value })
+            }>
             Alpha ({currentPlane.alpha})
           </Slider>
         </Section>

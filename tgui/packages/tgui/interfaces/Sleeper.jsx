@@ -4,7 +4,7 @@ import {
   LabeledList,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -96,25 +96,21 @@ export const Sleeper = (props) => {
           minHeight="205px"
           buttons={
             <Button
-              icon={open ? 'door-open' : 'door-closed'}
-              content={open ? 'Open' : 'Closed'}
-              onClick={() => act('door')}
-            />
+              startIcon={open ? 'door-open' : 'door-closed'}
+              onClick={() => act('door')}>{open ? 'Open' : 'Closed'}</Button>
           }
         >
           {chems.map((chem) => (
             <Button
               key={chem.name}
-              icon="flask"
-              content={chem.name}
+              startIcon="flask"
               disabled={!occupied || !chem.allowed}
               width="140px"
               onClick={() =>
                 act('inject', {
                   chem: chem.id,
                 })
-              }
-            />
+              }>{chem.name}</Button>
           ))}
         </Section>
       </Window.Content>

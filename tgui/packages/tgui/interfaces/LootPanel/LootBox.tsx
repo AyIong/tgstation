@@ -1,5 +1,5 @@
-import { Button, Stack } from 'tgui-core/components';
-import { capitalizeFirst } from 'tgui-core/string';
+import { Button, Stack } from 'tgui-modern/components';
+import { capitalizeFirst } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { IconDisplay } from './IconDisplay';
@@ -31,7 +31,7 @@ export function LootBox(props: Props) {
     <Button
       p={0}
       fluid
-      color="transparent"
+      variant="transparent"
       onClick={(event) =>
         act('grab', {
           alt: event.altKey,

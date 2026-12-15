@@ -8,12 +8,12 @@ import {
   LabeledList,
   Section,
   Table,
-} from 'tgui-core/components';
-import { flow } from 'tgui-core/fp';
-import { clamp } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
-import { vecLength, vecSubtract } from 'tgui-core/vector';
+} from 'tgui-modern/components';
+import { flow } from 'tgui-modern/fp';
+import { clamp } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
+import { createSearch } from 'tgui-modern/string';
+import { vecLength, vecSubtract } from 'tgui-modern/vector';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -76,7 +76,7 @@ export const Gps = () => {
           title="Control"
           buttons={
             <Button
-              icon="power-off"
+              startIcon="power-off"
               selected={power}
               onClick={() => act('power')}
             >
@@ -86,13 +86,13 @@ export const Gps = () => {
         >
           <LabeledList>
             <LabeledList.Item label="Tag">
-              <Button icon="pencil-alt" onClick={() => act('rename')}>
+              <Button startIcon="pencil-alt" onClick={() => act('rename')}>
                 {tag}
               </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Scan Mode">
               <Button
-                icon={updating ? 'unlock' : 'lock'}
+                startIcon={updating ? 'unlock' : 'lock'}
                 color={!updating && 'bad'}
                 onClick={() => act('updating')}
               >
@@ -101,7 +101,7 @@ export const Gps = () => {
             </LabeledList.Item>
             <LabeledList.Item label="Range">
               <Button
-                icon="sync"
+                startIcon="sync"
                 selected={!globalmode}
                 onClick={() => act('globalmode')}
               >

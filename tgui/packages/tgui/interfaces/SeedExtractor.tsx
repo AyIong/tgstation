@@ -1,4 +1,4 @@
-import { Button } from 'tgui-core/components';
+import { Button } from 'tgui-modern/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { SeedTable, type SeedData, type TraitData } from './SeedTable';
@@ -21,10 +21,11 @@ export const SeedExtractor = (props) => {
           cycle_seconds={data.cycle_seconds}
           renderActions={(item) =>
             <>
-              <Button icon="trash" content="Scrap" color="bad"
-                onClick={() => act('scrap', { item: item.key })} />
-              <Button icon="eject" content="Take" ml={1}
-                onClick={() => act('take', { item: item.key })} />
+              <Button
+                startIcon="trash"
+                color="bad"
+                onClick={() => act('scrap', { item: item.key })}>Scrap</Button>
+              <Button startIcon="eject" ml={1} onClick={() => act('take', { item: item.key })}>Take</Button>
             </>
           }
         />

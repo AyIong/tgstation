@@ -1,5 +1,5 @@
-import { Dropdown } from 'tgui-core/components';
-import { exhaustiveCheck } from 'tgui-core/exhaustive';
+import { Dropdown } from 'tgui-modern/components';
+import { exhaustiveCheck } from 'tgui-modern/exhaustive';
 
 import { RandomSetting } from '../types';
 
@@ -44,13 +44,13 @@ export function RandomizationButton(props: Props) {
   return (
     <Dropdown
       iconOnly
-      icon="dice"
+      icon={{
+        name: 'dice'
+      }}
       color={color}
       width="auto"
-      menuWidth="auto"
       selected="NONE"
       options={options}
-      onSelected={setValue}
-    />
+      onSelected={setValue} />
   );
 }

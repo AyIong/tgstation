@@ -1,5 +1,5 @@
-import { BlockQuote, Button, Flex, Section, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { BlockQuote, Button, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -32,6 +32,7 @@ export const StateLawUi = () => {
   const { data, act } = useBackend<Data>();
   const { locked, stated_laws, all_laws } = data;
 
+  // TODO(tgui-modern): Button.Checkbox: icon* props without `icon` could not be migrated automatically.
   return (
     <Window
       title="State Laws"
@@ -55,22 +56,22 @@ export const StateLawUi = () => {
             ) : (
               all_laws.map((law, index) => (
                 <Stack.Item key={index} className="candystripe">
-                  <Flex align="center" p={0.5}>
-                    <Flex.Item mr={0.5}>
+                  <Stack align="center" p={0.5}>
+                    <Stack.Item mr={0.5}>
                       <Button.Checkbox
                         iconSize={2}
                         checked={stated_laws.includes(law.text)}
                         onClick={() => act('toggle_stated', { law: law.text })}
                       />
-                    </Flex.Item>
-                    <Flex.Item grow={1}>
+                    </Stack.Item>
+                    <Stack.Item grow={1}>
                       <BlockQuote
                         textColor={lawTypeColors[law.type] || 'green'}
                       >
                         {law.number}. {law.text}
                       </BlockQuote>
-                    </Flex.Item>
-                  </Flex>
+                    </Stack.Item>
+                  </Stack>
                 </Stack.Item>
               ))
             )}
@@ -82,11 +83,9 @@ export const StateLawUi = () => {
             textAlign="center"
             fontSize="20px"
             color="blue"
-            confirmColor="green"
             disabled={locked}
             onClick={() => act('state_laws')}
-            italic={!!locked}
-          >
+            italic={!!locked}>
             {locked ? 'On Cooldown' : 'State Laws'}
           </Button.Confirm>
         </Section>

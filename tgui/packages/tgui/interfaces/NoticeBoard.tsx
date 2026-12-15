@@ -1,5 +1,5 @@
-import { Box, Button, Section, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -35,11 +35,11 @@ export const NoticeBoard = (props) => {
               </Stack.Item>
               <Stack.Item>
                 <Button
-                  icon="eye"
+                  startIcon="eye"
                   onClick={() => act('examine', { ref: item.ref })}
                 />
                 <Button
-                  icon="eject"
+                  startIcon="eject"
                   disabled={!allowed}
                   onClick={() => act('remove', { ref: item.ref })}
                 />

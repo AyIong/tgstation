@@ -9,7 +9,7 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 type NanopaintNewDialogProps = {
   minSize: number;
@@ -84,10 +84,8 @@ export const NanopaintNewDialog = (props: NanopaintNewDialogProps) => {
               }
             >
               <Button
-                icon={templatesOpen ? 'chevron-left' : 'chevron-right'}
-                iconPosition="right"
-                onClick={() => setTemplatesOpen(!templatesOpen)}
-              >
+                endIcon={templatesOpen ? 'chevron-left' : 'chevron-right'}
+                onClick={() => setTemplatesOpen(!templatesOpen)}>
                 Template Sizes
               </Button>
             </Floating>

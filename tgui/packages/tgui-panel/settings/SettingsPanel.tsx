@@ -4,7 +4,7 @@
  * @license MIT
  */
 
-import { Section, Stack, Tabs } from 'tgui-core/components';
+import { Section, Stack, Tabs } from 'tgui-modern/components';
 import { ChatPageSettings } from '../chat/ChatPageSettings';
 import { SETTINGS_TABS } from './constants';
 import { SettingsGeneral } from './SettingsGeneral';

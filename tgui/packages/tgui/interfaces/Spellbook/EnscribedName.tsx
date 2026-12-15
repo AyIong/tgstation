@@ -1,4 +1,4 @@
-import { Box, Divider } from 'tgui-core/components';
+import { Box, Divider } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import type { SpellbookData } from './types';
 

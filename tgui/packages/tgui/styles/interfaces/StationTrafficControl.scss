@@ -1,3 +1,4 @@
+// TODO(tgui-modern): check by hand: no equivalent for classes .Button--hasIcon
 .StationTrafficControl {
   &__name,
   &__docks td {
@@ -31,7 +32,7 @@
     width: 100%;
   }
 
-  &__request .Button {
+  &__request .button {
     border: 0;
     display: inline-flex;
     align-items: center;
@@ -39,15 +40,15 @@
   }
 
   &__select,
-  &__request .Button {
+  &__request .button {
     font-family: inherit;
     font-size: inherit;
     min-height: 2.25rem;
   }
 
   &__select:focus-visible,
-  &__request .Button:focus-visible {
-    outline: 2px solid var(--color-text);
+  &__request .button:focus-visible {
+    outline: 2px solid var(--text-color);
     outline-offset: -2px;
   }
 
@@ -55,7 +56,7 @@
     margin-bottom: var(--space-m);
   }
 
-  &__lockdownButton.Button {
+  &__lockdownButton.button {
     display: inline-flex;
     align-items: center;
     line-height: 1.4;

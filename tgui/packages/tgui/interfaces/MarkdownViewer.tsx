@@ -1,5 +1,5 @@
 import { marked } from 'marked';
-import { Box } from 'tgui-core/components';
+import { Box } from 'tgui-modern/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { sanitizeText } from '../sanitize';

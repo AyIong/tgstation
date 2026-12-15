@@ -9,8 +9,8 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import type { NtMessage, NtMessenger, NtPicture } from './types';
@@ -237,12 +237,10 @@ export class ChatScreen extends Component<ChatScreenProps, ChatScreenState> {
       sendingBar = (
         <Section fill>
           <Button
-            icon="arrow-left"
-            content="Back"
-            onClick={() => this.setState({ selectingPhoto: false })}
-          />
+            startIcon="arrow-left"
+            onClick={() => this.setState({ selectingPhoto: false })}>Back</Button>
           {photos.length > 0 ? (
-            <Section scrollableHorizontal>
+            <Section>
               <Stack fill>{photos}</Stack>
             </Section>
           ) : (
@@ -256,13 +254,13 @@ export class ChatScreen extends Component<ChatScreenProps, ChatScreenState> {
       const attachmentButton = sendingVirus ? (
         <Button
           tooltip="ERROR: File signature is unverified. Please contact an NT support intern."
-          icon="triangle-exclamation"
+          startIcon="triangle-exclamation"
           color="red"
         />
       ) : (
         <Button
           tooltip="Add attachment"
-          icon="image"
+          startIcon="image"
           onClick={this.handleSelectPicture}
         />
       );
@@ -272,7 +270,7 @@ export class ChatScreen extends Component<ChatScreenProps, ChatScreenState> {
           {!!hasDetomatix && (
             <Stack.Item>
               <Button
-                icon="bomb"
+                startIcon="bomb"
                 color="bad"
                 onClick={() =>
                   act('PDA_detonate', { ref: chatRef || recipient.ref })
@@ -290,7 +288,7 @@ export class ChatScreen extends Component<ChatScreenProps, ChatScreenState> {
                   ? 'Отправить сообщение-ловушку'
                   : 'Send'
               }
-              icon="arrow-right"
+              startIcon="arrow-right"
               onClick={this.handleSendMessage}
               disabled={!canSend}
             />
@@ -340,22 +338,16 @@ export class ChatScreen extends Component<ChatScreenProps, ChatScreenState> {
       <Stack vertical fill>
         <Section>
           <Button
-            icon="arrow-left"
-            content="Back"
-            onClick={() => act('PDA_viewMessages', { ref: null })}
-          />
+            startIcon="arrow-left"
+            onClick={() => act('PDA_viewMessages', { ref: null })}>Back</Button>
           {chatRef && (
             <>
               <Button
-                icon="box-archive"
-                content="Close chat"
-                onClick={() => act('PDA_closeMessages', { ref: chatRef })}
-              />
+                startIcon="box-archive"
+                onClick={() => act('PDA_closeMessages', { ref: chatRef })}>Close chat</Button>
               <Button.Confirm
-                icon="trash-can"
-                content="Delete chat"
-                onClick={() => act('PDA_clearMessages', { ref: chatRef })}
-              />
+                startIcon="trash-can"
+                onClick={() => act('PDA_clearMessages', { ref: chatRef })}>Delete chat</Button.Confirm>
             </>
           )}
         </Section>
@@ -390,11 +382,9 @@ export class ChatScreen extends Component<ChatScreenProps, ChatScreenState> {
               title="Photo Preview"
               buttons={
                 <Button
-                  icon="arrow-left"
-                  content="Back"
+                  startIcon="arrow-left"
                   tooltipPosition="left"
-                  onClick={() => this.setState({ previewingImage: undefined })}
-                />
+                  onClick={() => this.setState({ previewingImage: undefined })}>Back</Button>
               }
             >
               <Image src={previewingImage} />
@@ -442,7 +432,7 @@ const ChatMessage = (props: ChatMessageProps) => {
         <Button
           tooltip="View image"
           className="NtosChatMessage__image"
-          color="transparent"
+          variant="transparent"
           onClick={onPreviewImage}
         >
           <Image src={photoPath} mt={1} />

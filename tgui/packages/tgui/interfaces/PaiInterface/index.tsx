@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Window } from 'tgui/layouts';
-import { Stack, Tabs } from 'tgui-core/components';
+import { Stack, Tabs } from 'tgui-modern/components';
 
 import { AvailableDisplay } from './Available';
 import { PAI_TAB } from './constants';
@@ -24,28 +24,36 @@ export function PaiInterface(props) {
           <Stack.Item>
             <Tabs fluid>
               <Tabs.Tab
-                icon="list"
+                icon={{
+                  name: 'list'
+                }}
                 onClick={() => setTab(PAI_TAB.System)}
                 selected={tab === PAI_TAB.System}
               >
                 System
               </Tabs.Tab>
               <Tabs.Tab
-                icon="list"
+                icon={{
+                  name: 'list'
+                }}
                 onClick={() => setTab(PAI_TAB.Directive)}
                 selected={tab === PAI_TAB.Directive}
               >
                 Directives
               </Tabs.Tab>
               <Tabs.Tab
-                icon="list"
+                icon={{
+                  name: 'list'
+                }}
                 onClick={() => setTab(PAI_TAB.Installed)}
                 selected={tab === PAI_TAB.Installed}
               >
                 Installed
               </Tabs.Tab>
               <Tabs.Tab
-                icon="list"
+                icon={{
+                  name: 'list'
+                }}
                 onClick={() => setTab(PAI_TAB.Available)}
                 selected={tab === PAI_TAB.Available}
               >

@@ -1,5 +1,5 @@
-import { Box, Button, Icon, Stack } from 'tgui-core/components';
-import { type BooleanLike, classes } from 'tgui-core/react';
+import { Box, Button, Icon, Stack } from 'tgui-modern/components';
+import { type BooleanLike, classes } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -74,7 +74,7 @@ export function NuclearBomb(props) {
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="eject"
+                startIcon="eject"
                 fontSize="24px"
                 lineHeight={1}
                 textAlign="center"

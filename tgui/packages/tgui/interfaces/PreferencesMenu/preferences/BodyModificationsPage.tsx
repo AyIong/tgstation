@@ -6,7 +6,7 @@ import {
   Modal,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../../backend';
 import { LoadingScreen } from '../../common/LoadingScreen';
@@ -37,7 +37,7 @@ export const BodyModificationsPage = (props: BodyModificationsProps) => {
             <Stack.Item>
               <Button
                 fontSize={1.1}
-                icon="times"
+                startIcon="times"
                 color="red"
                 tooltip="Закрыть"
                 tooltipPosition="top"
@@ -156,7 +156,7 @@ const BodyModificationRow = (props: {
         {props.added ? (
           <Button
             fluid
-            icon="times"
+            startIcon="times"
             color="red"
             onClick={() =>
               act('remove_body_modification', {
@@ -169,7 +169,7 @@ const BodyModificationRow = (props: {
         ) : (
           <Button
             fluid
-            icon="plus"
+            startIcon="plus"
             color={isUsed ? 'grey' : 'green'}
             disabled={isUsed}
             onClick={() =>

@@ -1,6 +1,6 @@
 @use 'sass:meta';
 @use 'sass:color';
-@use './colors.scss';
+@use '~tgui-modern/styles/colors';
 
 @include meta.load-css('~tgui/styles/reset');
 @include meta.load-css('./styles.scss');

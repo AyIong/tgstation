@@ -1,4 +1,4 @@
-import { Icon, Stack, Tabs } from 'tgui-core/components';
+import { Icon, Stack, Tabs } from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../../backend';
 import { AnnouncementTab } from './AnnouncementTab';

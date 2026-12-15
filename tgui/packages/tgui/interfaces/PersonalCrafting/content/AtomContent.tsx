@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Floating, Stack } from 'tgui-core/components';
+import { Box, Button, Floating, Stack } from 'tgui-modern/components';
 import { findIcon } from '../helpers';
 import type { AtomData, CraftingData } from '../types';
 import { RecipeContent } from './RecipeContent';
@@ -76,7 +76,7 @@ export function AtomContent(props: Props) {
               <Stack.Item grow>
                 <Button
                   fluid
-                  icon="arrow-left"
+                  startIcon="arrow-left"
                   align="center"
                   onClick={() =>
                     setShownRecipe(
@@ -93,7 +93,7 @@ export function AtomContent(props: Props) {
               <Stack.Item grow>
                 <Button
                   fluid
-                  icon="arrow-right"
+                  startIcon="arrow-right"
                   align="center"
                   onClick={() =>
                     setShownRecipe(

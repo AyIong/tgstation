@@ -1,5 +1,5 @@
-import { Button, Section, Stack, Tabs } from 'tgui-core/components';
-import { toTitleCase } from 'tgui-core/string';
+import { Button, Section, Stack, Tabs } from 'tgui-modern/components';
+import { toTitleCase } from 'tgui-modern/string';
 
 import { useBackend, useSharedState } from '../../backend';
 import { Window } from '../../layouts';
@@ -50,8 +50,8 @@ export function CargoContent(props) {
             <>
               {tab === TAB.Requests && !requestonly && (
                 <Button
-                  icon="times"
-                  color="transparent"
+                  startIcon="times"
+                  variant="transparent"
                   onClick={() => act('denyall')}
                 >
                   Clear
@@ -65,14 +65,18 @@ export function CargoContent(props) {
         >
           <Tabs fluid m={-1}>
             <Tabs.Tab
-              icon="list"
+              icon={{
+                name: 'list'
+              }}
               selected={tab === TAB.Catalog}
               onClick={() => setTab(TAB.Catalog)}
             >
               Catalog
             </Tabs.Tab>
             <Tabs.Tab
-              icon="envelope"
+              icon={{
+                name: 'envelope'
+              }}
               textColor={
                 tab !== TAB.Requests && requests.length > 0 && 'yellow'
               }
@@ -84,7 +88,9 @@ export function CargoContent(props) {
             {!requestonly && (
               <>
                 <Tabs.Tab
-                  icon="shopping-cart"
+                  icon={{
+                    name: 'shopping-cart'
+                  }}
                   textColor={tab !== TAB.Cart && amount > 0 && 'yellow'}
                   selected={tab === TAB.Cart}
                   onClick={() => setTab(TAB.Cart)}
@@ -92,7 +98,9 @@ export function CargoContent(props) {
                   Checkout ({amount})
                 </Tabs.Tab>
                 <Tabs.Tab
-                  icon="question"
+                  icon={{
+                    name: 'question'
+                  }}
                   selected={tab === TAB.Help}
                   onClick={() => setTab(TAB.Help)}
                 >

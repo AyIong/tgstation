@@ -5,8 +5,8 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -66,11 +66,7 @@ export const ColorMatrixEditor = (props) => {
               </Stack.Item>
               <Stack.Item grow />
               <Stack.Item align="left">
-                <Button.Confirm
-                  content="Confirm"
-                  confirmContent="Confirm?"
-                  onClick={() => act('confirm')}
-                />
+                <Button.Confirm confirmedContent="Confirm?" onClick={() => act('confirm')}>Confirm</Button.Confirm>
               </Stack.Item>
             </Stack>
           </Stack.Item>

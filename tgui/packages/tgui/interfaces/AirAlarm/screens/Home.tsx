@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Button, Stack } from 'tgui-core/components';
+import { Button, Stack } from 'tgui-modern/components';
 
 import type { AirAlarmData, AlarmScreen } from '../types';
 
@@ -29,7 +29,7 @@ export function AirAlarmControlHome(props: Props) {
     <Stack vertical>
       <Stack.Item>
         <Button
-          icon={atmosAlarm ? 'exclamation-triangle' : 'exclamation'}
+          startIcon={atmosAlarm ? 'exclamation-triangle' : 'exclamation'}
           color={atmosAlarm && 'caution'}
           onClick={() => act(atmosAlarm ? 'reset' : 'alarm')}
         >
@@ -38,7 +38,7 @@ export function AirAlarmControlHome(props: Props) {
       </Stack.Item>
       <Stack.Item mb={1}>
         <Button
-          icon={isPanicSiphoning ? 'exclamation-triangle' : 'exclamation'}
+          startIcon={isPanicSiphoning ? 'exclamation-triangle' : 'exclamation'}
           color={isPanicSiphoning && 'danger'}
           onClick={() =>
             act('mode', {
@@ -50,29 +50,29 @@ export function AirAlarmControlHome(props: Props) {
         </Button>
       </Stack.Item>
       <Stack.Item>
-        <Button icon="sign-out-alt" onClick={() => setScreen('vents')}>
+        <Button startIcon="sign-out-alt" onClick={() => setScreen('vents')}>
           Vent Controls
         </Button>
       </Stack.Item>
       <Stack.Item>
-        <Button icon="filter" onClick={() => setScreen('scrubbers')}>
+        <Button startIcon="filter" onClick={() => setScreen('scrubbers')}>
           Scrubber Controls
         </Button>
       </Stack.Item>
       <Stack.Item>
-        <Button icon="cog" onClick={() => setScreen('modes')}>
+        <Button startIcon="cog" onClick={() => setScreen('modes')}>
           Operating Mode
         </Button>
       </Stack.Item>
       <Stack.Item>
-        <Button icon="chart-bar" onClick={() => setScreen('thresholds')}>
+        <Button startIcon="chart-bar" onClick={() => setScreen('thresholds')}>
           Alarm Thresholds
         </Button>
       </Stack.Item>
       {!!sensor && !!allowLinkChange && (
         <Stack.Item>
           <Button.Confirm
-            icon="link-slash"
+            startIcon="link-slash"
             color="danger"
             onClick={() => act('disconnect_sensor')}
           >

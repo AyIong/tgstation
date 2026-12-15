@@ -1,4 +1,4 @@
-import { Box, Button, Section } from 'tgui-core/components';
+import { Box, Button, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -19,43 +19,24 @@ export const KeycardAuth = (props) => {
               <>
                 {!!data.auth_required && (
                   <Button
-                    icon="check-square"
+                    startIcon="check-square"
                     color="red"
                     textAlign="center"
                     lineHeight="60px"
                     fluid
-                    onClick={() => act('auth_swipe')}
-                    content="Authorize"
-                  />
+                    onClick={() => act('auth_swipe')}>Authorize</Button>
                 )}
                 {data.auth_required === 0 && (
                   <>
                     <Button
-                      icon="exclamation-triangle"
+                      startIcon="exclamation-triangle"
                       fluid
                       onClick={() => {
                         return act('red_alert');
-                      }}
-                      content="Red Alert"
-                    />
-                    <Button
-                      icon="wrench"
-                      fluid
-                      onClick={() => act('emergency_maint')}
-                      content="Emergency Maintenance Access"
-                    />
-                    <Button
-                      icon="meteor"
-                      fluid
-                      onClick={() => act('bsa_unlock')}
-                      content="Bluespace Artillery Unlock"
-                    />
-                    <Button
-                      icon="key"
-                      fluid
-                      onClick={() => act('give_janitor_access')}
-                      content="Grant Janitor Access"
-                    />
+                      }}>Red Alert</Button>
+                    <Button startIcon="wrench" fluid onClick={() => act('emergency_maint')}>Emergency Maintenance Access</Button>
+                    <Button startIcon="meteor" fluid onClick={() => act('bsa_unlock')}>Bluespace Artillery Unlock</Button>
+                    <Button startIcon="key" fluid onClick={() => act('give_janitor_access')}>Grant Janitor Access</Button>
                   </>
                 )}
               </>

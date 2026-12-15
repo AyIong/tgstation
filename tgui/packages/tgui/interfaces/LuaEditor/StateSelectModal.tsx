@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Input, Modal, Section, Stack } from 'tgui-core/components';
+import { Button, Input, Modal, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { LuaEditorData, LuaEditorModal } from './types';
@@ -23,7 +23,7 @@ export const StateSelectModal = (props: StateSelectModalProps) => {
         buttons={
           <Button
             color="red"
-            icon="window-close"
+            startIcon="window-close"
             onClick={() => {
               setModal(undefined);
             }}
@@ -54,7 +54,7 @@ export const StateSelectModal = (props: StateSelectModalProps) => {
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="plus"
+              startIcon="plus"
               onClick={() => {
                 setModal(undefined);
                 act('newState', { name: input });

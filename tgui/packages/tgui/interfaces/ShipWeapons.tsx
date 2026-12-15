@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button, Icon } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, Icon } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -374,7 +374,7 @@ function ListPages({
   return (
     <div className="ShipWeapons__pages" role="group" aria-label={label}>
       <Button
-        icon="chevron-left"
+        startIcon="chevron-left"
         aria-label="Предыдущая страница"
         disabled={page === 0}
         onClick={() => onPage(page - 1)}
@@ -383,7 +383,7 @@ function ListPages({
         {page + 1}/{count}
       </span>
       <Button
-        icon="chevron-right"
+        startIcon="chevron-right"
         aria-label="Следующая страница"
         disabled={page === count - 1}
         onClick={() => onPage(page + 1)}

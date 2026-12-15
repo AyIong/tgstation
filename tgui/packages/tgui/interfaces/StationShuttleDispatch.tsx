@@ -1,7 +1,7 @@
 import { type ComponentProps, useRef, useState } from 'react';
-import { Box, Icon, NoticeBox, Section, Stack } from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
-import { type BooleanLike, classes } from 'tgui-core/react';
+import { Box, Icon, NoticeBox, Section, Stack } from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
+import { type BooleanLike, classes } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

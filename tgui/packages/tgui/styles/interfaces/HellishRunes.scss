@@ -1,5 +1,5 @@
-@use '../colors.scss';
-@use '../base.scss';
+@use '~tgui-modern/styles/colors';
+@use '~tgui-modern/styles/functions' as fn;
 
 .HellishRunes__demonrune {
   font-size: 20px;

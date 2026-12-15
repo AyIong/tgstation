@@ -8,8 +8,8 @@ import {
   Input,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../../../backend';
 import { LoadingScreen } from '../../common/LoadingScreen';
@@ -78,7 +78,7 @@ export function NameInput(props: NameInputProps) {
       {!!canRandomize && !editing && (
         <Stack.Item>
           <Button
-            icon="dice"
+            startIcon="dice"
             tooltip="Рандомизировать"
             tooltipPosition="right"
             onClick={() => act('randomize_name', { preference: nameType })}

@@ -1,14 +1,5 @@
-import {
-  Button,
-  Dropdown,
-  Flex,
-  Input,
-  NoticeBox,
-  NumberInput,
-  Section,
-  Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, Dropdown, Input, NoticeBox, NumberInput, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -97,7 +88,7 @@ export const NtosCardContent = (props) => {
             mt={1}
             buttons={
               <Button
-                icon="question-circle"
+                startIcon="question-circle"
                 tooltip={
                   'Will attempt to apply all access for the template to the ID card.\n' +
                   'Does not use wildcards unless the template specifies them.'
@@ -129,11 +120,9 @@ export const NtosCardContent = (props) => {
                 showBasic={!!show_basic}
                 extraButtons={
                   <Button.Confirm
-                    content="Terminate Employment"
-                    confirmContent="Fire Employee?"
+                    confirmedContent="Fire Employee?"
                     color="bad"
-                    onClick={() => act('PRG_terminate')}
-                  />
+                    onClick={() => act('PRG_terminate')}>Terminate Employment</Button.Confirm>
                 }
                 accessMod={(ref, wildcard) =>
                   act('PRG_access', {
@@ -165,25 +154,23 @@ const LoginPage = () => {
           </NoticeBox>
         </Stack.Item>
         <Stack.Item width="100%">
-          <Flex>
-            <Flex.Item grow mr={1}>
+          <Stack>
+            <Stack.Item grow mr={1}>
               <Button
                 fluid
-                ellipsis
-                icon="eject"
+                startIcon="eject"
                 onClick={() =>
                   act(auth_card ? 'PRG_remove_main_id' : 'PRG_insert_main_id')
                 }
-                disabled={!auth_card && !is_holding_id}
-              >
+                disabled={!auth_card && !is_holding_id}>
                 {auth_card
                   ? `${auth_card.id_owner} (${auth_card.id_rank})`
                   : 'Insert ID'}
               </Button>
-            </Flex.Item>
-            <Flex.Item>
+            </Stack.Item>
+            <Stack.Item>
               <Button
-                icon="sign-in-alt"
+                startIcon="sign-in-alt"
                 color={authed_user ? 'bad' : 'good'}
                 onClick={() => {
                   act(authed_user ? 'PRG_logout' : 'PRG_authenticate');
@@ -191,8 +178,8 @@ const LoginPage = () => {
               >
                 {authed_user ? 'Log Out' : 'Log In'}
               </Button>
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </Stack.Item>
       </Stack>
     </Section>
@@ -207,32 +194,30 @@ const IdCardPage = (props) => {
     <Section>
       <Stack wrap="wrap">
         <Stack.Item width="100%">
-          <Flex>
-            <Flex.Item grow mr={1}>
+          <Stack>
+            <Stack.Item grow mr={1}>
               <Button
                 fluid
-                ellipsis
-                icon="eject"
+                startIcon="eject"
                 onClick={() =>
                   act(modified_card ? 'PRG_remove_alt_id' : 'PRG_insert_alt_id')
                 }
-                disabled={!modified_card && !is_holding_id}
-              >
+                disabled={!modified_card && !is_holding_id}>
                 {modified_card
                   ? `${modified_card.id_owner} (${modified_card.id_rank})`
                   : 'Вставить ID'}
               </Button>
-            </Flex.Item>
-            <Flex.Item>
+            </Stack.Item>
+            <Stack.Item>
               <Button
-                icon="print"
+                startIcon="print"
                 disabled={!modified_card || !authed_user}
                 onClick={() => act('PRG_print')}
               >
                 Распечатать отчет
               </Button>
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </Stack.Item>
       </Stack>
       {!!(modified_card && authed_user) && (

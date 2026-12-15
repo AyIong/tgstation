@@ -1,4 +1,4 @@
-import { Box, Button, Section } from 'tgui-core/components';
+import { Box, Button, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -50,7 +50,7 @@ export function CommunicationsConsole(props) {
         {(canLogOut || !authenticated) && (
           <Section title="Authentication">
             <Button
-              icon={authenticated ? 'sign-out-alt' : 'sign-in-alt'}
+              startIcon={authenticated ? 'sign-out-alt' : 'sign-in-alt'}
               color={authenticated ? 'bad' : 'good'}
               onClick={() => act('toggleAuthentication')}
             >
@@ -64,7 +64,7 @@ export function CommunicationsConsole(props) {
         {canRequestSafeCode ? (
           <Section title="Emergency Safe Code">
             <Button
-              icon="key"
+              startIcon="key"
               color="good"
               onClick={() => act('requestSafeCodes')}
             >

@@ -1,8 +1,8 @@
 import { sortBy } from 'es-toolkit';
 import { useState } from 'react';
-import { AnimatedNumber, Button, Flex } from 'tgui-core/components';
-import { formatSiUnit } from 'tgui-core/format';
-import { classes } from 'tgui-core/react';
+import { AnimatedNumber, Button, Stack } from 'tgui-modern/components';
+import { formatSiUnit } from 'tgui-modern/format';
+import { classes } from 'tgui-modern/react';
 
 import { MaterialIcon } from './MaterialIcon';
 import type { Material } from './Types';
@@ -54,11 +54,11 @@ export const MaterialAccessBar = (props: MaterialAccessBarProps) => {
   const { availableMaterials, SHEET_MATERIAL_AMOUNT, onEjectRequested } = props;
 
   return (
-    <Flex wrap>
+    <Stack wrap>
       {sortBy(availableMaterials, [
         (m: Material) => MATERIAL_RARITY[m.name],
       ]).map((material) => (
-        <Flex.Item grow basis={4.5} key={material.name}>
+        <Stack.Item grow basis={4.5} key={material.name}>
           <MaterialCounter
             material={material}
             SHEET_MATERIAL_AMOUNT={SHEET_MATERIAL_AMOUNT}
@@ -66,9 +66,9 @@ export const MaterialAccessBar = (props: MaterialAccessBarProps) => {
               onEjectRequested?.(material, quantity)
             }
           />
-        </Flex.Item>
+        </Stack.Item>
       ))}
-    </Flex>
+    </Stack>
   );
 };
 
@@ -95,23 +95,23 @@ const MaterialCounter = (props: MaterialCounterProps) => {
         sheets < 1 && 'MaterialDock--disabled',
       ])}
     >
-      <Flex direction="column-reverse">
-        <Flex
+      <Stack direction="column-reverse">
+        <Stack
           direction="column"
           textAlign="center"
           onClick={() => onEjectRequested(1)}
           className="MaterialDock__Label"
         >
-          <Flex.Item>
+          <Stack.Item>
             <MaterialIcon materialName={material.name} sheets={sheets} />
-          </Flex.Item>
-          <Flex.Item>
+          </Stack.Item>
+          <Stack.Item>
             <AnimatedNumber value={sheets} format={LABEL_FORMAT} />
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
         {hovering && (
           <div className={'MaterialDock__Dock'}>
-            <Flex vertical direction={'column-reverse'}>
+            <Stack vertical direction={'column-reverse'}>
               <EjectButton
                 sheets={sheets}
                 amount={5}
@@ -132,10 +132,10 @@ const MaterialCounter = (props: MaterialCounterProps) => {
                 amount={50}
                 onEject={onEjectRequested}
               />
-            </Flex>
+            </Stack>
           </div>
         )}
-      </Flex>
+      </Stack>
     </div>
   );
 };
@@ -152,14 +152,13 @@ const EjectButton = (props: EjectButtonProps) => {
   return (
     <Button
       fluid
-      color={'transparent'}
+      variant="transparent"
       className={classes([
         'Fabricator__PrintAmount',
         amount > sheets && 'Fabricator__PrintAmount--disabled',
       ])}
       onClick={() => onEject(amount)}
-    >
-      &times;{amount}
+    >×{amount}
     </Button>
   );
 };

@@ -1,7 +1,7 @@
 import { groupBy, sortBy } from 'es-toolkit';
 import type { CSSProperties, ReactNode } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Color } from 'tgui-core/color';
+import { Color } from 'tgui-modern/color';
 import {
   Box,
   Button,
@@ -9,8 +9,8 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { JOBS_RU } from '../../../bandastation/ru_jobs'; // BANDASTATION EDIT
 import {
@@ -247,11 +247,11 @@ function JobRow(props: JobRowProps) {
           >
             <div>
               <Dropdown
-                noChevron
                 iconOnly
-                icon="id-badge"
+                icon={{
+                  name: 'id-badge'
+                }}
                 width="auto"
-                menuWidth="auto"
                 selected={chosenTitle || standardTitle}
                 options={[
                   { value: name, displayText: standardTitle },
@@ -262,23 +262,21 @@ function JobRow(props: JobRowProps) {
                 ]}
                 onSelected={(title) =>
                   act('set_alt_job_title', { job: name, title })
-                }
-              />
+                } />
             </div>
           </Tooltip>
         )}
         {!!job.variant_titles && job.variant_titles.length > 1 && (
           <Dropdown
             iconOnly
-            noChevron
-            icon="tag"
-            menuWidth="auto"
+            icon={{
+              name: 'tag'
+            }}
             options={job.variant_titles}
             selected={publicTitle}
             onSelected={(title) =>
               act('set_donor_job_title', { job: name, title })
-            }
-          />
+            } />
         )}
         <JobSlotDropdown name={name} />
         <PriorityButtons
@@ -409,7 +407,7 @@ function JoblessRoleDropdown() {
           <Stack.Item grow key={option.value}>
             <Button
               fluid
-              color="transparent"
+              variant="transparent"
               selected={selected === option.value}
               onClick={() => setPreference(option.value)}
             >

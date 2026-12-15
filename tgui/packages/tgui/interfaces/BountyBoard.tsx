@@ -3,13 +3,12 @@ import {
   Box,
   Button,
   Collapsible,
-  Flex,
   NumberInput,
   Section,
   Stack,
   TextArea,
-} from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
+} from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -69,17 +68,13 @@ export const BountyBoardContent = (props) => {
       <Section
         title={'User Details'}
         buttons={
-          <Button
-            icon="power-off"
-            content="Reset Account"
-            onClick={() => act('clear')}
-          />
+          <Button startIcon="power-off" onClick={() => act('clear')}>Reset Account</Button>
         }
       >
         <UserDetails />
       </Section>
-      <Flex mb={1}>
-        <Flex.Item grow={1} basis={0}>
+      <Stack mb={1}>
+        <Stack.Item grow={1} basis={0}>
           {requests?.map((request) => (
             <Collapsible key={request.name} title={request.owner} width="300px">
               <Section key={request.name} width="300px">
@@ -93,26 +88,22 @@ export const BountyBoardContent = (props) => {
                   <Stack.Item>
                     <Button
                       fluid
-                      icon="pen-fancy"
-                      content="Apply"
+                      startIcon="pen-fancy"
                       disabled={request.owner === user.name}
                       onClick={() =>
                         act('apply', {
                           request: request.acc_number,
                         })
-                      }
-                    />
+                      }>Apply</Button>
                     <Button
                       fluid
-                      icon="trash-alt"
-                      content="Delete"
+                      startIcon="trash-alt"
                       color="red"
                       onClick={() =>
                         act('deleteRequest', {
                           request: request.acc_number,
                         })
-                      }
-                    />
+                      }>Delete</Button>
                   </Stack.Item>
                 </Stack>
                 <BlockQuote pt={1} align="center">
@@ -122,8 +113,8 @@ export const BountyBoardContent = (props) => {
                   {applicants?.map(
                     (applicant) =>
                       applicant.request_id === request.acc_number && (
-                        <Flex key={applicant.request_id}>
-                          <Flex.Item
+                        <Stack key={applicant.request_id}>
+                          <Stack.Item
                             grow={1}
                             p={0.5}
                             backgroundColor={backColor}
@@ -134,12 +125,12 @@ export const BountyBoardContent = (props) => {
                             }}
                           >
                             {applicant.name}
-                          </Flex.Item>
-                          <Flex.Item align="end">
+                          </Stack.Item>
+                          <Stack.Item align="end">
                             <Button
                               fluid
                               p={1}
-                              icon="cash-register"
+                              startIcon="cash-register"
                               tooltip="Pay out to this applicant."
                               onClick={() =>
                                 act('payApplicant', {
@@ -148,16 +139,16 @@ export const BountyBoardContent = (props) => {
                                 })
                               }
                             />
-                          </Flex.Item>
-                        </Flex>
+                          </Stack.Item>
+                        </Stack>
                       ),
                   )}
                 </Section>
               </Section>
             </Collapsible>
           ))}
-        </Flex.Item>
-        <Flex.Item>
+        </Stack.Item>
+        <Stack.Item>
           <Collapsible title="New Bounty" width="220px" color="green">
             <Section>
               <TextArea
@@ -171,7 +162,6 @@ export const BountyBoardContent = (props) => {
               />
               <Box>
                 <NumberInput
-                  animated
                   unit="cr"
                   minValue={1}
                   maxValue={1000}
@@ -182,19 +172,16 @@ export const BountyBoardContent = (props) => {
                     act('bountyVal', {
                       bountyval: value,
                     })
-                  }
-                />
+                  } />
                 <Button
-                  icon="print"
-                  content="Submit bounty"
+                  startIcon="print"
                   disabled={user.name === 'Unknown'}
-                  onClick={() => act('createBounty')}
-                />
+                  onClick={() => act('createBounty')}>Submit bounty</Button>
               </Box>
             </Section>
           </Collapsible>
-        </Flex.Item>
-      </Flex>
+        </Stack.Item>
+      </Stack>
     </>
   );
 };

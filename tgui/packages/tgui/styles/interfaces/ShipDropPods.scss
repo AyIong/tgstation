@@ -2,7 +2,7 @@
   --gun-bank: 280px;
 
   &.SpaceNavigation {
-    .Button {
+    .button {
       min-height: 26px;
       padding: 2px 7px;
       border: 1px solid #547267;
@@ -11,16 +11,16 @@
       color: var(--nav-phosphor);
     }
 
-    .Button--selected {
+    .button.selected {
       background: #bed3b0;
       color: #20362a;
     }
 
-    .Button:hover:not(.Button--disabled) {
+    .button:hover:not(.disabled) {
       filter: brightness(1.2);
     }
 
-    .ShipDropPods__fire:not(.Button--disabled) {
+    .ShipDropPods__fire:not(.disabled) {
       border-color: #d6ac64;
       background: #d6ac64;
       color: #271b0a;
@@ -64,7 +64,7 @@
     grid-template-columns: 1fr 1.4fr 1fr;
     gap: 2px;
 
-    .Button {
+    .button {
       justify-content: center;
       text-align: center;
     }
@@ -76,7 +76,7 @@
     gap: 4px;
     margin-top: 14px;
 
-    .Button__content > span {
+    .button-content > span {
       display: grid;
       line-height: 1.55;
     }
@@ -92,7 +92,7 @@
       display: none;
     }
 
-    .Button {
+    .button {
       justify-content: center;
     }
   }
@@ -127,7 +127,7 @@
     border-top: 1px solid var(--nav-border);
     color: var(--nav-muted);
 
-    .Button {
+    .button {
       display: flex;
       justify-content: center;
       width: 100%;

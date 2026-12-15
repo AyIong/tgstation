@@ -1,15 +1,5 @@
-import {
-  Box,
-  Button,
-  Flex,
-  Icon,
-  LabeledList,
-  Modal,
-  NoticeBox,
-  Section,
-  Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Icon, LabeledList, Modal, NoticeBox, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -117,17 +107,17 @@ function SyndicateContractorContent(props) {
 
   const errorPane = !!error && (
     <Modal backgroundColor="red">
-      <Flex align="center">
-        <Flex.Item mr={2}>
+      <Stack align="center">
+        <Stack.Item mr={2}>
           <Icon size={4} name="exclamation-triangle" />
-        </Flex.Item>
-        <Flex.Item mr={2} grow={1} textAlign="center">
+        </Stack.Item>
+        <Stack.Item mr={2} grow={1} textAlign="center">
           <Box width="260px" textAlign="left" minHeight="80px">
             {error}
           </Box>
           <Button onClick={() => act('PRG_clear_error')}>Dismiss</Button>
-        </Flex.Item>
-      </Flex>
+        </Stack.Item>
+      </Stack>
     </Modal>
   );
 
@@ -135,7 +125,7 @@ function SyndicateContractorContent(props) {
     return (
       <Section minHeight="525px">
         <Box width="100%" textAlign="center">
-          <Button color="transparent" onClick={() => act('PRG_login')}>
+          <Button variant="transparent" onClick={() => act('PRG_login')}>
             ЗАРЕГИСТРИРОВАННЫЙ ПОЛЬЗОВАТЕЛЬ
           </Button>
         </Box>
@@ -164,7 +154,7 @@ function SyndicateContractorContent(props) {
         </Box>
         <Button
           fluid
-          color="transparent"
+          variant="transparent"
           textAlign="center"
           onClick={() => act('PRG_toggle_info')}
         >
@@ -191,7 +181,7 @@ function StatusPane(props) {
     <Section
       buttons={
         <Button
-          color="transparent"
+          variant="transparent"
           mb={0}
           ml={1}
           onClick={() => act('PRG_toggle_info')}

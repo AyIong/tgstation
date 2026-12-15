@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Icon, Input } from 'tgui-core/components';
+import { Icon, Input } from 'tgui-modern/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 

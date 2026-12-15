@@ -1,4 +1,4 @@
-import { Box, Button, Icon, LabeledList, Section } from 'tgui-core/components';
+import { Box, Button, Icon, LabeledList, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -63,17 +63,16 @@ const AirLockButtons = (props) => {
     case 'pressurize':
     case 'depressurize':
       return (
-        <Button icon="stop-circle" onClick={() => act('abort')}>
-          Abort
-        </Button>
+        <Button startIcon="stop-circle" onClick={() => act('abort')}>Abort
+                  </Button>
       );
     case 'closed':
       return (
         <>
-          <Button icon="lock-open" onClick={() => act('cycleInterior')}>
+          <Button startIcon="lock-open" onClick={() => act('cycleInterior')}>
             Open Interior Airlock
           </Button>
-          <Button icon="lock-open" onClick={() => act('cycleExterior')}>
+          <Button startIcon="lock-open" onClick={() => act('cycleExterior')}>
             Open Exterior Airlock
           </Button>
         </>
@@ -81,10 +80,10 @@ const AirLockButtons = (props) => {
     case 'inopen':
       return (
         <>
-          <Button icon="lock" onClick={() => act('cycleClosed')}>
+          <Button startIcon="lock" onClick={() => act('cycleClosed')}>
             Close Interior Airlock
           </Button>
-          <Button icon="sync" onClick={() => act('cycleExterior')}>
+          <Button startIcon="sync" onClick={() => act('cycleExterior')}>
             Cycle to Exterior Airlock
           </Button>
         </>
@@ -92,10 +91,10 @@ const AirLockButtons = (props) => {
     case 'outopen':
       return (
         <>
-          <Button icon="lock" onClick={() => act('cycleClosed')}>
+          <Button startIcon="lock" onClick={() => act('cycleClosed')}>
             Close Exterior Airlock
           </Button>
-          <Button icon="sync" onClick={() => act('cycleInterior')}>
+          <Button startIcon="sync" onClick={() => act('cycleInterior')}>
             Cycle to Interior Airlock
           </Button>
         </>
@@ -116,7 +115,7 @@ const PressureIndicator = (props) => {
 
   return (
     <Box color={color}>
-      {sensorPressure} kPa {icon && <Icon name={icon} spin={spin} />}
+      {sensorPressure}kPa {icon && <Icon name={icon} animation={spin ? 'spin' : undefined} />}
     </Box>
   );
 };

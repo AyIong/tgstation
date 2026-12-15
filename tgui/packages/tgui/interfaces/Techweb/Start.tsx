@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Modal } from 'tgui-core/components';
+import { Button, Modal } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { TechwebContent } from './Content';
@@ -20,7 +20,7 @@ export function TechwebStart(props) {
         <div>
           <b>Console Locked</b>
         </div>
-        <Button icon="unlock" onClick={() => act('toggleLock')}>
+        <Button startIcon="unlock" onClick={() => act('toggleLock')}>
           Unlock
         </Button>
       </Modal>

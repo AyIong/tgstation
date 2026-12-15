@@ -1,7 +1,7 @@
 import '../../styles/interfaces/OperatingComputer.scss';
 
-import { Section, Stack, Tabs } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
+import { Section, Stack, Tabs } from 'tgui-modern/components';
+import { useFuzzySearch } from 'tgui-modern/hooks';
 import { useBackend, useSharedState } from '../../backend';
 import { Window } from '../../layouts';
 import { ExperimentView } from './ExperimentView';

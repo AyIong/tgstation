@@ -1,5 +1,5 @@
 import { type ComponentProps, useState } from 'react';
-import { Icon, ProgressBar, Section } from 'tgui-core/components';
+import { Icon, ProgressBar, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

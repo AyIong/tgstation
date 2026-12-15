@@ -5,8 +5,8 @@ import {
   LabeledList,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -30,7 +30,7 @@ export const SmokeMachine = (props) => {
           title="Dispersal Tank"
           buttons={
             <Button
-              icon={active ? 'power-off' : 'times'}
+              startIcon={active ? 'power-off' : 'times'}
               selected={active}
               onClick={() => act('power')}
             >
@@ -53,7 +53,7 @@ export const SmokeMachine = (props) => {
                 {[1, 2, 3, 4, 5].map((amount) => (
                   <Button
                     disabled={maxSetting < amount}
-                    icon="plus"
+                    startIcon="plus"
                     key={amount}
                     onClick={() => act('setting', { amount })}
                     selected={setting === amount}
@@ -68,7 +68,7 @@ export const SmokeMachine = (props) => {
         <Section
           title="Contents"
           buttons={
-            <Button icon="trash" onClick={() => act('purge')}>
+            <Button startIcon="trash" onClick={() => act('purge')}>
               Purge
             </Button>
           }

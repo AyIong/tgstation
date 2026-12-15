@@ -1,15 +1,16 @@
+// TODO(tgui-modern): check by hand: tgui-core component variables left as is, they do not exist in tgui-modern: --tab-border-radius, --button-background
 .InteractionPanel {
   &__hero {
-    border-radius: var(--border-radius-large);
+    border-radius: var(--border-radius-3);
     margin-bottom: 0;
     background:
       linear-gradient(
         135deg,
-        hsl(from var(--color-primary) h s l / 0.28) 0%,
-        hsl(from var(--color-base) h s calc(l - 4) / 0.72) 100%
+        hsl(from var(--primary-color) h s l / 0.28) 0%,
+        hsl(from var(--background-color) h s calc(l - 4) / 0.72) 100%
       );
 
-    .Section__content {
+    .section-content {
       padding: var(--space-l) var(--space-xl);
     }
   }
@@ -17,7 +18,7 @@
   &__targetName {
     font-size: 1.25em;
     font-weight: 700;
-    color: var(--color-text);
+    color: var(--text-color);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -26,18 +27,18 @@
   &__speciesBadge {
     display: inline-flex;
     align-items: center;
-    border-radius: var(--border-radius-medium);
+    border-radius: var(--border-radius-2);
     font-size: 0.92em;
     font-weight: 600;
-    color: hsl(from var(--color-primary) h s calc(l + 32));
-    background: hsl(from var(--color-primary) h s l / 0.22);
-    border: var(--border-thickness-tiny) solid
-      hsl(from var(--color-border-primary) h s l / 0.42);
+    color: hsl(from var(--primary-color) h s calc(l + 32));
+    background: hsl(from var(--primary-color) h s l / 0.22);
+    border: var(--border-width-1) solid
+      hsl(from var(--border-color) h s l / 0.42);
 
     &--obscured {
-      color: var(--color-text-translucent-light);
-      background: hsl(from var(--color-grey) h s l / 0.22);
-      border-color: hsl(from var(--color-grey) h s l / 0.4);
+      color: var(--text-color-translucent-light);
+      background: hsl(from var(--color-neutral) h s l / 0.22);
+      border-color: hsl(from var(--color-neutral) h s l / 0.4);
     }
   }
 
@@ -57,34 +58,34 @@
     flex-wrap: wrap;
     gap: var(--space-sm);
     padding: var(--space-sm);
-    border-radius: var(--border-radius-medium);
+    border-radius: var(--border-radius-2);
     margin-bottom: 0;
 
-    .Tab {
+    .tab {
       min-width: auto;
       min-height: 2em;
       border-radius: var(--tab-border-radius);
     }
 
-    .Tab__text {
+    .tab-content--text {
       margin: 0 var(--space-m);
     }
   }
 
   &__tabCount {
     padding: 0 var(--space-sm);
-    border-radius: var(--border-radius-circular);
+    border-radius: var(--border-radius-c);
     font-size: 0.88em;
     line-height: 1.45em;
-    background: var(--color-section);
+    background: var(--section-background);
     color: inherit;
   }
 
   &__filterBar {
-    border-radius: var(--border-radius-medium);
+    border-radius: var(--border-radius-2);
     margin-top: 0;
 
-    .Section__content {
+    .section-content {
       padding: var(--space-m) var(--space-l);
     }
   }
@@ -115,7 +116,7 @@
     min-width: 0;
     width: 100%;
 
-    > .Stack__item:first-child {
+    > .stack-item:first-child {
       min-width: 0;
     }
 
@@ -135,26 +136,26 @@
     padding: var(--space-m) var(--space-l) !important;
     line-height: 1.25 !important;
     text-align: left;
-    border: var(--border-thickness-tiny) solid var(--color-border);
-    border-radius: var(--border-radius-medium);
-    --button-background: hsl(from var(--color-base) h s calc(l - 1.5) / 0.85);
+    border: var(--border-width-1) solid var(--border-color);
+    border-radius: var(--border-radius-2);
+    --button-background: hsl(from var(--background-color) h s calc(l - 1.5) / 0.85);
 
-    .Button__content,
-    .Stack {
+    .button-content,
+    .stack {
       min-width: 0;
       width: 100%;
     }
 
     &--neutral {
       .InteractionPanel__iconBadge {
-        color: hsl(from var(--color-primary) h s calc(l + 28));
-        background: hsl(from var(--color-primary) h s l / 0.16);
-        border-color: hsl(from var(--color-primary) h s l / 0.36);
+        color: hsl(from var(--primary-color) h s calc(l + 28));
+        background: hsl(from var(--primary-color) h s l / 0.16);
+        border-color: hsl(from var(--primary-color) h s l / 0.36);
       }
 
-      &:hover:not(.Button--disabled) {
-        border-color: hsl(from var(--color-primary) h s calc(l + 15) / 0.65);
-        background: hsl(from var(--color-primary) h s calc(l - 14) / 0.72);
+      &:hover:not(.disabled) {
+        border-color: hsl(from var(--primary-color) h s calc(l + 15) / 0.65);
+        background: hsl(from var(--primary-color) h s calc(l - 14) / 0.72);
       }
     }
 
@@ -168,7 +169,7 @@
         border-color: hsl(from var(--color-good) h s l / 0.38);
       }
 
-      &:hover:not(.Button--disabled) {
+      &:hover:not(.disabled) {
         border-color: hsl(from var(--color-good) h s calc(l + 12) / 0.72);
         background: hsl(from var(--color-good) h calc(s - 20) calc(l - 20) / 0.78);
       }
@@ -184,7 +185,7 @@
         border-color: hsl(from var(--color-bad) h s l / 0.38);
       }
 
-      &:hover:not(.Button--disabled) {
+      &:hover:not(.disabled) {
         border-color: hsl(from var(--color-bad) h s calc(l + 12) / 0.78);
         background: hsl(from var(--color-bad) h calc(s - 25) calc(l - 28) / 0.82);
       }
@@ -202,7 +203,7 @@
         border-color: hsl(from var(--color-average) h s l / 0.38);
       }
 
-      &:hover:not(.Button--disabled) {
+      &:hover:not(.disabled) {
         border-color: hsl(from var(--color-average) h s calc(l + 10) / 0.78);
         background: hsl(
           from var(--color-average) h calc(s - 35) calc(l - 28) / 0.82
@@ -214,8 +215,8 @@
   &__favBtn {
     height: 100%;
     box-sizing: border-box;
-    border-radius: var(--border-radius-medium);
-    border: var(--border-thickness-tiny) solid var(--color-border);
+    border-radius: var(--border-radius-2);
+    border: var(--border-width-1) solid var(--border-color);
     opacity: 0.45;
 
     &:hover {
@@ -237,10 +238,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: var(--border-radius-medium);
-    border: var(--border-thickness-tiny) solid transparent;
+    border-radius: var(--border-radius-2);
+    border: var(--border-width-1) solid transparent;
 
-    .Icon {
+    .icon {
       font-size: 1.17em;
     }
   }
@@ -264,7 +265,7 @@
   &__cardMeta {
     font-size: 0.92em;
     line-height: 1.2;
-    color: var(--color-text-translucent-light);
+    color: var(--text-color-translucent-light);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -283,7 +284,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: var(--color-text-translucent-light);
+    color: var(--text-color-translucent-light);
     padding: var(--space-xxl);
   }
 

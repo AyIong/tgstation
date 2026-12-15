@@ -1,6 +1,6 @@
 import { map } from 'es-toolkit/compat';
 import { createContext, useContext } from 'react';
-import type { BooleanLike } from 'tgui-core/react';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import type { ExperimentData } from '../ExperimentConfigure';

@@ -1,4 +1,4 @@
-import { Button, LabeledList, NoticeBox, Section } from 'tgui-core/components';
+import { Button, LabeledList, NoticeBox, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -20,10 +20,8 @@ export const ProbingConsole = (props) => {
           title="Scanner"
           buttons={
             <Button
-              icon={open ? 'sign-out-alt' : 'sign-in-alt'}
-              content={open ? 'Close' : 'Open'}
-              onClick={() => act('door')}
-            />
+              startIcon={open ? 'sign-out-alt' : 'sign-in-alt'}
+              onClick={() => act('door')}>{open ? 'Close' : 'Open'}</Button>
           }
         >
           {(occupant && (
@@ -47,32 +45,26 @@ export const ProbingConsole = (props) => {
               </LabeledList.Item>
               <LabeledList.Item label="Experiments">
                 <Button
-                  icon="thermometer"
-                  content="Probe"
+                  startIcon="thermometer"
                   onClick={() =>
                     act('experiment', {
                       experiment_type: 1,
                     })
-                  }
-                />
+                  }>Probe</Button>
                 <Button
-                  icon="brain"
-                  content="Dissect"
+                  startIcon="brain"
                   onClick={() =>
                     act('experiment', {
                       experiment_type: 2,
                     })
-                  }
-                />
+                  }>Dissect</Button>
                 <Button
-                  icon="search"
-                  content="Analyze"
+                  startIcon="search"
                   onClick={() =>
                     act('experiment', {
                       experiment_type: 3,
                     })
-                  }
-                />
+                  }>Analyze</Button>
               </LabeledList.Item>
             </LabeledList>
           )) || <NoticeBox>No Subject</NoticeBox>}

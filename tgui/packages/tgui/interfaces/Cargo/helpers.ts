@@ -1,6 +1,6 @@
 import { filter } from 'es-toolkit/compat';
 import { useMemo } from 'react';
-import { flow } from 'tgui-core/fp';
+import { flow } from 'tgui-modern/fp';
 
 import { createCatalogueLoader } from '../common/catalogue';
 import type { Catalogue, CatalogueFile, Supply, SupplyCategory } from './types';

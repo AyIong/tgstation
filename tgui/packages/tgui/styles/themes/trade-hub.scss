@@ -1,9 +1,10 @@
+// TODO(tgui-modern): check by hand: no equivalent for variables --base-gradient-spread; tgui-core component variables left as is, they do not exist in tgui-modern: --progress-bar-fill, --progress-bar-background
 .theme-trade-hub:root {
   --trade-hub-phosphor: #b9da62;
-  --color-base: #17271b;
-  --color-primary: #476536;
-  --color-secondary: #33472e;
-  --color-text: #e5efd8;
+  --background-color: #17271b;
+  --primary-color: #476536;
+  --secondary-color: #33472e;
+  --text-color: #e5efd8;
   --color-label: #b2c4a5;
   --color-good: var(--trade-hub-phosphor);
   --color-bad: #ff8d82;
@@ -16,12 +17,12 @@
   --progress-bar-fill: #55763d;
   --progress-bar-background: #101b13;
 
-  .Layout__content {
+  .layout-content {
     background-image: none;
   }
 
-  .NoticeBox--type--info {
-    --noticebox-background: var(--color-primary);
+  .noticebox.type-info {
+    --noticebox-background: var(--primary-color);
   }
 
   .TradeHub {
@@ -34,9 +35,9 @@
       min-height: 2.5rem;
       padding: 0.35rem 0.6rem;
       font: inherit;
-      color: var(--color-text);
-      background: var(--color-base);
-      border: 1px solid var(--color-primary);
+      color: var(--text-color);
+      background: var(--background-color);
+      border: 1px solid var(--primary-color);
       border-radius: 2px;
     }
 
@@ -44,13 +45,13 @@
 
     button {
       &:hover:not(:disabled, [aria-disabled='true']) {
-        background: var(--color-secondary);
+        background: var(--secondary-color);
       }
 
       &:disabled, &[aria-disabled='true'] {
         color: var(--color-label);
         background: transparent;
-        border-color: var(--color-secondary);
+        border-color: var(--secondary-color);
         cursor: default;
       }
     }
@@ -80,7 +81,7 @@
     gap: 0.45rem 1rem;
     padding: 0.5rem 0.8rem;
     background: var(--titlebar-background);
-    border-bottom: 1px solid var(--color-primary);
+    border-bottom: 1px solid var(--primary-color);
 
     [role='tablist'] {
       display: flex;
@@ -117,7 +118,7 @@
     white-space: nowrap;
   }
 
-  .TradeHub__balance strong { color: var(--color-text); }
+  .TradeHub__balance strong { color: var(--text-color); }
 
   .TradeHub__screen {
     position: relative;
@@ -160,7 +161,7 @@
     color: var(--color-label);
     line-height: 1.4;
 
-    strong { color: var(--color-text); }
+    strong { color: var(--text-color); }
   }
 
   .TradeHub__filters, .TradeHub__intake {
@@ -212,7 +213,7 @@
       top: 0;
       color: var(--color-label);
       background: var(--titlebar-background);
-      border-bottom: 1px solid var(--color-primary);
+      border-bottom: 1px solid var(--primary-color);
     }
 
     thead th:first-child { width: 38%; }
@@ -223,7 +224,7 @@
     tbody:nth-of-type(odd) { background: var(--candystripe-odd); }
 
     button:not([aria-disabled='true']) {
-      background: var(--color-primary);
+      background: var(--primary-color);
       font-weight: bold;
     }
     td[colspan] { padding: 0; }
@@ -239,7 +240,7 @@
     margin-top: 0.15rem;
 
     summary { width: fit-content; }
-    summary:hover { color: var(--color-text); }
+    summary:hover { color: var(--text-color); }
     &[open] > summary { color: var(--trade-hub-phosphor); }
     &[open] > small { margin-top: 0.2rem; }
   }
@@ -259,7 +260,7 @@
   .TradeHub__unavailable, .TradeHub__receipt {
     padding: 0.45rem 0.75rem;
     background: var(--titlebar-background);
-    border-block: 1px solid var(--color-primary);
+    border-block: 1px solid var(--primary-color);
   }
 
   .TradeHub__unavailable { color: var(--color-bad); }

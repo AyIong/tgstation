@@ -8,9 +8,9 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { getGasFromPath } from '../constants';
@@ -89,7 +89,7 @@ const SupermatterEntry = (props: SupermatterEntryProps) => {
           <Stack.Item>
             <Button
               onClick={() => setActiveDetail(!activeDetail)}
-              icon={activeDetail ? 'chevron-up' : 'chevron-down'}
+              startIcon={activeDetail ? 'chevron-up' : 'chevron-down'}
             />
           </Stack.Item>
         </Stack>
@@ -342,7 +342,7 @@ export const SupermatterContent = (props: SupermatterProps) => {
           title="Газы"
           buttons={
             <Button
-              icon={allGasActive ? 'times' : 'book-open'}
+              startIcon={allGasActive ? 'times' : 'book-open'}
               onClick={() => setAllGasActive(!allGasActive)}
             >
               {allGasActive ? 'Скрыть газы' : 'Показать все газы'}

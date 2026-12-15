@@ -4,8 +4,8 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -37,17 +37,14 @@ export const ThermoMachine = (props) => {
           title="Controls"
           buttons={
             <Button
-              icon={data.on ? 'power-off' : 'times'}
-              content={data.on ? 'On' : 'Off'}
+              startIcon={data.on ? 'power-off' : 'times'}
               selected={data.on}
-              onClick={() => act('power')}
-            />
+              onClick={() => act('power')}>{data.on ? 'On' : 'Off'}</Button>
           }
         >
           <LabeledList>
             <LabeledList.Item label="Target Temperature">
               <NumberInput
-                animated
                 tickWhileDragging
                 value={Math.round(data.target)}
                 unit="K"
@@ -55,17 +52,15 @@ export const ThermoMachine = (props) => {
                 minValue={Math.round(data.min)}
                 maxValue={Math.round(data.max)}
                 step={5}
-                stepPixelSize={3}
                 onChange={(value) =>
                   act('target', {
                     target: value,
                   })
-                }
-              />
+                } />
             </LabeledList.Item>
             <LabeledList.Item label="Presets">
               <Button
-                icon="fast-backward"
+                startIcon="fast-backward"
                 disabled={data.target === data.min}
                 title="Minimum temperature"
                 onClick={() =>
@@ -75,7 +70,7 @@ export const ThermoMachine = (props) => {
                 }
               />
               <Button
-                icon="sync"
+                startIcon="sync"
                 disabled={data.target === data.initial}
                 title="Room Temperature"
                 onClick={() =>
@@ -85,7 +80,7 @@ export const ThermoMachine = (props) => {
                 }
               />
               <Button
-                icon="fast-forward"
+                startIcon="fast-forward"
                 disabled={data.target === data.max}
                 title="Maximum Temperature"
                 onClick={() =>

@@ -1,5 +1,5 @@
-import { Button } from 'tgui-core/components';
-import { capitalize } from 'tgui-core/string';
+import { Button } from 'tgui-modern/components';
+import { capitalize } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { SWIPE_NEEDED } from './constants';
@@ -20,7 +20,7 @@ export function AlertButton(props: Props) {
 
   return (
     <Button
-      icon="exclamation-triangle"
+      startIcon="exclamation-triangle"
       color={thisIsCurrent && 'good'}
       onClick={() => {
         if (thisIsCurrent) {

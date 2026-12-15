@@ -1,5 +1,5 @@
-import { Box, Button, Divider, Section, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Divider, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -54,7 +54,7 @@ const WireList = () => {
 
   return (
     <Section>
-      <Button fluid icon="chevron-left" onClick={() => act('exit_legend')}>
+      <Button fluid startIcon="chevron-left" onClick={() => act('exit_legend')}>
         Back
       </Button>
       <Stack fill wrap g={0.5} mt={1}>
@@ -62,13 +62,11 @@ const WireList = () => {
           <Stack.Item key={wire.ref} grow basis={10}>
             <Button
               fluid
-              ellipsis
               onClick={() =>
                 act('view_wireset', {
                   view_wireset: wire.ref,
                 })
-              }
-            >
+              }>
               {wire.name}
             </Button>
           </Stack.Item>
@@ -84,7 +82,7 @@ const WireArea = () => {
 
   return (
     <Section>
-      <Button fluid icon="chevron-left" onClick={() => act('view_legend')}>
+      <Button fluid startIcon="chevron-left" onClick={() => act('view_legend')}>
         Back
       </Button>
       <Box bold>{wires_name} wires:</Box>
@@ -128,31 +126,29 @@ const MainMenu = () => {
         <Stack.Item>
           <Button
             {...buttonProps}
-            icon="pencil"
+            startIcon="pencil"
             onClick={() => act('create_area')}
           >
             Create or modify an existing area
           </Button>
         </Stack.Item>
         <Stack.Item>
-          <Button {...buttonProps} icon="font" onClick={() => act('edit_area')}>
+          <Button {...buttonProps} startIcon="font" onClick={() => act('edit_area')}>
             Change area name
           </Button>
         </Stack.Item>
         <Stack.Item>
           <Button
             {...buttonProps}
-            icon={area_allows_shuttle_docking ? 'toggle-on' : 'toggle-off'}
-            iconPosition="right"
-            onClick={() => act('toggle_allow_shuttle_docking')}
-          >
+            endIcon={area_allows_shuttle_docking ? 'toggle-on' : 'toggle-off'}
+            onClick={() => act('toggle_allow_shuttle_docking')}>
             Allow shuttle docking
           </Button>
         </Stack.Item>
         <Stack.Item>
           <Button
             {...buttonProps}
-            icon="chevron-right"
+            startIcon="chevron-right"
             onClick={() => act('view_legend')}
           >
             View wire color legend
@@ -163,7 +159,7 @@ const MainMenu = () => {
             <Stack.Item grow>
               <Button
                 {...buttonProps}
-                icon="wrench"
+                startIcon="wrench"
                 color={!!viewing && 'red'}
                 onClick={() =>
                   act(viewing ? 'hide_blueprints' : 'view_blueprints')
@@ -177,7 +173,7 @@ const MainMenu = () => {
                 <Button
                   {...buttonProps}
                   p={0.75}
-                  icon="refresh"
+                  startIcon="refresh"
                   tooltip="Refresh structural data"
                   onClick={() => act('refresh')}
                 />

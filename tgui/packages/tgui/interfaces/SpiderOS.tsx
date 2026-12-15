@@ -8,8 +8,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { MODsuitContent } from './MODsuit';
@@ -112,7 +112,7 @@ const Programs = () => {
                 fluid
                 disabled={!can_configure || !!selected_programs[index]}
                 selected={selected_programs[index] === program.name}
-                confirmContent="Установить?"
+                confirmedContent="Установить?"
                 tooltip={program.description}
                 onClick={() => act('choose_program', { name: program.name })}
               >

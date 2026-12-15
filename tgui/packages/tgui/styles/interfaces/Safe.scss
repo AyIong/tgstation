@@ -4,13 +4,13 @@
   height: 96%;
   left: 2.5%;
   top: 2%;
-  border: var(--border-thickness-larger) outset hsl(217, 27%, 34%);
+  border: var(--border-width-5) outset hsl(217, 27%, 34%);
   padding: var(--space-m);
   text-align: center;
 }
 
 .Safe__engraving-arrow {
-  color: var(--color-primary);
+  color: var(--primary-color);
 }
 
 .Safe__engraving-hinge {
@@ -25,13 +25,13 @@
 
 .Safe__dialer {
   margin-bottom: 1.25rem;
-  .Button {
+  .button {
     width: 80px;
   }
 }
 
 .Safe__dialer-right {
-  .Button {
+  .button {
     i {
       z-index: -100;
     }

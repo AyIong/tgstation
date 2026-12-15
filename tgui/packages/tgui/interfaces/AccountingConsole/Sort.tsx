@@ -1,4 +1,4 @@
-import { Button } from 'tgui-core/components';
+import { Button } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import { SORTING } from './types';
 

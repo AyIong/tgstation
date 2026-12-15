@@ -1,4 +1,4 @@
-import { DmIcon, Icon, Image } from 'tgui-core/components';
+import { DmIcon, Icon, Image } from 'tgui-modern/components';
 
 import type { SearchItem } from './types';
 
@@ -18,7 +18,7 @@ export function IconDisplay(props: Props) {
     size: { height, width },
   } = props;
 
-  const fallback = <Icon name="spinner" size={1.5} spin color="gray" />;
+  const fallback = <Icon name="spinner" size={1.5} animation="spin" color="gray" />;
 
   if (!icon) {
     return fallback;

@@ -10,10 +10,10 @@ import {
   Stack,
   Table,
   Tabs,
-} from 'tgui-core/components';
-import { formatSiUnit } from 'tgui-core/format';
-import type { BooleanLike } from 'tgui-core/react';
-import { createSearch, toTitleCase } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { formatSiUnit } from 'tgui-modern/format';
+import type { BooleanLike } from 'tgui-modern/react';
+import { createSearch, toTitleCase } from 'tgui-modern/string';
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
@@ -95,7 +95,7 @@ function MaterialRow(props: MaterialRowProps) {
             width="18px"
             icon={material.icon}
             icon_state={material.icon_state}
-            fallback={<Icon name="spinner" size={2} spin />}
+            fallback={<Icon name="spinner" size={2} animation="spin" />}
           />
         </Table.Cell>
       )}
@@ -108,14 +108,14 @@ function MaterialRow(props: MaterialRowProps) {
       </Table.Cell>
       <Table.Cell collapsing textAlign="left">
         <Button
-          color="transparent"
+          variant="transparent"
           tooltip={material.value ? `${material.value} cr` : 'No cost'}
           onClick={() => onRelease(1)}
         >
           x1
         </Button>
         <Button
-          color="transparent"
+          variant="transparent"
           tooltip={
             material.value ? `${material.value * print_amount} cr` : 'No cost'
           }
@@ -127,7 +127,7 @@ function MaterialRow(props: MaterialRowProps) {
           buttonText={`[Max: ${
             sheet_amounts < max_sheets ? sheet_amounts : max_sheets
           }]`}
-          color="transparent"
+          variant="transparent"
           onCommit={onRelease}
         />
       </Table.Cell>
@@ -270,7 +270,9 @@ function MaterialSearchHeader(props: SearchProps) {
         <Stack.Item grow>
           <Tabs>
             <Tabs.Tab
-              icon="list"
+              icon={{
+                name: 'list'
+              }}
               lineHeight="23px"
               selected={tab === 'material'}
               onClick={() => {
@@ -284,7 +286,9 @@ function MaterialSearchHeader(props: SearchProps) {
               Materials
             </Tabs.Tab>
             <Tabs.Tab
-              icon="list"
+              icon={{
+                name: 'list'
+              }}
               lineHeight="23px"
               selected={tab === 'alloy'}
               onClick={() => {

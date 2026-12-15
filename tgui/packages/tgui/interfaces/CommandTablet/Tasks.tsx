@@ -8,7 +8,7 @@ import {
   Section,
   Stack,
   TextArea,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import {
   type CommandData,
@@ -142,7 +142,7 @@ export function Tasks(props: {
           <>
             {!!data.rewardBudgets?.length && (
               <Button
-                icon="coins"
+                startIcon="coins"
                 id="tablet-create-reward"
                 onClick={(event) => {
                   savePosition(event.currentTarget);
@@ -154,7 +154,7 @@ export function Tasks(props: {
             )}
             <Button
               className="CommandTablet__primary"
-              icon="plus"
+              startIcon="plus"
               id="tablet-create-task"
               onClick={(event) => {
                 savePosition(event.currentTarget);
@@ -176,7 +176,7 @@ export function Tasks(props: {
           <Button
             {...buttonState()}
             aria-pressed={!board}
-            icon="clipboard-list"
+            startIcon="clipboard-list"
             selected={!board}
             onClick={() => showBoard(false)}
           >
@@ -185,7 +185,7 @@ export function Tasks(props: {
           <Button
             {...buttonState()}
             aria-pressed={board}
-            icon="coins"
+            startIcon="coins"
             selected={board}
             onClick={() => showBoard(true)}
           >
@@ -335,11 +335,9 @@ function AssigneePicker(props: {
             {selected.map((entry) => (
               <Stack.Item key={entry.id}>
                 <Button
-                  compact
-                  icon="xmark"
+                  startIcon="xmark"
                   tooltip={`Убрать ${entry.name} из исполнителей`}
-                  onClick={() => remove(entry.id)}
-                >
+                  onClick={() => remove(entry.id)}>
                   {entry.name}
                 </Button>
               </Stack.Item>
@@ -443,7 +441,7 @@ function TaskForm(props: {
     <Section
       title={rewarded ? 'Объявить награду' : 'Новое поручение'}
       buttons={
-        <Button icon="arrow-left" onClick={close}>
+        <Button startIcon="arrow-left" onClick={close}>
           К поручениям
         </Button>
       }
@@ -609,7 +607,7 @@ function TaskForm(props: {
       <Box mt={1}>
         <Button
           className="CommandTablet__primary"
-          icon="check"
+          startIcon="check"
           disabled={
             waiting ||
             !title.trim() ||
@@ -716,7 +714,7 @@ function BulkReport(props: {
           />
           <Button
             className="CommandTablet__primary"
-            icon="check"
+            startIcon="check"
             {...buttonState(!count)}
             onClick={() => update('review')}
           >
@@ -771,9 +769,9 @@ function BulkReport(props: {
               <Button.Confirm
                 key={count}
                 className="CommandTablet__primary"
-                icon="coins"
+                startIcon="coins"
                 disabled={!count}
-                confirmContent={<>Выплатить {payout}?</>}
+                confirmedContent={<>Выплатить {payout}?</>}
                 onClick={() => update('accept')}
               >
                 Принять и выплатить {payout}
@@ -798,7 +796,7 @@ function BulkReport(props: {
             onChange={setComment}
           >
             <Button
-              icon="xmark"
+              startIcon="xmark"
               color="bad"
               {...buttonState(!comment.trim())}
               onClick={() => update('reject')}
@@ -854,7 +852,7 @@ function TaskDetail(props: { task: Task; close: () => void }) {
       className="CommandTabletRecords__detail"
       title={`№${task.id} · ${task.title}`}
       buttons={
-        <Button icon="arrow-left" onClick={close}>
+        <Button startIcon="arrow-left" onClick={close}>
           К поручениям
         </Button>
       }
@@ -982,9 +980,9 @@ function TaskDetail(props: { task: Task; close: () => void }) {
                 <Button.Confirm
                   key={task.revision}
                   color="bad"
-                  icon="xmark"
+                  startIcon="xmark"
                   {...buttonState(!comment.trim())}
-                  confirmContent="Подтвердить отмену"
+                  confirmedContent="Подтвердить отмену"
                   onClick={() => update('canceled')}
                 >
                   Отменить объявление
@@ -1002,7 +1000,7 @@ function TaskDetail(props: { task: Task; close: () => void }) {
           <Box mt={1}>
             <Button
               className="CommandTablet__primary"
-              icon="play"
+              startIcon="play"
               onClick={() => update('claim')}
             >
               Взять за награду
@@ -1051,7 +1049,7 @@ function TaskDetail(props: { task: Task; close: () => void }) {
             {report && (task.status === 'new' || task.status === 'blocked') && (
               <Button
                 className="CommandTablet__primary"
-                icon="play"
+                startIcon="play"
                 onClick={() => update('working')}
               >
                 Взять в работу
@@ -1061,7 +1059,7 @@ function TaskDetail(props: { task: Task; close: () => void }) {
               <>
                 <Button
                   className="CommandTablet__primary"
-                  icon="check"
+                  startIcon="check"
                   disabled={!!task.reward && !comment.trim()}
                   onClick={() => update('review')}
                 >
@@ -1069,7 +1067,7 @@ function TaskDetail(props: { task: Task; close: () => void }) {
                 </Button>
                 {!task.reward && (
                   <Button
-                    icon="triangle-exclamation"
+                    startIcon="triangle-exclamation"
                     disabled={!comment.trim()}
                     onClick={() => update('blocked')}
                   >
@@ -1087,8 +1085,8 @@ function TaskDetail(props: { task: Task; close: () => void }) {
                 ) : task.reward ? (
                   <Button.Confirm
                     className="CommandTablet__primary"
-                    icon="coins"
-                    confirmContent={
+                    startIcon="coins"
+                    confirmedContent={
                       <>
                         Выплатить <Credits value={task.reward} />?
                       </>
@@ -1100,14 +1098,14 @@ function TaskDetail(props: { task: Task; close: () => void }) {
                 ) : (
                   <Button
                     className="CommandTablet__primary"
-                    icon="check"
+                    startIcon="check"
                     onClick={() => update('closed')}
                   >
                     Принять результат
                   </Button>
                 )}
                 <Button
-                  icon="rotate-left"
+                  startIcon="rotate-left"
                   disabled={!comment.trim()}
                   onClick={() => update('working')}
                 >
@@ -1117,9 +1115,9 @@ function TaskDetail(props: { task: Task; close: () => void }) {
             )}
             {release && (
               <Button.Confirm
-                icon="rotate-left"
+                startIcon="rotate-left"
                 disabled={manage && !comment.trim()}
-                confirmContent={
+                confirmedContent={
                   manage ? 'Подтвердить возврат' : 'Подтвердить отказ'
                 }
                 onClick={() => update('release')}
@@ -1130,9 +1128,9 @@ function TaskDetail(props: { task: Task; close: () => void }) {
             {manage && (
               <Button.Confirm
                 color="bad"
-                icon="xmark"
+                startIcon="xmark"
                 disabled={!comment.trim()}
-                confirmContent="Подтвердить отмену"
+                confirmedContent="Подтвердить отмену"
                 onClick={() => update('canceled')}
               >
                 Отменить поручение
@@ -1151,7 +1149,7 @@ function TaskDetail(props: { task: Task; close: () => void }) {
                   <Box mt={1}>
                     <Button
                       className="CommandTablet__primary"
-                      icon="check"
+                      startIcon="check"
                       disabled={
                         !changedAssignees ||
                         !assignees.length ||
@@ -1181,7 +1179,7 @@ function TaskDetail(props: { task: Task; close: () => void }) {
                 </>
               ) : (
                 <Button
-                  icon="user-pen"
+                  startIcon="user-pen"
                   onClick={() => setAssignees(currentAssignees)}
                 >
                   Изменить исполнителей

@@ -8,7 +8,7 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import type { LibraryConsoleData } from '../types';
 
@@ -99,7 +99,7 @@ function SearchTabs(props) {
             textAlign="right"
             onClick={() => act('search')}
             color={params_changed ? 'good' : ''}
-            icon="book"
+            startIcon="book"
           >
             Search
           </Button>
@@ -108,7 +108,7 @@ function SearchTabs(props) {
             textAlign="right"
             onClick={() => act('clear_data')}
             color="bad"
-            icon="fire"
+            startIcon="fire"
           >
             Reset Search
           </Button>
@@ -164,7 +164,7 @@ function SearchResults(props) {
                     copies,
                   })
                 }
-                icon="print"
+                startIcon="print"
                 tooltip={`Напечатать тираж · ${copies} экз.`}
               >
                 {record.id}

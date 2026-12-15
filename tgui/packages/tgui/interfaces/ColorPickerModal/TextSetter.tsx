@@ -4,8 +4,8 @@
  * @license MIT
  */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { validHex } from 'tgui-core/color';
-import { Input, NumberInput } from 'tgui-core/components';
+import { validHex } from 'tgui-modern/color';
+import { Input, NumberInput } from 'tgui-modern/components';
 
 interface TextSetterProps {
   value: number;

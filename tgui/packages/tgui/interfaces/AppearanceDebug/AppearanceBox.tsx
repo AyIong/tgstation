@@ -1,5 +1,5 @@
-import { Box, Button, Image, Stack, Tooltip } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Button, Image, Stack, Tooltip } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 import type { Coordinates } from '../common/Connections';
 import {
   getReadableLayer,
@@ -91,11 +91,9 @@ export function AppearanceBox(props: AppearanceProps) {
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="pager"
-                compact
+                startIcon="pager"
                 tooltip="View Variables (Mirror)"
-                onClick={() => act('vvAppearance', { id: appearance.data.id })}
-              />
+                onClick={() => act('vvAppearance', { id: appearance.data.id })} />
             </Stack.Item>
           </Stack>
         </Box>

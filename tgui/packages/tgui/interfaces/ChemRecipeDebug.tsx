@@ -8,8 +8,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -123,7 +123,6 @@ export const ChemRecipeDebug = (props) => {
                         tickWhileDragging
                         width="65px"
                         step={1}
-                        stepPixelSize={3}
                         value={forced_temp}
                         minValue={0}
                         maxValue={1000}
@@ -131,8 +130,7 @@ export const ChemRecipeDebug = (props) => {
                           act('forced_temp', {
                             target: value,
                           })
-                        }
-                      />
+                        } />
                     </LabeledList.Item>
                   </LabeledList>
                 </Stack.Item>
@@ -171,7 +169,6 @@ export const ChemRecipeDebug = (props) => {
                         tickWhileDragging
                         width="65px"
                         step={1}
-                        stepPixelSize={3}
                         value={forced_ph}
                         minValue={0}
                         maxValue={14}
@@ -179,8 +176,7 @@ export const ChemRecipeDebug = (props) => {
                           act('forced_ph', {
                             target: value,
                           })
-                        }
-                      />
+                        } />
                     </LabeledList.Item>
                   </LabeledList>
                 </Stack.Item>
@@ -206,7 +202,6 @@ export const ChemRecipeDebug = (props) => {
                         tickWhileDragging
                         width="65px"
                         step={0.01}
-                        stepPixelSize={3}
                         value={forced_purity}
                         minValue={0}
                         maxValue={1}
@@ -214,8 +209,7 @@ export const ChemRecipeDebug = (props) => {
                           act('forced_purity', {
                             target: value,
                           })
-                        }
-                      />
+                        } />
                     </LabeledList.Item>
                   </LabeledList>
                 </Stack.Item>
@@ -240,7 +234,6 @@ export const ChemRecipeDebug = (props) => {
                         tickWhileDragging
                         width="65px"
                         step={1}
-                        stepPixelSize={3}
                         value={volume_multiplier}
                         minValue={1}
                         maxValue={1000}
@@ -249,8 +242,7 @@ export const ChemRecipeDebug = (props) => {
                           act('volume_multiplier', {
                             target: value,
                           })
-                        }
-                      />
+                        } />
                     </LabeledList.Item>
                   </LabeledList>
                 </Stack.Item>
@@ -311,7 +303,7 @@ export const ChemRecipeDebug = (props) => {
                     <LabeledList.Item label={<Box width="60px">Process:</Box>}>
                       <Button
                         color="green"
-                        icon="play"
+                        startIcon="play"
                         disabled={isReacting || current_reaction_name === 'N/A'}
                         onClick={() => act('start_reaction')}
                       >
@@ -331,7 +323,7 @@ export const ChemRecipeDebug = (props) => {
                     <LabeledList.Item label="Reaction">
                       <Button
                         color="green"
-                        icon="flask"
+                        startIcon="flask"
                         onClick={() => act('edit_reaction')}
                       >
                         {editReaction?.name || 'Edit Reaction'}
@@ -372,7 +364,6 @@ export const ChemRecipeDebug = (props) => {
                         tickWhileDragging
                         width="65px"
                         step={0.1}
-                        stepPixelSize={3}
                         value={editReaction?.editValue || 0}
                         minValue={-1000}
                         maxValue={1000}
@@ -381,11 +372,10 @@ export const ChemRecipeDebug = (props) => {
                           act('edit_value', {
                             target: value,
                           })
-                        }
-                      />
+                        } />
                       <Button
                         color="green"
-                        icon="sync"
+                        startIcon="sync"
                         tooltip="Reset Value"
                         disabled={editReaction === null}
                         onClick={() => act('reset_value')}
@@ -398,7 +388,7 @@ export const ChemRecipeDebug = (props) => {
                     <LabeledList.Item label={<Box width="57px">Export:</Box>}>
                       <Button
                         color="green"
-                        icon="save"
+                        startIcon="save"
                         onClick={() => act('export')}
                         disabled={editReaction === null}
                       >

@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { Button, Stack } from 'tgui-core/components';
+import { Button, Stack } from 'tgui-modern/components';
 
 import {
   type FeatureChoiced,
@@ -25,7 +25,7 @@ function FeatureTTSDropdownInput(
           onClick={() => {
             act('play_voice');
           }}
-          icon="play"
+          startIcon="play"
           width="100%"
           height="100%"
         />
@@ -35,7 +35,7 @@ function FeatureTTSDropdownInput(
           onClick={() => {
             act('play_voice_robot');
           }}
-          icon="robot"
+          startIcon="robot"
           width="100%"
           height="100%"
         />
@@ -45,7 +45,7 @@ function FeatureTTSDropdownInput(
           onClick={() => {
             act('play_blips');
           }}
-          icon="leaf"
+          startIcon="leaf"
           width="100%"
           height="100%"
         />

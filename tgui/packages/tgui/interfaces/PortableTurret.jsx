@@ -1,4 +1,4 @@
-import { Button, LabeledList, NoticeBox, Section } from 'tgui-core/components';
+import { Button, LabeledList, NoticeBox, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -36,24 +36,18 @@ export const PortableTurret = (props) => {
                 (!!allow_manual_control ||
                   (!!manual_control && !!silicon_user)) && (
                   <Button
-                    icon={manual_control ? 'wifi' : 'terminal'}
-                    content={
-                      manual_control ? 'Remotely Controlled' : 'Manual Control'
-                    }
+                    startIcon={manual_control ? 'wifi' : 'terminal'}
                     disabled={manual_control}
                     color="bad"
-                    onClick={() => act('manual')}
-                  />
+                    onClick={() => act('manual')}>{manual_control ? 'Remotely Controlled' : 'Manual Control'}</Button>
                 )
               }
             >
               <Button
-                icon={on ? 'power-off' : 'times'}
-                content={on ? 'On' : 'Off'}
+                startIcon={on ? 'power-off' : 'times'}
                 selected={on}
                 disabled={locked}
-                onClick={() => act('power')}
-              />
+                onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>
@@ -63,54 +57,40 @@ export const PortableTurret = (props) => {
             buttons={
               <Button.Checkbox
                 checked={!neutralize_heads}
-                content="Ignore Command"
                 disabled={locked}
-                onClick={() => act('shootheads')}
-              />
+                onClick={() => act('shootheads')}>Ignore Command</Button.Checkbox>
             }
           >
             <Button.Checkbox
               fluid
               checked={neutralize_all}
-              content="Non-Security and Non-Command"
               disabled={locked}
-              onClick={() => act('shootall')}
-            />
+              onClick={() => act('shootall')}>Non-Security and Non-Command</Button.Checkbox>
             <Button.Checkbox
               fluid
               checked={check_weapons}
-              content="Unauthorized Weapons"
               disabled={locked}
-              onClick={() => act('authweapon')}
-            />
+              onClick={() => act('authweapon')}>Unauthorized Weapons</Button.Checkbox>
             <Button.Checkbox
               fluid
               checked={neutralize_unidentified}
-              content="Unidentified Life Signs"
               disabled={locked}
-              onClick={() => act('checkxenos')}
-            />
+              onClick={() => act('checkxenos')}>Unidentified Life Signs</Button.Checkbox>
             <Button.Checkbox
               fluid
               checked={neutralize_nonmindshielded}
-              content="Non-Mindshielded"
               disabled={locked}
-              onClick={() => act('checkloyal')}
-            />
+              onClick={() => act('checkloyal')}>Non-Mindshielded</Button.Checkbox>
             <Button.Checkbox
               fluid
               checked={neutralize_criminals}
-              content="Wanted Criminals"
               disabled={locked}
-              onClick={() => act('shootcriminals')}
-            />
+              onClick={() => act('shootcriminals')}>Wanted Criminals</Button.Checkbox>
             <Button.Checkbox
               fluid
               checked={neutralize_cyborgs}
-              content="Cyborgs"
               disabled={locked}
-              onClick={() => act('shootborgs')}
-            />
+              onClick={() => act('shootborgs')}>Cyborgs</Button.Checkbox>
           </Section>
         )}
       </Window.Content>

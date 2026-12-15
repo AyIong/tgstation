@@ -1,27 +1,14 @@
-import { Button, Stack } from 'tgui-core/components';
+import { Button, Stack } from 'tgui-modern/components';
 
 export const BasicInput = (props) => {
   const { children, name, setValue, defaultValue, value } = props;
-  return (
-    (value !== null && (
-      <Stack onMouseDown={(e) => e.stopPropagation()}>
-        <Stack.Item>
-          <Button
-            color="transparent"
-            compact
-            icon="times"
-            onClick={() => setValue(null, { set_null: true })}
-          />
-        </Stack.Item>
-        <Stack.Item>{children}</Stack.Item>
-      </Stack>
-    )) || (
+  return ((value !== null && (<Stack onMouseDown={(e) => e.stopPropagation()}>
+    <Stack.Item>
       <Button
-        content={name}
-        color="transparent"
-        compact
-        onClick={() => setValue(defaultValue)}
-      />
-    )
-  );
+        variant="transparent"
+        startIcon="times"
+        onClick={() => setValue(null, { set_null: true })} />
+    </Stack.Item>
+    <Stack.Item>{children}</Stack.Item>
+  </Stack>)) || (<Button variant="transparent" onClick={() => setValue(defaultValue)}>{name}</Button>));
 };

@@ -1,5 +1,5 @@
-import { Button, LabeledList, NoticeBox, Section } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, LabeledList, NoticeBox, Section } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -22,12 +22,12 @@ export const NinjaBloodScan = () => {
           title={`Образцы (${samples.length}/${required})`}
           buttons={
             scanning ? (
-              <Button icon="stop" onClick={() => act('cancel')}>
+              <Button startIcon="stop" onClick={() => act('cancel')}>
                 Прервать
               </Button>
             ) : (
               <Button
-                icon="microscope"
+                startIcon="microscope"
                 disabled={!!complete || samples.length !== required}
                 onClick={() => act('start')}
               >
@@ -44,7 +44,7 @@ export const NinjaBloodScan = () => {
                 label={`Ячейка ${index + 1}`}
                 buttons={
                   <Button
-                    icon="eject"
+                    startIcon="eject"
                     disabled={!!scanning}
                     onClick={() => act('eject', { ref: sample.ref })}
                   >

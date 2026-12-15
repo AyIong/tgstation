@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Blink, Box, Button, Section, Stack } from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
-import { classes } from 'tgui-core/react';
+import { Blink, Box, Button, Section, Stack } from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
+import { classes } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 

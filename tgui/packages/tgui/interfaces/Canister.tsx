@@ -1,7 +1,7 @@
 import {
   Box,
   Button,
-  Flex,
+  Stack,
   Icon,
   Knob,
   LabeledControls,
@@ -9,10 +9,10 @@ import {
   RoundGauge,
   Section,
   Tooltip,
-} from 'tgui-core/components';
-import { formatSiUnit } from 'tgui-core/format';
-import { toFixed } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { formatSiUnit } from 'tgui-modern/format';
+import { toFixed } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -70,24 +70,18 @@ export const Canister = (props) => {
   return (
     <Window width={350} height={335}>
       <Window.Content>
-        <Flex direction="column" height="100%">
-          <Flex.Item mb={1}>
+        <Stack direction="column" height="100%">
+          <Stack.Item mb={1}>
             <Section
               title="Canister"
               buttons={
                 <>
                   <Button
-                    icon={shielding ? 'power-off' : 'times'}
-                    content={shielding ? 'Shielding-ON' : 'Shielding-OFF'}
+                    startIcon={shielding ? 'power-off' : 'times'}
                     selected={shielding}
-                    onClick={() => act('shielding')}
-                  />
-                  <Button
-                    icon="pencil-alt"
-                    content="Relabel"
-                    onClick={() => act('relabel')}
-                  />
-                  <Button icon="palette" onClick={() => act('recolor')} />
+                    onClick={() => act('shielding')}>{shielding ? 'Shielding-ON' : 'Shielding-OFF'}</Button>
+                  <Button startIcon="pencil-alt" onClick={() => act('relabel')}>Relabel</Button>
+                  <Button startIcon="palette" onClick={() => act('recolor')} />
                 </>
               }
             >
@@ -117,20 +111,18 @@ export const Canister = (props) => {
                       minValue={minReleasePressure}
                       maxValue={maxReleasePressure}
                       step={5}
-                      stepPixelSize={1}
-                      onChange={(e, value) =>
+                      onChange={(value, e) =>
                         act('pressure', {
                           pressure: value,
                         })
-                      }
-                    />
+                      } />
                     <Button
                       fluid
                       position="absolute"
                       top="-2px"
                       right="-20px"
-                      color="transparent"
-                      icon="fast-forward"
+                      variant="transparent"
+                      startIcon="fast-forward"
                       onClick={() =>
                         act('pressure', {
                           pressure: maxReleasePressure,
@@ -142,8 +134,8 @@ export const Canister = (props) => {
                       position="absolute"
                       top="16px"
                       right="-20px"
-                      color="transparent"
-                      icon="undo"
+                      variant="transparent"
+                      startIcon="undo"
                       onClick={() =>
                         act('pressure', {
                           pressure: defaultReleasePressure,
@@ -161,9 +153,7 @@ export const Canister = (props) => {
                     color={
                       valveOpen ? (holdingTank ? 'caution' : 'danger') : null
                     }
-                    content={valveOpen ? 'Open' : 'Closed'}
-                    onClick={() => act('valve')}
-                  />
+                    onClick={() => act('valve')}>{valveOpen ? 'Open' : 'Closed'}</Button>
                 </LabeledControls.Item>
                 <LabeledControls.Item mr={1} label="Port">
                   <Tooltip
@@ -189,30 +179,24 @@ export const Canister = (props) => {
                 {!!hasHypernobCrystal && (
                   <LabeledList.Item label="Reaction Suppression">
                     <Button
-                      icon={reactionSuppressionEnabled ? 'snowflake' : 'times'}
-                      content={
-                        reactionSuppressionEnabled ? 'Enabled' : 'Disabled'
-                      }
+                      startIcon={reactionSuppressionEnabled ? 'snowflake' : 'times'}
                       selected={reactionSuppressionEnabled}
-                      onClick={() => act('reaction_suppression')}
-                    />
+                      onClick={() => act('reaction_suppression')}>{reactionSuppressionEnabled ? 'Enabled' : 'Disabled'}</Button>
                   </LabeledList.Item>
                 )}
               </LabeledList>
             </Section>
-          </Flex.Item>
-          <Flex.Item grow={1}>
+          </Stack.Item>
+          <Stack.Item grow={1}>
             <Section
               height="100%"
               title="Holding Tank"
               buttons={
                 !!holdingTank && (
                   <Button
-                    icon="eject"
+                    startIcon="eject"
                     color={valveOpen && 'danger'}
-                    content="Eject"
-                    onClick={() => act('eject')}
-                  />
+                    onClick={() => act('eject')}>Eject</Button>
                 )
               }
             >
@@ -246,8 +230,8 @@ export const Canister = (props) => {
               )}
               {!holdingTank && <Box color="average">No Holding Tank</Box>}
             </Section>
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       </Window.Content>
     </Window>
   );

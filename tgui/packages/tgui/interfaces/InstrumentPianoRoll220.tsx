@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Box, Button, Section } from 'tgui-core/components';
+import { Box, Button, Section } from 'tgui-modern/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { type Data, TopBar } from './InstrumentEditor220';
@@ -40,7 +40,7 @@ export function InstrumentPianoRoll220() {
           <Section>
             Uploading music: {transfer.progress}{' '}
             <Button
-              icon="times"
+              startIcon="times"
               tooltip="Cancel upload"
               onClick={transfer.cancel}
             />

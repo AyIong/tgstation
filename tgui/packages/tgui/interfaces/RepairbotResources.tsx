@@ -1,11 +1,4 @@
-import {
-  Button,
-  DmIcon,
-  Flex,
-  ProgressBar,
-  Section,
-  Stack,
-} from 'tgui-core/components';
+import { Button, DmIcon, ProgressBar, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -59,8 +52,8 @@ export const RepairbotResources = (props) => {
                   border: '2px solid #574e82',
                 }}
               >
-                <Flex>
-                  <Flex.Item>
+                <Stack>
+                  <Stack.Item>
                     <DmIcon
                       style={{ borderRadius: '1em', background: '#151326' }}
                       icon={stack.stack_icon}
@@ -68,8 +61,8 @@ export const RepairbotResources = (props) => {
                       height="48px"
                       width="48px"
                     />
-                  </Flex.Item>
-                  <Flex.Item ml={1}>
+                  </Stack.Item>
+                  <Stack.Item ml={1}>
                     <Stack vertical height="65px">
                       <Stack.Item width="100px" mt={1.5}>
                         <ProgressBar
@@ -96,8 +89,8 @@ export const RepairbotResources = (props) => {
                         </Button>
                       </Stack.Item>
                     </Stack>
-                  </Flex.Item>
-                </Flex>
+                  </Stack.Item>
+                </Stack>
               </Stack.Item>
             ))}
           </Stack>

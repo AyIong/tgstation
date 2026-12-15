@@ -1,6 +1,6 @@
 import { Component, createRef } from 'react';
-import { Box, Button, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Button, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { noop } from './constants';
 import { Port } from './Port';
@@ -57,21 +57,17 @@ export class DisplayComponent extends Component {
                 Object.keys(component.ui_alerts).map((icon) => (
                   <Stack.Item key={icon}>
                     <Button
-                      icon={icon}
+                      startIcon={icon}
                       className={categoryClass}
-                      compact
-                      tooltip={component.ui_alerts[icon]}
-                    />
+                      tooltip={component.ui_alerts[icon]} />
                   </Stack.Item>
                 ))}
               <Stack.Item>
                 <Button
-                  icon="info"
-                  compact
+                  startIcon="info"
                   className={categoryClass}
                   tooltip={component.description}
-                  tooltipPosition="top"
-                />
+                  tooltipPosition="top" />
               </Stack.Item>
             </Stack>
           </Box>

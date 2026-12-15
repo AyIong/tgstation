@@ -1,8 +1,8 @@
 import { binaryInsertWith } from 'common/collections';
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Button, Divider, Section, Stack, Tooltip } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Button, Divider, Section, Stack, Tooltip } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { type Antagonist, Category } from '../antagonists/base';
 import type { PreferencesMenuData } from '../types';

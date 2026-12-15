@@ -8,8 +8,8 @@ import './styles/main.scss';
 import './styles/themes/light.scss';
 
 import { createRoot } from 'react-dom/client';
-import { setupGlobalEvents } from 'tgui-core/events';
-import { captureExternalLinks } from 'tgui-core/links';
+import { setupGlobalEvents } from 'tgui-modern/events';
+import { captureExternalLinks } from 'tgui-modern/links';
 import { setupHotReloading } from 'tgui-dev-server/link/client';
 //import { emotesReducer } from 'tgui-panel/emotes'; // BANDASTATION ADD  - Emote Panel
 import { App } from './app';

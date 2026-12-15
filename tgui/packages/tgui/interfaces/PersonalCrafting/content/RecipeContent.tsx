@@ -7,7 +7,7 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { GroupTitle } from '../GroupTitle';
 import { findIcon } from '../helpers';
@@ -309,20 +309,20 @@ function CraftButton(props: CraftProps) {
           align="center"
           fluid
           disabled={!craftable || busy}
-          icon={
-            busy
+          startIcon={{
+            name: busy
               ? 'circle-notch'
               : mode === MODE.cooking
                 ? 'utensils'
-                : 'hammer'
-          }
-          iconSpin={!!busy}
+                : 'hammer',
+
+            animation: !!busy ? 'spin' : undefined
+          }}
           onClick={() =>
             act('make', {
               recipe: item.ref,
             })
-          }
-        >
+          }>
           {buttonText ?? 'Make'}
         </Button>
       </Stack.Item>
@@ -335,14 +335,15 @@ function CraftButton(props: CraftProps) {
             tooltip="Repeat this craft until you run out of ingredients."
             tooltipPosition="top"
             disabled={!craftable || busy}
-            icon="repeat"
-            iconSpin={!!busy}
+            startIcon={{
+              name: 'repeat',
+              animation: !!busy ? 'spin' : undefined
+            }}
             onClick={() =>
               act('make_mass', {
                 recipe: item.ref,
               })
-            }
-          />
+            } />
         )}
       </Stack.Item>
     </Stack>

@@ -4,8 +4,8 @@ import {
   Button,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -34,12 +34,7 @@ export const NtnetRelay = (props) => {
         <Section
           title="Network Buffer"
           buttons={
-            <Button
-              icon="power-off"
-              selected={enabled}
-              content={enabled ? 'ENABLED' : 'DISABLED'}
-              onClick={() => act('toggle')}
-            />
+            <Button startIcon="power-off" selected={enabled} onClick={() => act('toggle')}>{enabled ? 'ENABLED' : 'DISABLED'}</Button>
           }
         >
           {!dos_crashed ? (
@@ -63,13 +58,7 @@ export const NtnetRelay = (props) => {
               <Box fontSize="16px" color="bad">
                 CAUTION - DATA LOSS MAY OCCUR
               </Box>
-              <Button
-                icon="signal"
-                content="PURGE BUFFER"
-                mt={1}
-                color="bad"
-                onClick={() => act('restart')}
-              />
+              <Button startIcon="signal" mt={1} color="bad" onClick={() => act('restart')}>PURGE BUFFER</Button>
             </Box>
           )}
         </Section>

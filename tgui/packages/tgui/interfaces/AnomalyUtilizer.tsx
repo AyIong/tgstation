@@ -2,7 +2,7 @@
  * Exotic utilizer: one power button ringed by the battery's charge, glowing in the colour of the
  * energy it holds. DM side: voidcrew/modules/xenoarch/use/utilizer.dm.
  */
-import { Box, Button, Stack } from 'tgui-core/components';
+import { Box, Button, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

@@ -1,4 +1,4 @@
-import { Button, Section, Stack } from 'tgui-core/components';
+import { Button, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -16,20 +16,20 @@ export const OutfitManager = (props) => {
           buttons={
             <>
               <Button
-                icon="file-upload"
+                startIcon="file-upload"
                 tooltip="Load an outfit from a file"
                 tooltipPosition="left"
                 onClick={() => act('load')}
               />
               <Button
-                icon="copy"
+                startIcon="copy"
                 aria-label="Copy a built-in outfit template"
                 tooltip="Copy a built-in outfit template"
                 tooltipPosition="left"
                 onClick={() => act('copy')}
               />
               <Button
-                icon="plus"
+                startIcon="plus"
                 tooltip="Create a new outfit"
                 tooltipPosition="left"
                 onClick={() => act('new')}
@@ -44,15 +44,12 @@ export const OutfitManager = (props) => {
                   <Stack.Item grow={1} minWidth={0}>
                     <Button
                       fluid
-                      ellipsis
                       title={outfit.name.trim()}
-                      content={outfit.name}
-                      onClick={() => act('edit', { outfit: outfit.ref })}
-                    />
+                      onClick={() => act('edit', { outfit: outfit.ref })}>{outfit.name}</Button>
                   </Stack.Item>
                   <Stack.Item ml={0.5} shrink={0}>
                     <Button
-                      icon="copy"
+                      startIcon="copy"
                       role="button"
                       aria-label={`Copy ${outfit.name.trim()}`}
                       tooltip="Copy this outfit"
@@ -62,7 +59,7 @@ export const OutfitManager = (props) => {
                   </Stack.Item>
                   <Stack.Item ml={0.5} shrink={0}>
                     <Button
-                      icon="save"
+                      startIcon="save"
                       tooltip="Save this outfit to a file"
                       tooltipPosition="left"
                       onClick={() => act('save', { outfit: outfit.ref })}
@@ -71,7 +68,7 @@ export const OutfitManager = (props) => {
                   <Stack.Item ml={0.5} shrink={0}>
                     <Button
                       color="bad"
-                      icon="trash-alt"
+                      startIcon="trash-alt"
                       tooltip="Delete this outfit"
                       tooltipPosition="left"
                       onClick={() => act('delete', { outfit: outfit.ref })}

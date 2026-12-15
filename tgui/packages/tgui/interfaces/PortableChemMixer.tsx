@@ -1,5 +1,5 @@
 import { sortBy } from 'es-toolkit';
-import { Box, Button, Section } from 'tgui-core/components';
+import { Box, Button, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -37,7 +37,7 @@ export const PortableChemMixer = (props) => {
           buttons={beakerTransferAmounts.map((amount) => (
             <Button
               key={amount}
-              icon="plus"
+              startIcon="plus"
               selected={amount === data.amount}
               onClick={() =>
                 act('amount', {
@@ -53,7 +53,7 @@ export const PortableChemMixer = (props) => {
             {chemicals.map((chemical) => (
               <Button
                 key={chemical.id}
-                icon="tint"
+                startIcon="tint"
                 fluid
                 lineHeight={1.75}
                 tooltip={`pH: ${chemical.pH}`}
@@ -73,7 +73,7 @@ export const PortableChemMixer = (props) => {
           buttons={beakerTransferAmounts.map((amount) => (
             <Button
               key={amount}
-              icon="minus"
+              startIcon="minus"
               onClick={() => act('remove', { amount })}
             >
               {amount}

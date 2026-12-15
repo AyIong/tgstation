@@ -4,7 +4,7 @@ import {
   LabeledList,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -48,29 +48,23 @@ export const SkillPanel = (props) => {
                 <ProgressBar value={skill.exp_percent} color="good" />
                 <br />
                 <Button
-                  content="Adjust Exp"
                   onClick={() =>
                     act('adj_exp', {
                       skill: skill.path,
                     })
-                  }
-                />
+                  }>Adjust Exp</Button>
                 <Button
-                  content="Set Exp"
                   onClick={() =>
                     act('set_exp', {
                       skill: skill.path,
                     })
-                  }
-                />
+                  }>Set Exp</Button>
                 <Button
-                  content="Set Level"
                   onClick={() =>
                     act('set_lvl', {
                       skill: skill.path,
                     })
-                  }
-                />
+                  }>Set Level</Button>
                 <br />
                 <br />
               </LabeledList.Item>

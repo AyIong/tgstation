@@ -7,8 +7,8 @@ import {
   Stack,
   Table,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -289,7 +289,7 @@ export function ExperimentConfigure(props) {
                 className="ExperimentConfigure__PerformExperiment"
                 onClick={() => act('start_experiment_callback')}
                 disabled={!experiments.some((e) => e.selected)}
-                icon="flask"
+                startIcon="flask"
               >
                 Выполнить эксперимент
               </Button>

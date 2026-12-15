@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Flex, Modal, TextArea } from 'tgui-core/components';
+import { Button, Stack, Modal, TextArea } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { CommsConsoleData } from './types';
@@ -26,12 +26,12 @@ export function MessageModal(props: Props) {
 
   return (
     <Modal>
-      <Flex direction="column">
-        <Flex.Item fontSize="16px" maxWidth="90vw" mb={1}>
+      <Stack direction="column">
+        <Stack.Item fontSize="16px" maxWidth="90vw" mb={1}>
           {label}:
-        </Flex.Item>
+        </Stack.Item>
 
-        <Flex.Item mr={2} mb={1}>
+        <Stack.Item mr={2} mb={1}>
           <TextArea
             fluid
             height="20vh"
@@ -41,11 +41,11 @@ export function MessageModal(props: Props) {
             value={input}
             width="80vw"
           />
-        </Flex.Item>
+        </Stack.Item>
 
-        <Flex.Item>
+        <Stack.Item>
           <Button
-            icon={icon}
+            startIcon={icon}
             color="good"
             disabled={!longEnough}
             tooltip={!longEnough ? 'You need a longer reason.' : ''}
@@ -60,13 +60,13 @@ export function MessageModal(props: Props) {
             {buttonText}
           </Button>
 
-          <Button icon="times" color="bad" onClick={onBack}>
+          <Button startIcon="times" color="bad" onClick={onBack}>
             Cancel
           </Button>
-        </Flex.Item>
+        </Stack.Item>
 
-        {!!notice && <Flex.Item maxWidth="90vw">{notice}</Flex.Item>}
-      </Flex>
+        {!!notice && <Stack.Item maxWidth="90vw">{notice}</Stack.Item>}
+      </Stack>
     </Modal>
   );
 }

@@ -1,5 +1,5 @@
-import { Box, Button, Icon, LabeledList, Section } from 'tgui-core/components';
-import { capitalizeFirst } from 'tgui-core/string';
+import { Box, Button, Icon, LabeledList, Section } from 'tgui-modern/components';
+import { capitalizeFirst } from 'tgui-modern/string';
 import { useBackend } from '../../backend';
 import type { DataEntry, ForensicScannerData } from './types';
 
@@ -19,8 +19,8 @@ export function ForensicLogs(props: ForensicLogsProps) {
       title={`${capitalizeFirst(scanTarget)} scan at ${scanTime} `}
       buttons={
         <Button
-          icon="trash"
-          color="transparent"
+          startIcon="trash"
+          variant="transparent"
           onClick={() => act('delete', { index })}
         />
       }

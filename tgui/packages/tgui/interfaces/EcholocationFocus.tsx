@@ -1,4 +1,4 @@
-import { Button, Section, Stack } from 'tgui-core/components';
+import { Button, Section, Stack } from 'tgui-modern/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -18,7 +18,7 @@ export const EcholocationFocus = () => {
           title="Echolocation Settings"
           buttons={
             <Button
-              icon="info"
+              startIcon="info"
               disabled
               tooltip="Determines what objects you see or ignore with your echolocation."
             />

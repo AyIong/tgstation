@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Button, Section, Stack } from 'tgui-core/components';
+import { Button, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import type { CssColor } from '../constants';
@@ -27,7 +27,7 @@ export const ChemFilterPane = (props: Props) => {
       minHeight="240px"
       buttons={
         <Button
-          icon="plus"
+          startIcon="plus"
           color={buttonColor}
           onClick={() =>
             act('add', {
@@ -43,7 +43,7 @@ export const ChemFilterPane = (props: Props) => {
         <Fragment key={filter}>
           <Button
             fluid
-            icon="minus"
+            startIcon="minus"
             onClick={() =>
               act('remove', {
                 which: titleKey,

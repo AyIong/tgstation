@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Stack, Tabs } from 'tgui-core/components';
-import { exhaustiveCheck } from 'tgui-core/exhaustive';
+import { Stack, Tabs } from 'tgui-modern/components';
+import { exhaustiveCheck } from 'tgui-modern/exhaustive';
 
 import { PageButton } from '../components/PageButton';
 import { GamePreferencesSelectedPage } from '../types';

@@ -1,4 +1,4 @@
-import { Button, Flex, Input, Section } from 'tgui-core/components';
+import { Button, Stack, Input, Section } from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../../backend';
 
@@ -29,14 +29,14 @@ export function StatusDisplayControls(props) {
     <>
       <Section>
         <Button
-          icon="toggle-off"
+          startIcon="toggle-off"
           color="bad"
           onClick={() => act('setStatusPicture', { picture: 'blank' })}
         >
           Off
         </Button>
         <Button
-          icon="space-shuttle"
+          startIcon="space-shuttle"
           color=""
           onClick={() => act('setStatusPicture', { picture: 'shuttle' })}
         >
@@ -46,35 +46,35 @@ export function StatusDisplayControls(props) {
 
       <Section title="Graphics">
         <Button
-          icon="flag"
+          startIcon="flag"
           onClick={() => act('setStatusPicture', { picture: 'default' })}
         >
           Logo
         </Button>
 
         <Button
-          icon="exclamation"
+          startIcon="exclamation"
           onClick={() => act('setStatusPicture', { picture: 'currentalert' })}
         >
           Security Alert Level
         </Button>
 
         <Button
-          icon="exclamation-triangle"
+          startIcon="exclamation-triangle"
           onClick={() => act('setStatusPicture', { picture: 'lockdown' })}
         >
           Lockdown
         </Button>
 
         <Button
-          icon="biohazard"
+          startIcon="biohazard"
           onClick={() => act('setStatusPicture', { picture: 'biohazard' })}
         >
           Biohazard
         </Button>
 
         <Button
-          icon="radiation"
+          startIcon="radiation"
           onClick={() => act('setStatusPicture', { picture: 'radiation' })}
         >
           Radiation
@@ -82,34 +82,34 @@ export function StatusDisplayControls(props) {
       </Section>
 
       <Section title="Message">
-        <Flex direction="column" align="stretch">
-          <Flex.Item mb={1}>
+        <Stack direction="column" align="stretch">
+          <Stack.Item mb={1}>
             <Input
               fluid
               maxLength={maxStatusLineLength}
               value={upperText}
               onChange={setUpperText}
             />
-          </Flex.Item>
+          </Stack.Item>
 
-          <Flex.Item mb={1}>
+          <Stack.Item mb={1}>
             <Input
               fluid
               maxLength={maxStatusLineLength}
               value={lowerText}
               onChange={setLowerText}
             />
-          </Flex.Item>
+          </Stack.Item>
 
-          <Flex.Item>
+          <Stack.Item>
             <Button
-              icon="comment-o"
+              startIcon="comment-o"
               onClick={() => act('setStatusMessage', { upperText, lowerText })}
             >
               Send
             </Button>
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       </Section>
     </>
   );

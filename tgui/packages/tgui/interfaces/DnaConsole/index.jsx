@@ -6,7 +6,7 @@ import {
   LabeledList,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -32,7 +32,7 @@ export const DnaConsole = (props) => {
     <Window title="Консоль ДНК" width={550} height={710}>
       {!!isPulsing && (
         <Dimmer fontSize="14px" textAlign="center">
-          <Icon mr={1} name="spinner" spin />
+          <Icon mr={1} name="spinner" animation="spin" />
           Идёт облучение…
           <Box mt={1} />
           {timeToPulse} с
@@ -92,26 +92,21 @@ const DnaConsoleCommands = (props) => {
       <LabeledList>
         <LabeledList.Item label="Раздел">
           <Button
-            content="Хранилище"
             selected={consoleMode === CONSOLE_MODE_STORAGE}
             onClick={() =>
               act('set_view', {
                 consoleMode: CONSOLE_MODE_STORAGE,
               })
-            }
-          />
+            }>Хранилище</Button>
           <Button
-            content="Мутации"
             disabled={!data.isViableSubject}
             selected={consoleMode === CONSOLE_MODE_SEQUENCER}
             onClick={() =>
               act('set_view', {
                 consoleMode: CONSOLE_MODE_SEQUENCER,
               })
-            }
-          />
+            }>Мутации</Button>
           <Button
-            content="Внешность"
             selected={
               consoleMode === CONSOLE_MODE_ENZYMES ||
               consoleMode === CONSOLE_MODE_FEATURES
@@ -123,21 +118,18 @@ const DnaConsoleCommands = (props) => {
                     ? CONSOLE_MODE_FEATURES
                     : CONSOLE_MODE_ENZYMES,
               })
-            }
-          />
+            }>Внешность</Button>
         </LabeledList.Item>
         {!!hasDisk && (
           <LabeledList.Item label="Диск">
             <Button
-              icon="eject"
-              content="Извлечь"
+              startIcon="eject"
               onClick={() => {
                 act('eject_disk');
                 act('set_view', {
                   storageMode: STORAGE_MODE_CONSOLE,
                 });
-              }}
-            />
+              }}>Извлечь</Button>
           </LabeledList.Item>
         )}
       </LabeledList>

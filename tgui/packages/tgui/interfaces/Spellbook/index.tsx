@@ -7,7 +7,7 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
 import { SearchSpells } from './SearchSpells';
@@ -62,7 +62,7 @@ export function Spellbook(props) {
                     fill
                     buttons={
                       <Button
-                        icon="arrow-rotate-left"
+                        startIcon="arrow-rotate-left"
                         onClick={() => setSpellSearch('')}
                       >
                         Остановить {selectedVerb}

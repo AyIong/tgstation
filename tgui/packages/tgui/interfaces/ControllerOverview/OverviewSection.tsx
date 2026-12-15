@@ -1,4 +1,4 @@
-import { Button, LabeledList, Section, Stack } from 'tgui-core/components';
+import { Button, LabeledList, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { ControllerData } from './types';
@@ -28,7 +28,7 @@ export function OverviewSection(props) {
         <>
           <Button
             tooltip="Fast Update"
-            icon={fast_update ? 'check-square-o' : 'square-o'}
+            startIcon={fast_update ? 'check-square-o' : 'square-o'}
             color={fast_update && 'average'}
             onClick={() => {
               act('toggle_fast_update');

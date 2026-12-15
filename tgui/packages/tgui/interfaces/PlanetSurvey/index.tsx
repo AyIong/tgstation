@@ -1,7 +1,7 @@
 import { type MouseEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Button, Icon } from 'tgui-core/components';
-import { clamp01 } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, Icon } from 'tgui-modern/components';
+import { clamp01 } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -224,7 +224,7 @@ export const PlanetSurvey = () => {
               </div>
               <div className="SpaceNavigation__engine-control SpaceNavigation__survey-keys">
                 <Button
-                  icon="circle-half-stroke"
+                  startIcon="circle-half-stroke"
                   selected={screen === 'front'}
                   tooltip="Лицевая сторона планеты"
                   onClick={() => {
@@ -235,7 +235,7 @@ export const PlanetSurvey = () => {
                   <span className="SpaceNavigation__key-label">ЛИЦ</span>
                 </Button>
                 <Button
-                  icon="rotate"
+                  startIcon="rotate"
                   selected={screen === 'back'}
                   tooltip="Обратная сторона планеты"
                   onClick={() => {
@@ -246,7 +246,7 @@ export const PlanetSurvey = () => {
                   <span className="SpaceNavigation__key-label">ОБР</span>
                 </Button>
                 <Button
-                  icon="map"
+                  startIcon="map"
                   selected={onMap}
                   tooltip="Архив карт местности"
                   onClick={() => {
@@ -257,7 +257,7 @@ export const PlanetSurvey = () => {
                   <span className="SpaceNavigation__key-label">СХЕМА</span>
                 </Button>
                 <Button
-                  icon="satellite-dish"
+                  startIcon="satellite-dish"
                   disabled={
                     !survey ||
                     !!survey.covered ||
@@ -269,7 +269,7 @@ export const PlanetSurvey = () => {
                   <span className="SpaceNavigation__key-label">КАРТ</span>
                 </Button>
                 <Button
-                  icon="backward-step"
+                  startIcon="backward-step"
                   disabled={data.archive_count < 2}
                   tooltip="Предыдущая карта архива"
                   onClick={() => {
@@ -280,7 +280,7 @@ export const PlanetSurvey = () => {
                   <span className="SpaceNavigation__key-label">НАЗАД</span>
                 </Button>
                 <Button
-                  icon="forward-step"
+                  startIcon="forward-step"
                   disabled={data.archive_count < 2}
                   tooltip="Следующая карта архива"
                   onClick={() => {
@@ -291,7 +291,7 @@ export const PlanetSurvey = () => {
                   <span className="SpaceNavigation__key-label">ВПЕРЁД</span>
                 </Button>
                 <Button
-                  icon="microchip"
+                  startIcon="microchip"
                   disabled={!data.disk_ready}
                   tooltip="Извлечь данные на диск"
                   onClick={() => act('extract')}

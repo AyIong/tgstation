@@ -10,8 +10,8 @@ import {
   Stack,
   Tabs,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -107,7 +107,7 @@ export const CellularEmporium = (props) => {
               <Stack.Item grow />
               <Stack.Item>
                 <Button
-                  icon="undo"
+                  startIcon="undo"
                   color="good"
                   disabled={!can_readapt}
                   tooltip={
@@ -140,7 +140,7 @@ export const CellularEmporium = (props) => {
                     fluid
                     lineHeight={2}
                     textAlign="center"
-                    icon={compactMode ? 'maximize' : 'minimize'}
+                    startIcon={compactMode ? 'maximize' : 'minimize'}
                     tooltip={compactMode ? 'Detailed view' : 'Compact view'}
                     onClick={() => setCompactMode(!compactMode)}
                   />

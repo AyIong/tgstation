@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, ByondUi, Stack, TextArea } from 'tgui-core/components';
+import { Button, ByondUi, Stack, TextArea } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

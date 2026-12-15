@@ -1,11 +1,12 @@
+// TODO(tgui-modern): check by hand: tgui-core component variables left as is, they do not exist in tgui-modern: --button-background-danger
 /**
  * Copyright (c) 2020 Aleksej Komarov
  * SPDX-License-Identifier: MIT
  */
 
 @use 'sass:color';
-@use '../base';
-@use '../colors';
+@use '~tgui-modern/styles/functions' as fn;
+@use '~tgui-modern/styles/colors';
 @use '../functions.scss' as *;
 
 .TitleBar {
@@ -14,10 +15,10 @@
   display: flex;
   align-items: center;
   width: vp(100vw);
-  height: base.rem(32px);
+  height: fn.rem(32px);
   background-color: var(--titlebar-background);
-  border-bottom: var(--border-thickness-tiny) solid var(--titlebar-shadow-core);
-  box-shadow: 0px 0px base.em(6px) base.em(-1px) var(--titlebar-shadow-color);
+  border-bottom: var(--border-width-1) solid var(--titlebar-shadow-core);
+  box-shadow: 0px 0px fn.em(6px) fn.em(-1px) var(--titlebar-shadow-color);
   z-index: 101; // More than Dimmer
 
   &__dragZone {
@@ -27,7 +28,7 @@
 
   &__statusIcon {
     text-align: center;
-    font-size: base.rem(20px);
+    font-size: fn.rem(20px);
     transition: color var(--transition-time-slow);
   }
 
@@ -39,7 +40,7 @@
     white-space: nowrap;
     text-overflow: ellipsis;
     color: var(--titlebar-text);
-    font-size: base.rem(14px);
+    font-size: fn.rem(14px);
   }
 
   &__buttons {
@@ -47,7 +48,7 @@
     overflow: hidden;
     white-space: nowrap;
     display: inline-block;
-    margin: 0 base.rem(9px);
+    margin: 0 fn.rem(9px);
     z-index: 102;
   }
 
@@ -55,7 +56,7 @@
     background-color: hsl(
       from var(--color-green) h s calc(l - var(--adjust-hover))
     );
-    color: var(--color-text-fixed-white);
+    color: white;
     text-align: center;
     border-radius: 0;
 
@@ -70,9 +71,9 @@
     pointer-events: all;
     align-content: center;
     text-align: center;
-    font-size: base.rem(16px);
+    font-size: fn.rem(16px);
     height: 100%;
-    color: var(--color-text);
+    color: var(--text-color);
     transition-property: background-color, opacity;
     transition-duration: var(--transition-time-medium);
     z-index: 102;
@@ -86,8 +87,8 @@
 
   &__statusIcon,
   &__close {
-    width: base.rem(45px);
-    min-width: base.rem(45px);
-    max-width: base.rem(45px);
+    width: fn.rem(45px);
+    min-width: fn.rem(45px);
+    max-width: fn.rem(45px);
   }
 }

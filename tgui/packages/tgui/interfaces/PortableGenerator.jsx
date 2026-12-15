@@ -5,7 +5,7 @@ import {
   NoticeBox,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -67,7 +67,7 @@ export const PortableGenerator = (props) => {
           <LabeledList>
             <LabeledList.Item label="Power switch">
               <Button
-                icon={data.active ? 'power-off' : 'times'}
+                startIcon={data.active ? 'power-off' : 'times'}
                 onClick={() => act('toggle_power')}
                 disabled={!data.ready_to_boot}
               >
@@ -81,7 +81,7 @@ export const PortableGenerator = (props) => {
               {data.sheets >= 1 && (
                 <Button
                   ml={1}
-                  icon="eject"
+                  startIcon="eject"
                   disabled={data.active}
                   onClick={() => act('eject')}
                 >
@@ -123,7 +123,7 @@ export const PortableGenerator = (props) => {
             </LabeledList.Item>
             <LabeledList.Item label="Adjust output">
               <Button
-                icon="minus"
+                startIcon="minus"
                 aria-label={data.ship_generator ? 'Уменьшить мощность' : undefined}
                 role={data.ship_generator ? 'button' : undefined}
                 disabled={data.ship_generator && data.auto_mode}
@@ -134,7 +134,7 @@ export const PortableGenerator = (props) => {
                 {data.power_generated}
               </Button>
               <Button
-                icon="plus"
+                startIcon="plus"
                 aria-label={data.ship_generator ? 'Увеличить мощность' : undefined}
                 role={data.ship_generator ? 'button' : undefined}
                 disabled={data.ship_generator && data.auto_mode}

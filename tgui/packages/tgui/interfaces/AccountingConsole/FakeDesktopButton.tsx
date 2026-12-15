@@ -1,4 +1,4 @@
-import { Button, Stack } from 'tgui-core/components';
+import { Button, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { SCREENS } from './types';
@@ -18,7 +18,7 @@ export const FakeDesktopButton = (props: FakeDesktopButtonProps) => {
     <>
       <Stack.Item>
         <Button
-          color="transparent"
+          variant="transparent"
           onClick={() => {
             setScreenmode(ownerScreenMode);
             act('typesound');

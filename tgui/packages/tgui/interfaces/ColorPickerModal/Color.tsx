@@ -10,10 +10,10 @@ import {
   hsvaToHslString,
   hsvaToRgba,
   rgbaToHsva,
-} from 'tgui-core/color';
-import { Box, Button, type Interaction, Interactive, Pointer, Stack } from 'tgui-core/components';
-import { clamp } from 'tgui-core/math';
-import { classes } from 'tgui-core/react';
+} from 'tgui-modern/color';
+import { Box, Button, type Interaction, Interactive, Pointer, Stack } from 'tgui-modern/components';
+import { clamp } from 'tgui-modern/math';
+import { classes } from 'tgui-modern/react';
 import { colorList } from './ColorPresets';
 
 interface ColorPresetsProps {
@@ -29,7 +29,7 @@ export const ColorPresets: React.FC<ColorPresetsProps> = React.memo(
           onClick={() => setShowPresets(false)}
           position="absolute"
           right="4px"
-          icon="chevron-up"
+          startIcon="chevron-up"
         >
           Hide
         </Button>

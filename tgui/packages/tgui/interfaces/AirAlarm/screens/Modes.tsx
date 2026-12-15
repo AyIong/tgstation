@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { Button, NoticeBox, Stack } from 'tgui-core/components';
+import { Button, NoticeBox, Stack } from 'tgui-modern/components';
 
 import type { AirAlarmData } from '../types';
 
@@ -20,9 +20,7 @@ export function AirAlarmControlModes(props) {
       {modes.map((mode) => (
         <Stack.Item key={mode.path}>
           <Button
-            icon={
-              mode.path === selectedModePath ? 'check-square-o' : 'square-o'
-            }
+            startIcon={mode.path === selectedModePath ? 'check-square-o' : 'square-o'}
             color={
               mode.path === selectedModePath && (mode.danger ? 'red' : 'green')
             }

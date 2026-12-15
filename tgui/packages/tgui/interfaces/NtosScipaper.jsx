@@ -11,7 +11,7 @@ import {
   Stack,
   Table,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -59,7 +59,7 @@ const PaperPublishing = (props) => {
             buttons={
               <Button
                 tooltip="The selected file containing experimental data for our paper. Must be present in the local file system or a data disk to be accesible."
-                icon="info-circle"
+                startIcon="info-circle"
               />
             }
           >
@@ -81,7 +81,7 @@ const PaperPublishing = (props) => {
             buttons={
               <Button
                 tooltip="The topic we want to publish our paper on. Different topics unlock different technologies and possible partners."
-                icon="info-circle"
+                startIcon="info-circle"
               />
             }
           >
@@ -103,7 +103,7 @@ const PaperPublishing = (props) => {
             buttons={
               <Button
                 tooltip="The tier we want to publish on. Higher tiers can confer better rewards but means our data will be judged more harshly."
-                icon="info-circle"
+                startIcon="info-circle"
               />
             }
           >
@@ -125,7 +125,7 @@ const PaperPublishing = (props) => {
             buttons={
               <Button
                 tooltip="Which organization to partner with. We can obtain research boosts in techs related to the partner's interests."
-                icon="info-circle"
+                startIcon="info-circle"
               />
             }
           >
@@ -148,7 +148,7 @@ const PaperPublishing = (props) => {
               <Button
                 tooltip="Multiple"
                 selected={etAlia}
-                icon="users"
+                startIcon="users"
                 onClick={() => act('et_alia')}
               />
             }
@@ -193,7 +193,7 @@ const PaperPublishing = (props) => {
           <Stack.Item grow>
             <Button
               tooltip="How much will our relation improve with the particular partner. Cooperation will be used to unlock boosts."
-              icon="info-circle"
+              startIcon="info-circle"
             />
             {' Cooperation: '}
             <BlockQuote>{gains[coopIndex]}</BlockQuote>
@@ -201,7 +201,7 @@ const PaperPublishing = (props) => {
           <Stack.Item grow>
             <Button
               tooltip="How much grant will we be endowed with upon the publication of this paper."
-              icon="info-circle"
+              startIcon="info-circle"
             />
             {' Funding: '}
             <BlockQuote>{gains[fundingIndex]}</BlockQuote>
@@ -210,7 +210,7 @@ const PaperPublishing = (props) => {
         <br />
         <Button
           lineHeight={3}
-          icon="upload"
+          startIcon="upload"
           textAlign="center"
           fluid
           onClick={() => act('publish')}
@@ -335,15 +335,13 @@ const PartnersBrowser = (props) => {
                       disabled={
                         !purchaseableBoosts[partner.path].includes(node.id)
                       }
-                      content="Purchase"
                       tooltip={`Discount: ${node.discount}`}
                       onClick={() =>
                         act('purchase_boost', {
                           purchased_boost: node.id,
                           boost_seller: partner.path,
                         })
-                      }
-                    />
+                      }>Purchase</Button>
                   </Table.Cell>
                 </Table.Row>
               ))}

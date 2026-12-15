@@ -5,7 +5,7 @@ import {
   Icon,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { MainData } from './data';
@@ -47,7 +47,7 @@ export const AlertPane = (props) => {
         (!!overclock_mode || !!can_use_overclock) && (
           <>
             <Button
-              icon="forward"
+              startIcon="forward"
               onClick={() => !!can_use_overclock && act('toggle_overclock')}
               color={
                 overclock_mode &&
@@ -63,11 +63,9 @@ export const AlertPane = (props) => {
             </Button>
             {!!overclock_safety_available && (
               <Button
-                icon={
-                  overclock_safety
-                    ? 'temperature-arrow-down'
-                    : 'temperature-arrow-up'
-                }
+                startIcon={overclock_safety
+                  ? 'temperature-arrow-down'
+                  : 'temperature-arrow-up'}
                 onClick={() => act('toggle_overclock_safety')}
                 color={overclock_safety ? 'good' : 'bad'}
                 tooltip={

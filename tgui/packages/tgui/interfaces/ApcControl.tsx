@@ -10,8 +10,8 @@ import {
   Stack,
   Table,
   Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -99,7 +99,7 @@ function ApcLoggedOut(props) {
           >
             Authorized personnel only.
             <Button
-              icon="sign-in-alt"
+              startIcon="sign-in-alt"
               color={emagged ? '' : 'good'}
               onClick={() => act('log-in')}
             >
@@ -145,7 +145,7 @@ function ApcLoggedIn(props) {
       </Stack.Item>
       {!!restoring && (
         <Dimmer fontSize="32px">
-          <Icon name="cog" spin />
+          <Icon name="cog" animation="spin" />
           {' Resetting...'}
         </Dimmer>
       )}
@@ -226,7 +226,7 @@ function ControlPanel(props: ControlProps) {
             </Button>
           </>
         )}
-        <Button icon="sign-out-alt" color="bad" onClick={() => act('log-out')}>
+        <Button startIcon="sign-out-alt" color="bad" onClick={() => act('log-out')}>
           Log Out
         </Button>
       </Stack.Item>
@@ -275,7 +275,7 @@ function ApcControlScene(props) {
         <Table.Row key={apc.id} className="candystripe">
           <Table.Cell>
             <Button
-              icon={apc.operating ? 'power-off' : 'times'}
+              startIcon={apc.operating ? 'power-off' : 'times'}
               color={apc.operating ? 'good' : 'bad'}
               onClick={() =>
                 act('breaker', {
@@ -287,7 +287,7 @@ function ApcControlScene(props) {
           <Table.Cell>
             <Button
               fluid
-              color="transparent"
+              variant="transparent"
               onClick={() =>
                 act('access-apc', {
                   ref: apc.ref,
@@ -365,7 +365,7 @@ function AreaStatusColorButton(props) {
 
   return (
     <Button
-      icon={mode ? 'sync' : 'power-off'}
+      startIcon={mode ? 'sync' : 'power-off'}
       color={power ? 'good' : 'bad'}
       onClick={() =>
         act('toggle-minor', {

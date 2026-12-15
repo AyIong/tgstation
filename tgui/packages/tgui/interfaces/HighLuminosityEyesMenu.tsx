@@ -5,8 +5,8 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -37,12 +37,12 @@ const LightColorDisplay = (props) => {
     <LabeledList.Item label="Color">
       <ColorBox color={lightColor} />{' '}
       <Button
-        icon="palette"
+        startIcon="palette"
         onClick={() => act('pick_color', { to_update: ToUpdate.LightColor })}
         tooltip="Brings up a color pick window to change the light color."
       />
       <Button
-        icon="dice"
+        startIcon="dice"
         onClick={() => act('random_color', { to_update: ToUpdate.LightColor })}
         tooltip="Randomizes the light color."
       />
@@ -67,21 +67,19 @@ const RangeDisplay = (props) => {
   return (
     <LabeledList.Item label="Range">
       <Button
-        icon="minus-square-o"
+        startIcon="minus-square-o"
         onClick={() => act('set_range', { new_range: range - 1 })}
         tooltip="Reduces the light range."
       />
       <Button
-        icon="plus-square-o"
+        startIcon="plus-square-o"
         onClick={() => act('set_range', { new_range: range + 1 })}
         tooltip="Increases the light range."
       />
       <NumberInput
-        animated
         tickWhileDragging
         width="35px"
         step={1}
-        stepPixelSize={5}
         value={range}
         minValue={0}
         maxValue={5}
@@ -89,8 +87,7 @@ const RangeDisplay = (props) => {
           act('set_range', {
             new_range: value,
           })
-        }
-      />
+        } />
     </LabeledList.Item>
   );
 };
@@ -112,12 +109,12 @@ const EyeColorDisplay = (props) => {
           <LabeledList.Item label="Left Eye">
             <ColorBox color={eyeColor.left} />{' '}
             <Button
-              icon="palette"
+              startIcon="palette"
               onClick={() => act('pick_color', { to_update: ToUpdate.LeftEye })}
               tooltip="Brings up a color pick window to change the light color."
             />
             <Button
-              icon="dice"
+              startIcon="dice"
               onClick={() =>
                 act('random_color', { to_update: ToUpdate.LeftEye })
               }
@@ -138,14 +135,14 @@ const EyeColorDisplay = (props) => {
           <LabeledList.Item label="Right Eye">
             <ColorBox color={eyeColor.right} />{' '}
             <Button
-              icon="palette"
+              startIcon="palette"
               onClick={() =>
                 act('pick_color', { to_update: ToUpdate.RightEye })
               }
               tooltip="Brings up a color pick window to change the light color."
             />
             <Button
-              icon="dice"
+              startIcon="dice"
               onClick={() =>
                 act('random_color', { to_update: ToUpdate.RightEye })
               }

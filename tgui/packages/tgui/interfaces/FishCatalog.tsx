@@ -1,8 +1,8 @@
 import { sortBy } from 'es-toolkit';
 import { useState } from 'react';
-import { Box, Button, LabeledList, Section, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
-import { capitalize } from 'tgui-core/string';
+import { Box, Button, LabeledList, Section, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
+import { capitalize } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -50,7 +50,7 @@ export const FishCatalog = (props) => {
                 <Button
                   key={f.name}
                   fluid
-                  color="transparent"
+                  variant="transparent"
                   selected={f === currentFish}
                   onClick={() => {
                     setCurrentFish(f);

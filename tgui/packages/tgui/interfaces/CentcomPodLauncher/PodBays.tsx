@@ -1,4 +1,4 @@
-import { Button, Section } from 'tgui-core/components';
+import { Button, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { BAYS } from './constants';
@@ -13,8 +13,8 @@ export function PodBays(props) {
       buttons={
         <>
           <Button
-            color="transparent"
-            icon="trash"
+            variant="transparent"
+            startIcon="trash"
             onClick={() => act('clearBay')}
             tooltip={`
               Clears everything
@@ -22,8 +22,8 @@ export function PodBays(props) {
             tooltipPosition="top-end"
           />
           <Button
-            color="transparent"
-            icon="question"
+            variant="transparent"
+            startIcon="question"
             tooltip={`
               Each option corresponds
               to an area on centcom.

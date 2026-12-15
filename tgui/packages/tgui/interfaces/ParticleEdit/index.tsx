@@ -4,7 +4,7 @@ import {
   type SetStateAction,
   useState,
 } from 'react';
-import { Button, LabeledList, Section } from 'tgui-core/components';
+import { Button, LabeledList, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -79,17 +79,17 @@ export const ParticleEdit = (props) => {
               buttons={
                 <>
                   <Button
-                    icon={'question'}
+                    startIcon="question"
                     onClick={() => setDesc('generator')}
                     tooltip={'Generator information'}
                   />
                   <Button
-                    icon={'sync'}
+                    startIcon="sync"
                     onClick={() => act('new_type')}
                     tooltip={'Change type'}
                   />
                   <Button
-                    icon={'x'}
+                    startIcon="x"
                     color={'red'}
                     onClick={() => act('delete_and_close')}
                     tooltip={'Delete and close UI'}

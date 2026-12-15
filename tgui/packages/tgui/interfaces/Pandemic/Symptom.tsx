@@ -5,7 +5,7 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { getColor } from './helpers';
 import type { Threshold } from './types';

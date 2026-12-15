@@ -6,9 +6,9 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { type BooleanLike, classes } from 'tgui-core/react';
-import { capitalizeAll } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { type BooleanLike, classes } from 'tgui-modern/react';
+import { capitalizeAll } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -51,12 +51,7 @@ export const SiloItem = (props) => {
   const { silo_enabled } = data;
   return (
     <LabeledList.Item label="Silo Link">
-      <Button.Checkbox
-        content={silo_enabled ? 'Silo Online' : 'Silo Offline'}
-        checked={silo_enabled}
-        color="transparent"
-        onClick={() => act('toggle_silo')}
-      />
+      <Button.Checkbox checked={silo_enabled} onClick={() => act('toggle_silo')}>{silo_enabled ? 'Silo Online' : 'Silo Offline'}</Button.Checkbox>
     </LabeledList.Item>
   );
 };
@@ -69,11 +64,9 @@ const CategoryItem = (props) => {
       {root_categories.map((root) => (
         <Button
           key={root}
-          content={root}
           selected={selected_root === root}
-          color="transparent"
-          onClick={() => act('root_category', { root_category: root })}
-        />
+          variant="transparent"
+          onClick={() => act('root_category', { root_category: root })}>{root}</Button>
       ))}
     </LabeledList.Item>
   );
@@ -120,7 +113,7 @@ const DesignSection = (props) => {
           key={i + 1}
           fluid
           height="31px"
-          color="transparent"
+          variant="transparent"
           selected={
             design.title === selected_design &&
             shownCategory.cat_name === selected_category

@@ -1,5 +1,5 @@
 import { map } from 'es-toolkit/compat';
-import { Button, Section, Table } from 'tgui-core/components';
+import { Button, Section, Table } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { DEPARTMENTS_RU } from '../bandastation/ru_jobs'; // BANDASTATION EDIT
@@ -14,11 +14,7 @@ export const NtosCrewManifest = (props) => {
         <Section
           title="Список экипажа"
           buttons={
-            <Button
-              icon="print"
-              content="Распечатать"
-              onClick={() => act('PRG_print')}
-            />
+            <Button startIcon="print" onClick={() => act('PRG_print')}>Распечатать</Button>
           }
         >
           {map(manifest, (entries, department) => (

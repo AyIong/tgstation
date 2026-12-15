@@ -1,4 +1,4 @@
-import { Button, DmIcon, Stack } from 'tgui-core/components';
+import { Button, DmIcon, Stack } from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../../backend';
 import { Window } from '../../layouts';
@@ -116,12 +116,13 @@ export const AccountingConsole = () => {
                 <Button
                   disabled
                   textColor="black"
-                  icon="user"
+                  startIcon={{
+                    name: 'user',
+                    size: 1.25
+                  }}
                   p={0.75}
                   pl={1}
-                  pr={1}
-                  iconSize={1.25}
-                />
+                  pr={1} />
               </Stack.Item>
               <Stack.Item mr={1}>
                 <FakeToolbarButton

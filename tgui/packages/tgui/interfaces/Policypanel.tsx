@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  BlockQuote,
-  Dropdown,
-  Flex,
-  Input,
-  Section,
-  Stack,
-} from 'tgui-core/components';
+import { BlockQuote, Dropdown, Input, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -32,15 +25,15 @@ export const Policypanel = () => {
       <Window.Content>
         <Stack fill vertical>
           <Stack.Item>
-            <Flex>
-              <Flex.Item width="50%">
+            <Stack>
+              <Stack.Item width="50%">
                 <Dropdown
                   options={Object.keys(policy)}
                   selected={currentPolicy}
                   onSelected={setCurrentPolicy}
                 />
-              </Flex.Item>
-              <Flex.Item width="50%">
+              </Stack.Item>
+              <Stack.Item width="50%">
                 <Input
                   placeholder="Search..."
                   fluid
@@ -51,8 +44,8 @@ export const Policypanel = () => {
                     }
                   }}
                 />
-              </Flex.Item>
-            </Flex>
+              </Stack.Item>
+            </Stack>
           </Stack.Item>
           <Stack.Item height="100%">
             <Section scrollable fill>

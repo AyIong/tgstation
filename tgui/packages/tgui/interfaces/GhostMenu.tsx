@@ -5,8 +5,8 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -95,38 +95,41 @@ const RoundSection = (props) => {
       {!!body_name && (
         <ImageButton
           fluid
-          dmIcon="icons/mob/simple/mob.dmi"
-          dmIconState="ghost"
+          dmIcon={{
+            icon: 'icons/mob/simple/mob.dmi',
+            icon_state: 'ghost'
+          }}
           tooltip="Click to re-enter your corpse."
           onClick={() => act('return_to_body')}
           fontSize="11px"
           buttons={
             <Button.Confirm
-              icon="ghost"
+              startIcon="ghost"
               tooltip="Become unable to be resusitated, permanently leaving your corpse behind."
               onClick={() => act('DNR')}
             />
-          }
-        >
+          }>
           Re-enter {body_name}
         </ImageButton>
       )}
       <ImageButton
         fluid
-        dmIcon="icons/obj/machines/wallmounts.dmi"
-        dmIconState="newscaster_off"
+        dmIcon={{
+          icon: 'icons/obj/machines/wallmounts.dmi',
+          icon_state: 'newscaster_off'
+        }}
         onClick={() => act('crew_manifest')}
-        fontSize="11px"
-      >
+        fontSize="11px">
         View Crew Manifest
       </ImageButton>
       <ImageButton
         fluid
-        dmIcon="icons/obj/aicards.dmi"
-        dmIconState="pai"
+        dmIcon={{
+          icon: 'icons/obj/aicards.dmi',
+          icon_state: 'pai'
+        }}
         onClick={() => act('signup_pai')}
-        fontSize="11px"
-      >
+        fontSize="11px">
         Sign up as pAI
       </ImageButton>
     </>
@@ -142,7 +145,7 @@ const HudSection = (props) => {
         <Stack.Item key={individual_hud.name}>
           <Button
             fluid
-            icon={individual_hud.enabled ? 'check' : 'times'}
+            startIcon={individual_hud.enabled ? 'check' : 'times'}
             color={individual_hud.enabled ? 'good' : 'bad'}
             tooltip={individual_hud.tooltip}
             onClick={() =>
@@ -244,13 +247,13 @@ const NotificationPreferences = (props) => {
       buttons={
         <>
           <Button
-            icon="check"
+            startIcon="check"
             color="good"
             tooltip="Enable all notifications."
             onClick={() => act('turn_all_on')}
           />
           <Button
-            icon="times"
+            startIcon="times"
             color="bad"
             tooltip="Disable all notifications."
             onClick={() => act('turn_all_off')}
@@ -262,7 +265,7 @@ const NotificationPreferences = (props) => {
         <Button
           fluid
           key={ignore.key}
-          icon={ignore.enabled ? 'times' : 'check'}
+          startIcon={ignore.enabled ? 'times' : 'check'}
           color={ignore.enabled ? 'bad' : 'good'}
           onClick={() => act('change_notification', { key: ignore.key })}
         >

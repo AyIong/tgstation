@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Button, LabeledList, Section, Stack } from 'tgui-core/components';
+import { Box, Button, LabeledList, Section, Stack } from 'tgui-modern/components';
 import { sanitizeText } from '../../sanitize';
 import type { Track, TrackInfoEntry } from './types';
 import { CATEGORY_PALETTE } from './types';

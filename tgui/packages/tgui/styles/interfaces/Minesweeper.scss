@@ -1,18 +1,18 @@
 :root {
-  --mineswepper-border-base: var(--color-base);
+  --mineswepper-border-base: var(--background-color);
   --mineswepper-border: hsl(
     from var(--mineswepper-border-base) h s calc(l + 20)
   );
 
   &.theme-ntOS95 {
-    --mineswepper-border-base: var(--color-section);
+    --mineswepper-border-base: var(--section-background);
   }
 }
 
 .Minesweeper__closed {
   cursor: var(--cursor-pointer);
   vertical-align: middle;
-  border: var(--border-thickness-small) outset var(--mineswepper-border) !important;
+  border: var(--border-width-2) outset var(--mineswepper-border) !important;
   outline: none !important;
   transition-duration: 0s;
 
@@ -46,7 +46,7 @@
 
     &:hover,
     &:active {
-      background-color: var(--color-base);
+      background-color: var(--background-color);
     }
   }
 }
@@ -54,5 +54,5 @@
 .Minesweeper__infobox {
   user-select: none;
   max-height: 8em;
-  border: var(--border-thickness-medium) outset var(--mineswepper-border);
+  border: var(--border-width-3) outset var(--mineswepper-border);
 }

@@ -1,4 +1,4 @@
-import { Button, Input, Stack } from 'tgui-core/components';
+import { Button, Input, Stack } from 'tgui-modern/components';
 
 import {
   type Feature,
@@ -51,7 +51,7 @@ function PortraitsInput(
               <Button
                 {...{ role: 'button' }}
                 aria-label={`Удалить портрет ${index + 1}`}
-                icon="trash"
+                startIcon="trash"
                 disabled={!serverData}
                 onClick={() =>
                   handleSetValue(value.filter((_, row) => row !== index))

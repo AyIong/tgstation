@@ -7,8 +7,8 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
+} from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
 
 import { useBackend } from '../../backend';
 import type { CargoData } from './types';
@@ -32,7 +32,7 @@ export function CargoCart(props) {
             <Stack fill align="center">
               <Stack.Item grow>
                 {!sendable && (
-                  <Icon mr={0.5} size={1.5} color="blue" name="toolbox" spin />
+                  <Icon mr={0.5} size={1.5} color="blue" name="toolbox" animation="spin" />
                 )}
               </Stack.Item>
               <Stack.Item>
@@ -88,7 +88,7 @@ function CheckoutItems(props) {
             {can_send && entry.can_be_cancelled ? (
               <>
                 <Button
-                  icon="minus"
+                  startIcon="minus"
                   onClick={() => act('remove', { order_name: entry.object })}
                 />
                 <RestrictedInput
@@ -106,7 +106,7 @@ function CheckoutItems(props) {
                   onValidationChange={setIsValid}
                 />
                 <Button
-                  icon="plus"
+                  startIcon="plus"
                   disabled={entry.amount >= max_order}
                   onClick={() =>
                     act('add_by_name', { order_name: entry.object })

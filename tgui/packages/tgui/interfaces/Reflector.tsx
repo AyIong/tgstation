@@ -7,7 +7,7 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -29,19 +29,20 @@ export const Reflector = (props) => {
                 <Table.Cell>
                   <Table.Row>
                     <Button
-                      icon="arrow-left"
-                      iconRotation={45}
+                      startIcon={{
+                        name: 'arrow-left',
+                        rotation: 45
+                      }}
                       mb={1}
                       onClick={() =>
                         act('rotate', {
                           rotation_angle: 315,
                         })
-                      }
-                    />
+                      } />
                   </Table.Row>
                   <Table.Row>
                     <Button
-                      icon="arrow-left"
+                      startIcon="arrow-left"
                       mb={1}
                       onClick={() =>
                         act('rotate', {
@@ -52,21 +53,22 @@ export const Reflector = (props) => {
                   </Table.Row>
                   <Table.Row>
                     <Button
-                      icon="arrow-left"
-                      iconRotation={-45}
+                      startIcon={{
+                        name: 'arrow-left',
+                        rotation: -45
+                      }}
                       mb={1}
                       onClick={() =>
                         act('rotate', {
                           rotation_angle: 225,
                         })
-                      }
-                    />
+                      } />
                   </Table.Row>
                 </Table.Cell>
                 <Table.Cell>
                   <Table.Row>
                     <Button
-                      icon="arrow-up"
+                      startIcon="arrow-up"
                       mb={1}
                       onClick={() =>
                         act('rotate', {
@@ -87,7 +89,7 @@ export const Reflector = (props) => {
                   </Table.Row>
                   <Table.Row>
                     <Button
-                      icon="arrow-down"
+                      startIcon="arrow-down"
                       mb={1}
                       onClick={() =>
                         act('rotate', {
@@ -100,19 +102,20 @@ export const Reflector = (props) => {
                 <Table.Cell>
                   <Table.Row>
                     <Button
-                      icon="arrow-right"
-                      iconRotation={-45}
+                      startIcon={{
+                        name: 'arrow-right',
+                        rotation: -45
+                      }}
                       mb={1}
                       onClick={() =>
                         act('rotate', {
                           rotation_angle: 45,
                         })
-                      }
-                    />
+                      } />
                   </Table.Row>
                   <Table.Row>
                     <Button
-                      icon="arrow-right"
+                      startIcon="arrow-right"
                       mb={1}
                       onClick={() =>
                         act('rotate', {
@@ -123,15 +126,16 @@ export const Reflector = (props) => {
                   </Table.Row>
                   <Table.Row>
                     <Button
-                      icon="arrow-right"
-                      iconRotation={45}
+                      startIcon={{
+                        name: 'arrow-right',
+                        rotation: 45
+                      }}
                       mb={1}
                       onClick={() =>
                         act('rotate', {
                           rotation_angle: 135,
                         })
-                      }
-                    />
+                      } />
                   </Table.Row>
                 </Table.Cell>
               </Table>
@@ -148,13 +152,11 @@ export const Reflector = (props) => {
                     minValue={0}
                     maxValue={359}
                     step={1}
-                    stepPixelSize={1}
                     onChange={(value) =>
                       act('rotate', {
                         rotation_angle: value,
                       })
-                    }
-                  />
+                    } />
                 </LabeledControls.Item>
               </LabeledControls>
               <Stack fill>
@@ -162,85 +164,70 @@ export const Reflector = (props) => {
                   <Stack.Item>
                     <Button
                       fluid
-                      icon="undo-alt"
-                      content="-5"
+                      startIcon="undo-alt"
                       mb={1}
                       onClick={() =>
                         act('calculate', {
                           rotation_angle: -5,
                         })
-                      }
-                    />
+                      }>-5</Button>
                   </Stack.Item>
                   <Stack>
                     <Button
                       fluid
-                      icon="undo-alt"
-                      content="-10"
+                      startIcon="undo-alt"
                       mb={1}
                       onClick={() =>
                         act('calculate', {
                           rotation_angle: -10,
                         })
-                      }
-                    />
+                      }>-10</Button>
                   </Stack>
                   <Stack>
                     <Button
                       fluid
-                      icon="undo-alt"
-                      content="-15"
+                      startIcon="undo-alt"
                       mb={1}
                       onClick={() =>
                         act('calculate', {
                           rotation_angle: -15,
                         })
-                      }
-                    />
+                      }>-15</Button>
                   </Stack>
                 </Stack>
                 <Stack vertical>
                   <Stack.Item>
                     <Button
                       fluid
-                      icon="redo-alt"
-                      iconPosition="right"
-                      content="+5"
+                      endIcon="redo-alt"
                       mb={1}
                       onClick={() =>
                         act('calculate', {
                           rotation_angle: 5,
                         })
-                      }
-                    />
+                      }>+5</Button>
                   </Stack.Item>
                   <Stack>
                     <Button
                       fluid
-                      icon="redo-alt"
-                      iconPosition="right"
-                      content="+10"
+                      endIcon="redo-alt"
                       mb={1}
                       onClick={() =>
                         act('calculate', {
                           rotation_angle: 10,
                         })
-                      }
-                    />
+                      }>+10</Button>
                   </Stack>
                   <Stack>
                     <Button
                       fluid
-                      icon="redo-alt"
-                      iconPosition="right"
-                      content="+15"
+                      endIcon="redo-alt"
                       mb={1}
                       onClick={() =>
                         act('calculate', {
                           rotation_angle: 15,
                         })
-                      }
-                    />
+                      }>+15</Button>
                   </Stack>
                 </Stack>
               </Stack>

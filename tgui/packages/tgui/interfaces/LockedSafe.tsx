@@ -1,5 +1,5 @@
-import { Box, Flex } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -26,11 +26,11 @@ export const LockedSafe = (props) => {
             {!lock_code && 'No password set.'}
             {!!lock_code && (!locked ? 'Unlocked' : 'Locked')}
           </Box>
-          <Flex ml="3px" mt="10px">
-            <Flex.Item>
+          <Stack ml="3px" mt="10px">
+            <Stack.Item>
               <NukeKeypad />
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </Box>
       </Window.Content>
     </Window>

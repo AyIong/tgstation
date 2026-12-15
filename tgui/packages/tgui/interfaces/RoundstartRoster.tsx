@@ -6,9 +6,9 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useMemo } from 'react';
-import type { BooleanLike } from 'tgui-core/react';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { JOBS_RU } from '../bandastation/ru_jobs';
@@ -84,7 +84,7 @@ export function RoundstartRoster() {
                     </Table.Cell>
                     <Table.Cell>
                       <Dropdown
-                        fluid
+                        width="100%"
                         disabled={!editable}
                         placeholder="Выберите должность"
                         selected={row.job || undefined}
@@ -100,7 +100,7 @@ export function RoundstartRoster() {
                     <Table.Cell collapsing>
                       <Button
                         color="bad"
-                        icon="trash-alt"
+                        startIcon="trash-alt"
                         tooltip="Удалить назначение"
                         tooltipPosition="left"
                         disabled={!editable}
@@ -113,7 +113,7 @@ export function RoundstartRoster() {
             </Section>
           </Stack.Item>
           <Stack.Item textAlign="center">
-            <Button icon="plus" disabled={!editable} onClick={() => act('add')}>
+            <Button startIcon="plus" disabled={!editable} onClick={() => act('add')}>
               Добавить участника
             </Button>
           </Stack.Item>

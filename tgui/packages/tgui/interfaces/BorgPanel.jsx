@@ -4,7 +4,7 @@ import {
   LabeledList,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -25,33 +25,23 @@ export const BorgPanel = (props) => {
         <Section
           title={borg.name}
           buttons={
-            <Button
-              icon="pencil-alt"
-              content="Rename"
-              onClick={() => act('rename')}
-            />
+            <Button startIcon="pencil-alt" onClick={() => act('rename')}>Rename</Button>
           }
         >
           <LabeledList>
             <LabeledList.Item label="Status">
               <Button
-                icon={borg.emagged ? 'check-square-o' : 'square-o'}
-                content="Emagged"
+                startIcon={borg.emagged ? 'check-square-o' : 'square-o'}
                 selected={borg.emagged}
-                onClick={() => act('toggle_emagged')}
-              />
+                onClick={() => act('toggle_emagged')}>Emagged</Button>
               <Button
-                icon={borg.lockdown ? 'check-square-o' : 'square-o'}
-                content="Locked Down"
+                startIcon={borg.lockdown ? 'check-square-o' : 'square-o'}
                 selected={borg.lockdown}
-                onClick={() => act('toggle_lockdown')}
-              />
+                onClick={() => act('toggle_lockdown')}>Locked Down</Button>
               <Button
-                icon={borg.scrambledcodes ? 'check-square-o' : 'square-o'}
-                content="Scrambled Codes"
+                startIcon={borg.scrambledcodes ? 'check-square-o' : 'square-o'}
                 selected={borg.scrambledcodes}
-                onClick={() => act('toggle_scrambledcodes')}
-              />
+                onClick={() => act('toggle_scrambledcodes')}>Scrambled Codes</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Charge">
               {!cell.missing ? (
@@ -62,85 +52,62 @@ export const BorgPanel = (props) => {
                 <span className="color-bad">No cell installed</span>
               )}
               <br />
-              <Button
-                icon="pencil-alt"
-                content="Set"
-                onClick={() => act('set_charge')}
-              />
-              <Button
-                icon="eject"
-                content="Change"
-                onClick={() => act('change_cell')}
-              />
-              <Button
-                icon="trash"
-                content="Remove"
-                color="bad"
-                onClick={() => act('remove_cell')}
-              />
+              <Button startIcon="pencil-alt" onClick={() => act('set_charge')}>Set</Button>
+              <Button startIcon="eject" onClick={() => act('change_cell')}>Change</Button>
+              <Button startIcon="trash" color="bad" onClick={() => act('remove_cell')}>Remove</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Radio Channels">
               {channels.map((channel) => (
                 <Button
                   key={channel.name}
-                  icon={channel.installed ? 'check-square-o' : 'square-o'}
-                  content={channel.name}
+                  startIcon={channel.installed ? 'check-square-o' : 'square-o'}
                   selected={channel.installed}
                   onClick={() =>
                     act('toggle_radio', {
                       channel: channel.name,
                     })
-                  }
-                />
+                  }>{channel.name}</Button>
               ))}
             </LabeledList.Item>
             <LabeledList.Item label="Model">
               {modules.map((module) => (
                 <Button
                   key={module.type}
-                  icon={
-                    borg.active_module === module.type
-                      ? 'check-square-o'
-                      : 'square-o'
-                  }
-                  content={module.name}
+                  startIcon={borg.active_module === module.type
+                    ? 'check-square-o'
+                    : 'square-o'}
                   selected={borg.active_module === module.type}
                   onClick={() =>
                     act('setmodule', {
                       module: module.type,
                     })
-                  }
-                />
+                  }>{module.name}</Button>
               ))}
             </LabeledList.Item>
             <LabeledList.Item label="Upgrades">
               {upgrades.map((upgrade) => (
                 <Button
                   key={upgrade.type}
-                  icon={upgrade.installed ? 'check-square-o' : 'square-o'}
-                  content={upgrade.name}
+                  startIcon={upgrade.installed ? 'check-square-o' : 'square-o'}
                   selected={upgrade.installed}
                   onClick={() =>
                     act('toggle_upgrade', {
                       upgrade: upgrade.type,
                     })
-                  }
-                />
+                  }>{upgrade.name}</Button>
               ))}
             </LabeledList.Item>
             <LabeledList.Item label="Master AI">
               {ais.map((ai) => (
                 <Button
                   key={ai.ref}
-                  icon={ai.connected ? 'check-square-o' : 'square-o'}
-                  content={ai.name}
+                  startIcon={ai.connected ? 'check-square-o' : 'square-o'}
                   selected={ai.connected}
                   onClick={() =>
                     act('slavetoai', {
                       slavetoai: ai.ref,
                     })
-                  }
-                />
+                  }>{ai.name}</Button>
               ))}
             </LabeledList.Item>
           </LabeledList>
@@ -149,11 +116,9 @@ export const BorgPanel = (props) => {
           title="Laws"
           buttons={
             <Button
-              icon={borg.lawupdate ? 'check-square-o' : 'square-o'}
-              content="Lawsync"
+              startIcon={borg.lawupdate ? 'check-square-o' : 'square-o'}
               selected={borg.lawupdate}
-              onClick={() => act('toggle_lawupdate')}
-            />
+              onClick={() => act('toggle_lawupdate')}>Lawsync</Button>
           }
         >
           {laws.map((law) => (

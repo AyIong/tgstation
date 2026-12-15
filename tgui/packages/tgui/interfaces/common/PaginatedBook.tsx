@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Section, Stack } from 'tgui-core/components';
+import { Box, Button, Section, Stack } from 'tgui-modern/components';
 import { Window } from '../../layouts';
 
 export type BookEntry<Type> = {
@@ -238,7 +238,7 @@ const PageTurn = (props: PageTurnProps) => {
     <Stack>
       <Stack.Item>
         <Button
-          icon="angles-left"
+          startIcon="angles-left"
           onClick={() => {
             setPage(1);
             act('play_flip_sound');
@@ -249,7 +249,7 @@ const PageTurn = (props: PageTurnProps) => {
       </Stack.Item>
       <Stack.Item>
         <Button
-          icon="angle-left"
+          startIcon="angle-left"
           onClick={() => {
             setPage(page - 2);
             act('play_flip_sound');
@@ -271,7 +271,7 @@ const PageTurn = (props: PageTurnProps) => {
       </Stack.Item>
       <Stack.Item>
         <Button
-          icon="angle-right"
+          startIcon="angle-right"
           onClick={() => {
             setPage(page + 2);
             act('play_flip_sound');
@@ -282,7 +282,7 @@ const PageTurn = (props: PageTurnProps) => {
       </Stack.Item>
       <Stack.Item>
         <Button
-          icon="angles-right"
+          startIcon="angles-right"
           onClick={() => {
             setPage(maxPage - (maxPage % 2));
             act('play_flip_sound');

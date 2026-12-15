@@ -8,10 +8,10 @@ import {
 import { focusWindow } from 'tgui/focus';
 import { Window } from 'tgui/layouts';
 import { setupMouseButtonCapture } from 'tgui/mouseButtons';
-import { Box, Button, Section, Stack } from 'tgui-core/components';
-import { globalEvents } from 'tgui-core/events';
-import { isEscape, KEY } from 'tgui-core/keys';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Section, Stack } from 'tgui-modern/components';
+import { globalEvents } from 'tgui-modern/events';
+import { isEscape, KEY } from 'tgui-modern/keys';
+import type { BooleanLike } from 'tgui-modern/react';
 import { InputButtons } from './common/InputButtons';
 import { Loader } from './common/Loader';
 

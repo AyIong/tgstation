@@ -8,7 +8,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -120,15 +120,14 @@ const TicketHistory = (props: any) => {
   });
 
   return (
-    <Section>
-      Tickets in order of most recent to oldest:
-      <hr />
-      <Section scrollableHorizontal>
+    <Section>Tickets in order of most recent to oldest:
+            <hr />
+      <Section>
         <Stack>
           {data.ticket_cache.map((ticket, index) => (
             <Stack.Item key={index}>
               <Button
-                icon="ticket"
+                startIcon="ticket"
                 selected={
                   activeTicket !== undefined &&
                   activeTicket.round_id === ticket.round_id &&
@@ -180,7 +179,7 @@ const Cache = (props: CacheProps) => {
           onChange={(value: number) => props.setCacheCount(value)}
         />
         <Button
-          icon="search"
+          startIcon="search"
           disabled={!props.cacheInput}
           onClick={() => {
             act('cache-user', {
@@ -194,7 +193,7 @@ const Cache = (props: CacheProps) => {
         {data.cached_ckeys.map((ckey) => (
           <Button
             key={ckey}
-            icon="user"
+            startIcon="user"
             onClick={() => {
               act('select-user', { target: ckey });
             }}
@@ -224,7 +223,7 @@ const TicketView = (props: TicketViewProps) => {
     <Section
       buttons={
         <Button
-          icon={forceExpand ? 'compress' : 'expand'}
+          startIcon={forceExpand ? 'compress' : 'expand'}
           onClick={() => setForceExpand(!forceExpand)}
         />
       }

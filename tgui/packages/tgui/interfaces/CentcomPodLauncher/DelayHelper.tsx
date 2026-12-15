@@ -1,5 +1,5 @@
-import { Knob, LabeledControls } from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+import { Knob, LabeledControls } from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../../backend';
 import type { PodDelay, PodLauncherData } from './types';
@@ -14,6 +14,7 @@ export function DelayHelper(props: Props) {
   const { custom_rev_delay, delays, rev_delays } = data;
   const { delay_list, reverse = false } = props;
 
+  // TODO(tgui-modern): Knob `unclamped` was removed.
   return (
     <LabeledControls wrap>
       {delay_list.map((delay, i) => (
@@ -31,7 +32,7 @@ export function DelayHelper(props: Props) {
             inline
             maxValue={10}
             minValue={0}
-            onChange={(e, value) => {
+            onChange={(value, e) => {
               act('editTiming', {
                 reverse: reverse,
                 timer: `${i + 1}`,

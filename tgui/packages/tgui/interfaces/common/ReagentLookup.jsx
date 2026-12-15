@@ -1,4 +1,4 @@
-import { Box, Button, Icon, LabeledList } from 'tgui-core/components';
+import { Box, Button, Icon, LabeledList } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 
@@ -16,7 +16,7 @@ export const ReagentLookup = (props) => {
         {reagent.name}
         <Button
           ml={1}
-          icon="wifi"
+          startIcon="wifi"
           color="teal"
           tooltip="Open the associated wikipage for this reagent."
           tooltipPosition="left"
@@ -52,46 +52,40 @@ export const ReagentLookup = (props) => {
           {reagent.impureReagent && (
             <LabeledList.Item label="Impure reagent">
               <Button
-                icon="vial"
+                startIcon="vial"
                 tooltip="This reagent will partially convert into this when the purity is above the Inverse purity on consumption."
                 tooltipPosition="left"
-                content={reagent.impureReagent}
                 onClick={() =>
                   act('reagent_click', {
                     id: reagent.impureId,
                   })
-                }
-              />
+                }>{reagent.impureReagent}</Button>
             </LabeledList.Item>
           )}
           {reagent.inverseReagent && (
             <LabeledList.Item label="Inverse reagent">
               <Button
-                icon="vial"
-                content={reagent.inverseReagent}
+                startIcon="vial"
                 tooltip="This reagent will convert into this when the purity is below the Inverse purity on consumption."
                 tooltipPosition="left"
                 onClick={() =>
                   act('reagent_click', {
                     id: reagent.inverseId,
                   })
-                }
-              />
+                }>{reagent.inverseReagent}</Button>
             </LabeledList.Item>
           )}
           {reagent.failedReagent && (
             <LabeledList.Item label="Failed reagent">
               <Button
-                icon="vial"
+                startIcon="vial"
                 tooltip="This reagent will turn into this if the purity of the reaction is below the minimum purity on completion."
                 tooltipPosition="left"
-                content={reagent.failedReagent}
                 onClick={() =>
                   act('reagent_click', {
                     id: reagent.failedId,
                   })
-                }
-              />
+                }>{reagent.failedReagent}</Button>
             </LabeledList.Item>
           )}
         </LabeledList>
@@ -105,16 +99,14 @@ export const ReagentLookup = (props) => {
       </LabeledList.Item>
       <LabeledList.Item>
         <Button
-          icon="flask"
+          startIcon="flask"
           mt={2}
-          content={'Find associated reaction'}
           color="purple"
           onClick={() =>
             act('find_reagent_reaction', {
               id: reagent.id,
             })
-          }
-        />
+          }>Find associated reaction</Button>
       </LabeledList.Item>
     </LabeledList>
   );

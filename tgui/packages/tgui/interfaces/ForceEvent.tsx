@@ -7,8 +7,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -198,15 +198,13 @@ function EventSection(props) {
                             : '')
                         }
                         fluid
-                        icon={event.has_customization ? 'gear' : undefined}
-                        iconPosition="right"
+                        endIcon={event.has_customization ? 'gear' : undefined}
                         onClick={() =>
                           act('forceevent', {
                             type: event.type,
                             announce: announce,
                           })
-                        }
-                      >
+                        }>
                         {event.name}
                       </Button>
                     </Stack.Item>
@@ -237,7 +235,9 @@ function EventTabs(props) {
           {page.map((cat) => (
             <Tabs.Tab
               selected={category === cat}
-              icon={cat.icon}
+              icon={{
+                name: cat.icon
+              }}
               key={cat.icon}
               onClick={() => setCategory(cat)}
             >

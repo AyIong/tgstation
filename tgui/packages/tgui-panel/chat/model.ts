@@ -4,7 +4,7 @@
  * @license MIT
  */
 
-import { createUuid } from 'tgui-core/uuid';
+import { createUuid } from 'tgui-modern/uuid';
 
 import { MESSAGE_TYPE_INTERNAL, MESSAGE_TYPES } from './constants';
 import type { Page } from './types';

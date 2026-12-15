@@ -8,8 +8,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { type BooleanLike, classes } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { type BooleanLike, classes } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -160,16 +160,16 @@ const ActionCard = (props: {
 
       <Stack.Item>
         <Button
-          color="transparent"
-          icon="star"
-          verticalAlignContent="middle"
-          iconColor={isFavorite ? 'yellow' : undefined}
+          variant="transparent"
+          startIcon={{
+            name: 'star',
+            color: isFavorite ? 'yellow' : undefined
+          }}
           className={classes([
             'InteractionPanel__favBtn',
             isFavorite && 'InteractionPanel__favBtn--active',
           ])}
-          onClick={() => onToggleFavorite(action.id)}
-        />
+          onClick={() => onToggleFavorite(action.id)} />
       </Stack.Item>
     </Stack>
   );
@@ -405,7 +405,7 @@ export const InteractionPanel = () => {
 
                 <Stack.Item>
                   <Button
-                    icon={effectiveAutoClose ? 'check' : 'times'}
+                    startIcon={effectiveAutoClose ? 'check' : 'times'}
                     selected={effectiveAutoClose}
                     tooltip="Автоматически закрывать меню после выбора действия"
                     onClick={handleToggleAutoClose}
@@ -424,7 +424,9 @@ export const InteractionPanel = () => {
                 return (
                   <Tabs.Tab
                     key={tabId}
-                    icon={meta.icon}
+                    icon={{
+                      name: meta.icon
+                    }}
                     selected={category === tabId}
                     rightSlot={
                       <Box as="span" className="InteractionPanel__tabCount">
@@ -461,7 +463,7 @@ export const InteractionPanel = () => {
                 {searchQuery.length > 0 && (
                   <Stack.Item>
                     <Button
-                      icon="times"
+                      startIcon="times"
                       tooltip="Очистить поиск"
                       onClick={() => setSearchQuery('')}
                     />
@@ -469,7 +471,7 @@ export const InteractionPanel = () => {
                 )}
                 <Stack.Item>
                   <Button
-                    icon="eye"
+                    startIcon="eye"
                     selected={onlyAvailable}
                     px={0.75}
                     tooltip={
@@ -482,17 +484,18 @@ export const InteractionPanel = () => {
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    icon="star"
+                    startIcon={{
+                      name: 'star',
+                      color: onlyFavorites ? 'yellow' : undefined
+                    }}
                     selected={onlyFavorites}
-                    iconColor={onlyFavorites ? 'yellow' : undefined}
                     px={0.75}
                     tooltip={
                       onlyFavorites
                         ? 'Показать все действия'
                         : 'Только избранные'
                     }
-                    onClick={() => setOnlyFavorites(!onlyFavorites)}
-                  />
+                    onClick={() => setOnlyFavorites(!onlyFavorites)} />
                 </Stack.Item>
               </Stack>
             </Section>
@@ -510,7 +513,7 @@ export const InteractionPanel = () => {
                     Попробуйте изменить категорию, фильтры или поисковый запрос.
                   </Box>
                   <Button
-                    icon="times"
+                    startIcon="times"
                     onClick={() => {
                       setCategory('all');
                       setSearchQuery('');

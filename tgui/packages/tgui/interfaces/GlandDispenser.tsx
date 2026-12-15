@@ -1,4 +1,4 @@
-import { Button, Section } from 'tgui-core/components';
+import { Button, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -29,16 +29,14 @@ export const GlandDispenser = (props) => {
               m={0.75}
               textAlign="center"
               lineHeight="55px"
-              icon="eject"
+              startIcon="eject"
               backgroundColor={gland.color}
-              content={gland.amount || '0'}
               disabled={!gland.amount}
               onClick={() =>
                 act('dispense', {
                   gland_id: gland.id,
                 })
-              }
-            />
+              }>{gland.amount || '0'}</Button>
           ))}
         </Section>
       </Window.Content>

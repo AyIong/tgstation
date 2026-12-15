@@ -4,7 +4,7 @@ import {
   LabeledList,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { chatRenderer } from 'tgui-panel/chat/renderer';
 import {
   wsDisconnect,
@@ -25,17 +25,15 @@ export function SettingsWebsocket(props) {
             <LabeledList.Item label="Websocket Client">
               <Button.Checkbox
                 checked={settings.websocketEnabled}
-                color="transparent"
                 onClick={() => {
                   const websocketEnabled = !settings.websocketEnabled;
                   updateSettings({ websocketEnabled });
                   wsUpdate(websocketEnabled);
-                }}
-              >
+                }}>
                 Enabled
               </Button.Checkbox>
               <Button
-                icon={'question'}
+                startIcon="question"
                 onClick={() => {
                   chatRenderer.processBatch([
                     {
@@ -71,7 +69,7 @@ export function SettingsWebsocket(props) {
             <LabeledList.Item label="Websocket Controls">
               <Button
                 ml={0.5}
-                icon={'globe'}
+                startIcon="globe"
                 color={'good'}
                 onClick={wsReconnect}
               >
@@ -79,7 +77,7 @@ export function SettingsWebsocket(props) {
               </Button>
               <Button
                 ml={0.5}
-                icon={'globe'}
+                startIcon="globe"
                 color={'bad'}
                 onClick={wsDisconnect}
               >

@@ -8,8 +8,8 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
-import { capitalizeFirst } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalizeFirst } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { Fallback } from './Fallback';
@@ -42,39 +42,39 @@ export function PlantAnalyzerTrayStats(props) {
               <Stack>
                 <Stack.Item>
                   <Button
-                    icon="hand-holding-droplet"
-                    color={tray_data.self_sustaining ? 'yellow' : 'transparent'}
+                    startIcon="hand-holding-droplet"
+                    color={tray_data.self_sustaining && 'yellow'}
+                    variant="transparent"
                     tooltip={
                       tray_data.self_sustaining
                         ? 'Autogrow active - providing light, reclaiming water and reducing weed and pest levels.'
                         : 'Autogrow inactive'
                     }
-                    disabled={1}
-                  />
+                    disabled={1} />
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    icon="wind"
-                    color={tray_data.being_pollinated ? 'teal' : 'transparent'}
+                    startIcon="wind"
+                    color={tray_data.being_pollinated && 'teal'}
+                    variant="transparent"
                     tooltip={
                       tray_data.being_pollinated
                         ? 'Cross pollinating nearby plants - potentially sharing plant reagents.'
                         : 'Not cross pollinating'
                     }
-                    disabled={1}
-                  />
+                    disabled={1} />
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    icon="sun"
-                    color={tray_data.yield_mod > 1 ? 'olive' : 'transparent'}
+                    startIcon="sun"
+                    color={tray_data.yield_mod > 1 && 'olive'}
+                    variant="transparent"
                     tooltip={
                       tray_data.yield_mod > 1
                         ? 'Pollinated by bees - doubling yield.'
                         : 'No yield modifier'
                     }
-                    disabled={1}
-                  />
+                    disabled={1} />
                 </Stack.Item>
               </Stack>
             </Stack.Item>

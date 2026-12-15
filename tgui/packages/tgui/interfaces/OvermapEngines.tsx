@@ -4,8 +4,8 @@ import {
   ProgressBar,
   Section,
   Table,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -85,7 +85,7 @@ export const OvermapEngines = () => {
                 <Table.Cell textAlign="right">{engine.thrust} %</Table.Cell>
                 <Table.Cell collapsing>
                   <Button
-                    icon="power-off"
+                    startIcon="power-off"
                     selected={engine.enabled}
                     tooltip={engine.enabled ? 'Отключить сопло' : 'Включить сопло'}
                     onClick={() => act('toggle', { id: engine.id })}

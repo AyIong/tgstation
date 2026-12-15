@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { Button, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 
@@ -82,9 +82,7 @@ export const ReplaceObjectivesButton = (props: ReplaceObjectivesProps) => {
   return (
     <Button
       color={button_colour}
-      content={button_title}
       tooltip={button_tooltip}
-      onClick={() => act('change_objectives')}
-    />
+      onClick={() => act('change_objectives')}>{button_title}</Button>
   );
 };

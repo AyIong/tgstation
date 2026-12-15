@@ -10,7 +10,7 @@ import {
   ImageButton,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import {
   ChoicedSelection,
   MainFeatureButton,
@@ -51,13 +51,13 @@ function CharacterControls(props: CharacterControlsProps) {
   return (
     <Stack className="PreferencesMenu__CharacterControls">
       <Button
-        icon="undo"
+        startIcon="undo"
         tooltip="Повернуть"
         tooltipPosition="top"
         onClick={props.handleRotate}
       />
       <Button
-        icon="paw"
+        startIcon="paw"
         tooltip="Вид"
         tooltipPosition="top"
         onClick={props.handleOpenSpecies}
@@ -66,14 +66,14 @@ function CharacterControls(props: CharacterControlsProps) {
         <GenderButton gender={props.gender} handleSetGender={props.setGender} />
       )}
       <Button
-        icon="robot"
+        startIcon="robot"
         tooltip="Модификации тела"
         tooltipPosition="top"
         onClick={() => props.handleOpenAugmentations()}
       />
       <Button
         color="red"
-        icon="trash"
+        startIcon="trash"
         tooltip="Удалить персонажа"
         tooltipPosition="top"
         disabled={!props.canDeleteCharacter}
@@ -100,7 +100,7 @@ function GenderButton(props: GenderButtonProps) {
                 <Button
                   key={gender}
                   selected={gender === props.gender}
-                  icon={GENDERS[gender]?.icon || 'question'}
+                  startIcon={GENDERS[gender]?.icon || 'question'}
                   tooltip={GENDERS[gender]?.text || 'Кто ты, воин?'}
                   tooltipPosition="top"
                   onClick={() => {
@@ -115,7 +115,7 @@ function GenderButton(props: GenderButtonProps) {
     >
       <div>
         <Button
-          icon={GENDERS[props.gender]?.icon || 'question'}
+          startIcon={GENDERS[props.gender]?.icon || 'question'}
           tooltip="Пол"
           tooltipPosition="top"
         />

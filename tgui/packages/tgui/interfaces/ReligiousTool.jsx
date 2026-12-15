@@ -8,7 +8,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
@@ -98,6 +98,7 @@ const SectTab = (props) => {
 const SectSelectTab = (props) => {
   const { act, data } = useBackend();
   const { sects } = data;
+  // TODO(tgui-modern): Collapsible `childStyles` was removed.
   return (
     <Section fill title="Sect Select" scrollable>
       <Stack vertical>
@@ -126,7 +127,7 @@ const SectSelectTab = (props) => {
                 <Button
                   mt={0.25}
                   textAlign="center"
-                  icon="plus"
+                  startIcon="plus"
                   fluid
                   onClick={() =>
                     act('sect_select', {
@@ -177,16 +178,17 @@ const RiteTab = (props) => {
               buttons={
                 <Button
                   fontColor="white"
-                  iconColor={ALIGNMENT2COLOR[alignment]}
                   disabled={favor < rite.favor}
-                  color="transparent"
-                  icon="arrow-right"
+                  variant="transparent"
+                  startIcon={{
+                    name: 'arrow-right',
+                    color: ALIGNMENT2COLOR[alignment]
+                  }}
                   onClick={() =>
                     act('perform_rite', {
                       path: rite.path,
                     })
-                  }
-                >
+                  }>
                   Invoke
                 </Button>
               }

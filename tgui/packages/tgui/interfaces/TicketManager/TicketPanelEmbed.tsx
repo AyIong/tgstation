@@ -5,7 +5,7 @@ import {
   LabeledList,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 export function TicketPanelEmbed(props) {
   const { insertEmbed } = props;
@@ -60,8 +60,8 @@ export function TicketPanelEmbed(props) {
     >
       <div style={{ display: 'inline-flex' }}>
         <Button
-          icon="circle-plus"
-          color="transparent"
+          startIcon="circle-plus"
+          variant="transparent"
           tooltip="Добавить вложение"
           selected={open}
         />

@@ -5,7 +5,7 @@ import {
   ImageButton,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { ManagerData } from './types';
@@ -30,10 +30,8 @@ export function TicketPanelEmoji(props) {
                   <ImageButton
                     key={emoji}
                     asset={['chat16x16', `emoji-${emoji}`]}
-                    assetSize={14}
                     imageSize={24}
-                    onClick={() => insertEmoji(`:${emoji}:`)}
-                  />
+                    onClick={() => insertEmoji(`:${emoji}:`)} />
                 ))}
             </Section>
           </Stack.Item>
@@ -42,8 +40,8 @@ export function TicketPanelEmoji(props) {
     >
       <div style={{ display: 'inline-flex' }}>
         <Button
-          icon="smile"
-          color="transparent"
+          startIcon="smile"
+          variant="transparent"
           tooltip="Эмодзи"
           tooltipPosition="top-end"
           selected={open}

@@ -1,4 +1,4 @@
-import { Button, NoticeBox, Section } from 'tgui-core/components';
+import { Button, NoticeBox, Section } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
 import { ForensicLogs } from './ForensicLogs';
@@ -20,13 +20,13 @@ export function ForensicScanner() {
             buttons={
               <>
                 <Button.Confirm
-                  icon="trash"
+                  startIcon="trash"
                   color="danger"
                   onClick={() => act('clear')}
                 >
                   Clear logs
                 </Button.Confirm>
-                <Button icon="print" onClick={() => act('print')}>
+                <Button startIcon="print" onClick={() => act('print')}>
                   Print report
                 </Button>
               </>

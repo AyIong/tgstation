@@ -4,7 +4,7 @@ import {
   type BooleanStyleMap,
   computeBoxProps,
   type StringStyleMap,
-} from 'tgui-core/ui';
+} from 'tgui-modern/ui';
 import { colorToCssString } from '../colorSpaces';
 import { useClickAndDragEventHandler, useDimensions } from '../helpers';
 import type {

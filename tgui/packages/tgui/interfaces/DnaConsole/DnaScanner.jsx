@@ -5,7 +5,7 @@ import {
   LabeledList,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import {
@@ -30,20 +30,12 @@ const DnaScannerButtons = (props) => {
     scrambleSeconds,
   } = data;
   if (!isScannerConnected) {
-    return (
-      <Button
-        content="Подключить сканер"
-        onClick={() => act('connect_scanner')}
-      />
-    );
+    return (<Button onClick={() => act('connect_scanner')}>Подключить сканер</Button>);
   }
   return (
     <>
       {!!hasDelayedAction && (
-        <Button
-          content="Отменить перенос"
-          onClick={() => act('cancel_delay')}
-        />
+        <Button onClick={() => act('cancel_delay')}>Отменить перенос</Button>
       )}
       {!!isViableSubject && (
         <Button
@@ -57,7 +49,7 @@ const DnaScannerButtons = (props) => {
       )}
       <Box inline mr={1} />
       <Button
-        icon={scannerLocked ? 'lock' : 'lock-open'}
+        startIcon={scannerLocked ? 'lock' : 'lock-open'}
         tooltip={
           scannerLocked
             ? 'Разблокировать дверь сканера'
@@ -65,14 +57,8 @@ const DnaScannerButtons = (props) => {
         }
         color={scannerLocked && 'bad'}
         disabled={scannerOpen}
-        content={scannerLocked ? 'Отпереть' : 'Запереть'}
-        onClick={() => act('toggle_lock')}
-      />
-      <Button
-        disabled={scannerLocked}
-        content={scannerOpen ? 'Закрыть' : 'Открыть'}
-        onClick={() => act('toggle_door')}
-      />
+        onClick={() => act('toggle_lock')}>{scannerLocked ? 'Отпереть' : 'Запереть'}</Button>
+      <Button disabled={scannerLocked} onClick={() => act('toggle_door')}>{scannerOpen ? 'Закрыть' : 'Открыть'}</Button>
     </>
   );
 };

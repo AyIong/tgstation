@@ -1,20 +1,13 @@
 import { type ReactNode, useCallback, useRef, useState } from 'react';
 import transparency_checkerboard from 'tgui/assets/transparency_checkerboard.svg';
-import {
-  Box,
-  Input,
-  LabeledList,
-  NumberInput,
-  Section,
-  Stack,
-} from 'tgui-core/components';
-import { clamp01 } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Input, LabeledList, NumberInput, Section, Stack, Divider } from 'tgui-modern/components';
+import { clamp01 } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 import {
   type BooleanStyleMap,
   computeBoxProps,
   type StringStyleMap,
-} from 'tgui-core/ui';
+} from 'tgui-modern/ui';
 import {
   asBothSpaces,
   hsva2hslString,
@@ -414,7 +407,7 @@ export const ColorPicker = (props: ColorPickerProps) => {
                     }}
                   />
                 </LabeledList.Item>
-                <LabeledList.Divider />
+                <Divider />
                 <LabeledList.Item verticalAlign="middle" label="H">
                   <PickerComponentRow
                     markerColor={hsva2hslString({ h, s: 1, v: 1, a: 1 })}
@@ -467,7 +460,7 @@ export const ColorPicker = (props: ColorPickerProps) => {
                     }}
                   />
                 </LabeledList.Item>
-                <LabeledList.Divider />
+                <Divider />
                 <LabeledList.Item verticalAlign="middle" label="R">
                   <PickerComponentRow
                     markerColor={`rgb(${r}, 0, 0)`}
@@ -518,7 +511,7 @@ export const ColorPicker = (props: ColorPickerProps) => {
                 </LabeledList.Item>
                 {alpha && (
                   <>
-                    <LabeledList.Divider />
+                    <Divider />
                     <LabeledList.Item verticalAlign="middle" label="A">
                       <PickerComponentRow
                         markerColor={`rgba(${r}, ${g}, ${b}, ${a})`}

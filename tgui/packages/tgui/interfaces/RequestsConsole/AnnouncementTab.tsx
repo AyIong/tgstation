@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, NoticeBox, Section, TextArea } from 'tgui-core/components';
+import { Button, NoticeBox, Section, TextArea } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { RequestsData } from './types';
@@ -27,8 +27,7 @@ export const AnnouncementTab = (props) => {
               is_admin_ghost_ai
             ) || !messageText
           }
-          icon="bullhorn"
-          content="Send announcement"
+          startIcon="bullhorn"
           onClick={() => {
             if (
               !(
@@ -41,16 +40,13 @@ export const AnnouncementTab = (props) => {
             }
             act('send_announcement', { message: messageText });
             setMessageText('');
-          }}
-        />
+          }}>Send announcement</Button>
         <Button
-          icon="trash-can"
-          content="Discard announcement"
+          startIcon="trash-can"
           onClick={() => {
             act('clear_authentication');
             setMessageText('');
-          }}
-        />
+          }}>Discard announcement</Button>
       </Section>
     </Section>
   );

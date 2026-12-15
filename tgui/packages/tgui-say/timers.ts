@@ -1,4 +1,4 @@
-import { debounce, throttle } from 'tgui-core/timer';
+import { debounce, throttle } from 'tgui-modern/timer';
 
 import type { Channel } from './ChannelIterator';
 

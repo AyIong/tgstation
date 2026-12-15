@@ -5,7 +5,7 @@ import {
   NoticeBox,
   Section,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
@@ -20,7 +20,9 @@ export const RoboticsControlConsole = (props) => {
       <Window.Content scrollable>
         <Tabs>
           <Tabs.Tab
-            icon="list"
+            icon={{
+              name: 'list'
+            }}
             lineHeight="23px"
             selected={tab === 1}
             onClick={() => setTab(1)}
@@ -28,7 +30,9 @@ export const RoboticsControlConsole = (props) => {
             Cyborgs ({cyborgs.length})
           </Tabs.Tab>
           <Tabs.Tab
-            icon="list"
+            icon={{
+              name: 'list'
+            }}
             lineHeight="23px"
             selected={tab === 2}
             onClick={() => setTab(2)}
@@ -66,37 +70,31 @@ const Cyborgs = (props) => {
           <>
             {!!can_hack && !cyborg.emagged && (
               <Button
-                icon="terminal"
-                content="Hack"
+                startIcon="terminal"
                 color="bad"
                 onClick={() =>
                   act('magbot', {
                     ref: cyborg.ref,
                   })
-                }
-              />
+                }>Hack</Button>
             )}
             <Button.Confirm
-              icon={cyborg.locked_down ? 'unlock' : 'lock'}
+              startIcon={cyborg.locked_down ? 'unlock' : 'lock'}
               color={cyborg.locked_down ? 'good' : 'default'}
-              content={cyborg.locked_down ? 'Release' : 'Lockdown'}
               onClick={() =>
                 act('stopbot', {
                   ref: cyborg.ref,
                 })
-              }
-            />
+              }>{cyborg.locked_down ? 'Release' : 'Lockdown'}</Button.Confirm>
             {!!can_detonate && (
               <Button.Confirm
-                icon="bomb"
-                content="Detonate"
+                startIcon="bomb"
                 color="bad"
                 onClick={() =>
                   act('killbot', {
                     ref: cyborg.ref,
                   })
-                }
-              />
+                }>Detonate</Button.Confirm>
             )}
           </>
         }
@@ -159,15 +157,13 @@ const Drones = (props) => {
         title={drone.name}
         buttons={
           <Button.Confirm
-            icon="bomb"
-            content="Detonate"
+            startIcon="bomb"
             color="bad"
             onClick={() =>
               act('killdrone', {
                 ref: drone.ref,
               })
-            }
-          />
+            }>Detonate</Button.Confirm>
         }
       >
         <LabeledList>

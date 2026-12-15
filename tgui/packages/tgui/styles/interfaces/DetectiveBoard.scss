@@ -1,14 +1,15 @@
-@use '../colors.scss';
-@use '../base.scss';
+// TODO(tgui-modern): check by hand: selector with interpolation (#{...}), rename tgui-core classes by hand
+@use '~tgui-modern/styles/colors';
+@use '~tgui-modern/styles/functions' as fn;
 
 .BoardTab {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: var(--color-black);
+  color: black;
   min-height: 2.25em;
   min-width: 4em;
-  border-radius: var(--border-radius-large) var(--border-radius-large) 0 0;
+  border-radius: var(--border-radius-3) var(--border-radius-3) 0 0;
   transform-origin: 50% 100%;
   transition-property: background-color, transform;
   transition-duration: var(--transition-time-medium);
@@ -39,9 +40,9 @@
 }
 
 .Evidence__Pin {
-  box-shadow: var(--shadow-glow-small) hsla(0, 0%, 0%, 0.33);
+  box-shadow: var(--shadow-small) hsla(0, 0%, 0%, 0.33);
   background-color: hsl(0, 65%, 40%);
-  border-radius: var(--border-radius-circular);
+  border-radius: var(--border-radius-c);
   width: 16px;
   height: 16px;
   transition:
@@ -71,7 +72,7 @@
   cursor: var(--cursor-pointer);
   box-shadow: 0 4px 12px hsla(0, 0%, 0%, 0.6);
   padding: var(--space-m);
-  color: var(--color-black);
+  color: black;
   min-width: 200px;
   max-width: 300px;
   background-color: hsl(46, 39%, 94%);
@@ -139,7 +140,7 @@
 }
 
 .Evidence__Box__TextBox {
-  border-top: var(--border-thickness-tiny) dashed hsl(36, 29%, 80%);
+  border-top: var(--border-width-1) dashed hsl(36, 29%, 80%);
   text-wrap: wrap;
   padding: var(--space-m) 0;
   margin-top: var(--space-m);
@@ -179,7 +180,7 @@
 .Evidence__Icon {
   image-rendering: pixelated;
   margin-top: var(--space-m);
-  border: var(--border-thickness-large) solid hsl(0, 0%, 88%);
+  border: var(--border-width-4) solid hsl(0, 0%, 88%);
   width: 100%;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   transition: transform 0.2s ease;
@@ -195,7 +196,7 @@
   .BoardTab__#{$color-name} {
     cursor: var(--cursor-pointer);
     background-color: hsl(from $color-value h s calc(l + var(--adjust-color)));
-    color: var(--color-text-fixed-black);
+    color: black;
   }
 
   .BoardTab__#{$color-name}:hover {

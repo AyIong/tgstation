@@ -13,9 +13,9 @@ import {
   Input,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { clamp } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { clamp } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -863,14 +863,14 @@ function Studio() {
             </Button>
           ))}
           <Button
-            icon="eraser"
+            startIcon="eraser"
             selected={color === 0}
             onClick={() => setColor(0)}
           >
             Ластик
           </Button>
           <Button
-            icon="rotate-left"
+            startIcon="rotate-left"
             disabled={!history.current.length}
             onClick={() => commit(history.current.pop()!)}
           >
@@ -878,7 +878,7 @@ function Studio() {
           </Button>
           <Button.Confirm
             disabled={!hasInk}
-            confirmContent="Очистить?"
+            confirmedContent="Очистить?"
             onClick={() => {
               remember(current.current);
               commit(EMPTY);
@@ -1016,7 +1016,7 @@ function StencilLibrary({
         <Stack align="center" mb={0.5}>
           <Stack.Item grow minWidth={0}>
             <Dropdown
-              fluid
+              width="100%"
               selected={selected.id}
               displayText={selected.name}
               options={stencils.map((stencil) => ({
@@ -1042,7 +1042,7 @@ function StencilLibrary({
             <Button.Confirm
               key={selected.id}
               disabled={busy}
-              confirmContent="Удалить трафарет?"
+              confirmedContent="Удалить трафарет?"
               onClick={() =>
                 act('delete_stencil', {
                   id: selected.id,

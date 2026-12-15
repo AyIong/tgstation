@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Input, Stack } from 'tgui-core/components';
+import { Button, Input, Stack } from 'tgui-modern/components';
 
 export function PageSelect(props) {
   const {
@@ -18,14 +18,14 @@ export function PageSelect(props) {
       <Stack.Item>
         <Button
           disabled={current_page === minimum_page_count || disabled}
-          icon="angle-double-left"
+          startIcon="angle-double-left"
           onClick={() => call_on_change(minimum_page_count)}
         />
       </Stack.Item>
       <Stack.Item>
         <Button
           disabled={current_page === minimum_page_count || disabled}
-          icon="chevron-left"
+          startIcon="chevron-left"
           onClick={() => call_on_change(current_page - 1)}
         />
       </Stack.Item>
@@ -44,14 +44,14 @@ export function PageSelect(props) {
       <Stack.Item>
         <Button
           disabled={current_page === page_count || disabled}
-          icon="chevron-right"
+          startIcon="chevron-right"
           onClick={() => call_on_change(current_page + 1)}
         />
       </Stack.Item>
       <Stack.Item>
         <Button
           disabled={current_page === page_count || disabled}
-          icon="angle-double-right"
+          startIcon="angle-double-right"
           onClick={() => call_on_change(page_count)}
         />
       </Stack.Item>

@@ -11,8 +11,8 @@ import {
 } from 'bun:test';
 import { act, fireEvent, render } from '@testing-library/react';
 import { storage } from 'common/storage';
-import { Slider, Tabs } from 'tgui-core/components';
-import { startKeyPassthrough, stopKeyPassthrough } from 'tgui-core/hotkeys';
+import { Slider, Tabs } from 'tgui-modern/components';
+import { startKeyPassthrough, stopKeyPassthrough } from 'tgui-modern/hotkeys';
 
 import { store, suspendedAtom } from '../events/store';
 import { Window } from './Window';
@@ -55,6 +55,7 @@ describe('Window content dragging', () => {
     const change = mock();
     const select = mock();
     const winset = spyOn(Byond, 'winset');
+    // TODO(tgui-modern): Slider onChange signature changed from (event, value) to (value, event?) - check this handler.
     const view = render(
       <Window.Content>
         <Slider

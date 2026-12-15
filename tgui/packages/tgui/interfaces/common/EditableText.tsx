@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Input, Stack } from 'tgui-core/components';
+import { Box, Button, Input, Stack } from 'tgui-modern/components';
 
 type Props = {
   color?: string;
@@ -59,8 +59,8 @@ export const EditableText = (props: Props) => {
       </Stack.Item>
       <Stack.Item>
         <Button
-          color="transparent"
-          icon="backspace"
+          variant="transparent"
+          startIcon="backspace"
           ml={1}
           onClick={() =>
             act('edit_field', { field: field, ref: target_ref, value: '' })

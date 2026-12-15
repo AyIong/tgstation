@@ -1,4 +1,4 @@
-import { Box, Button, Flex, Icon } from 'tgui-core/components';
+import { Box, Button, Stack, Icon } from 'tgui-modern/components';
 
 export function LockedExperiment(props) {
   return (
@@ -9,13 +9,13 @@ export function LockedExperiment(props) {
         className="ExperimentConfigure__ExperimentName"
         disabled
       >
-        <Flex align="center" justify="space-between">
-          <Flex.Item color="rgba(0, 0, 0, 0.6)">
+        <Stack align="center" justify="space-between">
+          <Stack.Item color="rgba(0, 0, 0, 0.6)">
             <Icon name="lock" />
             Undiscovered Experiment
-          </Flex.Item>
-          <Flex.Item color="rgba(0, 0, 0, 0.5)">???</Flex.Item>
-        </Flex>
+          </Stack.Item>
+          <Stack.Item color="rgba(0, 0, 0, 0.5)">???</Stack.Item>
+        </Stack>
       </Button>
       <Box className="ExperimentConfigure__ExperimentContent">
         This experiment has not been discovered yet, continue researching nodes

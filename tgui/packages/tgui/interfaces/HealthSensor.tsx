@@ -3,8 +3,8 @@ import {
   Button,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -27,17 +27,13 @@ export const HealthSensor = (props) => {
           buttons={
             <>
               <Button
-                icon={scanning ? 'power-off' : 'times'}
-                content={scanning ? 'On' : 'Off'}
+                startIcon={scanning ? 'power-off' : 'times'}
                 selected={scanning}
-                onClick={() => act('scanning')}
-              />
+                onClick={() => act('scanning')}>{scanning ? 'On' : 'Off'}</Button>
               <Button
-                icon={target ? 'skull' : 'heartbeat'}
+                startIcon={target ? 'skull' : 'heartbeat'}
                 color="red"
-                content={target ? 'Checking for Death' : 'Checking for Crit'}
-                onClick={() => act('target')}
-              />
+                onClick={() => act('target')}>{target ? 'Checking for Death' : 'Checking for Crit'}</Button>
             </>
           }
         >

@@ -1,7 +1,8 @@
+// TODO(tgui-modern): check by hand: tgui-core component variables left as is, they do not exist in tgui-modern: --button-background-caution, --button-background-danger
 @use 'sass:color';
 
-@use '../base.scss';
-@use '../colors.scss';
+@use '~tgui-modern/styles/functions' as fn;
+@use '~tgui-modern/styles/colors';
 @use '../functions.scss' as *;
 
 :root {
@@ -10,7 +11,7 @@
 
 .NuclearBomb__displayBox {
   background-color: hsl(150, 100%, 1%);
-  border: var(--border-thickness-small) inset var(--nuclear-beige);
+  border: var(--border-width-2) inset var(--nuclear-beige);
   color: hsl(132, 100%, 45%);
   font-size: 2em;
   font-family: var(--font-family-mono);
@@ -26,14 +27,14 @@
   border-style: outset !important;
   border-color: var(--nuclear-beige);
 
-  i.Icon {
+  i.icon {
     margin: 0;
   }
 
   &:active {
     border-style: inset !important;
 
-    .Button__content {
+    .button-content {
       opacity: 0.75;
       transform: translate(0px, 2px);
     }
@@ -95,7 +96,7 @@
 }
 
 .NuclearBomb__NTIcon {
-  background-image: url('tgui-core/assets/bg-nanotrasen.svg');
+  background-image: url('tgui-modern/assets/bg-nanotrasen.svg');
   background-size: 70%;
   background-position: center;
   background-repeat: no-repeat;

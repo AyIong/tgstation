@@ -7,8 +7,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -87,7 +87,7 @@ export const NetpodOutfits = (props) => {
                       <Stack.Item className="candystripe" key={index}>
                         <Button
                           selected={netsuit === path}
-                          color="transparent"
+                          variant="transparent"
                           onClick={() => act('select_outfit', { outfit: path })}
                         >
                           {name}

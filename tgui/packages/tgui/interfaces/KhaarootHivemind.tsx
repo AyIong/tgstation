@@ -8,7 +8,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
 
@@ -77,7 +77,7 @@ export function KhaarootHivemind() {
               {can_manage ? `Заражённых: ${thrall_count}` : 'Личная цель'}
             </Stack.Item>
             <Stack.Item>
-              <Button icon="sync" onClick={() => act('refresh')}>
+              <Button startIcon="sync" onClick={() => act('refresh')}>
                 Обновить
               </Button>
             </Stack.Item>
@@ -86,14 +86,18 @@ export function KhaarootHivemind() {
             <>
               <Tabs>
                 <Tabs.Tab
-                  icon="users"
+                  icon={{
+                    name: 'users'
+                  }}
                   selected={tab === 'thralls'}
                   onClick={() => setTab('thralls')}
                 >
                   Участники
                 </Tabs.Tab>
                 <Tabs.Tab
-                  icon="list"
+                  icon={{
+                    name: 'list'
+                  }}
                   selected={tab === 'events'}
                   onClick={() => setTab('events')}
                 >
@@ -177,14 +181,14 @@ function ThrallDetails(props: { thrall: ThrallData }) {
       </Box>
       <Box mt={1}>
         <Button
-          icon="comment"
+          startIcon="comment"
           disabled={!thrall.has_mob}
           onClick={() => act('send_command', { ref: thrall.ref })}
         >
           Команда
         </Button>
         <Button
-          icon="bullseye"
+          startIcon="bullseye"
           onClick={() => act('set_objective', { ref: thrall.ref })}
         >
           Назначить цель
@@ -192,7 +196,7 @@ function ThrallDetails(props: { thrall: ThrallData }) {
       </Box>
       <Collapsible title="Подробности" mt={1}>
         <Button
-          icon="skull"
+          startIcon="skull"
           color="bad"
           disabled={!thrall.has_mob || thrall.status === 'Мёртв'}
           tooltip="Необратимое действие. Потребуется подтверждение."
@@ -254,13 +258,13 @@ function MemberObjective(props: { thrall?: ThrallData }) {
       <Box mt={2}>
         {(thrall.objective_status === 'assigned' ||
           thrall.objective_status === 'blocked') && (
-          <Button icon="check" onClick={() => respond('accepted')}>
+          <Button startIcon="check" onClick={() => respond('accepted')}>
             Принять
           </Button>
         )}
         {thrall.objective_status === 'accepted' && (
           <Button
-            icon="flag-checkered"
+            startIcon="flag-checkered"
             color="good"
             onClick={() => respond('completed')}
           >
@@ -270,7 +274,7 @@ function MemberObjective(props: { thrall?: ThrallData }) {
         {(thrall.objective_status === 'assigned' ||
           thrall.objective_status === 'accepted') && (
           <Button
-            icon="ban"
+            startIcon="ban"
             onClick={() => respond('blocked')}
             tooltip="Можно указать причину. Отмена оставит ответ без изменений."
           >

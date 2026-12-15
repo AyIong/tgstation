@@ -1,5 +1,5 @@
 import { useReducer, useState } from 'react';
-import { Button, Dropdown, Input, Section, Stack } from 'tgui-core/components';
+import { Button, Dropdown, Input, Section, Stack } from 'tgui-modern/components';
 import { Window } from '../../layouts';
 import { SORTING_TYPES } from './contants';
 import { FilterAction, type FilterState, filterReducer } from './filters';
@@ -78,7 +78,7 @@ export function ControllerContent(props) {
                     disabled={!inDeciseconds}
                     selected={state.smallValues}
                     tooltip="Hide values under 1"
-                    icon={state.smallValues ? 'eye-slash' : 'eye'}
+                    startIcon={state.smallValues ? 'eye-slash' : 'eye'}
                     onClick={() =>
                       dispatch({
                         type: FilterAction.SmallValues,
@@ -89,7 +89,7 @@ export function ControllerContent(props) {
                     Small
                   </Button>
                   <Button
-                    icon={state.inactive ? 'eye-slash' : 'eye'}
+                    startIcon={state.inactive ? 'eye-slash' : 'eye'}
                     tooltip="Hide offline/paused"
                     selected={state.inactive}
                     onClick={() =>

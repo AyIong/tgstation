@@ -8,8 +8,8 @@ import {
   Stack,
   Table,
   Tooltip,
-} from 'tgui-core/components';
-import { createSearch, decodeHtmlEntities } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { createSearch, decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

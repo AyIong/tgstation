@@ -1,4 +1,4 @@
-import { fetchRetry } from 'tgui-core/http';
+import { fetchRetry } from 'tgui-modern/http';
 import { resolveAsset } from '../events/handlers/assets';
 import { store } from '../events/store';
 import {

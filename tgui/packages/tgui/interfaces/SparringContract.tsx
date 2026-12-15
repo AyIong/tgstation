@@ -5,8 +5,8 @@ import {
   Dropdown,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -86,7 +86,7 @@ export const SparringContract = (props) => {
                         signatures will erase and the new terms must be
                         re-agreed upon.
                         `}
-                        icon="info"
+                        startIcon="info"
                       >
                         Contract?
                       </Button>
@@ -150,7 +150,7 @@ export const SparringContract = (props) => {
                 <Stack.Item fontSize={left_sign !== 'none' && '14px'} grow>
                   {(left_sign === 'none' && (
                     <Button
-                      icon="pen"
+                      startIcon="pen"
                       onClick={() =>
                         act('sign', {
                           weapon: weapon,
@@ -169,7 +169,7 @@ export const SparringContract = (props) => {
                 <Stack.Item fontSize={right_sign !== 'none' && '14px'} grow>
                   {(right_sign === 'none' && (
                     <Button
-                      icon="pen"
+                      startIcon="pen"
                       onClick={() =>
                         act('sign', {
                           weapon: weapon,
@@ -193,7 +193,7 @@ export const SparringContract = (props) => {
                       !in_area ||
                       (no_chaplains && set_stakes === stakes_holy_match)
                     }
-                    icon="fist-raised"
+                    startIcon="fist-raised"
                     onClick={() => act('fight')}
                   >
                     FIGHT!
@@ -204,7 +204,7 @@ export const SparringContract = (props) => {
                       the terms, you can clear out the signatures with
                       this button.
                     `}
-                    icon="door-open"
+                    startIcon="door-open"
                     onClick={() => act('clear')}
                   >
                     Clear
@@ -218,7 +218,7 @@ export const SparringContract = (props) => {
                       'Both participants need to be in the arena!'
                     }
                     color={(in_area && 'green') || 'red'}
-                    icon="ring"
+                    startIcon="ring"
                   >
                     Arena
                   </Button>
@@ -235,7 +235,7 @@ export const SparringContract = (props) => {
                         'green') ||
                       'red'
                     }
-                    icon="file-signature"
+                    startIcon="file-signature"
                   >
                     Signatures
                   </Button>
@@ -246,7 +246,7 @@ export const SparringContract = (props) => {
                       'No chaplain present for this fight. No Holy Matches!'
                     }
                     color={(!no_chaplains && 'green') || 'yellow'}
-                    icon="cross"
+                    startIcon="cross"
                   >
                     Chaplain
                   </Button>

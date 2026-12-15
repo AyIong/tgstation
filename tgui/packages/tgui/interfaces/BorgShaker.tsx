@@ -1,4 +1,4 @@
-import { Button, NoticeBox, Section } from 'tgui-core/components';
+import { Button, NoticeBox, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -41,8 +41,7 @@ export const BorgShaker = (props) => {
           buttons={
             <>
               <Button
-                icon="book"
-                content={'Reaction search'}
+                startIcon="book"
                 disabled={
                   data.reagentSearchContainer !==
                     ContainerPreference.InternalBeaker && !data.apparatusHasItem
@@ -51,10 +50,9 @@ export const BorgShaker = (props) => {
                   'Look up recipes and reagents! Choose a container source'
                 }
                 tooltipPosition="bottom-start"
-                onClick={() => act('reaction_lookup')}
-              />
+                onClick={() => act('reaction_lookup')}>Reaction search</Button>
               <Button
-                icon="flask"
+                startIcon="flask"
                 width="23px"
                 color={
                   data.reagentSearchContainer ===
@@ -70,7 +68,7 @@ export const BorgShaker = (props) => {
                 }}
               />
               <Button
-                icon="vial"
+                startIcon="vial"
                 width="24px"
                 tooltip="Search source: Beverage Apparatus"
                 color={
@@ -115,13 +113,11 @@ const ReagentDisplay = (props) => {
   return reagents.map((reagent) => (
     <Button
       key={reagent.id}
-      icon="tint"
+      startIcon="tint"
       width="150px"
       lineHeight={1.75}
-      content={reagent.name}
       color={reagent.name === selected ? 'green' : 'default'}
       disabled={reagent.volume < minimum}
-      onClick={() => act(reagent.name)}
-    />
+      onClick={() => act(reagent.name)}>{reagent.name}</Button>
   ));
 };

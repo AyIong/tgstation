@@ -1,5 +1,5 @@
-import { Button, LabeledList, Section } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, LabeledList, Section } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -30,7 +30,7 @@ export const ShipTransponder = () => {
           </LabeledList>
           <Button
             mt={2}
-            icon="power-off"
+            startIcon="power-off"
             selected={!!data.enabled}
             onClick={() => act('toggle')}
           >

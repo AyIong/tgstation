@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useApproachClock } from './Descent';
 import {
@@ -231,12 +231,10 @@ export function Chart({
       <div className="SpaceNavigation__map-controls">
         {' '}
         <Button
-          compact
-          icon="crosshairs"
+          startIcon="crosshairs"
           tooltip={centreLabel}
           aria-label={centreLabel}
-          onClick={() => setPan({ x: 0, y: 0 })}
-        />
+          onClick={() => setPan({ x: 0, y: 0 })} />
       </div>
       <svg
         ref={svg}

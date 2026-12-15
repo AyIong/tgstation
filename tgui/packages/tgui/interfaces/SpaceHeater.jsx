@@ -1,12 +1,5 @@
-import {
-  Box,
-  Button,
-  LabeledList,
-  NumberInput,
-  ProgressBar,
-  Section,
-} from 'tgui-core/components';
-import { capitalize } from 'tgui-core/string';
+import { Box, Button, LabeledList, NumberInput, ProgressBar, Section, Divider } from 'tgui-modern/components';
+import { capitalize } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -22,25 +15,19 @@ export const SpaceHeater = (props) => {
             <>
               {!!data.chemHacked && (
                 <Button
-                  icon="eject"
-                  content="Eject beaker"
+                  startIcon="eject"
                   disabled={!data.beaker}
-                  onClick={() => act('ejectBeaker')}
-                />
+                  onClick={() => act('ejectBeaker')}>Eject beaker</Button>
               )}
               <Button
-                icon="eject"
-                content="Eject Cell"
+                startIcon="eject"
                 disabled={!data.hasPowercell || !data.open}
-                onClick={() => act('eject')}
-              />
+                onClick={() => act('eject')}>Eject Cell</Button>
               <Button
-                icon={data.on ? 'power-off' : 'times'}
-                content={data.on ? 'On' : 'Off'}
+                startIcon={data.on ? 'power-off' : 'times'}
                 selected={data.on}
                 disabled={!data.hasPowercell}
-                onClick={() => act('power')}
-              />
+                onClick={() => act('power')}>{data.on ? 'On' : 'Off'}</Button>
             </>
           }
         >
@@ -81,7 +68,6 @@ export const SpaceHeater = (props) => {
             <LabeledList.Item label="Target Temperature">
               {(data.open && (
                 <NumberInput
-                  animated
                   value={parseFloat(data.targetTemp)}
                   width="65px"
                   unit="°C"
@@ -92,8 +78,7 @@ export const SpaceHeater = (props) => {
                     act('target', {
                       target: value,
                     })
-                  }
-                />
+                  } />
               )) ||
                 `${data.targetTemp}°C`}
             </LabeledList.Item>
@@ -101,39 +86,33 @@ export const SpaceHeater = (props) => {
               {(!data.open && capitalize(data.mode)) || (
                 <>
                   <Button
-                    icon="thermometer-half"
-                    content="Auto"
+                    startIcon="thermometer-half"
                     selected={data.mode === 'auto'}
                     onClick={() =>
                       act('mode', {
                         mode: 'auto',
                       })
-                    }
-                  />
+                    }>Auto</Button>
                   <Button
-                    icon="fire-alt"
-                    content="Heat"
+                    startIcon="fire-alt"
                     selected={data.mode === 'heat'}
                     onClick={() =>
                       act('mode', {
                         mode: 'heat',
                       })
-                    }
-                  />
+                    }>Heat</Button>
                   <Button
-                    icon="fan"
-                    content="Cool"
+                    startIcon="fan"
                     selected={data.mode === 'cool'}
                     onClick={() =>
                       act('mode', {
                         mode: 'cool',
                       })
-                    }
-                  />
+                    }>Cool</Button>
                 </>
               )}
             </LabeledList.Item>
-            <LabeledList.Divider />
+            <Divider />
           </LabeledList>
         </Section>
       </Window.Content>

@@ -1,4 +1,4 @@
-import { Box, Button, Section, Stack } from 'tgui-core/components';
+import { Box, Button, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -29,7 +29,7 @@ export const FilingCabinet = (props) => {
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="eject"
+                startIcon="eject"
                 onClick={() =>
                   act('remove_object', { ref: contents_ref[index] })
                 }

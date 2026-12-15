@@ -6,7 +6,7 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useBackend, useSharedState } from '../../backend';
 import { getRandomDoomMessage } from './helpers';
 import { SortButton } from './Sort';
@@ -46,6 +46,7 @@ export const UsersScreen = () => {
     return 0;
   });
 
+  // TODO(tgui-modern): NumberInput `fluid` was removed (use width).
   return (
     <Section scrollable fill>
       {!!crashing && (

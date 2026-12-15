@@ -7,8 +7,8 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { capitalizeAll } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalizeAll } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -91,7 +91,7 @@ export const ChoiceBeaconWeapons = () => {
           <Stack.Item>
             <Button
               fluid
-              icon="truck"
+              startIcon="truck"
               color="good"
               textAlign="center"
               disabled={!selected}

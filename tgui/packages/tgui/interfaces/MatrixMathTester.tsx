@@ -5,14 +5,15 @@ import {
   NumberInput,
   Section,
   Table,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 const MatrixMathTesterInput = (props: { value: number; varName: string }) => {
   const { act } = useBackend();
+  // TODO(tgui-modern): NumberInput `fluid` was removed (use width).
   return (
     <NumberInput
       minValue={-Infinity}
@@ -57,6 +58,7 @@ export const MatrixMathTester = (props) => {
   const [shearY, setShearY] = useState(0);
   const [angle, setAngle] = useState(0);
 
+  // TODO(tgui-modern): NumberInput `fluid` was removed (use width).
   return (
     <Window title="Nobody Wants to Learn Matrix Math" width={290} height={270}>
       <Window.Content>
@@ -110,7 +112,7 @@ export const MatrixMathTester = (props) => {
             <Table.Row>
               <Table.Cell>
                 <Button
-                  icon="up-right-and-down-left-from-center"
+                  startIcon="up-right-and-down-left-from-center"
                   fluid
                   onClick={() => act('scale', { x: scaleX, y: scaleY })}
                 >
@@ -143,7 +145,7 @@ export const MatrixMathTester = (props) => {
             <Table.Row>
               <Table.Cell>
                 <Button
-                  icon="arrow-right"
+                  startIcon="arrow-right"
                   fluid
                   onClick={() =>
                     act('translate', { x: translateX, y: translateY })
@@ -178,7 +180,7 @@ export const MatrixMathTester = (props) => {
             <Table.Row>
               <Table.Cell>
                 <Button
-                  icon="maximize"
+                  startIcon="maximize"
                   fluid
                   onClick={() => act('shear', { x: shearX, y: shearY })}
                 >
@@ -211,7 +213,7 @@ export const MatrixMathTester = (props) => {
             <Table.Row>
               <Table.Cell>
                 <Button
-                  icon="rotate-right"
+                  startIcon="rotate-right"
                   fluid
                   onClick={() => act('turn', { angle: angle })}
                 >
@@ -231,7 +233,7 @@ export const MatrixMathTester = (props) => {
               </Table.Cell>
               <Table.Cell>
                 <Button
-                  icon="dog"
+                  startIcon="dog"
                   color="bad"
                   selected={pixelated}
                   tooltip="Pixel Enhanced Transforming"

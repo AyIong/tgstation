@@ -5,8 +5,8 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -97,7 +97,7 @@ export const AntagTokens = () => {
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="rotate"
+                startIcon="rotate"
                 tooltip="Обновить баланс"
                 disabled={!!loading || !storage_enabled}
                 onClick={() => act('refresh')}
@@ -154,7 +154,7 @@ export const AntagTokens = () => {
                   <Button
                     selected={isSelected}
                     disabled={disabled || isSelected}
-                    icon={isSelected ? 'check' : 'plus'}
+                    startIcon={isSelected ? 'check' : 'plus'}
                     onClick={() => act('select', { role: role.id })}
                   >
                     {isSelected ? 'Выбрано' : '1 токен'}
@@ -176,7 +176,7 @@ export const AntagTokens = () => {
               </Stack.Item>
               <Stack.Item>
                 <Button
-                  icon="xmark"
+                  startIcon="xmark"
                   disabled={!can_select || !!loading}
                   onClick={() => act('cancel')}
                 >

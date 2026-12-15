@@ -12,8 +12,8 @@
 
 .Techweb__HeaderContent {
   padding: var(--space-m);
-  background-color: var(--color-black);
-  border: var(--border-thickness-tiny) solid var(--color-primary);
+  background-color: black;
+  border: var(--border-width-1) solid var(--primary-color);
 }
 
 .Techweb__HeaderContent > * > :not(:last-child) {
@@ -22,14 +22,14 @@
 
 .Techweb__HeaderSectionTabs {
   margin-top: var(--space-l);
-  background-color: var(--color-black);
-  border: var(--border-thickness-tiny) solid var(--color-primary);
+  background-color: black;
+  border: var(--border-width-1) solid var(--primary-color);
   padding-left: var(--space-m);
   padding-right: var(--space-m);
 }
 
 .Techweb__HeaderTabTitle {
-  border-right: var(--border-thickness-tiny) solid var(--color-primary);
+  border-right: var(--border-width-1) solid var(--primary-color);
   padding-right: var(--space-m);
   margin-right: var(--space-m);
   font-weight: bold;

@@ -5,8 +5,8 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -78,29 +78,23 @@ const WireMap = (props) => {
           buttons={
             <>
               <Button
-                content={wire.cut ? 'Mend' : 'Cut'}
                 onClick={() =>
                   act('cut', {
                     wire: wire.color,
                   })
-                }
-              />
+                }>{wire.cut ? 'Mend' : 'Cut'}</Button>
               <Button
-                content="Pulse"
                 onClick={() =>
                   act('pulse', {
                     wire: wire.color,
                   })
-                }
-              />
+                }>Pulse</Button>
               <Button
-                content={wire.attached ? 'Detach' : 'Attach'}
                 onClick={() =>
                   act('attach', {
                     wire: wire.color,
                   })
-                }
-              />
+                }>{wire.attached ? 'Detach' : 'Attach'}</Button>
             </>
           }
         >

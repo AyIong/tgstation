@@ -1,5 +1,5 @@
-import { Button, Table } from 'tgui-core/components';
-import { decodeHtmlEntities } from 'tgui-core/string';
+import { Button, Table } from 'tgui-modern/components';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -35,7 +35,7 @@ export const TrophyAdminPanel = (props) => {
                 </Table.Cell>
                 <Table.Cell>
                   <Button
-                    icon="edit"
+                    startIcon="edit"
                     tooltip={'Edit path'}
                     tooltipPosition="bottom"
                     onClick={() => act('edit_path', { ref: trophy.ref })}
@@ -51,7 +51,7 @@ export const TrophyAdminPanel = (props) => {
                 </Table.Cell>
                 <Table.Cell>
                   <Button
-                    icon="edit"
+                    startIcon="edit"
                     tooltip={'Edit message'}
                     tooltipPosition="bottom"
                     onClick={() => act('edit_message', { ref: trophy.ref })}
@@ -67,7 +67,7 @@ export const TrophyAdminPanel = (props) => {
                 </Table.Cell>
                 <Table.Cell>
                   <Button
-                    icon="trash"
+                    startIcon="trash"
                     tooltip={'Delete trophy'}
                     tooltipPosition="bottom"
                     onClick={() => act('delete', { ref: trophy.ref })}

@@ -1,5 +1,5 @@
-import { Button, Icon, Stack, Tooltip } from 'tgui-core/components';
-import { capitalizeFirst } from 'tgui-core/string';
+import { Button, Icon, Stack, Tooltip } from 'tgui-modern/components';
+import { capitalizeFirst } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { getDisplayColor, getDisplayName } from './helpers';

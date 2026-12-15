@@ -12,8 +12,8 @@
 // Mappings of color names
 $color-map: ();
 $_gen_map: (
-  'black': var(--color-black),
-  'white': var(--color-white),
+  'black': black,
+  'white': white,
   'red': var(--color-red),
   'orange': var(--color-orange),
   'yellow': var(--color-yellow),
@@ -25,10 +25,10 @@ $_gen_map: (
   'purple': var(--color-purple),
   'pink': var(--color-pink),
   'brown': var(--color-brown),
-  'grey': var(--color-grey),
-  'gray': var(--color-grey),
-  'light-grey': var(--color-light-grey),
-  'light-gray': var(--color-light-grey),
+  'grey': var(--color-neutral),
+  'gray': var(--color-neutral),
+  'light-grey': var(--color-neutral-lighter),
+  'light-gray': var(--color-neutral-lighter),
   'good': var(--color-good),
   'average': var(--color-average),
   'bad': var(--color-bad),

@@ -1,6 +1,6 @@
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
-import { Box, Button, Image, LabeledList, Stack } from 'tgui-core/components';
+import { Box, Button, Image, LabeledList, Stack } from 'tgui-modern/components';
 
 type SpriteAuditorEntry = {
   ref: string;

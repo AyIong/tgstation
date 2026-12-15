@@ -6,8 +6,8 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
-import { capitalizeAll } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalizeAll } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -75,13 +75,11 @@ export const ChemPress = () => {
                 minValue={min_volume}
                 maxValue={max_volume}
                 step={1}
-                stepPixelSize={2}
                 onChange={(value) =>
                   act('change_current_volume', {
                     volume: value,
                   })
-                }
-              />
+                } />
             </LabeledList.Item>
             {shownCategory.cat_name === 'pills' && (
               <LabeledList.Item label="Duration">
@@ -92,13 +90,11 @@ export const ChemPress = () => {
                   minValue={0}
                   maxValue={max_duration}
                   step={1}
-                  stepPixelSize={2}
                   onChange={(value) =>
                     act('change_pill_duraton', {
                       duration: value,
                     })
-                  }
-                />
+                  } />
               </LabeledList.Item>
             )}
             <LabeledList.Item label="Name">

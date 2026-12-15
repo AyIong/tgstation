@@ -5,8 +5,8 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { Window } from '../layouts';
 
 type Weather = {
@@ -90,7 +90,7 @@ export const AnomalousWeatherTower = () => {
                           onClick={() =>
                             act('clear_weather', { weather_ref: weather.id })
                           }
-                          icon="times"
+                          startIcon="times"
                           color="red"
                           disabled={!can_clear_weather}
                           tooltip={

@@ -12,9 +12,9 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
+import { createSearch } from 'tgui-modern/string';
 
 import {
   type PreferencesMenuData,
@@ -205,7 +205,7 @@ function QuirkPopper(props: QuirkPopperProps) {
       <Box style={{ float: 'right' }}>
         {selected && (
           <Button
-            icon="cog"
+            startIcon="cog"
             tooltip="Настроить"
             selected={customizationExpanded}
           />

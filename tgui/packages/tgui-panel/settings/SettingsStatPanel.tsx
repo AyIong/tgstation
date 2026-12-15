@@ -5,9 +5,9 @@ import {
   Section,
   Slider,
   Stack,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
-import { capitalize } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
+import { capitalize } from 'tgui-modern/string';
 import { useSettings } from './use-settings';
 
 const tabViews = ['default', 'classic', 'scrollable'];
@@ -29,7 +29,7 @@ export function SettingsStatPanel(props) {
               {tabViews.map((view) => (
                 <Button
                   key={view}
-                  color="transparent"
+                  variant="transparent"
                   selected={statTabsStyle === view}
                   onClick={() => updateSettings({ statTabsStyle: view })}
                 >
@@ -45,16 +45,14 @@ export function SettingsStatPanel(props) {
                   <Slider
                     width="100%"
                     step={1}
-                    stepPixelSize={20}
                     minValue={8}
                     maxValue={32}
                     value={statFontSize}
                     unit="px"
                     format={(value) => toFixed(value)}
-                    onChange={(e, value) =>
+                    onChange={(value, e) =>
                       updateSettings({ statFontSize: value })
-                    }
-                  />
+                    } />
                 )}
               </Stack.Item>
             </LabeledList.Item>
@@ -64,7 +62,7 @@ export function SettingsStatPanel(props) {
         <Stack.Item textAlign="center">
           <Button
             fluid
-            icon={statLinked ? 'unlink' : 'link'}
+            startIcon={statLinked ? 'unlink' : 'link'}
             color={statLinked ? 'bad' : 'good'}
             onClick={() => updateSettings({ statLinked: !statLinked })}
           >

@@ -2,11 +2,11 @@ import { sortBy } from 'es-toolkit';
 import {
   Box,
   Button,
-  Flex,
+  Stack,
   ProgressBar,
   Section,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -45,16 +45,16 @@ const PlaytimeSection = (props) => {
             </Table.Cell>
             <Table.Cell>
               <ProgressBar maxValue={mostPlayed} value={playtime}>
-                <Flex>
-                  <Flex.Item width={`${ratio * 100}%`} />
-                  <Flex.Item>
+                <Stack>
+                  <Stack.Item width={`${ratio * 100}%`} />
+                  <Stack.Item>
                     {(playtime / 60).toLocaleString(undefined, {
                       minimumFractionDigits: 1,
                       maximumFractionDigits: 1,
                     })}
                     h
-                  </Flex.Item>
-                </Flex>
+                  </Stack.Item>
+                </Stack>
               </ProgressBar>
             </Table.Cell>
           </Table.Row>

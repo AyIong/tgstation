@@ -4,7 +4,8 @@
 	"dependencies": {
 		"react": "^19.1.0",
 		"react-dom": "^19.1.0",
-		"tgui-core": "^6.1.1"
+		"tgui-core": "^6.1.1",
+		"tgui-modern": "./tgui-modern-0.1.15.tgz"
 	},
 	"devDependencies": {
 		"@happy-dom/global-registrator": "^20.0.11",

@@ -1,15 +1,16 @@
-@use '../colors.scss';
+@use '~tgui-modern/styles/colors';
+@use '~tgui-modern/styles/functions' as fn;
 
 .NtosNanopaint__NewDialog__TemplateCell {
   border-radius: 0%;
-  background-color: var(--color-base);
+  background-color: var(--background-color);
 
   &:nth-child(odd) {
-    background-color: colors.fg(var(--color-base));
+    background-color: fn.fg(var(--background-color));
   }
 
   &:hover {
-    background-color: colors.fg(var(--color-primary));
+    background-color: fn.fg(var(--primary-color));
   }
 }
 
@@ -22,13 +23,13 @@
 
 .NtosNanopaint__SelectDialog__EntryCell {
   border-radius: 0%;
-  background-color: var(--color-base);
+  background-color: var(--background-color);
 
-  &.Button--selected {
-    background-color: var(--color-primary);
+  &.button.selected {
+    background-color: var(--primary-color);
   }
 
   &:hover {
-    background-color: colors.fg(var(--color-primary));
+    background-color: fn.fg(var(--primary-color));
   }
 }

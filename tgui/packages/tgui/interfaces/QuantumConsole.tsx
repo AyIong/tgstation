@@ -9,8 +9,8 @@ import {
   Table,
   Tabs,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
 import { LoadingScreen } from './common/LoadingScreen';
@@ -164,7 +164,7 @@ function AccessView(props) {
                   disabled={
                     !ready || occupants > 0 || points < 1 || !!generated_domain
                   }
-                  icon="random"
+                  startIcon="random"
                   onClick={() => act('random_domain')}
                   mr={1}
                 >
@@ -187,7 +187,9 @@ function AccessView(props) {
               textColor="white"
               selected={tab === 0}
               onClick={() => setTab(0)}
-              icon="chevron-down"
+              icon={{
+                name: 'chevron-down'
+              }}
             >
               Мирные
             </Tabs.Tab>
@@ -196,7 +198,9 @@ function AccessView(props) {
               textColor="black"
               selected={tab === 1}
               onClick={() => setTab(1)}
-              icon="chevron-down"
+              icon={{
+                name: 'chevron-down'
+              }}
             >
               Легкие
             </Tabs.Tab>
@@ -205,7 +209,9 @@ function AccessView(props) {
               textColor="white"
               selected={tab === 2}
               onClick={() => setTab(2)}
-              icon="chevron-down"
+              icon={{
+                name: 'chevron-down'
+              }}
             >
               Средние
             </Tabs.Tab>
@@ -214,7 +220,9 @@ function AccessView(props) {
               textColor="white"
               selected={tab === 3}
               onClick={() => setTab(3)}
-              icon="chevron-down"
+              icon={{
+                name: 'chevron-down'
+              }}
             >
               Сложные <Icon name="skull" ml={1} />{' '}
             </Tabs.Tab>
@@ -294,7 +302,7 @@ function DomainEntry(props: DomainEntryProps) {
         <Tooltip content={!!generated_domain && 'Остановите текущий домен.'}>
           <Button
             disabled={!!generated_domain || !ready || occupied || points < cost}
-            icon={buttonIcon}
+            startIcon={buttonIcon}
             onClick={() => act('set_domain', { id })}
           >
             {buttonName}
@@ -310,7 +318,7 @@ function DomainEntry(props: DomainEntryProps) {
           {!!announce_ghosts && canView && <Icon name="ghost" ml={1} />}
         </>
       }
-      sideIcon={grade_symbol}
+      endIcon={grade_symbol}
     >
       <Stack height={5}>
         <Stack.Item color="label" grow={4}>
@@ -365,7 +373,7 @@ const AvatarDisplay = (props) => {
           )}
           <Stack.Item>
             <Tooltip content="Обновить информацию аватаров.">
-              <Button icon="sync" onClick={() => act('refresh')}>
+              <Button startIcon="sync" onClick={() => act('refresh')}>
                 Обновить
               </Button>
             </Tooltip>

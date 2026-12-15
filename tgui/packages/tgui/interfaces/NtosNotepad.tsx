@@ -5,18 +5,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import {
-  Box,
-  Button,
-  Dialog,
-  Divider,
-  Dropdown,
-  Flex,
-  Input,
-  MenuBar,
-  Section,
-  Stack,
-} from 'tgui-core/components';
+import { Box, Button, Modal, Divider, Dropdown, Input, MenuBar, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -164,62 +153,52 @@ const NtosNotepadMenuBar = (props: MenuBarProps) => {
   return (
     <MenuBar>
       <MenuBar.Dropdown
-        entry="file"
         openWidth="22rem"
         display={<PartiallyUnderlined str="Файл" indexStart={0} />}
-        {...itemProps}
-      >
-        <MenuBar.Dropdown.MenuItem {...getMenuItemProps('new', 'Новый')} />
-        <MenuBar.Dropdown.MenuItem {...getMenuItemProps('open', 'Открыть')} />
-        <MenuBar.Dropdown.MenuItem {...getMenuItemProps('save', 'Сохранить')} />
-        <MenuBar.Dropdown.MenuItem
+        {...itemProps}>
+        <MenuBar.Item {...getMenuItemProps('new', 'Новый')} />
+        <MenuBar.Item {...getMenuItemProps('open', 'Открыть')} />
+        <MenuBar.Item {...getMenuItemProps('save', 'Сохранить')} />
+        <MenuBar.Item
           {...getMenuItemProps('save_as', 'Сохранить как')}
         />
         <MenuBar.Dropdown.Separator key="firstSep" />
-        <MenuBar.Dropdown.MenuItem {...getMenuItemProps('exit', 'Выйти...')} />
+        <MenuBar.Item {...getMenuItemProps('exit', 'Выйти...')} />
       </MenuBar.Dropdown>
       <MenuBar.Dropdown
-        entry="edit"
         openWidth="22rem"
         display={<PartiallyUnderlined str="Правка" indexStart={0} />}
-        {...itemProps}
-      >
-        <MenuBar.Dropdown.MenuItem {...getMenuItemProps('cut', 'Вырезать')} />
-        <MenuBar.Dropdown.MenuItem
+        {...itemProps}>
+        <MenuBar.Item {...getMenuItemProps('cut', 'Вырезать')} />
+        <MenuBar.Item
           {...getMenuItemProps('copy', 'Копировать')}
         />
-        <MenuBar.Dropdown.MenuItem {...getMenuItemProps('paste', 'Вставить')} />
-        <MenuBar.Dropdown.MenuItem {...getMenuItemProps('delete', 'Удалить')} />
+        <MenuBar.Item {...getMenuItemProps('paste', 'Вставить')} />
+        <MenuBar.Item {...getMenuItemProps('delete', 'Удалить')} />
       </MenuBar.Dropdown>
       <MenuBar.Dropdown
-        entry="format"
         openWidth="15rem"
         display={<PartiallyUnderlined str="Формат" indexStart={1} />}
-        {...itemProps}
-      >
-        <MenuBar.Dropdown.MenuItemToggle
+        {...itemProps}>
+        <MenuBar.Item
           checked={wordWrap}
           {...getMenuItemProps('wordWrap', 'Перенос слов')}
         />
       </MenuBar.Dropdown>
       <MenuBar.Dropdown
-        entry="view"
         openWidth="15rem"
         display={<PartiallyUnderlined str="Вид" indexStart={0} />}
-        {...itemProps}
-      >
-        <MenuBar.Dropdown.MenuItemToggle
+        {...itemProps}>
+        <MenuBar.Item
           checked={showStatusBar}
           {...getMenuItemProps('statusBar', 'Строка состояния')}
         />
       </MenuBar.Dropdown>
       <MenuBar.Dropdown
-        entry="help"
         openWidth="17rem"
         display={<PartiallyUnderlined str="Справка" indexStart={0} />}
-        {...itemProps}
-      >
-        <MenuBar.Dropdown.MenuItem
+        {...itemProps}>
+        <MenuBar.Item
           {...getMenuItemProps('aboutNotepad', 'О программе')}
         />
       </MenuBar.Dropdown>
@@ -327,7 +306,7 @@ const AboutDialog = (props: AboutDialogProps) => {
   const paragraphStyle = { padding: '.5rem 1rem 0 2rem' };
 
   return (
-    <Dialog title="О программе" onClose={close} width={'500px'}>
+    <Modal title="О программе" onClose={close} width={'500px'}>
       <div className="Dialog__body">
         <span className="NtosNotepad__AboutDialog__logo">NtOS</span>
         <Divider />
@@ -358,9 +337,9 @@ const AboutDialog = (props: AboutDialogProps) => {
         </Box>
       </div>
       <div className="Dialog__footer">
-        <Dialog.Button onClick={close}>Ok</Dialog.Button>
+        <Button onClick={close}>Ok</Button>
       </div>
-    </Dialog>
+    </Modal>
   );
 };
 
@@ -488,7 +467,7 @@ export const NtosNotepad = (props) => {
         </Box>
       </NtosWindow.Content>
       {activeDialog === Dialogs.SELECT_FILE && (
-        <Dialog title="Open File" onClose={handleCloseDialog} width="520px">
+        <Modal title="Open File" onClose={handleCloseDialog} width="520px">
           <div className="Dialog__body">
             <Stack vertical fill>
               <Stack.Item>
@@ -528,23 +507,23 @@ export const NtosNotepad = (props) => {
             >
               {'Open'}
             </Button>
-            <Dialog.Button onClick={handleCloseDialog}>Cancel</Dialog.Button>
+            <Button onClick={handleCloseDialog}>Cancel</Button>
           </div>
-        </Dialog>
+        </Modal>
       )}
       {activeDialog === Dialogs.SAVE && (
-        <Dialog title="Save As" onClose={handleCloseDialog} width="420px">
+        <Modal title="Save As" onClose={handleCloseDialog} width="420px">
           <div className="Dialog__body">
-            <Flex justify="space-between">
-              <Flex.Item>
+            <Stack justify="space-between">
+              <Stack.Item>
                 <Input
                   autoFocus
                   fluid
                   value={saveName}
                   onChange={(value) => setSaveName(value)}
                 />
-              </Flex.Item>
-              <Flex.Item>
+              </Stack.Item>
+              <Stack.Item>
                 <Dropdown
                   selected={saveExtension}
                   displayText={saveExtension}
@@ -554,11 +533,11 @@ export const NtosNotepad = (props) => {
                     setSaveExtension(extension);
                   }}
                 />
-              </Flex.Item>
-            </Flex>
+              </Stack.Item>
+            </Stack>
           </div>
           <div className="Dialog__footer">
-            <Dialog.Button
+            <Button
               onClick={() => {
                 act('SaveAs', {
                   name: saveName,
@@ -569,18 +548,18 @@ export const NtosNotepad = (props) => {
               }}
             >
               {'Save'}
-            </Dialog.Button>
-            <Dialog.Button onClick={handleCloseDialog}>Cancel</Dialog.Button>
+            </Button>
+            <Button onClick={handleCloseDialog}>Cancel</Button>
           </div>
-        </Dialog>
+        </Modal>
       )}
       {activeDialog === Dialogs.UNSAVED_CHANGES && (
-        <Dialog title="Notepad" onClose={handleCloseDialog}>
+        <Modal title="Notepad" onClose={handleCloseDialog}>
           <div className="Dialog__body">
             Do you want to save changes to {documentName}?
           </div>
           <div className="Dialog__footer">
-            <Dialog.Button
+            <Button
               onClick={() => {
                 setRetryAction(null);
                 act('Save', { note: text });
@@ -588,13 +567,13 @@ export const NtosNotepad = (props) => {
               }}
             >
               Save
-            </Dialog.Button>
-            <Dialog.Button onClick={handleCloseDialog}>
+            </Button>
+            <Button onClick={handleCloseDialog}>
               Don&apos;t Save
-            </Dialog.Button>
-            <Dialog.Button onClick={handleCloseDialog}>Cancel</Dialog.Button>
+            </Button>
+            <Button onClick={handleCloseDialog}>Cancel</Button>
           </div>
-        </Dialog>
+        </Modal>
       )}
       {activeDialog === Dialogs.ABOUT && (
         <AboutDialog close={handleCloseDialog} />

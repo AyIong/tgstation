@@ -8,8 +8,8 @@ import {
   Section,
   Stack,
   VirtualList,
-} from 'tgui-core/components';
-import { fetchRetry } from 'tgui-core/http';
+} from 'tgui-modern/components';
+import { fetchRetry } from 'tgui-modern/http';
 import {
   KEY_DOWN,
   KEY_ENTER,
@@ -18,8 +18,8 @@ import {
   KEY_N,
   KEY_R,
   KEY_UP,
-} from 'tgui-core/keycodes';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/keycodes';
+import type { BooleanLike } from 'tgui-modern/react';
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -253,7 +253,7 @@ export function SpawnSearch() {
       buttons={
         <>
           <Button
-            icon="font"
+            startIcon="font"
             selected={includeAbstracts}
             tooltip="Include Abstract Types"
             onClick={() =>
@@ -263,13 +263,13 @@ export function SpawnSearch() {
             }
           />
           <Button
-            icon="file-signature"
+            startIcon="file-signature"
             selected={searchNames}
             tooltip="Name Search"
             onClick={() => act('setNameSearch', { searchNames: !searchNames })}
           />
           <Button
-            icon="wand-magic-sparkles"
+            startIcon="wand-magic-sparkles"
             selected={fancyTypes}
             tooltip="Fancy Type Display"
             onClick={() => act('setFancyTypes', { fancyTypes: !fancyTypes })}
@@ -286,7 +286,7 @@ export function SpawnSearch() {
                 {filteredItems.map((item, index) => (
                   <Button
                     className="candystripe"
-                    color="transparent"
+                    variant="transparent"
                     fluid
                     id={index.toString()}
                     key={index}
@@ -320,7 +320,7 @@ export function SpawnSearch() {
               <Stack fill align="center" g={0.5}>
                 <Stack.Item width={2}>
                   <Button
-                    color="transparent"
+                    variant="transparent"
                     tooltip={modeText}
                     onClick={() => {
                       act('setRegexSearch', { regexSearch: !regexSearch });

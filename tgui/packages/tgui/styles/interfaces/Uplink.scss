@@ -9,15 +9,15 @@ $titlebarGradient: linear-gradient(
   background-image: $titlebarGradient;
   padding: var(--space-ml) var(--space-l) var(--space-m);
   font-weight: bold;
-  border: var(--border-thickness-small) solid var(--color-black);
+  border: var(--border-width-2) solid black;
   border-bottom: none;
-  border-top-left-radius: var(--border-radius-huge);
-  border-top-right-radius: var(--border-radius-huge);
+  border-top-left-radius: var(--border-radius-4);
+  border-top-right-radius: var(--border-radius-4);
 }
 
 .UplinkObjective__EmptyObjective {
   background-color: hsla(0, 0%, 0%, 0.4);
-  border: var(--border-thickness-small) solid var(--color-black);
+  border: var(--border-width-2) solid black;
   padding: 1rem;
   width: 100%;
   height: 100%;
@@ -27,7 +27,7 @@ $titlebarGradient: linear-gradient(
 
 .UplinkObjective__Content {
   background-color: hsla(0, 0%, 0%, 0.4);
-  border: var(--border-thickness-small) solid var(--color-black);
+  border: var(--border-width-2) solid black;
   border-top: none;
   border-bottom: none;
   padding: var(--space-l);
@@ -35,7 +35,7 @@ $titlebarGradient: linear-gradient(
 
 .UplinkObjective__Footer {
   background-color: rgba(0, 0, 0, 0.4);
-  border: var(--border-thickness-small) solid var(--color-black);
+  border: var(--border-width-2) solid black;
   border-top: none;
   padding: var(--space-m) 0 var(--space-l);
 }

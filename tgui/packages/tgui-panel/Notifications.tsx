@@ -4,7 +4,7 @@
  * @license MIT
  */
 
-import { Flex } from 'tgui-core/components';
+import { Stack } from 'tgui-modern/components';
 
 export function Notifications(props) {
   const { children } = props;
@@ -16,14 +16,14 @@ function NotificationsItem(props) {
   const { rightSlot, children } = props;
 
   return (
-    <Flex align="center" className="Notification">
-      <Flex.Item className="Notification__content" grow={1}>
+    <Stack align="center" className="Notification">
+      <Stack.Item className="Notification__content" grow={1}>
         {children}
-      </Flex.Item>
+      </Stack.Item>
       {rightSlot && (
-        <Flex.Item className="Notification__rightSlot">{rightSlot}</Flex.Item>
+        <Stack.Item className="Notification__rightSlot">{rightSlot}</Stack.Item>
       )}
-    </Flex>
+    </Stack>
   );
 }
 

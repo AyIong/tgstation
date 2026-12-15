@@ -6,8 +6,8 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -134,7 +134,7 @@ const CustomPrint = (props: CustomPrintProps) => {
     >
       <Button.Input
         buttonText={`[Макс: ${maxMult}]`}
-        color="transparent"
+        variant="transparent"
         onCommit={(value) =>
           act('build', {
             design_path: design.path,

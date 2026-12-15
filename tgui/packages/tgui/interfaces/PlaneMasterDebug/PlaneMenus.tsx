@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Dropdown, Modal, Section, Stack } from 'tgui-core/components';
+import { Button, Dropdown, Modal, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { BlendModes, type Plane } from './types';
@@ -51,7 +51,7 @@ function AddConnectionModal() {
         title={`Add relay from ${currentPlane.name}`}
         buttons={
           <Button
-            icon="close"
+            startIcon="close"
             color="bad"
             onClick={() => {
               setConnectionOpen(false);
@@ -121,7 +121,7 @@ function InfoModal() {
         title="Information Panel"
         buttons={
           <Button
-            icon="times"
+            startIcon="times"
             tooltip="Close"
             onClick={() => setInfoOpen(false)}
           />

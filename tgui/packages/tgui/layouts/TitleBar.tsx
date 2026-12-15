@@ -1,9 +1,9 @@
 import { useSetAtom } from 'jotai';
 import type { PropsWithChildren } from 'react';
-import { Button, Icon } from 'tgui-core/components';
-import { UI_DISABLED, UI_INTERACTIVE, UI_UPDATE } from 'tgui-core/constants';
-import { type BooleanLike, classes } from 'tgui-core/react';
-import { toTitleCase } from 'tgui-core/string';
+import { Button, Icon } from 'tgui-modern/components';
+import { UI_DISABLED, UI_INTERACTIVE, UI_UPDATE } from 'tgui-modern/constants';
+import { type BooleanLike, classes } from 'tgui-modern/react';
+import { toTitleCase } from 'tgui-modern/string';
 import { kitchenSinkAtom } from '../events/store';
 
 type TitleBarProps = Partial<{
@@ -59,7 +59,7 @@ export function TitleBar(props: TitleBarProps) {
       {process.env.NODE_ENV !== 'production' && (
         <Button
           className="TitleBar__buttons TitleBar__KitchenSink"
-          icon="bug"
+          startIcon="bug"
           onClick={() => setKitchenSink((prev) => !prev)}
         />
       )}

@@ -4,8 +4,8 @@ import {
   Button,
   LabeledList,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 
@@ -41,7 +41,7 @@ export const BeakerDisplay = (props: BeakerProps) => {
         label="Beaker"
         buttons={
           !!beaker && (
-            <Button icon="eject" onClick={() => act('eject')}>
+            <Button startIcon="eject" onClick={() => act('eject')}>
               Eject
             </Button>
           )
@@ -101,14 +101,14 @@ export const BeakerSectionDisplay = (props: BeakerProps) => {
             <Box inline color="label" mr={2}>
               {beaker.currentVolume} / {beaker.maxVolume} units
             </Box>
-            <Button icon="eject" onClick={() => act('eject')}>
+            <Button startIcon="eject" onClick={() => act('eject')}>
               Eject
             </Button>
           </>
         ) : (
           showInsertButton && (
             <Button
-              icon="eject"
+              startIcon="eject"
               onClick={() => act('insert')}
               style={{
                 opacity: hasBeakerInHand ? 1 : 0.5,

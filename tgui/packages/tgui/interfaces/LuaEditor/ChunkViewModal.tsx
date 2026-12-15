@@ -1,6 +1,6 @@
 import hljs from 'highlight.js/lib/core';
 import type { Dispatch, SetStateAction } from 'react';
-import { Box, Button, Modal, Section } from 'tgui-core/components';
+import { Box, Button, Modal, Section } from 'tgui-modern/components';
 
 import { sanitizeText } from '../../sanitize';
 import type { LuaEditorModal } from './types';
@@ -18,12 +18,11 @@ export const ChunkViewModal = (props: ChunkViewModalProps) => {
       <Section
         fill
         scrollable
-        scrollableHorizontal
         title="Chunk"
         buttons={
           <Button
             color="red"
-            icon="window-close"
+            startIcon="window-close"
             onClick={() => {
               setModal(undefined);
               setViewedChunk(undefined);
@@ -31,8 +30,7 @@ export const ChunkViewModal = (props: ChunkViewModalProps) => {
           >
             Close
           </Button>
-        }
-      >
+        }>
         <Box
           as="pre"
           dangerouslySetInnerHTML={{

@@ -7,9 +7,9 @@ import {
   Dropdown,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { exhaustiveCheck } from 'tgui-core/exhaustive';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { exhaustiveCheck } from 'tgui-modern/exhaustive';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -68,7 +68,7 @@ const FutureStationTraitsPage = (props) => {
         <Stack.Item>
           <Button
             color="green"
-            icon="plus"
+            startIcon="plus"
             onClick={() => {
               if (!selectedTrait) {
                 return;
@@ -114,7 +114,7 @@ const FutureStationTraitsPage = (props) => {
                   <Stack.Item>
                     <Button
                       color="red"
-                      icon="times"
+                      startIcon="times"
                       onClick={() => {
                         act('setup_future_traits', {
                           station_traits: filter(
@@ -138,7 +138,7 @@ const FutureStationTraitsPage = (props) => {
             <Box>
               <Button
                 color="red"
-                icon="times"
+                startIcon="times"
                 tooltip="The next round will roll station traits randomly, just like normal"
                 onClick={() => act('clear_future_traits')}
               >
@@ -154,7 +154,7 @@ const FutureStationTraitsPage = (props) => {
           <Box>
             <Button
               color="red"
-              icon="times"
+              startIcon="times"
               onClick={() =>
                 act('setup_future_traits', {
                   station_traits: [],
@@ -182,7 +182,6 @@ const ViewStationTraitsPage = (props) => {
 
             <Stack.Item>
               <Button.Confirm
-                content="Revert"
                 color="red"
                 disabled={data.too_late_to_revert || !stationTrait.can_revert}
                 tooltip={
@@ -191,13 +190,12 @@ const ViewStationTraitsPage = (props) => {
                   (data.too_late_to_revert &&
                     "It's too late to revert station traits, the round has already started.")
                 }
-                icon="times"
+                startIcon="times"
                 onClick={() =>
                   act('revert', {
                     ref: stationTrait.ref,
                   })
-                }
-              />
+                }>Revert</Button.Confirm>
             </Stack.Item>
           </Stack>
         </Stack.Item>
@@ -229,7 +227,9 @@ export const StationTraitsPanel = (props) => {
       <Window.Content scrollable>
         <Tabs>
           <Tabs.Tab
-            icon="eye"
+            icon={{
+              name: 'eye'
+            }}
             selected={currentTab === Tab.ViewStationTraits}
             onClick={() => setCurrentTab(Tab.ViewStationTraits)}
           >
@@ -237,7 +237,9 @@ export const StationTraitsPanel = (props) => {
           </Tabs.Tab>
 
           <Tabs.Tab
-            icon="edit"
+            icon={{
+              name: 'edit'
+            }}
             selected={currentTab === Tab.SetupFutureStationTraits}
             onClick={() => setCurrentTab(Tab.SetupFutureStationTraits)}
           >

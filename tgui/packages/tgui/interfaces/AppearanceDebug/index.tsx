@@ -10,7 +10,7 @@ import {
   InfinitePlane,
   Input,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { Window } from '../../layouts';
 import {
   type Connection,
@@ -550,6 +550,7 @@ export function AppearanceDebug() {
     });
   }
 
+  // TODO(tgui-modern): InfinitePlane API changed completely (minScale/maxScale/background/planeImage/storageKey/buttons...); migrate by hand.
   return (
     <AppearanceDebugContext.Provider
       value={{
@@ -594,31 +595,29 @@ export function AppearanceDebug() {
                 )}
                 placeholder="Filter by Plane"
                 selected={planeFilter || ''}
-                searchInput
                 onSelected={(value) => {
                   setSelection(null);
                   if (!(value in planeToText)) setPlaneFilter(null);
                   setPlaneFilter(value);
-                }}
-              />
+                }} />
             </Stack.Item>
             <Stack.Item>
               <Button
-                color={hideEmissives ? 'green' : 'transparent'}
+                color={hideEmissives && 'green'}
+                variant="transparent"
                 tooltip="Hide Emissives"
-                icon="ban"
+                startIcon="ban"
                 selected={hideEmissives}
                 onClick={() => {
                   setSelection(null);
                   setHideEmissives(!hideEmissives);
-                }}
-              />
+                }} />
             </Stack.Item>
             <Stack.Item>
               <Button
-                color="transparent"
+                variant="transparent"
                 tooltip="Refresh Appearance"
-                icon="arrows-rotate"
+                startIcon="arrows-rotate"
                 onClick={() => act('refreshAppearance')}
               />
             </Stack.Item>
@@ -671,16 +670,14 @@ export function AppearanceDebug() {
                       (x) => planeToText[x] === forcedPlane,
                     ) || ''
                   }
-                  searchInput
                   onSelected={(value) => {
                     if (!(value in planeToText)) act('resetForcedPlane');
                     act('setForcedPlane', { plane: planeToText[value] });
                   }}
-                  width=""
-                />
+                  width="" />
                 <Button
                   tooltip="Reset forced plane"
-                  icon="times"
+                  startIcon="times"
                   color="red"
                   disabled={!forcedPlane}
                   onClick={() => act('resetForcedPlane')}

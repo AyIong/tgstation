@@ -6,8 +6,8 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { capitalizeFirst } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalizeFirst } from 'tgui-modern/string';
 
 import type { Data } from './types';
 
@@ -42,24 +42,18 @@ export const BeakerDisplay = (props) => {
       buttons={
         <>
           <Button
-            icon="times"
-            content="Empty and Eject"
+            startIcon="times"
             color="bad"
             disabled={cant_empty}
-            onClick={() => act('empty_eject_beaker')}
-          />
+            onClick={() => act('empty_eject_beaker')}>Empty and Eject</Button>
           <Button
-            icon="trash"
-            content="Empty"
+            startIcon="trash"
             disabled={cant_empty}
-            onClick={() => act('empty_beaker')}
-          />
+            onClick={() => act('empty_beaker')}>Empty</Button>
           <Button
-            icon="eject"
-            content="Eject"
+            startIcon="eject"
             disabled={!has_beaker}
-            onClick={() => act('eject_beaker')}
-          />
+            onClick={() => act('eject_beaker')}>Eject</Button>
         </>
       }
     >
@@ -126,7 +120,7 @@ const Antibodies = (props) => {
               return (
                 <Button
                   key={resistance.name}
-                  icon="eye-dropper"
+                  startIcon="eye-dropper"
                   disabled={!is_ready}
                   tooltip="Creates a vaccine bottle."
                   onClick={() =>

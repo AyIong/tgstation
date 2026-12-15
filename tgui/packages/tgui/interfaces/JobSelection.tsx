@@ -1,15 +1,8 @@
 import { type CSSProperties, useEffect, useState } from 'react';
-import { Color } from 'tgui-core/color';
-import {
-  Box,
-  Button,
-  Icon,
-  NoticeBox,
-  Section,
-  Stack,
-  StyleableSection,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Color } from 'tgui-modern/color';
+// TODO(tgui-modern): StyleableSection: StyleableSection was removed. Use <Section styleable className="...">.
+import { Box, Button, Icon, NoticeBox, Section, Stack, StyleableSection } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import {
@@ -151,6 +144,7 @@ function DepartmentEntry(props: DepartmentEntryProps) {
   const { color } = details;
   const disabled = !!data.disable_jobs_for_non_observers;
 
+  // TODO(tgui-modern): StyleableSection: StyleableSection was removed. Use <Section styleable className="...">.
   return (
     <Box minWidth="30%">
       <StyleableSection

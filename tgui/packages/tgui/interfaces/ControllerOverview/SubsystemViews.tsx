@@ -1,5 +1,5 @@
 import { type Dispatch, useEffect, useState } from 'react';
-import { Button, Section, Stack, Table } from 'tgui-core/components';
+import { Button, Section, Stack, Table } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { SORTING_TYPES } from './contants';
@@ -87,7 +87,7 @@ export function SubsystemViews(props: Props) {
           <Stack.Item>
             <Button
               disabled={!inDeciseconds}
-              icon="bars"
+              startIcon="bars"
               onClick={() => setBars(!bars)}
               selected={bars}
             >

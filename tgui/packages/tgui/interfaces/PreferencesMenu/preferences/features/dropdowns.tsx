@@ -4,9 +4,9 @@ import {
   useEffect,
   useState,
 } from 'react';
-import { Box, Dropdown, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
-import { capitalizeFirst } from 'tgui-core/string';
+import { Box, Dropdown, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
+import { capitalizeFirst } from 'tgui-modern/string';
 
 import type {
   Feature,
@@ -148,6 +148,7 @@ export function FeatureIconnedDropdownInput(props: IconnedDropdownInputProps) {
   }, [serverData]);
 
   const displayText = serverData?.display_names?.[value] || String(value);
+  // TODO(tgui-modern): Dropdown `menuWidth` is number-only now (was string | number).
   return (
     <Dropdown
       buttons

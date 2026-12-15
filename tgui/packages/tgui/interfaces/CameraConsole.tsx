@@ -8,9 +8,9 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { type BooleanLike, classes } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { type BooleanLike, classes } from 'tgui-modern/react';
+import { createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -181,7 +181,7 @@ const CameraControls = (props: { searchText: string }) => {
             <Stack.Item>
               {!!can_spy && (
                 <Button
-                  icon="magnifying-glass"
+                  startIcon="magnifying-glass"
                   tooltip="Track Person"
                   onClick={() => act('start_tracking')}
                 />
@@ -190,7 +190,7 @@ const CameraControls = (props: { searchText: string }) => {
 
             <Stack.Item>
               <Button
-                icon="chevron-left"
+                startIcon="chevron-left"
                 disabled={!prevCamera}
                 onClick={() =>
                   act('switch_camera', {
@@ -202,7 +202,7 @@ const CameraControls = (props: { searchText: string }) => {
 
             <Stack.Item>
               <Button
-                icon="chevron-right"
+                startIcon="chevron-right"
                 disabled={!nextCamera}
                 onClick={() =>
                   act('switch_camera', {

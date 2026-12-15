@@ -9,8 +9,8 @@ import {
   Section,
   Stack,
   TextArea,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -162,7 +162,7 @@ const RequestForm = () => {
         mt={1.25}
         lineHeight="2.55em"
         textAlign="center"
-        icon="taxi"
+        startIcon="taxi"
         disabled={!online || !pickup.trim() || !destination.trim()}
         onClick={() =>
           act('request', {
@@ -199,7 +199,7 @@ const QuoteForm = ({ id }: { id: number }) => {
         <Stack.Item>
           <Button
             className="CometTaxi__primary"
-            icon="paper-plane"
+            startIcon="paper-plane"
             disabled={!valid}
             onClick={() => act('quote', { id, fare })}
           >
@@ -244,7 +244,7 @@ const QuoteReview = ({ order }: { order: Order }) => {
         <Stack.Item>
           <Button
             className="CometTaxi__primary"
-            icon="check"
+            startIcon="check"
             disabled={!!blocked}
             onClick={() => act('confirm', { id, quote_id })}
           >
@@ -253,7 +253,7 @@ const QuoteReview = ({ order }: { order: Order }) => {
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon="rotate-left"
+            startIcon="rotate-left"
             tooltip="Отклонить цену и вернуть заказ в очередь"
             onClick={() => act('decline', { id, quote_id })}
           >
@@ -330,7 +330,7 @@ const TaxiOrder = ({ order }: { order: Order }) => {
             <Stack.Item>
               <Button
                 className="CometTaxi__primary"
-                icon="bell"
+                startIcon="bell"
                 onClick={() => act('arrive', { id })}
               >
                 Мы на месте
@@ -340,20 +340,18 @@ const TaxiOrder = ({ order }: { order: Order }) => {
           {!!crew && !!confirmed && (
             <Stack.Item>
               <Button.Confirm
-                icon="flag-checkered"
-                confirmContent="Завершить?"
-                confirmColor="good"
-                onClick={() => act('complete', { id })}
-              >
+                startIcon="flag-checkered"
+                confirmedContent="Завершить?"
+                onClick={() => act('complete', { id })}>
                 Завершить
               </Button.Confirm>
             </Stack.Item>
           )}
           <Stack.Item>
             <Button.Confirm
-              icon="times"
+              startIcon="times"
               color="bad"
-              confirmContent={
+              confirmedContent={
                 confirmed ? 'Отменить и снять резерв?' : 'Отменить?'
               }
               onClick={() => act('cancel', { id })}

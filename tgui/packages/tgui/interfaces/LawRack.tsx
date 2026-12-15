@@ -1,15 +1,7 @@
 import { capitalize } from 'es-toolkit';
 import { useState } from 'react';
-import {
-  Box,
-  Button,
-  DmIcon,
-  Flex,
-  Floating,
-  Section,
-  Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, DmIcon, Floating, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -107,8 +99,8 @@ const LawSlot = (props: { slot: SlotData; index: number }) => {
       mb={-0.5}
       className="LawRack__Slot"
     >
-      <Flex align="center">
-        <Flex.Item mr={1}>
+      <Stack align="center">
+        <Stack.Item mr={1}>
           <LawSlotScrew
             tooltip={
               slot.security === SlotSecurity.SCREWED && !holding_screwdriver
@@ -125,12 +117,11 @@ const LawSlot = (props: { slot: SlotData; index: number }) => {
             }
             handleScrew={() => act('screw_module', { slot: index + 1 })}
           />
-        </Flex.Item>
-        <Flex.Item width="85%">
+        </Stack.Item>
+        <Stack.Item width="85%">
           {(slot.security === SlotSecurity.WELDED || !!holding_welder) && (
             <Button
               textAlign="center"
-              verticalAlignContent="middle"
               fluid
               tooltip={
                 slot.security === SlotSecurity.WELDED && !holding_welder
@@ -151,8 +142,7 @@ const LawSlot = (props: { slot: SlotData; index: number }) => {
                 slot.empty ||
                 slot.security === SlotSecurity.NONE
               }
-              onClick={() => act('weld_module', { slot: index + 1 })}
-            >
+              onClick={() => act('weld_module', { slot: index + 1 })}>
               {slot.security === SlotSecurity.WELDED
                 ? 'Welded'
                 : slot.empty
@@ -164,11 +154,9 @@ const LawSlot = (props: { slot: SlotData; index: number }) => {
             <Button
               height="100%"
               textAlign="center"
-              verticalAlignContent="middle"
               fluid
               disabled={!slot.ioned}
-              onClick={() => act('multitool_module', { slot: index + 1 })}
-            >
+              onClick={() => act('multitool_module', { slot: index + 1 })}>
               Repair Ion Damage
             </Button>
           )}
@@ -178,7 +166,6 @@ const LawSlot = (props: { slot: SlotData; index: number }) => {
               <Button
                 height="100%"
                 textAlign="center"
-                verticalAlignContent="middle"
                 fluid
                 tooltip={
                   slot.security === SlotSecurity.SCREWED
@@ -197,13 +184,12 @@ const LawSlot = (props: { slot: SlotData; index: number }) => {
                       : 'remove_module',
                     { slot: index + 1 },
                   )
-                }
-              >
+                }>
                 {slot.name || 'Empty'}
               </Button>
             )}
-        </Flex.Item>
-        <Flex.Item ml={1}>
+        </Stack.Item>
+        <Stack.Item ml={1}>
           <LawSlotScrew
             tooltip={
               slot.security === SlotSecurity.SCREWED && !holding_screwdriver
@@ -220,8 +206,8 @@ const LawSlot = (props: { slot: SlotData; index: number }) => {
             }
             handleScrew={() => act('screw_module', { slot: index + 1 })}
           />
-        </Flex.Item>
-      </Flex>
+        </Stack.Item>
+      </Stack>
     </Box>
   );
 };
@@ -257,7 +243,7 @@ const LinkableFloating = (props: {
           {linkable.map((item) => (
             <Stack.Item key={item.ref}>
               <Button
-                icon="link"
+                startIcon="link"
                 style={{ textTransform: 'capitalize' }}
                 onClick={() => {
                   link_act(item.ref, item.name);
@@ -317,7 +303,7 @@ const UnlinkableFloating = (props: {
           {unlinkable.map((name, list_index) => (
             <Stack.Item key={name + list_index}>
               <Button
-                icon="link-slash"
+                startIcon="link-slash"
                 style={{ textTransform: 'capitalize' }}
                 disabled={!can_unlink}
                 tooltip={unlink_tooltip}
@@ -586,7 +572,7 @@ export const LawRack = () => {
           title="Controls"
           buttons={
             <Button
-              icon="refresh"
+              startIcon="refresh"
               disabled={depowered || refresh_cooldown > 0}
               tooltipPosition="left"
               tooltip={

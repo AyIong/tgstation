@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Tooltip } from 'tgui-core/components';
+import { Tooltip } from 'tgui-modern/components';
 
 import type { ResourceLink } from '../EscapeMenu';
 

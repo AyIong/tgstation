@@ -1,5 +1,5 @@
-import { Button, LabeledList, Section } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, LabeledList, Section } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -20,19 +20,15 @@ export const InfraredEmitter = (props) => {
           <LabeledList>
             <LabeledList.Item label="Status">
               <Button
-                icon={on ? 'power-off' : 'times'}
-                content={on ? 'On' : 'Off'}
+                startIcon={on ? 'power-off' : 'times'}
                 selected={on}
-                onClick={() => act('power')}
-              />
+                onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Visibility">
               <Button
-                icon={visible ? 'eye' : 'eye-slash'}
-                content={visible ? 'Visible' : 'Invisible'}
+                startIcon={visible ? 'eye' : 'eye-slash'}
                 selected={visible}
-                onClick={() => act('visibility')}
-              />
+                onClick={() => act('visibility')}>{visible ? 'Visible' : 'Invisible'}</Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>

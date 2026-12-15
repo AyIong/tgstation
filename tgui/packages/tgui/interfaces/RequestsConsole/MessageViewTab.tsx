@@ -5,8 +5,8 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { decodeHtmlEntities } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import {
@@ -76,14 +76,12 @@ const MessageDisplay = (props: { message: RequestMessage }) => {
         {message.request_type !== RequestType.ORE_UPDATE && (
           <Section>
             <Button
-              icon="reply"
-              content="Quick Reply"
+              startIcon="reply"
               onClick={() => {
                 act('quick_reply', {
                   reply_recipient: message.sender_department,
                 });
-              }}
-            />
+              }}>Quick Reply</Button>
           </Section>
         )}
       </Section>

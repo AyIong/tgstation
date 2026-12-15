@@ -12,11 +12,11 @@ import {
   useLayoutEffect,
   useState,
 } from 'react';
-import type { Box } from 'tgui-core/components';
-import { UI_DISABLED, UI_INTERACTIVE } from 'tgui-core/constants';
-import { globalEvents } from 'tgui-core/events';
-import { type BooleanLike, classes } from 'tgui-core/react';
-import { decodeHtmlEntities } from 'tgui-core/string';
+import type { Box } from 'tgui-modern/components';
+import { UI_DISABLED, UI_INTERACTIVE } from 'tgui-modern/constants';
+import { globalEvents } from 'tgui-modern/events';
+import { type BooleanLike, classes } from 'tgui-modern/react';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 import { useBackend } from '../backend';
 import {
   dragStartHandler,

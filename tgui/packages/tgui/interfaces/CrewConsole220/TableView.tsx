@@ -1,4 +1,4 @@
-import { Button, Icon, Section, Table } from 'tgui-core/components';
+import { Button, Icon, Section, Table } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import {
@@ -22,7 +22,7 @@ export function TableView(props) {
           <Table.Cell bold collapsing>
             <Button
               tooltip="Очистить подсветку на карте"
-              icon="square-xmark"
+              startIcon="square-xmark"
               onClick={() => highlight('clear')}
             />
           </Table.Cell>

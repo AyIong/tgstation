@@ -6,7 +6,7 @@
 
 import { useAtom, useAtomValue } from 'jotai';
 import { Pane } from 'tgui/layouts';
-import { Button, Section, Stack } from 'tgui-core/components';
+import { Button, Section, Stack } from 'tgui-modern/components';
 import { visibleAtom } from './audio/atoms';
 import { NowPlayingWidget } from './audio/NowPlayingWidget';
 import { ChatPanel } from './chat/ChatPanel';
@@ -58,7 +58,7 @@ export function Panel(props) {
                 <Button
                   color="grey"
                   selected={emotes.visible}
-                  icon="face-grin-beam"
+                  startIcon="face-grin-beam"
                   tooltip="Панель эмоций"
                   tooltipPosition="bottom-start"
                   onClick={toggleEmotes}
@@ -69,7 +69,7 @@ export function Panel(props) {
                 <Button
                   color="grey"
                   selected={audioVisible}
-                  icon="music"
+                  startIcon="music"
                   tooltip="Проигрыватель музыки"
                   tooltipPosition="bottom-start"
                   onClick={() => setAudioVisible((v) => !v)}
@@ -77,7 +77,7 @@ export function Panel(props) {
               </Stack.Item>
               <Stack.Item>
                 <Button
-                  icon={settingsVisible ? 'times' : 'cog'}
+                  startIcon={settingsVisible ? 'times' : 'cog'}
                   selected={settingsVisible}
                   tooltip={
                     settingsVisible ? 'Закрыть настройки' : 'Открыть настройки'

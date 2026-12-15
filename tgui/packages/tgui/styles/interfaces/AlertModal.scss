@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-@use '../colors.scss';
+@use '~tgui-modern/styles/colors';
 
 .AlertModal__Message {
   text-align: center;
@@ -17,7 +17,7 @@
 .AlertModal__Loader {
   width: 100%;
   position: relative;
-  height: var(--border-thickness-large);
+  height: var(--border-width-4);
 }
 
 .AlertModal__LoaderProgress {
@@ -25,6 +25,6 @@
   transition-property: background-color, width;
   transition-duration: var(--transition-time-slow);
   transition-timing-function: ease-out;
-  background-color: var(--color-primary);
+  background-color: var(--primary-color);
   height: 100%;
 }

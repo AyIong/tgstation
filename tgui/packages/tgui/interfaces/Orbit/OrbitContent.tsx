@@ -5,8 +5,8 @@ import {
   Stack,
   Table,
   Tooltip,
-} from 'tgui-core/components';
-import { toTitleCase } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { ANTAG2COLOR } from './constants';

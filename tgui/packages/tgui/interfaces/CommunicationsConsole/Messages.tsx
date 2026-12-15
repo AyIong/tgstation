@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, Button, Section } from 'tgui-core/components';
+import { Box, Button, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { sanitizeText } from '../../sanitize';
@@ -14,7 +14,7 @@ export function PageMessages(props) {
   children.push(
     <Section>
       <Button
-        icon="chevron-left"
+        startIcon="chevron-left"
         onClick={() => act('setState', { state: ShuttleState.MAIN })}
       >
         Back
@@ -61,7 +61,7 @@ export function PageMessages(props) {
         key={messageIndex}
         buttons={
           <Button.Confirm
-            icon="trash"
+            startIcon="trash"
             color="red"
             onClick={() =>
               act('deleteMessage', {

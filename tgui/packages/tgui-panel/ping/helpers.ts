@@ -1,4 +1,4 @@
-import { scale } from 'tgui-core/math';
+import { scale } from 'tgui-modern/math';
 import { store } from '../events/store';
 import { lastPingedAtAtom, pingAtom } from './atoms';
 import {

@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import {
   Box,
-  Flex,
+  Stack,
   Icon,
   Image,
   ProgressBar,
   Table,
   Tabs,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -147,8 +147,8 @@ const ProgressTable = () => {
   }
   const progress: Progress = progresses[progressIndex];
   return (
-    <Flex>
-      <Flex.Item>
+    <Stack>
+      <Stack.Item>
         <Tabs vertical>
           {progresses.map((progress, i) => (
             <Tabs.Tab
@@ -160,8 +160,8 @@ const ProgressTable = () => {
             </Tabs.Tab>
           ))}
         </Tabs>
-      </Flex.Item>
-      <Flex.Item grow={1} basis={0}>
+      </Stack.Item>
+      <Stack.Item grow={1} basis={0}>
         <ProgressBar
           ranges={{
             gold: [0.97, Infinity],
@@ -197,8 +197,8 @@ const ProgressTable = () => {
             </Table.Row>
           ))}
         </Table>
-      </Flex.Item>
-    </Flex>
+      </Stack.Item>
+    </Stack>
   );
 };
 
@@ -211,8 +211,8 @@ const HighScoreTable = () => {
   }
   const highscore: Highscore = highscores[highScoreIndex];
   return (
-    <Flex>
-      <Flex.Item>
+    <Stack>
+      <Stack.Item>
         <Tabs vertical>
           {highscores.map((highscore, i) => (
             <Tabs.Tab
@@ -224,8 +224,8 @@ const HighScoreTable = () => {
             </Tabs.Tab>
           ))}
         </Tabs>
-      </Flex.Item>
-      <Flex.Item grow={1} basis={0}>
+      </Stack.Item>
+      <Stack.Item grow={1} basis={0}>
         <Table>
           <Table.Row header>
             <Table.Cell textAlign="center">#</Table.Cell>
@@ -249,7 +249,7 @@ const HighScoreTable = () => {
             </Table.Row>
           ))}
         </Table>
-      </Flex.Item>
-    </Flex>
+      </Stack.Item>
+    </Stack>
   );
 };

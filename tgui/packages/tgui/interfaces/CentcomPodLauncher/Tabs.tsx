@@ -1,4 +1,4 @@
-import { Box, Button } from 'tgui-core/components';
+import { Box, Button } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { PodLauncherData } from './types';
@@ -19,12 +19,12 @@ export function TabBay(props) {
 
   return (
     <>
-      <Button icon="street-view" onClick={() => act('teleportCentcom')}>
+      <Button startIcon="street-view" onClick={() => act('teleportCentcom')}>
         Teleport
       </Button>
       <Button
         disabled={!oldArea}
-        icon="undo-alt"
+        startIcon="undo-alt"
         onClick={() => act('teleportBack')}
       >
         {oldArea ? oldArea.substring(0, 17) : 'Go Back'}
@@ -39,12 +39,12 @@ export function TabDrop(props) {
 
   return (
     <>
-      <Button icon="street-view" onClick={() => act('teleportDropoff')}>
+      <Button startIcon="street-view" onClick={() => act('teleportDropoff')}>
         Teleport
       </Button>
       <Button
         disabled={!oldArea}
-        icon="undo-alt"
+        startIcon="undo-alt"
         onClick={() => act('teleportBack')}
       >
         {oldArea ? oldArea.substring(0, 17) : 'Go Back'}

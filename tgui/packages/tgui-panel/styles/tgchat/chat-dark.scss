@@ -1024,7 +1024,7 @@ em {
   position: relative;
   max-width: 95%;
   font-size: 120%;
-  background-color: var(--color-section);
+  background-color: var(--section-background);
   padding: var(--space-s) var(--space-m);
   border-color: inherit;
   z-index: 0;
@@ -1033,9 +1033,9 @@ em {
     content: '';
     position: absolute;
     inset: 0;
-    border: var(--border-thickness-tiny) solid;
+    border: var(--border-width-1) solid;
     border-color: inherit;
-    border-radius: var(--border-radius-medium);
+    border-radius: var(--border-radius-2);
     mask-image: linear-gradient(to top, black 50%, transparent 50%);
     z-index: -1;
   }
@@ -1043,12 +1043,12 @@ em {
 
 .boxed_message {
   background: hsl(220, 10%, 10%);
-  border: var(--border-thickness-tiny) solid;
-  border-left: var(--border-thickness-large) solid;
+  border: var(--border-width-1) solid;
+  border-left: var(--border-width-4) solid;
   border-color: hsla(220, 40%, 75%, 0.25);
   margin: var(--space-m) 0;
   padding: var(--space-m) var(--space-l);
-  border-radius: var(--border-radius-medium);
+  border-radius: var(--border-radius-2);
 
   &.red_box {
     background: hsl(0, 20%, 10%);

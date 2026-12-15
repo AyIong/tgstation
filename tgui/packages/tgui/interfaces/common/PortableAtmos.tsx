@@ -4,7 +4,7 @@ import {
   Button,
   LabeledList,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 
@@ -38,7 +38,7 @@ export const PortableBasicInfo = (props) => {
         title="Status"
         buttons={
           <Button
-            icon={on ? 'power-off' : 'times'}
+            startIcon={on ? 'power-off' : 'times'}
             selected={on}
             onClick={() => act('power')}
           >
@@ -57,7 +57,7 @@ export const PortableBasicInfo = (props) => {
           {!!hasHypernobCrystal && (
             <LabeledList.Item label="Reaction Suppression">
               <Button
-                icon={reactionSuppressionEnabled ? 'snowflake' : 'times'}
+                startIcon={reactionSuppressionEnabled ? 'snowflake' : 'times'}
                 selected={reactionSuppressionEnabled}
                 onClick={() => act('reaction_suppression')}
               >
@@ -71,7 +71,7 @@ export const PortableBasicInfo = (props) => {
         title="Holding Tank"
         minHeight="82px"
         buttons={
-          <Button icon="eject" disabled={!holding} onClick={() => act('eject')}>
+          <Button startIcon="eject" disabled={!holding} onClick={() => act('eject')}>
             Eject
           </Button>
         }

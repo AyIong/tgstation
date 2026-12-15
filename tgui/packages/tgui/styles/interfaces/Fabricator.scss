@@ -1,8 +1,9 @@
+// TODO(tgui-modern): check by hand: tgui-core component variables left as is, they do not exist in tgui-modern: --tab-background, --tab-color, --tab-indicator-size, --tab-border-radius, --tab-background-hover, --tab-color-selected; /styles/components/Button
 @use '~tgui-core/styles/components/Button' as button;
 
 .Fabricator__Recipe {
   padding: var(--space-s) 0;
-  border-bottom: var(--border-radius-tiny) solid var(--color-black);
+  border-bottom: var(--border-radius-1) solid black;
   position: relative;
 
   &:last-child {
@@ -30,7 +31,7 @@
 .MaterialDock {
   position: relative;
   padding: var(--space-m);
-  border-radius: 0 0 var(--border-radius-small) var(--border-radius-small);
+  border-radius: 0 0 var(--border-radius-2) var(--border-radius-2);
   transition: opacity var(--transition-time-slow) ease-in-out;
 }
 
@@ -54,9 +55,9 @@
   left: 0;
   width: 100%;
   padding: var(--space-xl);
-  border-radius: var(--border-radius-small) var(--border-radius-small) 0 0;
+  border-radius: var(--border-radius-2) var(--border-radius-2) 0 0;
   text-align: center;
-  box-shadow: 0 0 3px var(--color-black);
+  box-shadow: 0 0 3px black;
 }
 
 .MaterialDock--active .MaterialDock__Dock {
@@ -77,13 +78,13 @@
   height: 0;
   padding-bottom: 100%;
   position: relative;
-  box-shadow: 0 0 3px var(--color-black);
+  box-shadow: 0 0 3px black;
 }
 
 .FabricatorRecipe {
   display: flex;
   width: auto;
-  border-bottom: var(--border-thickness-tiny) solid hsla(0, 0%, 0%, 0.5);
+  border-bottom: var(--border-width-1) solid hsla(0, 0%, 0%, 0.5);
   position: relative;
 
   &:last-child {
@@ -96,7 +97,7 @@
     left: 0;
     height: 4px;
     background-color: hsla(0, 0%, 100%, 0.25);
-    border-radius: var(--border-radius-medium);
+    border-radius: var(--border-radius-2);
     transition: width var(--transition-time-slowest) linear;
   }
 
@@ -114,11 +115,11 @@
     @include button.button-color-transparent();
 
     &:first-child {
-      border-radius: var(--border-radius-medium) 0 0 var(--border-radius-medium);
+      border-radius: var(--border-radius-2) 0 0 var(--border-radius-2);
     }
 
     &:last-child {
-      border-radius: 0 var(--border-radius-medium) var(--border-radius-medium) 0;
+      border-radius: 0 var(--border-radius-2) var(--border-radius-2) 0;
     }
 
     &--disabled {
@@ -195,7 +196,7 @@
     &--active {
       cursor: var(--cursor-default);
       color: var(--tab-color-selected);
-      border-color: var(--color-primary);
+      border-color: var(--primary-color);
     }
   }
 

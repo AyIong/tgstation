@@ -3,13 +3,13 @@
 .SectorTradeMonitor {
   @include command-terminal.palette;
   --column-header-height: 2.4rem;
-  --color-text: var(--color-white);
+  --text-color: white;
   --color-label: var(--tablet-muted);
   display: flex;
   flex-direction: column;
   min-width: 0;
   background: var(--tablet-surface);
-  color: var(--color-text);
+  color: var(--text-color);
   font-variant-numeric: tabular-nums;
   scrollbar-color: var(--tablet-line) var(--tablet-surface);
 
@@ -23,13 +23,13 @@
   }
 
   :focus-visible {
-    outline: var(--border-thickness-small) solid var(--tablet-accent);
-    outline-offset: calc(-1 * var(--border-thickness-small));
+    outline: var(--border-width-2) solid var(--tablet-accent);
+    outline-offset: calc(-1 * var(--border-width-2));
   }
 
   &__toolbar {
     flex: none;
-    border-bottom: var(--border-thickness-tiny) solid var(--tablet-line);
+    border-bottom: var(--border-width-1) solid var(--tablet-line);
     background: var(--tablet-panel);
   }
 
@@ -91,7 +91,7 @@
       width: 100%;
       height: 2.25rem;
       padding: 0.2rem 0.5rem;
-      border: var(--border-thickness-tiny) solid var(--tablet-line);
+      border: var(--border-width-1) solid var(--tablet-line);
       border-radius: var(--input-border-radius);
       background: var(--tablet-surface);
       color-scheme: dark;
@@ -104,7 +104,7 @@
     align-items: center;
     min-width: 0;
 
-    .Icon {
+    .icon {
       position: absolute;
       left: 0.65rem;
       color: var(--tablet-muted);
@@ -124,7 +124,7 @@
     min-height: 0;
     overflow: auto;
     padding: 0 1rem 1rem;
-    background: var(--tablet-surface) url('tgui-core/assets/bg-nanotrasen.svg')
+    background: var(--tablet-surface) url('tgui-modern/assets/bg-nanotrasen.svg')
       no-repeat right 1rem bottom 1rem / min(36%, 19rem) auto;
 
     > p, > .SectorTradeMonitor__empty {
@@ -169,7 +169,7 @@
     tbody { clip-path: inset(0); }
 
     tbody th, tbody td {
-      border-bottom: var(--border-thickness-tiny) solid var(--tablet-line);
+      border-bottom: var(--border-width-1) solid var(--tablet-line);
     }
 
     th[scope='row'] { font-weight: normal; }
@@ -207,7 +207,7 @@
   &__unavailable { color: var(--tablet-muted); }
   &__body &__premium { color: var(--tablet-accent); }
   &__body &__warning {
-    color: color-mix(in srgb, var(--color-red) 58%, var(--color-white));
+    color: color-mix(in srgb, var(--color-red) 58%, white);
   }
 
   &__packToggle {
@@ -223,9 +223,9 @@
     text-align: start;
     overflow-wrap: anywhere;
 
-    .Icon { color: var(--tablet-muted); }
+    .icon { color: var(--tablet-muted); }
     &:hover { background: var(--tablet-raised); }
-    &[aria-expanded='true'] .Icon { color: var(--tablet-accent); }
+    &[aria-expanded='true'] .icon { color: var(--tablet-accent); }
   }
 
   &__detail > td {

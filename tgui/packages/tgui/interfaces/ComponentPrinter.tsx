@@ -1,5 +1,5 @@
-import { Box, Icon, Section, Stack, Tooltip } from 'tgui-core/components';
-import { type BooleanLike, classes } from 'tgui-core/react';
+import { Box, Icon, Section, Stack, Tooltip } from 'tgui-modern/components';
+import { type BooleanLike, classes } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

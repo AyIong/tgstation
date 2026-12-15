@@ -2,16 +2,15 @@
 import {
   Box,
   Button,
-  Flex,
   LabeledList,
   NoticeBox,
   ProgressBar,
   Section,
   Stack,
   Tabs,
-  Tooltip
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+  Tooltip,
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useState } from 'react';
 import { useBackend } from '../backend';
@@ -63,13 +62,15 @@ export const CivCargoHoldTerminal = (props) => {
   return (
     <Window width={580} height={375}>
       <Window.Content scrollable>
-        <Flex>
-          <Flex.Item grow>
+        <Stack>
+          <Stack.Item grow>
             <Section>
 
               <Tabs fluid>
                 <Tabs.Tab
-                  icon="user"
+                  icon={{
+                    name: 'user'
+                  }}
                   onClick={() => setTab('personal')}
                   selected={tab === 'personal'}
                   backgroundColor={tab === 'personal' ? "green" : "default"}
@@ -77,7 +78,9 @@ export const CivCargoHoldTerminal = (props) => {
                   Личные заказы
                 </Tabs.Tab>
                 <Tabs.Tab
-                  icon="space-shuttle"
+                  icon={{
+                    name: 'space-shuttle'
+                  }}
                   onClick={() => setTab('station')}
                   selected={tab === 'station'}
                   backgroundColor={tab === 'station' ? "brown" : "default"}
@@ -96,8 +99,8 @@ export const CivCargoHoldTerminal = (props) => {
             :
               <GlobalBountyBlock />
             }
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       </Window.Content>
     </Window>
   );
@@ -114,27 +117,23 @@ const PersonalBountyBlock = (props) => {
         buttons={
           <>
             <Button
-              icon={'sync'}
+              startIcon="sync"
               tooltip={'Проверить содержимое'}
               disabled={!pad || !id_inserted}
               onClick={() => act('recalc')} />
             <Button
-              icon={sending ? 'times' : 'arrow-up'}
+              startIcon={sending ? 'times' : 'arrow-up'}
               tooltip={sending ? 'Остановить отправку' : 'Отправить товары'}
               selected={sending}
               disabled={!pad || !id_inserted}
               onClick={() => act(sending ? 'stop' : 'send')} />
             <Button
-              icon={id_bounty_info ? 'recycle' : 'pen'}
+              startIcon={id_bounty_info ? 'recycle' : 'pen'}
               color={id_bounty_info ? 'green' : 'default'}
               tooltip={id_bounty_info ? 'Заменить заказ' : 'Новый заказ'}
               disabled={!id_inserted}
               onClick={() => act('bounty')} />
-            <Button
-              icon={'download'}
-              content={'Извлечь ID карту'}
-              disabled={!id_inserted}
-              onClick={() => act('eject')} />
+            <Button startIcon="download" disabled={!id_inserted} onClick={() => act('eject')}>Извлечь ID карту</Button>
           </>}
         >
         <LabeledList>
@@ -179,8 +178,8 @@ const BountyPickBox = (props) => {
   const { id_bounty_names, id_bounty_infos, id_bounty_values } = data;
   return (
     <Section title="Пожалуйста выберите заказ:" textAlign="center">
-      <Flex width="100%" wrap>
-        <Flex.Item shrink={0} grow={0.5}>
+      <Stack width="100%" wrap>
+        <Stack.Item shrink={0} grow={0.5}>
           <BountyPickButton
             bounty_name={id_bounty_names[0]}
             bounty_info={id_bounty_infos[0]}
@@ -188,8 +187,8 @@ const BountyPickBox = (props) => {
             pick_value={1}
             act={act}
           />
-        </Flex.Item>
-        <Flex.Item shrink={0} grow={0.5} px={1}>
+        </Stack.Item>
+        <Stack.Item shrink={0} grow={0.5} px={1}>
           <BountyPickButton
             bounty_name={id_bounty_names[1]}
             bounty_info={id_bounty_infos[1]}
@@ -197,8 +196,8 @@ const BountyPickBox = (props) => {
             pick_value={2}
             act={act}
           />
-        </Flex.Item>
-        <Flex.Item shrink={0} grow={0.5}>
+        </Stack.Item>
+        <Stack.Item shrink={0} grow={0.5}>
           <BountyPickButton
             bounty_name={id_bounty_names[2]}
             bounty_info={id_bounty_infos[2]}
@@ -206,8 +205,8 @@ const BountyPickBox = (props) => {
             pick_value={3}
             act={act}
           />
-        </Flex.Item>
-      </Flex>
+        </Stack.Item>
+      </Stack>
     </Section>
   );
 };
@@ -280,7 +279,9 @@ const GlobalBountyBlock = (props) => {
             textColor="white"
             width="100%"
             bold
-            icon="refresh"
+            icon={{
+              name: 'refresh'
+            }}
           >
             Update List
           </Tabs.Tab>
@@ -304,7 +305,9 @@ const GlobalBountyBlock = (props) => {
             textColor="white"
             width="100%"
             bold
-            icon="print"
+            icon={{
+              name: 'print'
+            }}
           >
             Печать
           </Tabs.Tab>
@@ -320,7 +323,9 @@ const GlobalBountyBlock = (props) => {
               onClick={() => { setBountyData(bounty); setBountyTab(safeListBounty.indexOf(bounty)); }}
               className="Tab_Flash"
               bold={bountyTab === safeListBounty.indexOf(bounty)}
-              icon={bounty.priority ? 'star' : (bounty.unique ? 'gem' : '')}
+              icon={{
+                name: bounty.priority ? 'star' : (bounty.unique ? 'gem' : '')
+              }}
               selected={bountyTab === safeListBounty.indexOf(bounty)}
             >
               {bounty.name}
@@ -370,7 +375,7 @@ const GlobalBountyBlock = (props) => {
             </Box>
           <Button
             width="100%"
-            icon={sending ? 'times' : 'arrow-up'}
+            startIcon={sending ? 'times' : 'arrow-up'}
             tooltip={sending ? 'Остановить отправку' : 'Отправить товары'}
             selected={sending}
             disabled={!pad || !id_inserted}
@@ -387,5 +392,5 @@ const GlobalBountyBlock = (props) => {
         )}
       </Stack.Item>
     </Stack>
-  )
+  );
 }

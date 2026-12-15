@@ -1,7 +1,7 @@
 import { type KeyboardEvent, type RefObject, type SetStateAction, useCallback } from 'react';
-import { Box, Button, Section, TextArea } from 'tgui-core/components';
-import { KEY } from 'tgui-core/keys';
-import { debounce } from 'tgui-core/timer';
+import { Box, Button, Section, TextArea } from 'tgui-modern/components';
+import { KEY } from 'tgui-modern/keys';
+import { debounce } from 'tgui-modern/timer';
 
 import { useBackend } from '../../backend';
 import { REPLACEMENT_TOKEN_START_REGEX } from './constants';
@@ -166,11 +166,9 @@ export function TextAreaSection(props: TextAreaSectionProps) {
             Сохранить
           </Button.Confirm>
           <Button
-            iconPosition="right"
             color={'red'}
-            icon={'down-long'}
-            onClick={() => setTextAreaActive(false)}
-          >
+            endIcon="down-long"
+            onClick={() => setTextAreaActive(false)}>
             Скрыть
           </Button>
         </>

@@ -86,7 +86,7 @@
     }
   }
 
-  .Button {
+  .button {
     min-height: 24px;
     padding: 3px 8px;
     border: 1px solid #547267;
@@ -95,12 +95,12 @@
     color: var(--nav-phosphor);
   }
 
-  .Button--selected {
+  .button.selected {
     background: #bed3b0;
     color: #20362a;
   }
 
-  .Button:hover:not(.Button--disabled) {
+  .button:hover:not(.disabled) {
     filter: brightness(1.18);
   }
 

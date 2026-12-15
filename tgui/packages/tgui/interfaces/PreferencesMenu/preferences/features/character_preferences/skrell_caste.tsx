@@ -1,4 +1,4 @@
-import { Box } from 'tgui-core/components';
+import { Box } from 'tgui-modern/components';
 
 import type { Feature, FeatureChoicedServerData } from '../base';
 import { FeatureDropdownInput } from '../dropdowns';

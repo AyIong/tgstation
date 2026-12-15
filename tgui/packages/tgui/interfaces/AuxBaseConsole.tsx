@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button, NoticeBox, Section, Table, Tabs } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, NoticeBox, Section, Table, Tabs } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -47,7 +47,9 @@ export const AuxBaseConsole = (props) => {
       <Window.Content scrollable={!!turrets.length}>
         <Tabs>
           <Tabs.Tab
-            icon="list"
+            icon={{
+              name: 'list'
+            }}
             lineHeight="23px"
             selected={tab === TAB.Shuttle}
             onClick={() => setTab(TAB.Shuttle)}
@@ -55,7 +57,9 @@ export const AuxBaseConsole = (props) => {
             {type === 'shuttle' ? 'Shuttle Launch' : 'Base Launch'}
           </Tabs.Tab>
           <Tabs.Tab
-            icon="list"
+            icon={{
+              name: 'list'
+            }}
             lineHeight="23px"
             selected={tab === TAB.Aux}
             onClick={() => setTab(TAB.Aux)}
@@ -83,7 +87,7 @@ export const AuxBaseConsoleContent = (props) => {
       title="Turret Control"
       buttons={
         !!turrets.length && (
-          <Button icon="power-off" onClick={() => act('turrets_power')}>
+          <Button startIcon="power-off" onClick={() => act('turrets_power')}>
             Toggle Power
           </Button>
         )
@@ -112,7 +116,7 @@ export const AuxBaseConsoleContent = (props) => {
               <Table.Cell>{turret.distance}m</Table.Cell>
               <Table.Cell>
                 <Button
-                  icon="power-off"
+                  startIcon="power-off"
                   onClick={() =>
                     act('single_turret_power', {
                       single_turret_power: turret.ref,

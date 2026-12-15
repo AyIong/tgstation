@@ -1,6 +1,6 @@
-import { Button, NoticeBox, Section, Table } from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
-import { decodeHtmlEntities } from 'tgui-core/string';
+import { Button, NoticeBox, Section, Table } from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import type { CargoData } from './types';
@@ -45,7 +45,7 @@ export function CargoRequests(props) {
               {(!requestonly || !!can_send) && !!can_approve_requests && (
                 <Table.Cell collapsing>
                   <Button
-                    icon="check"
+                    startIcon="check"
                     color="good"
                     onClick={() =>
                       act('approve', {
@@ -54,7 +54,7 @@ export function CargoRequests(props) {
                     }
                   />
                   <Button
-                    icon="times"
+                    startIcon="times"
                     color="bad"
                     onClick={() =>
                       act('deny', {

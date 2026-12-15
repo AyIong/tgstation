@@ -5,8 +5,8 @@ import {
   LabeledList,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -54,7 +54,7 @@ export function ManufacturingSorter(props) {
               buttons={
                 <Button
                   color="green"
-                  icon="plus"
+                  startIcon="plus"
                   onClick={() => act('new_filter')}
                 >
                   New filter
@@ -68,7 +68,7 @@ export function ManufacturingSorter(props) {
                     key={filter.ref}
                   >
                     <Button
-                      icon={dir2icon(filter.dir)}
+                      startIcon={dir2icon(filter.dir)}
                       onClick={() => act('rotate', { ref: filter.ref })}
                     >
                       Output

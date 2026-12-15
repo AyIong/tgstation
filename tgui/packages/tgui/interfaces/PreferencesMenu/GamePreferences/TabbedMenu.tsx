@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from 'react';
-import { Input, Section, Stack, Tabs } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
+import { Input, Section, Stack, Tabs } from 'tgui-modern/components';
+import { useFuzzySearch } from 'tgui-modern/hooks';
 
 import type { PreferenceChild } from './GamePreferencesPage';
 

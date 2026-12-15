@@ -1,4 +1,4 @@
-import { Box, Button, Stack } from 'tgui-core/components';
+import { Box, Button, Stack } from 'tgui-modern/components';
 
 export type ControlBarProps = {
   running: boolean;
@@ -16,7 +16,7 @@ export function ControlBar(props: ControlBarProps) {
     <Stack align="center" p={0.5}>
       <Stack.Item>
         <Button
-          icon={running ? 'stop' : 'play'}
+          startIcon={running ? 'stop' : 'play'}
           color={running ? 'bad' : 'good'}
           onClick={() => act('toggle_running')}
         >
@@ -25,7 +25,7 @@ export function ControlBar(props: ControlBarProps) {
       </Stack.Item>
       <Stack.Item>
         <Button
-          icon="trash"
+          startIcon="trash"
           color="average"
           onClick={() => act('clear')}
           disabled={running}
@@ -35,17 +35,17 @@ export function ControlBar(props: ControlBarProps) {
       </Stack.Item>
       <Stack.Item>
         <Button
-          icon="crosshairs"
-          color={awaitingPick ? 'caution' : 'transparent'}
+          startIcon="crosshairs"
+          color={awaitingPick && 'caution'}
+          variant="transparent"
           selected={awaitingPick}
-          onClick={() => act('start_pick_target')}
-        >
+          onClick={() => act('start_pick_target')}>
           {awaitingPick ? 'Click a target...' : 'Pick Target'}
         </Button>
       </Stack.Item>
       <Stack.Item>
         <Button
-          icon="angles-right"
+          startIcon="angles-right"
           selected={autoScroll}
           tooltip="Auto-scroll timeline to the latest event"
           onClick={() => onAutoScrollChange(!autoScroll)}

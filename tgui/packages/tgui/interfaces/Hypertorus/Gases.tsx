@@ -9,8 +9,8 @@ import {
   NumberInput,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import type { HypertorusFuel, HypertorusGas } from '.';
 import { HelpDummy, HoverHelp } from './helpers';
@@ -111,21 +111,17 @@ const GasList = (props: GasListProps) => {
       >
         <Button
           disabled={start_power === 0 || start_cooling === 0}
-          icon={data[input_switch] ? 'power-off' : 'times'}
-          content={data[input_switch] ? 'Вкл' : 'Выкл'}
+          startIcon={data[input_switch] ? 'power-off' : 'times'}
           selected={data[input_switch]}
-          onClick={() => act(input_switch)}
-        />
+          onClick={() => act(input_switch)}>{data[input_switch] ? 'Вкл' : 'Выкл'}</Button>
         <NumberInput
-          animated
           tickWhileDragging
           step={1}
           value={parseFloat(data[input_rate])}
           unit="mol/s"
           minValue={input_min}
           maxValue={input_max}
-          onChange={(v) => act(input_rate, { [input_rate]: v })}
-        />
+          onChange={(v) => act(input_rate, { [input_rate]: v })} />
       </LabeledList.Item>
       {gases.map((gas) => {
         let labelPrefix;

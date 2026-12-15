@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Section, Stack, Tabs } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Button, Section, Stack, Tabs } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import type { LibraryConsoleData } from '../types';
 
@@ -65,7 +65,7 @@ export function Print(props) {
           <Stack.Item grow>
             <Button
               fluid
-              icon="scroll"
+              startIcon="scroll"
               fontSize="30px"
               lineHeight={2}
               textAlign="center"
@@ -81,7 +81,7 @@ export function Print(props) {
           <Stack.Item grow>
             <Button
               fluid
-              icon="cross"
+              startIcon="cross"
               fontSize="30px"
               lineHeight={2}
               textAlign="center"

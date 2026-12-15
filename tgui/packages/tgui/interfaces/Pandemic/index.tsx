@@ -1,6 +1,6 @@
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
-import { Stack } from 'tgui-core/components';
+import { Stack } from 'tgui-modern/components';
 
 import { BeakerDisplay } from './Beaker';
 import { SpecimenDisplay } from './Specimen';

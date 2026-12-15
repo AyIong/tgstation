@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { Button, Section, Stack } from 'tgui-core/components';
+import { Button, Section, Stack } from 'tgui-modern/components';
 
 import type { LibraryConsoleData } from '../types';
 
@@ -15,7 +15,7 @@ export function PopoutMenu(props) {
             fluid
             fontSize="13px"
             onClick={() => act('toggle_dropdown')}
-            icon={show_dropdown === 1 ? 'chevron-left' : 'chevron-right'}
+            startIcon={show_dropdown === 1 ? 'chevron-left' : 'chevron-right'}
             tooltip={!show_dropdown && 'Expand'}
           >
             {!!show_dropdown && 'Collapse'}
@@ -61,7 +61,7 @@ export function PopoutEntry(props) {
         }
         color={id === screen_state ? selected_color : deselected_color}
         fontFamily={font}
-        icon={icon}
+        startIcon={icon}
         tooltip={!show_dropdown && text}
       >
         {!!show_dropdown && text}

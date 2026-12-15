@@ -6,7 +6,7 @@ import {
   Section,
   Stack,
   TextArea,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -190,7 +190,7 @@ function ReportText(props) {
         <Stack.Item>
           <Button.Confirm
             fluid
-            icon="check"
+            startIcon="check"
             textAlign="center"
             onClick={() => act('submit_report', { report: commandReport })}
           >

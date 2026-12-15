@@ -9,7 +9,7 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -140,7 +140,7 @@ const SearchAndDisplay = (props) => {
             textAlign="right"
             onClick={() => act('search')}
             color={params_changed ? 'good' : ''}
-            icon="book"
+            startIcon="book"
           >
             Search
           </Button>
@@ -149,7 +149,7 @@ const SearchAndDisplay = (props) => {
             textAlign="right"
             onClick={() => act('clear_data')}
             color="bad"
-            icon="fire"
+            startIcon="fire"
           >
             Reset Search
           </Button>

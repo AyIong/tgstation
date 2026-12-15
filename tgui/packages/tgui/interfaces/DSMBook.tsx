@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { Box, Section, Stack } from 'tgui-core/components';
+import { Box, Section, Stack } from 'tgui-modern/components';
 import { type BookEntry, BookUI, type TOCEntry } from './common/PaginatedBook';
 import '../styles/interfaces/DeForestLogo.scss';
 

@@ -5,8 +5,8 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -39,6 +39,7 @@ export const ModularShieldGen = (props) => {
     initiating_field,
   } = data;
 
+  // TODO(tgui-modern): NumberInput `fluid` was removed (use width).
   return (
     <Window title="Modular Shield Generator" width={690} height={225}>
       <Window.Content>
@@ -122,10 +123,8 @@ export const ModularShieldGen = (props) => {
                     bold
                     disabled={recovering || initiating_field}
                     selected={active}
-                    content={active ? 'On' : 'Off'}
-                    icon="power-off"
-                    onClick={() => act('toggle_shields')}
-                  />
+                    startIcon="power-off"
+                    onClick={() => act('toggle_shields')}>{active ? 'On' : 'Off'}</Button>
                 </LabeledList.Item>
               </LabeledList>
             </Section>
