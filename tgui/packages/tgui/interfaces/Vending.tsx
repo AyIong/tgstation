@@ -272,8 +272,7 @@ const Product = (props: ProductProps) => {
 
   const baseProps = {
     base64: product.image,
-    dmIcon: product.icon,
-    dmIconState: product.icon_state,
+    dmIcon: { icon: product.icon, icon_state: product.icon_state },
     asset: ['vending32x32', product.path],
     disabled: disabled,
     tooltipPosition: 'bottom',

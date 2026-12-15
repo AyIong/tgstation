@@ -12,7 +12,7 @@ import {
   useLayoutEffect,
   useState,
 } from 'react';
-import type { Box } from 'tgui-modern/components';
+import { type Box, Layout, TitleBar } from 'tgui-modern/components';
 import { UI_DISABLED, UI_INTERACTIVE } from 'tgui-modern/constants';
 import { globalEvents } from 'tgui-modern/events';
 import { type BooleanLike, classes } from 'tgui-modern/react';
@@ -27,8 +27,6 @@ import {
 import { suspendStart } from '../events/handlers/suspense';
 import { createLogger } from '../logging';
 import { mouseButtonToByond } from '../mouseButtons';
-import { Layout } from './Layout';
-import { TitleBar } from './TitleBar';
 
 const logger = createLogger('Window');
 const DEFAULT_SIZE: [number, number] = [400, 600];
@@ -123,35 +121,34 @@ export function Window(props: Props) {
       : config.status < UI_INTERACTIVE);
 
   return suspended ? null : (
-    <Layout className="Window" theme={theme}>
+    <Layout theme={theme}>
       <TitleBar
         title={title || decodeHtmlEntities(config.title)}
         status={config.status}
         onDragStart={dragStartHandler}
         onClose={suspendStart}
-        canClose={canClose}
+        canClose={!!canClose}
       >
         {buttons}
       </TitleBar>
-      <div
-        className={classes([
-          'Window__rest',
+      <Layout.Content
+        className={classes(
+          showDimmer && 'dimmed',
           debug.debugLayout && 'debug-layout',
-        ])}
+        )}
       >
         {!suspended && children}
-        {showDimmer && <div className="Window__dimmer" />}
-      </div>
+      </Layout.Content>
       <div
-        className="Window__resizeHandle__e"
+        className="resize-handler x"
         onMouseDown={resizeStartHandler(1, 0) as any}
       />
       <div
-        className="Window__resizeHandle__s"
+        className="resize-handler y"
         onMouseDown={resizeStartHandler(0, 1) as any}
       />
       <div
-        className="Window__resizeHandle__se"
+        className="resize-handler both"
         onMouseDown={resizeStartHandler(1, 1) as any}
       />
     </Layout>
@@ -177,17 +174,12 @@ function WindowContent(props: ContentProps) {
   }
 
   return (
-    <Layout.Content
+    <div
+      className={classes('window-content', className)}
       onMouseDown={dragStartIfAltHeld}
-      className={classes(['Window__content', className])}
-      {...rest}
     >
-      {fitted ? (
-        children
-      ) : (
-        <div className="Window__contentPadding">{children}</div>
-      )}
-    </Layout.Content>
+      {fitted ? children : <div className="window-padding">{children}</div>}
+    </div>
   );
 }
 
