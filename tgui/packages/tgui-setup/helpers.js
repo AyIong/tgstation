@@ -381,6 +381,16 @@
 // ------------------------------------------------------
 
 window.onerror = function (msg, url, line, col, error) {
+  // Fuck that. This error is useless and absolutely RANDOM.
+	// It doesn't broke anything, so we don't need error that brokes UI
+	// just to inform devs, let's ignore that.
+	//
+	// This is the only exception, and it does not mean that other errors
+	// can and should be suppressed in this way, they must be fixed.
+  if(msg === 'ResizeObserver loop completed with undelivered notifications.') {
+    return true
+  }
+
   window.onerror.errorCount = (window.onerror.errorCount || 0) + 1;
   // Proper stacktrace
   var stack = error && error.stack;
