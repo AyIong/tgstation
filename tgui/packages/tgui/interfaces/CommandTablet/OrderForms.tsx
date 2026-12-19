@@ -7,7 +7,7 @@ import {
   LabeledList,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import {
   type CommandData,
@@ -182,7 +182,7 @@ export function OrderForm(props: {
     <Section
       title="Новая заявка"
       buttons={
-        <Button icon="arrow-left" onClick={props.close}>
+        <Button startIcon="arrow-left" onClick={props.close}>
           К заявкам
         </Button>
       }
@@ -250,7 +250,7 @@ export function OrderForm(props: {
               <Button
                 id="tablet-order-catalog"
                 className="CommandTablet__primary"
-                icon="boxes-stacked"
+                startIcon="boxes-stacked"
                 onClick={(event) => {
                   savePosition(event.currentTarget);
                   setBrowsing(true);
@@ -313,7 +313,7 @@ export function OrderForm(props: {
           ))}
           {!direct && (
             <Button
-              icon="plus"
+              startIcon="plus"
               disabled={rows.length >= 20}
               onClick={() => {
                 const row = { ...initialRow, key: nextRow.current++ };
@@ -410,7 +410,7 @@ export function OrderForm(props: {
         )}
         <Button
           className="CommandTablet__primary"
-          icon="paper-plane"
+          startIcon="paper-plane"
           {...buttonState(!!issue || waiting)}
           onClick={() => {
             const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -543,7 +543,7 @@ export function ProposalForm(props: { order: Order; close: () => void }) {
     <Section
       title={`Предложение по заявке №${order.groupId ?? order.id}`}
       buttons={
-        <Button icon="arrow-left" onClick={close}>
+        <Button startIcon="arrow-left" onClick={close}>
           К заявке
         </Button>
       }
@@ -611,7 +611,7 @@ export function ProposalForm(props: { order: Order; close: () => void }) {
                   {rows.length > 1 && (
                     <Stack.Item>
                       <Button
-                        icon="xmark"
+                        startIcon="xmark"
                         aria-label={`Убрать позицию ${index + 1}`}
                         tooltip="Убрать позицию"
                         onClick={() =>
@@ -624,7 +624,7 @@ export function ProposalForm(props: { order: Order; close: () => void }) {
               ))}
               {remaining > 1 && (
                 <Button
-                  icon="plus"
+                  startIcon="plus"
                   disabled={
                     rows.length >= Math.min(20, remaining, catalog.length)
                   }
@@ -674,7 +674,7 @@ export function ProposalForm(props: { order: Order; close: () => void }) {
       <Box mt={1}>
         <Button
           className="CommandTablet__primary"
-          icon="paper-plane"
+          startIcon="paper-plane"
           disabled={!valid}
           onClick={() => {
             act('propose_order', {
@@ -764,11 +764,9 @@ function CatalogSelect(props: {
               <Button
                 key={entry.id}
                 fluid
-                compact
                 innerStyle={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}
                 selected={entry.id === value}
-                onClick={() => choose(entry)}
-              >
+                onClick={() => choose(entry)}>
                 <span>{entry.name}</span> ·{' '}
                 <PriceRange
                   min={entry.price}

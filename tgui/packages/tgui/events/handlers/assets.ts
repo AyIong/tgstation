@@ -1,5 +1,5 @@
 import { loadMappings } from 'common/assets';
-import { fetchRetry } from 'tgui-core/http';
+import { fetchRetry } from 'tgui-modern/http';
 import { loadedMappings } from '../../assets';
 
 /// --------- Handlers ------------------------------------------------------///

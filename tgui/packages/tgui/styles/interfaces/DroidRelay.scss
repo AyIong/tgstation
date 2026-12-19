@@ -6,7 +6,7 @@
   padding: 8px;
   font-variant-numeric: tabular-nums;
 
-  .Button {
+  .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -15,7 +15,7 @@
     min-width: 32px;
     margin: 0;
     border: 1px solid transparent;
-    color: var(--color-text);
+    color: var(--text-color);
     font: inherit;
     line-height: 1.25;
     white-space: normal;
@@ -26,14 +26,14 @@
     }
 
     &[aria-pressed='true'] {
-      color: var(--color-text);
-      background-color: color-mix(in srgb, var(--color-primary) 43%, var(--color-base));
-      border-color: var(--color-border-secondary);
+      color: var(--text-color);
+      background-color: color-mix(in srgb, var(--primary-color) 43%, var(--background-color));
+      border-color: var(--border-color-secondary);
     }
   }
 
   :is(button, select, input, summary):focus-visible {
-    outline: 2px solid var(--color-border-secondary);
+    outline: 2px solid var(--border-color-secondary);
     outline-offset: -2px;
   }
 
@@ -67,14 +67,14 @@
   .DroidRelay__productionLink:not(:disabled) {
     color: var(--color-good);
     border-color: var(--color-good);
-    background: color-mix(in srgb, var(--color-good) 16%, var(--color-base));
+    background: color-mix(in srgb, var(--color-good) 16%, var(--background-color));
   }
 
   &__nav {
     flex: 1;
     min-width: 0;
 
-    .Button {
+    .button {
       flex: 1 1 0;
       min-width: 0;
       min-height: 34px;
@@ -98,7 +98,7 @@
     align-items: center;
     gap: 5px;
     padding: 3px 0;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--border-color);
   }
 
   &__unit .DroidRelay__unitSelect {
@@ -115,7 +115,7 @@
     gap: 2px;
     text-align: center;
 
-    .ProgressBar {
+    .progressbar {
       min-height: 6px;
     }
   }
@@ -125,7 +125,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 5px;
 
-    .Button:first-child {
+    .button:first-child {
       justify-content: flex-start;
       text-align: left;
     }
@@ -143,7 +143,7 @@
       gap: 5px;
       padding: 3px 0;
       overflow-wrap: anywhere;
-      border-bottom: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--border-color);
     }
   }
 
@@ -167,8 +167,8 @@
   &__target {
     justify-content: space-between;
     padding: 2px 4px 2px 8px;
-    background: var(--color-base);
-    border: 1px solid var(--color-border-secondary);
+    background: var(--background-color);
+    border: 1px solid var(--border-color-secondary);
   }
 
   &__stock {
@@ -183,15 +183,15 @@
     min-height: 32px;
     gap: 5px;
     padding: 2px 4px;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--border-color);
     cursor: pointer;
 
     &:has(:checked) {
-      border-color: var(--color-border-secondary);
+      border-color: var(--border-color-secondary);
     }
 
     input {
-      accent-color: var(--color-primary);
+      accent-color: var(--primary-color);
     }
 
     img {
@@ -213,9 +213,9 @@
       padding: 0 6px;
       text-overflow: ellipsis;
       font: inherit;
-      color: var(--color-text);
-      background: var(--color-base);
-      border: 1px solid var(--color-border-secondary);
+      color: var(--text-color);
+      background: var(--background-color);
+      border: 1px solid var(--border-color-secondary);
     }
   }
 
@@ -223,23 +223,23 @@
     display: grid;
     gap: 4px;
     padding: 6px 2px 0;
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--border-color);
 
     p {
       margin: 0;
     }
 
-    .Button {
+    .button {
       min-height: 34px;
     }
   }
 }
 
 .DroidRelay.ShipConsole {
-  --color-base: var(--nav-screen);
-  --color-border: #29434f;
-  --color-border-secondary: #466570;
-  --color-primary: #64dcca;
+  --background-color: var(--nav-screen);
+  --border-color: #29434f;
+  --border-color-secondary: #466570;
+  --primary-color: #64dcca;
 
   .DroidRelay__header,
   .DroidFabricator__header {
@@ -273,7 +273,7 @@
     color: var(--nav-amber);
     font: bold 12px Consolas, monospace;
   }
-  .DroidRelay__health .ProgressBar {
+  .DroidRelay__health .progressbar {
     min-height: 7px;
   }
   .DroidRelay__footer,
@@ -311,7 +311,7 @@
     justify-content: space-between;
     gap: 4px 10px;
     padding: 6px 8px;
-    border-bottom: 1px solid var(--color-border-secondary);
+    border-bottom: 1px solid var(--border-color-secondary);
   }
 
   &__header > div > i {
@@ -341,8 +341,8 @@
     gap: 6px;
     min-height: 32px;
     padding: 2px 6px;
-    background: var(--color-base);
-    border: 1px solid var(--color-border);
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
     overflow-wrap: anywhere;
   }
 
@@ -359,27 +359,27 @@
   }
 
   &__job {
-    background: var(--color-base);
+    background: var(--background-color);
 
     progress {
       appearance: none;
       flex: 0 0 100%;
       height: 8px;
       border: 0;
-      color: var(--color-primary);
-      background: var(--color-border);
+      color: var(--primary-color);
+      background: var(--border-color);
     }
 
     progress::-webkit-progress-bar {
-      background: var(--color-border);
+      background: var(--border-color);
     }
 
     progress::-webkit-progress-value {
-      background: var(--color-primary);
+      background: var(--primary-color);
     }
 
     progress::-moz-progress-bar {
-      background: var(--color-primary);
+      background: var(--primary-color);
     }
   }
 
@@ -394,8 +394,8 @@
     flex-direction: column;
     gap: 8px;
     padding: 10px;
-    background: var(--color-base);
-    border: 1px solid var(--color-border-secondary);
+    background: var(--background-color);
+    border: 1px solid var(--border-color-secondary);
     overflow-wrap: anywhere;
   }
 
@@ -415,7 +415,7 @@
     display: grid;
     min-height: 52px;
     place-items: center;
-    background: hsl(from var(--color-base) h s calc(l - 5));
+    background: hsl(from var(--background-color) h s calc(l - 5));
 
     img {
       image-rendering: pixelated;
@@ -429,7 +429,7 @@
     gap: 5px 8px;
     margin: auto 0 0;
     padding-top: 8px;
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--border-color);
 
     dd {
       margin: 0;
@@ -447,7 +447,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .DroidRelay .Button {
+  .DroidRelay .button {
     transition: none;
   }
 }

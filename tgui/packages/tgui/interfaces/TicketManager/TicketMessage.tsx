@@ -1,7 +1,7 @@
 import DOMPurify from 'dompurify';
 import { createElement, type ReactNode } from 'react';
-import { Box, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import { CONNECTED, DISCONNECTED, TICKET_LOG } from './constants';

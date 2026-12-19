@@ -9,7 +9,7 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { CharacterPreview } from '../common/CharacterPreview';
 import { EditableText } from '../common/EditableText';
@@ -83,7 +83,7 @@ const RecordInfo = (props) => {
               <Stack.Item>
                 <Button
                   height="1.7rem"
-                  icon="print"
+                  startIcon="print"
                   onClick={() => setOpen(true)}
                   tooltip="Распечатать уголовное дело или постер."
                 >
@@ -92,7 +92,7 @@ const RecordInfo = (props) => {
               </Stack.Item>
               <Stack.Item>
                 <Button.Confirm
-                  icon="trash"
+                  startIcon="trash"
                   onClick={() => act('delete_record', { crew_ref: crew_ref })}
                   tooltip="Удаляет запись."
                 >
@@ -116,7 +116,7 @@ const RecordInfo = (props) => {
                   <Button
                     color={isSelected ? CRIMESTATUS2COLOR[button] : 'grey'}
                     disabled={button === 'Arrest' && !hasValidCrimes}
-                    icon={isSelected ? 'check' : ''}
+                    startIcon={isSelected ? 'check' : ''}
                     key={index}
                     onClick={() =>
                       act('set_wanted', {

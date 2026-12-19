@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Button, Input, Section } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { Button, Input, Section } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
+import { createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -38,7 +38,7 @@ export const NtosEmojipedia = (props) => {
               <Button
                 tooltip={'Кликните по эмодзи, чтобы скопировать его тэг!'}
                 tooltipPosition="bottom"
-                icon="circle-question"
+                startIcon="circle-question"
               />
             </>
           }

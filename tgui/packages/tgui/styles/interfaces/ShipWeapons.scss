@@ -50,7 +50,7 @@
   & &__contacts .SpaceNavigation__routes {
     overflow: visible;
 
-    .Button {
+    .button {
       padding: 4px 7px;
     }
   }
@@ -61,7 +61,7 @@
     gap: 5px;
     letter-spacing: 0;
 
-    .Button {
+    .button {
       padding: 3px 5px;
     }
   }
@@ -70,12 +70,12 @@
     display: flex;
     gap: 4px;
     padding: 6px;
-    .Button {
+    .button {
       flex: 1;
     }
   }
 
-  & &__presets .Button {
+  & &__presets .button {
     font-size: 11px;
     padding: 5px 2px;
     text-align: center;
@@ -103,7 +103,7 @@
     text-align: left;
     white-space: normal;
 
-    &.Button--selected {
+    &.button.selected {
       border-left-color: var(--nav-phosphor);
       background: #193840;
     }
@@ -112,7 +112,7 @@
       background: #1b3741;
     }
 
-    .Button__content {
+    .button-content {
       display: grid;
       gap: 2px;
       white-space: normal;
@@ -137,8 +137,8 @@
     }
   }
 
-  &__mount .Button:focus-visible,
-  &__presets .Button:focus-visible {
+  &__mount .button:focus-visible,
+  &__presets .button:focus-visible {
     outline-offset: -2px;
   }
 
@@ -230,11 +230,11 @@
     padding: 6px 8px 9px;
     overflow: visible;
 
-    .Button {
+    .button {
       height: 48px;
     }
 
-    .Button--disabled {
+    .button.disabled {
       opacity: 0.62;
     }
   }
@@ -244,7 +244,7 @@
     --key-face: #d9946c;
     --key-edge: #f3c6a1;
 
-    &.Button--disabled {
+    &.button.disabled {
       --key-face: #aa9687;
       --key-edge: #ccb7a7;
     }
@@ -351,12 +351,12 @@
       grid-column: 2;
       grid-row: 1;
 
-      .SpaceNavigation__routes .Button__content {
+      .SpaceNavigation__routes .button-content {
         display: grid;
         gap: 3px;
       }
 
-      .SpaceNavigation__routes .Button span:first-child {
+      .SpaceNavigation__routes .button span:first-child {
         white-space: normal;
       }
     }
@@ -376,7 +376,7 @@
       height: 100%;
       padding: 5px 6px;
 
-      .Button__content {
+      .button-content {
         gap: 3px;
       }
     }

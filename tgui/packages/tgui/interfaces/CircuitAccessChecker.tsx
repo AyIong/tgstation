@@ -1,5 +1,5 @@
-import { Button, LabeledList } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, LabeledList } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -21,10 +21,8 @@ export const CircuitAccessChecker = (props) => {
         <LabeledList>
           <LabeledList.Item label="Access Required">
             <Button
-              icon={oneAccess ? 'unlock' : 'lock'}
-              content={oneAccess ? 'One' : 'All'}
-              onClick={() => act('one_access')}
-            />
+              startIcon={oneAccess ? 'unlock' : 'lock'}
+              onClick={() => act('one_access')}>{oneAccess ? 'One' : 'All'}</Button>
           </LabeledList.Item>
         </LabeledList>
         <AccessConfig

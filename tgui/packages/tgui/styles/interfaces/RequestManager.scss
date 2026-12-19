@@ -1,3 +1,4 @@
+// TODO(tgui-modern): check by hand: no equivalent for variables --color-hover
 /**
  * Copyright (c) 2021 bobbahbrown (https://github.com/bobbahbrown)
  * SPDX-License-Identifier: MIT
@@ -88,11 +89,11 @@
   overflow: hidden;
   margin: var(--space-m);
   padding: var(--space-m);
-  background-color: var(--color-section);
-  color: var(--color-text);
-  border: var(--border-thickness-tiny) solid var(--color-border);
-  border-radius: var(--border-radius-medium);
-  box-shadow: var(--shadow-glow-medium) hsla(0, 0%, 0%, 0.5);
+  background-color: var(--section-background);
+  color: var(--text-color);
+  border: var(--border-width-1) solid var(--border-color);
+  border-radius: var(--border-radius-2);
+  box-shadow: var(--shadow-medium) hsla(0, 0%, 0%, 0.5);
   backdrop-filter: var(--blur-medium);
 
   tr:not(:last-of-type) {

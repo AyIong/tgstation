@@ -3,7 +3,7 @@ import {
   LabeledList,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -49,7 +49,7 @@ export const DisposalUnit = (props) => {
             </LabeledList.Item>
             <LabeledList.Item label="Handle">
               <Button
-                icon={flush ? 'toggle-on' : 'toggle-off'}
+                startIcon={flush ? 'toggle-on' : 'toggle-off'}
                 disabled={isai || panel_open}
                 onClick={() => act(flush ? 'handle-0' : 'handle-1')}
               >
@@ -58,7 +58,7 @@ export const DisposalUnit = (props) => {
             </LabeledList.Item>
             <LabeledList.Item label="Eject">
               <Button
-                icon="sign-out-alt"
+                startIcon="sign-out-alt"
                 disabled={isai}
                 onClick={() => act('eject')}
               >
@@ -67,7 +67,7 @@ export const DisposalUnit = (props) => {
             </LabeledList.Item>
             <LabeledList.Item label="Power">
               <Button
-                icon="power-off"
+                startIcon="power-off"
                 disabled={panel_open}
                 selected={pressure_charging}
                 onClick={() => act(pressure_charging ? 'pump-0' : 'pump-1')}

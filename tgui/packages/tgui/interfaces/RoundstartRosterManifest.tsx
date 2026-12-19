@@ -1,4 +1,4 @@
-import { Section, Table } from 'tgui-core/components';
+import { Section, Table } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

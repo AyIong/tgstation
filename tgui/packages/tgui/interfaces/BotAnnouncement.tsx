@@ -8,8 +8,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { RADIO_CHANNELS } from '../constants';
@@ -109,11 +109,11 @@ export const BotAnnouncement = (props) => {
                 <Stack.Item key={val.string}>
                   <Button
                     py={1}
-                    color={selectedLine === val.index ? 'green' : 'transparent'}
+                    color={selectedLine === val.index && 'green'}
+                    variant="transparent"
                     fluid
                     onClick={() => setSelectedLine(val.index)}
-                    minHeight="32px"
-                  >
+                    minHeight="32px">
                     <Stack>
                       <Stack.Item>
                         <Icon name="volume-high" />
@@ -131,13 +131,11 @@ export const BotAnnouncement = (props) => {
                 <Stack.Item key={val.index}>
                   <Button
                     py={1}
-                    color={
-                      selectedButton === val.index ? 'green' : 'transparent'
-                    }
+                    color={selectedButton === val.index && 'green'}
+                    variant="transparent"
                     fluid
                     onClick={() => setSelectedButton(val.index)}
-                    minHeight="32px"
-                  >
+                    minHeight="32px">
                     <Stack>
                       <Stack.Item>
                         <Icon name="volume-high" />

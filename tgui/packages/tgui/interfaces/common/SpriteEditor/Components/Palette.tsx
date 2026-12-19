@@ -1,7 +1,7 @@
 import transparency_checkerboard from 'tgui/assets/transparency_checkerboard.svg';
-import { Button, Section, Stack } from 'tgui-core/components';
-import { KEY_DELETE } from 'tgui-core/keycodes';
-import type { BooleanStyleMap, StringStyleMap } from 'tgui-core/ui';
+import { Button, Section, Stack } from 'tgui-modern/components';
+import { KEY_DELETE } from 'tgui-modern/keycodes';
+import type { BooleanStyleMap, StringStyleMap } from 'tgui-modern/ui';
 
 import { colorsAreEqual, colorToCssString } from '../colorSpaces';
 import type { EditorColor } from '../Types/types';
@@ -69,7 +69,7 @@ export const Palette = (props: PaletteProps) => {
                   colorsAreEqual(color, selectedColor),
                 ) !== -1
               }
-              icon="plus"
+              startIcon="plus"
               width="2em"
               height="2em"
               {...paletteButtonProps}

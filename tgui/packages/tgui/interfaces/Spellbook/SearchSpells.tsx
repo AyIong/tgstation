@@ -1,5 +1,5 @@
 import { useAtom } from 'jotai';
-import { Box, NoticeBox, Stack } from 'tgui-core/components';
+import { Box, NoticeBox, Stack } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import { spellSearchAtom } from '.';
 import { SpellTabDisplay } from './SpellTabDisplay';

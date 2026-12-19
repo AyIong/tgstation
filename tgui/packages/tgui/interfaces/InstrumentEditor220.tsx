@@ -13,8 +13,8 @@ import {
   Stack,
   Tabs,
   TextArea,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { type CueDocument, CueEditor } from './InstrumentEditor220/CueEditor';
@@ -158,14 +158,18 @@ export function InstrumentEditor220() {
       <Window.Content scrollable>
         <Tabs>
           <Tabs.Tab
-            icon="music"
+            icon={{
+              name: 'music'
+            }}
             selected={tab === 'main'}
             onClick={() => selectTab('main')}
           >
             Notes
           </Tabs.Tab>
           <Tabs.Tab
-            icon="keyboard"
+            icon={{
+              name: 'keyboard'
+            }}
             selected={tab === 'midi'}
             onClick={() => selectTab('midi')}
             style={
@@ -175,7 +179,9 @@ export function InstrumentEditor220() {
             MIDI
           </Tabs.Tab>
           <Tabs.Tab
-            icon="compact-disc"
+            icon={{
+              name: 'compact-disc'
+            }}
             selected={tab === 'library'}
             onClick={() => selectTab('library')}
             style={
@@ -192,7 +198,7 @@ export function InstrumentEditor220() {
           <Section>
             Uploading music: {transfer.progress}{' '}
             <Button
-              icon="times"
+              startIcon="times"
               tooltip="Cancel upload"
               onClick={transfer.cancel}
             />
@@ -262,10 +268,8 @@ export function MidiVolume() {
         minValue={data.min_volume}
         maxValue={data.max_volume}
         step={1}
-        stepPixelSize={6}
         format={musicInteger}
-        onChange={(_event, amount) => act('set_volume', { amount })}
-      />
+        onChange={amount => act('set_volume', { amount })} />
       <Box mt={0.3}>Volume ({musicInteger(data.volume)}%)</Box>
     </Box>
   );
@@ -308,7 +312,7 @@ export function TopBar(props: TopBarProps) {
           <Stack align="center">
             <Stack.Item>
               <Button
-                icon={playing || midi_start_pending ? 'stop' : 'play'}
+                startIcon={playing || midi_start_pending ? 'stop' : 'play'}
                 color={playing || midi_start_pending ? 'average' : 'good'}
                 disabled={
                   uploading || (mode !== 'midi' && !data.advanced_music_access)
@@ -339,7 +343,7 @@ export function TopBar(props: TopBarProps) {
           <Stack align="center">
             <Stack.Item>
               <Button
-                icon={auto_repeat ? 'repeat' : 'rotate-right'}
+                startIcon={auto_repeat ? 'repeat' : 'rotate-right'}
                 color={auto_repeat ? 'good' : 'default'}
                 selected={!!auto_repeat}
                 onClick={() =>
@@ -363,7 +367,7 @@ export function TopBar(props: TopBarProps) {
             </Stack.Item>
             {mode === 'midi' && (
               <Stack.Item ml={1}>
-                <Button icon="question" onClick={() => setShowHelp(!showHelp)}>
+                <Button startIcon="question" onClick={() => setShowHelp(!showHelp)}>
                   Help
                 </Button>
               </Stack.Item>
@@ -459,6 +463,7 @@ const LibraryPanel = () => {
     }
   };
 
+  // TODO(tgui-modern): Knob onChange signature changed from (event, value) to (value, event?) - check this handler.
   return (
     <Section title="Track Library">
       <Stack>
@@ -466,7 +471,7 @@ const LibraryPanel = () => {
           <Section title="Loaded Tracks">
             <Button
               fluid
-              icon="folder-open"
+              startIcon="folder-open"
               disabled={
                 !!playing || !!data.file_upload_pending || !can_load_file_tracks
               }
@@ -509,7 +514,7 @@ const LibraryPanel = () => {
                   </Stack.Item>
                   <Stack.Item>
                     <Button
-                      icon="trash"
+                      startIcon="trash"
                       tooltip="Remove OGG"
                       disabled={!!playing}
                       onClick={() =>
@@ -605,10 +610,8 @@ const LibraryPanel = () => {
                   maxValue={100}
                   step={1}
                   format={musicInteger}
-                  stepPixelSize={6}
                   onChange={handleVolume}
-                  onDrag={handleVolume}
-                />
+                  onDrag={handleVolume} />
                 <Box mt={0.3}>
                   Volume{' '}
                   <Box as="span" color="label">
@@ -745,6 +748,7 @@ const RightKnobs = () => {
       if (typeof value === 'number' && !Number.isNaN(value)) cb(value);
     };
 
+  // TODO(tgui-modern): Knob onChange signature changed from (event, value) to (value, event?) - check this handler.
   return (
     <Section title="Amp">
       <Stack>
@@ -756,15 +760,13 @@ const RightKnobs = () => {
             maxValue={VOL_MAX}
             step={1}
             format={musicInteger}
-            stepPixelSize={6}
             // поддержим и onChange, и onDrag — что бы ни ожидал Knob
             onChange={asKnobHandler((v) =>
               act('set_volume', { amount: clamp(r0(v), 0, max_volume) }),
             )}
             onDrag={asKnobHandler((v) =>
               act('set_volume', { amount: clamp(r0(v), 0, max_volume) }),
-            )}
-          />
+            )} />
           <Box mt={0.3}>
             Volume{' '}
             <Box as="span" color="label">
@@ -781,14 +783,12 @@ const RightKnobs = () => {
             maxValue={DROP_MAX}
             step={1}
             format={musicInteger}
-            stepPixelSize={6}
             onChange={asKnobHandler((v) =>
               act('set_dropoff_volume', { amount: r0(v) }),
             )}
             onDrag={asKnobHandler((v) =>
               act('set_dropoff_volume', { amount: r0(v) }),
-            )}
-          />
+            )} />
           <Box mt={0.3}>
             Dropoff{' '}
             <Box as="span" color="label">
@@ -807,14 +807,12 @@ const RightKnobs = () => {
             maxValue={PITCH_MAX}
             step={1}
             format={musicInteger}
-            stepPixelSize={6}
             onChange={asKnobHandler((v) =>
               act('set_note_shift', { amount: r0(v) }),
             )}
             onDrag={asKnobHandler((v) =>
               act('set_note_shift', { amount: r0(v) }),
-            )}
-          />
+            )} />
           <Box mt={0.3}>
             Pitch{' '}
             <Box as="span" color="label">
@@ -831,14 +829,12 @@ const RightKnobs = () => {
             maxValue={SUSTAIN_MAX}
             step={0.1}
             format={musicDecimal}
-            stepPixelSize={5}
             onChange={asKnobHandler((v) =>
               act('edit_sustain_mode', { amount: r1(v) }),
             )}
             onDrag={asKnobHandler((v) =>
               act('edit_sustain_mode', { amount: r1(v) }),
-            )}
-          />
+            )} />
           <Box mt={0.3}>
             Sustain{' '}
             <Box as="span" color="label">
@@ -874,7 +870,7 @@ export const MusicEditor = ({
           : '';
 
   return (
-    <Collapsible open title="Music Editor" icon="pencil">
+    <Collapsible open title="Music Editor" endIcon="pencil">
       <Section>
         <Stack align="center">
           <Stack.Item>
@@ -948,7 +944,7 @@ export const MusicEditor = ({
               {importError || `${characterCount}/40000`}
             </Box>
             <Button
-              icon="upload"
+              startIcon="upload"
               disabled={
                 uploading || !!data.playing || !notesText || !!importError
               }
@@ -992,7 +988,7 @@ export const MusicEditor = ({
         </Box>
 
         <Box mt={1}>
-          <Button icon="plus" onClick={() => act('add_new_line')}>
+          <Button startIcon="plus" onClick={() => act('add_new_line')}>
             Add Line
           </Button>
         </Box>
@@ -1005,7 +1001,7 @@ function SyncControls() {
   const { act, data } = useBackend<Data>();
   const ogg = data.playback_mode === 'file';
   return (
-    <Collapsible title="Synchronization" icon="link">
+    <Collapsible title="Synchronization" endIcon="link">
       <Section>
         <Stack wrap align="center">
           {!ogg && (
@@ -1077,7 +1073,7 @@ function SyncControls() {
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    icon="trash"
+                    startIcon="trash"
                     tooltip="Remove synchronized part"
                     onClick={() => act('ms_del', { idx: String(index + 1) })}
                   />
@@ -1086,7 +1082,7 @@ function SyncControls() {
             ))}
             <Button
               mt={1}
-              icon="plus"
+              startIcon="plus"
               tooltip="Add synchronized part"
               disabled={(data.multi_tracks?.length || 0) >= 16}
               onClick={() => act('ms_add')}

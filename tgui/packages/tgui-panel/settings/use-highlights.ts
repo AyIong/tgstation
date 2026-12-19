@@ -1,6 +1,6 @@
 import { storage } from 'common/storage';
 import { useAtom, useAtomValue } from 'jotai';
-import { createUuid } from 'tgui-core/uuid';
+import { createUuid } from 'tgui-modern/uuid';
 import { chatRenderer } from '../chat/renderer';
 import { defaultHighlightSetting, highlightsAtom, settingsAtom } from './atoms';
 import type { HighlightSetting, HighlightState } from './types';

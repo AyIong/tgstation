@@ -1,14 +1,5 @@
-import {
-  Box,
-  Button,
-  Icon,
-  LabeledList,
-  NoticeBox,
-  Section,
-  Stack,
-  Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Icon, LabeledList, NoticeBox, Section, Stack, Tabs, Divider } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
@@ -61,7 +52,7 @@ const ImplantDisplay = (props: { implant: ImplantInfo }) => {
               {buttons.map((button) => (
                 <Button
                   key={button.action_key}
-                  icon={button.icon}
+                  startIcon={button.icon}
                   color={button.color}
                   tooltip={button.tooltip}
                   onClick={() =>
@@ -77,7 +68,7 @@ const ImplantDisplay = (props: { implant: ImplantInfo }) => {
               ))}
             </LabeledList.Item>
           )}
-          <LabeledList.Divider />
+          <Divider />
         </LabeledList>
       </Stack.Item>
     </Stack>
@@ -154,13 +145,13 @@ const IdShowcase = (props: { id: IDInfo | null }) => {
           {id ? (
             <>
               <LabeledList.Item label="ID">
-                <Button onClick={() => act('eject_id')} icon="eject" mr={1} />
+                <Button onClick={() => act('eject_id')} startIcon="eject" mr={1} />
                 {id.name}
               </LabeledList.Item>
               <LabeledList.Item label="Points">
                 <Button
                   onClick={() => act('reset_id')}
-                  icon="times"
+                  startIcon="times"
                   color="bad"
                   mr={1}
                 />
@@ -169,7 +160,7 @@ const IdShowcase = (props: { id: IDInfo | null }) => {
               <LabeledList.Item label="Goal">
                 <Button
                   onClick={() => act('set_id_goal')}
-                  icon="check"
+                  startIcon="check"
                   mr={1}
                 />
                 {id.goal}
@@ -214,7 +205,7 @@ const ManagementConsole = () => {
           Обеспечивайте безопасность рабочего места.
           <Button
             align="right"
-            icon="lock"
+            startIcon="lock"
             color="good"
             ml={2}
             onClick={() => act('logout')}
@@ -247,7 +238,7 @@ const LogIn = () => {
         <Stack.Item>
           <NoticeBox align="right">
             Вы не вошли.
-            <Button ml={2} icon="lock-open" onClick={() => act('login')}>
+            <Button ml={2} startIcon="lock-open" onClick={() => act('login')}>
               Войти
             </Button>
           </NoticeBox>

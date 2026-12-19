@@ -1,6 +1,6 @@
 /** biome-ignore-all lint/style/useTemplate: <explanation> */
 import { useState } from 'react';
-import { Button, Input, LabeledList, Section } from 'tgui-core/components';
+import { Button, Input, LabeledList, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -72,8 +72,7 @@ export const RuNamesSuggestPanel = (props) => {
           fluid
           textAlign="center"
           mt={1.5}
-          confirmColor="green"
-          confirmContent="Вы уверены?"
+          confirmedContent="Вы уверены?"
           disabled={
             !nominative ||
             !genitive ||
@@ -93,8 +92,7 @@ export const RuNamesSuggestPanel = (props) => {
                 prepositional,
               ],
             })
-          }
-        >
+          }>
           Отправить
         </Button.Confirm>
       </Section>

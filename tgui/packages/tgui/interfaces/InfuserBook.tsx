@@ -7,7 +7,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -149,7 +149,9 @@ export const InfuserBook = (props) => {
                     : 'info';
                   return (
                     <Tabs.Tab
-                      icon={tabIcon}
+                      icon={{
+                        name: tabIcon
+                      }}
                       key={tabIndex}
                       selected={chapter === tabIndex}
                       onClick={
@@ -253,7 +255,7 @@ const InfuserEntry = (props: InfuserEntryProps) => {
       title={`${entry.name} Mutant`}
       height={PAGE_HEIGHT}
       buttons={
-        <Button tooltip={tierData.desc} icon={tierData.icon}>
+        <Button tooltip={tierData.desc} startIcon={tierData.icon}>
           {tierData.name}
         </Button>
       }

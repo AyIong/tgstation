@@ -1,4 +1,4 @@
-import type { BooleanLike } from 'tgui-core/react';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import type { sendAct } from '../../events/act';
 import type {

@@ -5,8 +5,8 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { capitalizeFirst } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalizeFirst } from 'tgui-modern/string';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -104,7 +104,7 @@ const ContainerSection = (props: ContainerProps) => {
       title={`Container ${number}`}
       buttons={
         <Button
-          icon="cog"
+          startIcon="cog"
           onClick={() =>
             act('spawn', { spawn_info: containerToSpawnInfo(container) })
           }
@@ -116,7 +116,7 @@ const ContainerSection = (props: ContainerProps) => {
       <Stack fill vertical>
         <Stack.Item>
           <Dropdown
-            fluid
+            width="100%"
             options={containers.map((container) => ({
               displayText: readableContainerType(container),
               value: container.id,
@@ -160,7 +160,7 @@ const ContainerSection = (props: ContainerProps) => {
               <Stack.Item>
                 <Button
                   color="red"
-                  icon="minus"
+                  startIcon="minus"
                   onClick={() => {
                     removeContainerReagent(container, updateContainer, reagent);
                   }}
@@ -173,7 +173,7 @@ const ContainerSection = (props: ContainerProps) => {
           <Stack>
             <Stack.Item grow>
               <Dropdown
-                fluid
+                width="100%"
                 options={reagents.map((reagent) => ({
                   displayText: readableReagentType(reagent),
                   value: reagent.id,
@@ -204,7 +204,7 @@ const ContainerSection = (props: ContainerProps) => {
             <Stack.Item>
               <Button
                 color="green"
-                icon="plus"
+                startIcon="plus"
                 onClick={() => {
                   setContainerReagentVolume(
                     container,

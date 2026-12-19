@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { Button, Table } from 'tgui-core/components';
+import { Button, Table } from 'tgui-modern/components';
 
 import type { AirAlarmData } from '../types';
 import { useAlarmModal } from '../useModal';
@@ -113,7 +113,7 @@ export function AirAlarmControlThresholds(props) {
           <Table.Cell>
             <Button
               color="green"
-              icon="sync"
+              startIcon="sync"
               onClick={() =>
                 act('reset_threshold', {
                   threshold: tlv.id,
@@ -123,7 +123,7 @@ export function AirAlarmControlThresholds(props) {
             />
             <Button
               color="red"
-              icon="times"
+              startIcon="times"
               onClick={() =>
                 act('set_threshold', {
                   threshold: tlv.id,

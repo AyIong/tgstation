@@ -1,4 +1,4 @@
-import { Dimmer, Icon, Stack } from 'tgui-core/components';
+import { Dimmer, Icon, Stack } from 'tgui-modern/components';
 
 export function PointLocked(props) {
   return (

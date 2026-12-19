@@ -10,8 +10,8 @@ import {
   Stack,
   Tooltip,
   VirtualList,
-} from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { LoadingScreen } from '../../common/LoadingScreen';
 import { SearchBar } from '../../common/SearchBar';
@@ -206,7 +206,7 @@ const VoicePageInner = (props: { text_to_speech: TtsData }) => {
                 <Stack>
                   <Stack.Item>
                     <Button
-                      icon="times"
+                      startIcon="times"
                       color="bad"
                       disabled={selectedCategories.length === 0}
                       onClick={() => setSelectedCategories([])}
@@ -216,7 +216,7 @@ const VoicePageInner = (props: { text_to_speech: TtsData }) => {
                   </Stack.Item>
                   <Stack.Item>
                     <Button
-                      icon="check"
+                      startIcon="check"
                       color="good"
                       disabled={selectedCategories.length === categories.length}
                       onClick={() => setSelectedCategories(categories)}
@@ -316,14 +316,14 @@ const SeedRow = (props: {
         <Stack.Item>
           <Button
             fluid
-            icon="music"
-            color={seedSelected ? 'green' : 'transparent'}
+            startIcon="music"
+            color={seedSelected && 'green'}
+            variant="transparent"
             tooltip="Прослушать пример"
             onClick={(e) => {
               e.stopPropagation();
               act('listen', { seed: seed.name, phrase: selected_phrase });
-            }}
-          />
+            }} />
         </Stack.Item>
         <Stack.Item
           bold

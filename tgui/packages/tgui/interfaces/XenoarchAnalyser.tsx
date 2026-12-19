@@ -9,8 +9,8 @@
  * only shows what the instrument picks up.
  */
 import { type ReactNode, useEffect, useRef } from 'react';
-import { Box, Button, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -434,7 +434,7 @@ const Key = (props: {
   return (
     <Button
       fluid
-      icon={icon}
+      startIcon={icon}
       disabled={disabled}
       onClick={onClick}
       style={{

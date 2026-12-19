@@ -1,5 +1,5 @@
-import { Button, ColorBox, Flex, Section, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, ColorBox, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -131,7 +131,7 @@ export const DecalPainter = (props) => {
           )}
           <Stack.Item grow>
             <Section title="Style" fill scrollable>
-              <Flex wrap="wrap">
+              <Stack wrap="wrap">
                 {decal_list.map((decal) => {
                   const nondirectional = decal.directional === 0;
 
@@ -147,7 +147,7 @@ export const DecalPainter = (props) => {
                     />
                   ) : (
                     // 4 buttons for directional
-                    <Flex key={decal.icon_state} direction="column">
+                    <Stack key={decal.icon_state} direction="column">
                       {dir_list.map((dir) => {
                         const selected =
                           decal.icon_state === current_decal &&
@@ -164,10 +164,10 @@ export const DecalPainter = (props) => {
                           />
                         );
                       })}
-                    </Flex>
+                    </Stack>
                   );
                 })}
-              </Flex>
+              </Stack>
             </Section>
           </Stack.Item>
         </Stack>
@@ -196,7 +196,6 @@ const IconButton = (props: IconButtonParams) => {
     <Button
       tooltip={props.label}
       selected={props.selected}
-      verticalAlignContent="middle"
       m={'2px'}
       p={1}
       onClick={() =>
@@ -204,8 +203,7 @@ const IconButton = (props: IconButtonParams) => {
           decal: props.icon_state,
           dir: props.dir,
         })
-      }
-    >
+      }>
       <div className={icon} style={{ display: 'block' }} />
     </Button>
   );

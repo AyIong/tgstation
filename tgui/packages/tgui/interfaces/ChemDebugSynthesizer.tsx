@@ -1,4 +1,4 @@
-import { Button, NumberInput, Section } from 'tgui-core/components';
+import { Button, NumberInput, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -29,51 +29,37 @@ export const ChemDebugSynthesizer = (props) => {
                   minValue={1}
                   maxValue={beaker.maxVolume}
                   step={1}
-                  stepPixelSize={2}
                   onChange={(value) =>
                     act('amount', {
                       amount: value,
                     })
-                  }
-                />
+                  } />
                 <NumberInput
                   value={temp}
                   unit="K"
                   minValue={0}
                   maxValue={1000}
                   step={1}
-                  stepPixelSize={2}
                   onChange={(value) =>
                     act('temp', {
                       amount: value,
                     })
-                  }
-                />
+                  } />
                 <NumberInput
                   value={purity}
                   unit="%"
                   minValue={0}
                   maxValue={120}
                   step={1}
-                  stepPixelSize={2}
                   onChange={(value) =>
                     act('purity', {
                       amount: value,
                     })
-                  }
-                />
-                <Button
-                  icon="plus"
-                  content="Input"
-                  onClick={() => act('input')}
-                />
+                  } />
+                <Button startIcon="plus" onClick={() => act('input')}>Input</Button>
               </>
             ) : (
-              <Button
-                icon="plus"
-                content="Create Beaker"
-                onClick={() => act('makecup')}
-              />
+              <Button startIcon="plus" onClick={() => act('makecup')}>Create Beaker</Button>
             )
           }
         >

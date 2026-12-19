@@ -1,5 +1,5 @@
-import { Button, Table } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Button, Table } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 

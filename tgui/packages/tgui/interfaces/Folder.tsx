@@ -1,4 +1,4 @@
-import { Box, Button, Section, Stack } from 'tgui-core/components';
+import { Box, Button, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -43,12 +43,12 @@ export const Folder = (props) => {
             <Stack.Item>
               {
                 <Button
-                  icon="search"
+                  startIcon="search"
                   onClick={() => act('examine', { ref: contents_ref[index] })}
                 />
               }
               <Button
-                icon="eject"
+                startIcon="eject"
                 onClick={() => act('remove', { ref: contents_ref[index] })}
               />
             </Stack.Item>

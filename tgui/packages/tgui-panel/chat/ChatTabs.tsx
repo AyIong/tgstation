@@ -5,7 +5,7 @@
  */
 
 import { useAtom } from 'jotai';
-import { Box, Button, Stack, Tabs } from 'tgui-core/components';
+import { Box, Button, Stack, Tabs } from 'tgui-modern/components';
 import { settingsVisibleAtom } from '../settings/atoms';
 import { useChatPages } from './use-chat-pages';
 
@@ -28,7 +28,7 @@ export function ChatTabs(props) {
   return (
     <Stack align="center">
       <Stack.Item>
-        <Tabs scrollable textAlign="center">
+        <Tabs textAlign="center">
           {pages.map((page) => {
             const actual = pagesRecord[page];
             return (
@@ -48,8 +48,8 @@ export function ChatTabs(props) {
       </Stack.Item>
       <Stack.Item>
         <Button
-          color="transparent"
-          icon="plus"
+          variant="transparent"
+          startIcon="plus"
           onClick={() => {
             addChatPage();
             setSettingsVisible(true);

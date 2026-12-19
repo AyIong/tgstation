@@ -1,4 +1,4 @@
-import { Button, Section, Stack } from 'tgui-core/components';
+import { Button, Section, Stack } from 'tgui-modern/components';
 import { useEmotes } from './hooks';
 
 export const EmotePanel = (props, context) => {
@@ -79,7 +79,7 @@ export const EmotePanel = (props, context) => {
             );
           })}
         <Stack.Item>
-          <Button icon="plus" color="green" onClick={() => emoteCreate()} />
+          <Button startIcon="plus" color="green" onClick={() => emoteCreate()} />
         </Stack.Item>
       </Stack>
     </Section>

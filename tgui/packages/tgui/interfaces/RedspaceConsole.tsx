@@ -10,8 +10,8 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -434,6 +434,8 @@ const SensorHistory = (props: {
   const historyData = samples.map((sample, index) => [index, sample.value]);
   const rangeY = getHistoryRange(samples);
 
+  // TODO(tgui-modern): Chart.Line `strokeColor` -> `color` (CssColors, not an arbitrary string).
+  // TODO(tgui-modern): Chart.Line `fillColor` was removed.
   return (
     <Section
       title="История показаний"
@@ -462,11 +464,11 @@ const SensorHistory = (props: {
               </Stack.Item>
               <Stack.Item shrink={0}>
                 {sensor.connected ? (
-                  <Button icon="unlink" onClick={props.onUnlink}>
+                  <Button startIcon="unlink" onClick={props.onUnlink}>
                     Отвязать
                   </Button>
                 ) : (
-                  <Button icon="trash" color="bad" onClick={props.onForget}>
+                  <Button startIcon="trash" color="bad" onClick={props.onForget}>
                     Удалить запись
                   </Button>
                 )}

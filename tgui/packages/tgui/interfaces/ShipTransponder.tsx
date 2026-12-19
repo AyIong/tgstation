@@ -1,5 +1,5 @@
-import { Box, Button, Icon, NoticeBox } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Icon, NoticeBox } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -51,7 +51,7 @@ export const ShipTransponder = () => {
         <Button
           {...{ role: 'button' }}
           fluid
-          icon="power-off"
+          startIcon="power-off"
           selected={!!data.enabled}
           aria-pressed={!!data.enabled}
           onClick={() => act('toggle')}

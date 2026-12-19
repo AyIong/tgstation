@@ -3,8 +3,8 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -27,15 +27,12 @@ export const AtmosTempGate = (props) => {
           <LabeledList>
             <LabeledList.Item label="Power">
               <Button
-                icon={on ? 'power-off' : 'times'}
-                content={on ? 'On' : 'Off'}
+                startIcon={on ? 'power-off' : 'times'}
                 selected={on}
-                onClick={() => act('power')}
-              />
+                onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Heat settings">
               <NumberInput
-                animated
                 value={temperature}
                 unit="K"
                 width="75px"
@@ -46,19 +43,16 @@ export const AtmosTempGate = (props) => {
                   act('temperature', {
                     temperature: value,
                   })
-                }
-              />
+                } />
               <Button
                 ml={1}
-                icon="plus"
-                content="Max"
+                startIcon="plus"
                 disabled={temperature === max_temperature}
                 onClick={() =>
                   act('temperature', {
                     temperature: 'max',
                   })
-                }
-              />
+                }>Max</Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>

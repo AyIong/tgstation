@@ -6,7 +6,7 @@ import {
   Section,
   Stack,
   TextArea,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend, useLocalState } from '../../backend';
 import { RequestPriority, type RequestsData, RequestType } from './types';
@@ -41,7 +41,7 @@ export const MessageWriteTab = (props) => {
         <Stack.Item grow>
           <Button
             fluid
-            icon="handshake-angle"
+            startIcon="handshake-angle"
             selected={requestType === RequestType.ASSISTANCE}
             onClick={() => {
               setRecipient('');
@@ -54,7 +54,7 @@ export const MessageWriteTab = (props) => {
         <Stack.Item grow>
           <Button
             fluid
-            icon="boxes-stacked"
+            startIcon="boxes-stacked"
             selected={requestType === RequestType.SUPPLIES}
             onClick={() => {
               setRecipient('');
@@ -67,7 +67,7 @@ export const MessageWriteTab = (props) => {
         <Stack.Item grow>
           <Button
             fluid
-            icon="upload"
+            startIcon="upload"
             selected={requestType === RequestType.INFORMATION}
             onClick={() => {
               setRecipient('');
@@ -110,34 +110,28 @@ export const MessageWriteTab = (props) => {
       <Stack fill mt={2} mb={2}>
         <Stack.Item grow>
           <Button
-            icon="envelope"
-            content="Normal Priority"
+            startIcon="envelope"
             key={RequestPriority.NORMAL}
             fluid
             selected={priority === RequestPriority.NORMAL}
-            onClick={() => setPriority(RequestPriority.NORMAL)}
-          />
+            onClick={() => setPriority(RequestPriority.NORMAL)}>Normal Priority</Button>
         </Stack.Item>
         <Stack.Item grow>
           <Button
-            icon="exclamation"
-            content="High Priority"
+            startIcon="exclamation"
             key={RequestPriority.HIGH}
             fluid
             selected={priority === RequestPriority.HIGH}
-            onClick={() => setPriority(RequestPriority.HIGH)}
-          />
+            onClick={() => setPriority(RequestPriority.HIGH)}>High Priority</Button>
         </Stack.Item>
         {!!hack_state && (
           <Stack.Item grow>
             <Button
-              icon="burst"
-              content="EXTREME PRIORITY"
+              startIcon="burst"
               key={RequestPriority.EXTREME}
               fluid
               selected={priority === RequestPriority.EXTREME}
-              onClick={() => setPriority(RequestPriority.EXTREME)}
-            />
+              onClick={() => setPriority(RequestPriority.EXTREME)}>EXTREME PRIORITY</Button>
           </Stack.Item>
         )}
       </Stack>
@@ -153,7 +147,7 @@ export const MessageWriteTab = (props) => {
         <Stack fill justify="space-between">
           <Stack.Item>
             <Button
-              icon="paper-plane"
+              startIcon="paper-plane"
               disabled={!messageText || !recipient || !priority || !requestType}
               onClick={() => {
                 if (!messageText || !recipient || !priority || !requestType) {
@@ -173,16 +167,16 @@ export const MessageWriteTab = (props) => {
             </Button>
           </Stack.Item>
           <Stack.Item>
-            <Button icon="id-card" onClick={() => act('verify_id')}>
+            <Button startIcon="id-card" onClick={() => act('verify_id')}>
               {authentication_data.message_verified_by || 'Not verified'}
             </Button>
-            <Button icon="stamp" onClick={() => act('stamp')}>
+            <Button startIcon="stamp" onClick={() => act('stamp')}>
               {authentication_data.message_stamped_by || 'Not stamped'}
             </Button>
           </Stack.Item>
         </Stack>
         <Button
-          icon="trash-can"
+          startIcon="trash-can"
           onClick={() => {
             act('clear_authentication');
             resetMessage();

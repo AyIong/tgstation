@@ -4,8 +4,8 @@ import {
   Input,
   LabeledList,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -29,7 +29,7 @@ export function AiVoiceChanger(props) {
         <LabeledList>
           <LabeledList.Item label="Power">
             <Button
-              icon={on ? 'power-off' : 'times'}
+              startIcon={on ? 'power-off' : 'times'}
               selected={!!on}
               onClick={() => act('power')}
             >
@@ -59,7 +59,7 @@ export function AiVoiceChanger(props) {
           </LabeledList.Item>
           <LabeledList.Item label="Volume">
             <Button
-              icon={loud ? 'power-off' : 'times'}
+              startIcon={loud ? 'power-off' : 'times'}
               selected={!!loud}
               onClick={() => act('loud')}
             >

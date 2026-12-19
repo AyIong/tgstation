@@ -18,8 +18,8 @@ import {
   Stack,
   Tabs,
   TextArea,
-} from 'tgui-core/components';
-import { decodeHtmlEntities } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend, useSharedState } from '../backend';
 import { processedText } from '../process';
@@ -96,7 +96,7 @@ const NewscasterChannelCreation = (props) => {
             Enter channel name here:
             <Button
               color="red"
-              icon="times"
+              startIcon="times"
               position="relative"
               top="20%"
               left="15%"
@@ -205,7 +205,7 @@ const NewscasterCommentCreation = (props) => {
             <Button
               color="red"
               position="relative"
-              icon="times"
+              startIcon="times"
               top="20%"
               left="25%"
               onClick={() => act('cancelCreation')}
@@ -270,7 +270,7 @@ const NewscasterWantedScreen = (props) => {
                 <Button
                   color="red"
                   position="relative"
-                  icon="times"
+                  startIcon="times"
                   top="20%"
                   left="15%"
                   onClick={() => act('cancelCreation')}
@@ -300,7 +300,7 @@ const NewscasterWantedScreen = (props) => {
             <LabeledList.Item label="Criminal Name">
               <Button
                 disabled={!security_mode}
-                icon="pen"
+                startIcon="pen"
                 onClick={() => act('setCriminalName')}
               >
                 {criminal_name ? criminal_name : ' N/A'}
@@ -310,7 +310,7 @@ const NewscasterWantedScreen = (props) => {
               <Button
                 nowrap={false}
                 disabled={!security_mode}
-                icon="pen"
+                startIcon="pen"
                 onClick={() => act('setCrimeData')}
               >
                 {crime_description ? crime_description : ' N/A'}
@@ -319,7 +319,7 @@ const NewscasterWantedScreen = (props) => {
           </LabeledList>
           <Section>
             <Button
-              icon="camera"
+              startIcon="camera"
               selected={photo_data}
               disabled={!security_mode}
               onClick={() => act('togglePhoto')}
@@ -328,14 +328,14 @@ const NewscasterWantedScreen = (props) => {
             </Button>
             <Button
               disabled={!security_mode}
-              icon="volume-up"
+              startIcon="volume-up"
               onClick={() => act('submitWantedIssue')}
             >
               Set Wanted Issue
             </Button>
             <Button
               disabled={!security_mode}
-              icon="times"
+              startIcon="times"
               color="red"
               onClick={() => act('clearWantedIssue')}
             >
@@ -426,7 +426,7 @@ const NewscasterChannelBox = (props) => {
         <Stack.Item>
           <Box>
             <Button
-              icon="print"
+              startIcon="print"
               disabled={
                 (channelLocked && channelAuthor !== user.name) ||
                 channelCensored ||
@@ -438,7 +438,7 @@ const NewscasterChannelBox = (props) => {
               Submit Story
             </Button>
             <Button
-              icon="camera"
+              startIcon="camera"
               selected={photo_data}
               disabled={
                 (channelLocked && channelAuthor !== user.name) ||
@@ -451,7 +451,7 @@ const NewscasterChannelBox = (props) => {
             </Button>
             {!!admin_mode && (
               <Button
-                icon="ban"
+                startIcon="ban"
                 tooltip="Censor the whole channel and its contents as dangerous to the station."
                 disabled={!admin_mode || !viewing_channel}
                 onClick={() =>
@@ -467,7 +467,7 @@ const NewscasterChannelBox = (props) => {
           </Box>
           <Box>
             <Button
-              icon="newspaper"
+              startIcon="newspaper"
               tooltip={paper <= 0 ? 'Insert paper first!' : ''}
               disabled={paper <= 0}
               onClick={() => act('printNewspaper')}
@@ -494,7 +494,9 @@ const NewscasterChannelSelector = (props) => {
             pb={0.75}
             mr={1}
             key={activeWanted.index}
-            icon={activeWanted.active ? 'skull-crossbones' : null}
+            icon={{
+              name: activeWanted.active ? 'skull-crossbones' : null
+            }}
             textColor={activeWanted.active ? 'red' : 'grey'}
             onClick={() => act('toggleWanted')}
           >
@@ -508,7 +510,9 @@ const NewscasterChannelSelector = (props) => {
             pb={0.75}
             mr={1}
             selected={viewing_channel === channel.ID}
-            icon={channel.censored ? 'ban' : null}
+            icon={{
+              name: channel.censored ? 'ban' : null
+            }}
             textColor={channel.censored ? 'red' : 'white'}
             onClick={() =>
               act('setChannel', {
@@ -583,7 +587,7 @@ const NewscasterChannelMessages = (props) => {
               <>
                 {!!admin_mode && (
                   <Button
-                    icon="comment-slash"
+                    startIcon="comment-slash"
                     tooltip="Censor Story"
                     disabled={!admin_mode}
                     onClick={() =>
@@ -595,7 +599,7 @@ const NewscasterChannelMessages = (props) => {
                 )}
                 {!!admin_mode && (
                   <Button
-                    icon="user-slash"
+                    startIcon="user-slash"
                     tooltip="Censor Author"
                     disabled={!admin_mode}
                     onClick={() =>
@@ -606,7 +610,7 @@ const NewscasterChannelMessages = (props) => {
                   />
                 )}
                 <Button
-                  icon="comment"
+                  startIcon="comment"
                   tooltip="Leave a Comment."
                   disabled={
                     message.censored_author ||

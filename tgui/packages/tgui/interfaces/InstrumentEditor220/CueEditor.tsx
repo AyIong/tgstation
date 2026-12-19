@@ -7,7 +7,7 @@ import {
   Section,
   Stack,
   TextArea,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import {
   appendCueText,
   type Cue,
@@ -127,7 +127,7 @@ export function CueEditor({
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon="plus"
+            startIcon="plus"
             tooltip="Add cue after last line (+T)"
             disabled={disabled || !source.audio_hash || rows.length >= 200}
             onClick={() =>
@@ -148,7 +148,7 @@ export function CueEditor({
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon="save"
+            startIcon="save"
             aria-label="Apply cues"
             tooltip="Apply cues"
             disabled={disabled || !source.audio_hash}
@@ -157,7 +157,7 @@ export function CueEditor({
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon="folder-open"
+            startIcon="folder-open"
             tooltip="Import cue sheet"
             disabled={disabled || !source.audio_hash}
             onClick={() => file.current?.click()}
@@ -165,7 +165,7 @@ export function CueEditor({
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon="file-export"
+            startIcon="file-export"
             tooltip="Export cue sheet"
             onClick={() => {
               try {
@@ -230,11 +230,9 @@ export function CueEditor({
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon={
-              selectedCount === rows.length && rows.length
-                ? 'square'
-                : 'check-square'
-            }
+            startIcon={selectedCount === rows.length && rows.length
+              ? 'square'
+              : 'check-square'}
             tooltip="Select all / clear selection"
             disabled={disabled || !rows.length}
             onClick={() =>
@@ -249,7 +247,7 @@ export function CueEditor({
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon="exchange-alt"
+            startIcon="exchange-alt"
             tooltip="Invert selection"
             disabled={disabled || !rows.length}
             onClick={() =>
@@ -268,7 +266,7 @@ export function CueEditor({
           <Stack.Item grow>Mass cue</Stack.Item>
           <Stack.Item>
             <Button
-              icon="list-ol"
+              startIcon="list-ol"
               aria-label="Parse mass cue"
               tooltip="Append text (+T per line) / import JSON cue sheet"
               disabled={disabled || !source.audio_hash || !bulkText.trim()}
@@ -374,7 +372,7 @@ export function CueEditor({
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="trash"
+              startIcon="trash"
               tooltip="Delete cue"
               disabled={disabled}
               onClick={() =>

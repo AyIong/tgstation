@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
-import { Button, LabeledList, Section, Stack } from 'tgui-core/components';
+import { Button, LabeledList, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { CallInfo, LuaEditorData, LuaEditorModal } from './types';
@@ -23,7 +23,7 @@ export const TaskManager = (props: TaskManagerProps) => {
               <LabeledList.Item key={i} label={name}>
                 <Button
                   color="red"
-                  icon="window-close"
+                  startIcon="window-close"
                   onClick={() =>
                     act('killTask', { is_sleep: true, index: index })
                   }
@@ -53,7 +53,7 @@ export const TaskManager = (props: TaskManagerProps) => {
                 </Button>
                 <Button
                   color="red"
-                  icon="window-close"
+                  startIcon="window-close"
                   onClick={() => {
                     act('killTask', { is_sleep: false, index: index });
                   }}

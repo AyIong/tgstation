@@ -1,5 +1,5 @@
-import { Box, Button, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Button, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { getWindowPosition, setWindowPosition } from '../../drag';
 import { Port } from './Port';
@@ -80,8 +80,7 @@ export function PlaneMaster(props: PlaneMasterProps) {
           <Stack.Item grow>{plane.name}</Stack.Item>
           <Stack.Item>
             <Button
-              icon="pager"
-              compact
+              startIcon="pager"
               tooltip="Inspect and edit this plane"
               onClick={() => {
                 setActivePlane(plane.plane);
@@ -92,8 +91,7 @@ export function PlaneMaster(props: PlaneMasterProps) {
                 windowPosition[0] -= 150;
                 setWindowPosition(windowPosition);
                 setPlaneOpen(true);
-              }}
-            />
+              }} />
           </Stack.Item>
         </Stack>
       </Box>
@@ -144,14 +142,12 @@ export function PlaneMaster(props: PlaneMasterProps) {
               ))}
               <Stack.Item align="flex-end">
                 <Button
-                  icon="plus"
-                  compact
+                  startIcon="plus"
                   onClick={() => {
                     setActivePlane(plane.plane);
                     setConnectionOpen(true);
                   }}
-                  tooltip="Connect to another plane"
-                />
+                  tooltip="Connect to another plane" />
               </Stack.Item>
             </Stack>
           </Stack.Item>

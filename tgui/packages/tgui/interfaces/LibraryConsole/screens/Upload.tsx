@@ -12,7 +12,7 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import type { LibraryConsoleData } from '../types';
 import { useLibraryContext } from '../useLibraryContext';
@@ -129,7 +129,7 @@ export function Upload(props) {
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="print"
+                startIcon="print"
                 onClick={() => act('print_scan', { copies })}
               >
                 Печать тиража
@@ -147,7 +147,7 @@ export function Upload(props) {
                       ' before sending your book to the newscaster!'
                 }
                 tooltipPosition="top"
-                icon="newspaper"
+                startIcon="newspaper"
                 fontSize="30px"
                 lineHeight={2}
                 textAlign="center"
@@ -160,7 +160,7 @@ export function Upload(props) {
               <Button
                 disabled={!can_db_request}
                 fluid
-                icon="server"
+                startIcon="server"
                 fontSize="30px"
                 lineHeight={2}
                 textAlign="center"
@@ -206,7 +206,7 @@ function UploadModal(props) {
         <Stack.Item>
           <Button
             disabled={!can_db_request}
-            icon="upload"
+            startIcon="upload"
             fontSize="18px"
             color="good"
             onClick={() => {
@@ -222,7 +222,7 @@ function UploadModal(props) {
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon="times"
+            startIcon="times"
             fontSize="18px"
             color="bad"
             onClick={() => setUploadToDB(false)}

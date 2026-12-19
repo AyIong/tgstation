@@ -2,11 +2,11 @@ import {
   Box,
   Button,
   Divider,
-  Flex,
+  Stack,
   Input,
   NoticeBox,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -30,12 +30,7 @@ export const MechpadControl = (props) => {
       }
       level={topLevel ? 1 : 2}
       buttons={
-        <Button
-          icon="times"
-          content="Remove"
-          color="bad"
-          onClick={() => act('remove')}
-        />
+        <Button startIcon="times" color="bad" onClick={() => act('remove')}>Remove</Button>
       }
     >
       {(!connected_mechpad && (
@@ -45,13 +40,11 @@ export const MechpadControl = (props) => {
       )) || (
         <Button
           fluid
-          icon="upload"
+          startIcon="upload"
           disabled={!pad_active}
-          content={mechonly ? 'Launch (Mech Only)' : 'Launch'}
           color={mechonly ? 'default' : 'good'}
           textAlign="center"
-          onClick={() => act('launch')}
-        />
+          onClick={() => act('launch')}>{mechonly ? 'Launch (Mech Only)' : 'Launch'}</Button>
       )}
     </Section>
   );
@@ -67,33 +60,30 @@ export const MechpadConsole = (props) => {
           <NoticeBox>No Pads Connected</NoticeBox>
         )) || (
           <Section>
-            <Flex minHeight="70px">
-              <Flex.Item width="140px" minHeight="70px">
+            <Stack minHeight="70px">
+              <Stack.Item width="140px" minHeight="70px">
                 {mechpads.map((mechpad) => (
                   <Button
                     fluid
-                    ellipsis
                     key={mechpad.name}
-                    content={mechpad.name}
                     selected={selected_id === mechpad.id}
-                    color="transparent"
+                    variant="transparent"
                     onClick={() =>
                       act('select_pad', {
                         id: mechpad.id,
                       })
-                    }
-                  />
+                    }>{mechpad.name}</Button>
                 ))}
-              </Flex.Item>
-              <Flex.Item minHeight="100%">
+              </Stack.Item>
+              <Stack.Item minHeight="100%">
                 <Divider vertical />
-              </Flex.Item>
-              <Flex.Item grow={1} basis={0} minHeight="100%">
+              </Stack.Item>
+              <Stack.Item grow={1} basis={0} minHeight="100%">
                 {(selected_id && <MechpadControl />) || (
                   <Box>Please select a pad</Box>
                 )}
-              </Flex.Item>
-            </Flex>
+              </Stack.Item>
+            </Stack>
           </Section>
         )}
       </Window.Content>

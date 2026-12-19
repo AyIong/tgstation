@@ -1,4 +1,4 @@
-import { Button, NoticeBox, Stack } from 'tgui-core/components';
+import { Button, NoticeBox, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { RequestPriority, type RequestsData } from './types';
@@ -31,40 +31,34 @@ const EmergencyBox = (props) => {
             <Button
               fluid
               color="red"
-              icon="shield"
-              content="Call Security"
+              startIcon="shield"
               onClick={() =>
                 act('set_emergency', {
                   emergency: 'Security',
                 })
-              }
-            />
+              }>Call Security</Button>
           </Stack.Item>
           <Stack.Item grow>
             <Button
               fluid
               color="red"
-              icon="screwdriver-wrench"
-              content="Call Engineering"
+              startIcon="screwdriver-wrench"
               onClick={() =>
                 act('set_emergency', {
                   emergency: 'Engineering',
                 })
-              }
-            />
+              }>Call Engineering</Button>
           </Stack.Item>
           <Stack.Item grow>
             <Button
               fluid
               color="red"
-              icon="suitcase-medical"
-              content="Call Medical"
+              startIcon="suitcase-medical"
               onClick={() =>
                 act('set_emergency', {
                   emergency: 'Medical',
                 })
-              }
-            />
+              }>Call Medical</Button>
           </Stack.Item>
         </Stack>
       )}

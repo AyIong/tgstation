@@ -11,9 +11,9 @@ import {
   Table,
   Tooltip,
   DmIcon,
-} from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
-import { formatTime } from 'tgui-core/format';
+} from 'tgui-modern/components';
+import { createSearch } from 'tgui-modern/string';
+import { formatTime } from 'tgui-modern/format';
 
 export type TraitData = {
   path: string;
@@ -179,8 +179,8 @@ export const SeedTable = (props: SeedTableProps) => {
             {sortField !== 'name' && (
               <Tooltip content="Reset sorting">
                 <Button
-                  color="transparent"
-                  icon="refresh"
+                  variant="transparent"
+                  startIcon="refresh"
                   onClick={(e) => setSortField('name')}
                 />
               </Tooltip>
@@ -288,7 +288,7 @@ export const SeedTable = (props: SeedTableProps) => {
         </NoticeBox>
       )}
     </Section>
-  )
+  );
 }
 
 export const Level = (props) => {

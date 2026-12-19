@@ -8,9 +8,9 @@ import {
   Section,
   Slider,
   Stack,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
-import { capitalize } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
+import { capitalize } from 'tgui-modern/string';
 import { chatRenderer } from '../chat/renderer';
 import { FONTS, THEMES } from './constants';
 import { resetPaneSplitters, setEditPaneSplitters } from './scaling';
@@ -31,7 +31,7 @@ export function SettingsGeneral(props) {
             <Button
               key={THEME}
               selected={settings.theme === THEME}
-              color="transparent"
+              variant="transparent"
               onClick={() =>
                 updateSettings({
                   theme: THEME,
@@ -53,13 +53,13 @@ export function SettingsGeneral(props) {
                   })
                 }
                 color={editingPanes ? 'red' : undefined}
-                icon={editingPanes ? 'save' : undefined}
+                startIcon={editingPanes ? 'save' : undefined}
               >
                 {editingPanes ? 'Save' : 'Adjust UI Sizes'}
               </Button>
             </Stack.Item>
             <Stack.Item>
-              <Button onClick={resetPaneSplitters} icon="refresh" color="red">
+              <Button onClick={resetPaneSplitters} startIcon="refresh" color="red">
                 Reset
               </Button>
             </Stack.Item>
@@ -73,7 +73,7 @@ export function SettingsGeneral(props) {
                 width="100%"
                 buttons={
                   <Button
-                    icon={freeFont ? 'lock-open' : 'lock'}
+                    startIcon={freeFont ? 'lock-open' : 'lock'}
                     color={freeFont ? 'good' : 'bad'}
                     onClick={() => {
                       setFreeFont(!freeFont);
@@ -88,7 +88,7 @@ export function SettingsGeneral(props) {
                     key={FONT}
                     fontFamily={FONT}
                     selected={settings.fontFamily === FONT}
-                    color="transparent"
+                    variant="transparent"
                     onClick={() =>
                       updateSettings({
                         fontFamily: FONT,
@@ -112,7 +112,7 @@ export function SettingsGeneral(props) {
                 />
                 <Button
                   ml={0.5}
-                  icon={freeFont ? 'lock-open' : 'lock'}
+                  startIcon={freeFont ? 'lock-open' : 'lock'}
                   color={freeFont ? 'good' : 'bad'}
                   onClick={() => {
                     setFreeFont(!freeFont);
@@ -130,14 +130,12 @@ export function SettingsGeneral(props) {
               <Slider
                 width="100%"
                 step={1}
-                stepPixelSize={20}
                 minValue={8}
                 maxValue={32}
                 value={settings.fontSize}
                 unit="px"
                 format={(value) => toFixed(value)}
-                onChange={(e, value) => updateSettings({ fontSize: value })}
-              />
+                onChange={(value, e) => updateSettings({ fontSize: value })} />
             </Stack.Item>
           </Stack>
         </LabeledList.Item>
@@ -149,7 +147,7 @@ export function SettingsGeneral(props) {
             maxValue={5}
             value={settings.lineHeight}
             format={(value) => toFixed(value, 2)}
-            onChange={(e, value) =>
+            onChange={(value, e) =>
               updateSettings({
                 lineHeight: value,
               })
@@ -159,14 +157,12 @@ export function SettingsGeneral(props) {
         <LabeledList.Item label="Command bar">
           <Button.Checkbox
             checked={settings.eagerCommandBarSuggestions}
-            color="transparent"
             onClick={() =>
               updateSettings({
                 eagerCommandBarSuggestions:
                   !settings.eagerCommandBarSuggestions,
               })
-            }
-          >
+            }>
             Show suggestions while typing
           </Button.Checkbox>
         </LabeledList.Item>
@@ -175,7 +171,7 @@ export function SettingsGeneral(props) {
       <Stack fill>
         <Stack.Item mt={0.15}>
           <Button
-            icon="compact-disc"
+            startIcon="compact-disc"
             tooltip="Export chat settings"
             onClick={exportChatSettings}
           >
@@ -186,7 +182,7 @@ export function SettingsGeneral(props) {
           <Button.File
             accept=".json"
             tooltip="Import chat settings"
-            icon="arrow-up-from-bracket"
+            startIcon="arrow-up-from-bracket"
             onSelectFiles={importChatSettings}
           >
             Import settings
@@ -194,7 +190,7 @@ export function SettingsGeneral(props) {
         </Stack.Item>
         <Stack.Item grow mt={0.15}>
           <Button
-            icon="save"
+            startIcon="save"
             tooltip="Export current tab history into HTML file"
             onClick={() => chatRenderer.saveToDisk()}
           >
@@ -203,7 +199,7 @@ export function SettingsGeneral(props) {
         </Stack.Item>
         <Stack.Item mt={0.15}>
           <Button.Confirm
-            icon="trash"
+            startIcon="trash"
             tooltip="Erase current tab history"
             onClick={() => chatRenderer.clearChat()}
           >

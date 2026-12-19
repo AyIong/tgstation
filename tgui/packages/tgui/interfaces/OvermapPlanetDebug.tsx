@@ -7,7 +7,7 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -105,7 +105,7 @@ export function OvermapPlanetDebug() {
                     <Stack.Item key={site.id}>
                       <Button
                         fluid
-                        icon="globe"
+                        startIcon="globe"
                         selected={site.id === planet?.id}
                         onClick={() => setPlanetId(site.id)}
                       >
@@ -185,12 +185,12 @@ function PlanetPanel(props: {
             </LabeledList.Item>
           </LabeledList>
           <Box mt={0.75}>
-            <Button icon="list" onClick={() => act('details', target)}>
+            <Button startIcon="list" onClick={() => act('details', target)}>
               Отчёт
             </Button>
             <Button.Confirm
-              icon="mountain"
-              confirmContent="Подтвердить генерацию"
+              startIcon="mountain"
+              confirmedContent="Подтвердить генерацию"
               disabled={!planet.can_generate}
               tooltip="Создаёт поверхность и блокирует последующую замену планеты"
               onClick={() => act('generate', target)}
@@ -204,8 +204,8 @@ function PlanetPanel(props: {
               mt={1}
               buttons={
                 <Button.Confirm
-                  icon="dice"
-                  confirmContent="Подтвердить случайную замену"
+                  startIcon="dice"
+                  confirmedContent="Подтвердить случайную замену"
                   tooltip="Случайный профиль, сид и модификаторы"
                   onClick={() => act('random_replace', target)}
                 >
@@ -240,7 +240,7 @@ function PlanetPanel(props: {
                   />
                   <Button
                     ml={0.5}
-                    icon="dice"
+                    startIcon="dice"
                     tooltip="Случайный seed"
                     onClick={() =>
                       setSeed(Math.floor(Math.random() * 1000000) + 1)
@@ -328,8 +328,8 @@ function PlanetPanel(props: {
           <Box textAlign="right">
             <Button.Confirm
               color="good"
-              icon="check"
-              confirmContent="Подтвердить замену"
+              startIcon="check"
+              confirmedContent="Подтвердить замену"
               disabled={!profile}
               onClick={() =>
                 act('replace', {

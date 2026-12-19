@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Box, Button, Icon, Image, Section } from 'tgui-core/components';
+import { Box, Button, Icon, Image, Section } from 'tgui-modern/components';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -45,29 +45,26 @@ const Dialer = (properties) => {
   const { act, data } = useBackend();
   const { dial, open, locked, broken } = data;
   const dialButton = (amount, right) => {
+    // TODO(tgui-modern): Button: dynamic `iconPosition` -> choose between startIcon and endIcon by hand.
     return (
       <Button
         disabled={open || (right && !locked) || broken}
         icon={`arrow-${right ? 'right' : 'left'}`}
-        content={`${right ? 'Right' : 'Left'} ${amount}`}
         iconPosition={right ? 'right' : 'left'}
         onClick={() =>
           act(!right ? 'turnright' : 'turnleft', {
             num: amount,
           })
-        }
-      />
+        }>{`${right ? 'Right' : 'Left'} ${amount}`}</Button>
     );
   };
   return (
     <Box className="Safe__dialer">
       <Button
         disabled={locked && !broken}
-        icon={open ? 'lock' : 'lock-open'}
-        content={open ? 'Close' : 'Open'}
+        startIcon={open ? 'lock' : 'lock-open'}
         mb="0.5rem"
-        onClick={() => act('open')}
-      />
+        onClick={() => act('open')}>{open ? 'Close' : 'Open'}</Button>
       <br />
       <Box position="absolute">
         {[dialButton(50), dialButton(10), dialButton(1)]}

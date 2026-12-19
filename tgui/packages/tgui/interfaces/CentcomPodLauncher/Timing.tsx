@@ -1,4 +1,4 @@
-import { Button, Divider, Section } from 'tgui-core/components';
+import { Button, Divider, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { DELAYS, REV_DELAYS } from './constants';
@@ -14,8 +14,8 @@ export function Timing(props) {
       buttons={
         <>
           <Button
-            color="transparent"
-            icon="undo"
+            variant="transparent"
+            startIcon="undo"
             onClick={() => act('resetTiming')}
             tooltip={`
             Reset all pod
@@ -23,9 +23,9 @@ export function Timing(props) {
             tooltipPosition="bottom-start"
           />
           <Button
-            color="transparent"
+            variant="transparent"
             disabled={!effectReverse}
-            icon={custom_rev_delay === 1 ? 'toggle-on' : 'toggle-off'}
+            startIcon={custom_rev_delay === 1 ? 'toggle-on' : 'toggle-off'}
             onClick={() => act('toggleRevDelays')}
             selected={custom_rev_delay}
             tooltip={`

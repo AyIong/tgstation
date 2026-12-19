@@ -10,8 +10,8 @@ import {
   Slider,
   Stack,
   Table,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -64,7 +64,7 @@ function MasterControls() {
     <Stack>
       <Stack.Item>
         <Button
-          icon="backward-step"
+          startIcon="backward-step"
           onClick={() =>
             act('adjust_interaction_speed', { new_speed: min_speed_multiplier })
           }
@@ -80,15 +80,12 @@ function MasterControls() {
           minValue={min_speed_multiplier}
           maxValue={max_speed_multiplier}
           unit="x"
-          stepPixelSize={20}
-          onChange={(_e, value) =>
-            act('adjust_interaction_speed', { new_speed: value })
-          }
-        />
+          onChange={value => act('adjust_interaction_speed', { new_speed: value })
+          } />
       </Stack.Item>
       <Stack.Item>
         <Button
-          icon="forward-step"
+          startIcon="forward-step"
           onClick={() =>
             act('adjust_interaction_speed', { new_speed: max_speed_multiplier })
           }
@@ -96,7 +93,7 @@ function MasterControls() {
       </Stack.Item>
       <Stack.Item>
         <Button
-          icon="eject"
+          startIcon="eject"
           tooltip="Disengage the claws, dropping the held item"
           onClick={() => act('drop_held_atom')}
         >
@@ -105,7 +102,7 @@ function MasterControls() {
       </Stack.Item>
       <Stack.Item>
         <Button
-          icon="person-walking-arrow-right"
+          startIcon="person-walking-arrow-right"
           tooltip="Unbuckle the worker"
           onClick={() => act('unbuckle')}
         >
@@ -183,7 +180,7 @@ function TaskEditModal(props: TaskEditModalProps) {
       <Section
         title={`Edit: ${task.name}`}
         buttons={
-          <Button icon="xmark" color="bad" onClick={onClose} />
+          <Button startIcon="xmark" color="bad" onClick={onClose} />
         }
       >
         {task.task_type.includes('wait') && (
@@ -198,10 +195,8 @@ function TaskEditModal(props: TaskEditModalProps) {
                   minValue={1}
                   maxValue={60}
                   step={1}
-                  stepPixelSize={4}
                   unit="s"
-                  onChange={(_e, value) => adjust('set_wait_time', value)}
-                />
+                  onChange={value => adjust('set_wait_time', value)} />
               </Table.Cell>
             </Table.Row>
           </Table>
@@ -227,7 +222,7 @@ function TaskEditModal(props: TaskEditModalProps) {
                     color={currentButton === n ? 'good' : 'default'}
                     onClick={() => n !== 5 && adjust('move_to', { buttonNumber: n })}
                     style={{ margin: '0', padding: '0', textAlign: 'center' }}
-                    icon={buttonNumberToIcon[n]}
+                    startIcon={buttonNumberToIcon[n]}
                   />
                 ))}
               </Box>
@@ -305,15 +300,15 @@ function TaskEditModal(props: TaskEditModalProps) {
             buttons={
               <>
                 <Button
-                  icon="plus"
+                  startIcon="plus"
                   onClick={() => adjust('add_atom_filter_from_held')}
                 >
                   Add held
                 </Button>
                 <Button.Confirm
                   onClick={() => adjust('reset_atom_filters')}
-                  confirmContent="Reset?"
-                  icon="trash"
+                  confirmedContent="Reset?"
+                  startIcon="trash"
                 />
               </>
             }
@@ -326,8 +321,8 @@ function TaskEditModal(props: TaskEditModalProps) {
                   </Stack.Item>
                   <Stack.Item>
                     <Button
-                      color="transparent"
-                      icon="xmark"
+                      variant="transparent"
+                      startIcon="xmark"
                       onClick={() => adjust('delete_filter', index)}
                     />
                   </Stack.Item>
@@ -355,7 +350,7 @@ function TaskEditModal(props: TaskEditModalProps) {
                     </Table.Cell>
                     <Table.Cell width="1em">
                       <Button
-                        icon="arrow-up"
+                        startIcon="arrow-up"
                         disabled={index === 0}
                         onClick={() =>
                           index > 0 && adjust('priority_move_up', index)
@@ -408,8 +403,8 @@ const TaskList = () => {
         buttons={
           <>
             <Button
-              icon={strategyIcon}
-              color="transparent"
+              startIcon={strategyIcon}
+              variant="transparent"
               tooltip="Cycle tasking strategy"
               onClick={() => act('cycle_tasking_strategy', {
                 new_strategy: tasking_strategy === 'Sequential' ? 'Strict order' : 'Sequential',
@@ -418,8 +413,8 @@ const TaskList = () => {
               {tasking_strategy}
             </Button>
             <Button
-              icon="arrows-spin"
-              color="transparent"
+              startIcon="arrows-spin"
+              variant="transparent"
               tooltip="Reset tasking index"
               onClick={() => act('reset_tasking_index')}
             >
@@ -489,15 +484,15 @@ const TaskList = () => {
                   </Stack.Item>
                   <Stack.Item>
                     <Button
-                      icon="gear"
-                      color="transparent"
+                      startIcon="gear"
+                      variant="transparent"
                       onClick={() => setEditingTask(task)}
                     />
                   </Stack.Item>
                   <Stack.Item>
                     <Button
-                      icon="trash"
-                      color="transparent"
+                      startIcon="trash"
+                      variant="transparent"
                       onClick={() => adjust(task.id, 'remove_task')}
                     />
                   </Stack.Item>
@@ -505,14 +500,14 @@ const TaskList = () => {
                     <Stack style={{ gap: '4px' }}>
                       <Stack.Item>
                         <Button
-                          icon="arrow-down"
+                          startIcon="arrow-down"
                           disabled={index === tasks_data.length - 1}
                           onClick={() => adjust(task.id, 'move_down')}
                         />
                       </Stack.Item>
                       <Stack.Item>
                         <Button
-                          icon="arrow-up"
+                          startIcon="arrow-up"
                           disabled={index === 0}
                           onClick={() => adjust(task.id, 'move_up')}
                         />
@@ -541,7 +536,7 @@ const TaskList = () => {
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="plus"
+              startIcon="plus"
               onClick={() => act('create_task', { task_type: selectedType })}
               style={{lineHeight: '22px'}}
             >
@@ -572,7 +567,7 @@ export const BigManipulator = () => {
           title="Action Panel"
           buttons={
             <Button
-              icon={!active ? 'play' : stopping ? 'hourglass-start' : 'stop'}
+              startIcon={!active ? 'play' : stopping ? 'hourglass-start' : 'stop'}
               color={!active ? 'good' : stopping ? 'blue' : 'bad'}
               onClick={() => act('run_cycle')}
             >
@@ -591,7 +586,7 @@ export const BigManipulator = () => {
               width: '100%',
               lineHeight: '24px'
             }}
-              icon={ data.disk_inserted ? "eject" : 'info' }
+              startIcon={data.disk_inserted ? "eject" : 'info'}
               disabled={!data.disk_inserted || !!active || !!stopping}
               color={!data.disk_inserted && "none"}
               onClick={() => act('disk_eject')}
@@ -603,7 +598,7 @@ export const BigManipulator = () => {
               <Button style={{
               lineHeight: '24px'
             }}
-                icon="download"
+                startIcon="download"
                 disabled={!data.disk_inserted || !!active || !!stopping}
                 onClick={() => act('disk_read')}
               >
@@ -614,7 +609,7 @@ export const BigManipulator = () => {
               <Button style={{
               lineHeight: '24px'
             }}
-                icon="upload"
+                startIcon="upload"
                 disabled={!data.disk_inserted || !!data.disk_read_only || !!active || !!stopping}
                 onClick={() => act('disk_write')}
               >
@@ -625,9 +620,9 @@ export const BigManipulator = () => {
               <Button.Confirm style={{
               lineHeight: '24px'
             }}
-                icon="trash"
+                startIcon="trash"
                 disabled={!data.disk_inserted || !!data.disk_read_only || !!active || !!stopping}
-                confirmContent="Clear?"
+                confirmedContent="Clear?"
                 onClick={() => act('disk_clear')}
               >Clear
               </Button.Confirm>

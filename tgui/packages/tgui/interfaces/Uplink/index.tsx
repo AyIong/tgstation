@@ -7,9 +7,9 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { fetchRetry } from 'tgui-core/http';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { fetchRetry } from 'tgui-modern/http';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { resolveAsset } from '../../assets';
 import { useBackend } from '../../backend';
@@ -239,7 +239,9 @@ export class Uplink extends Component<any, UplinkState> {
                               whiteSpace: 'nowrap',
                               textOverflow: 'ellipsis',
                             }}
-                            icon="star"
+                            icon={{
+                              name: 'star'
+                            }}
                             selected={currentTab === 0}
                             onClick={() => this.setState({ currentTab: 0 })}
                           >
@@ -252,7 +254,9 @@ export class Uplink extends Component<any, UplinkState> {
                             whiteSpace: 'nowrap',
                             textOverflow: 'ellipsis',
                           }}
-                          icon="store"
+                          icon={{
+                            name: 'store'
+                          }}
                           selected={currentTab === 2}
                           onClick={() => this.setState({ currentTab: 2 })}
                         >
@@ -267,8 +271,8 @@ export class Uplink extends Component<any, UplinkState> {
                       <Button
                         lineHeight={2.5}
                         textAlign="center"
-                        icon="lock"
-                        color="transparent"
+                        startIcon="lock"
+                        variant="transparent"
                         px={2}
                         onClick={() => act('lock')}
                       >

@@ -1,6 +1,6 @@
 import { sortBy } from 'es-toolkit';
 import { useState } from 'react';
-import { Flex, Input, Section, Tabs, VirtualList } from 'tgui-core/components';
+import { Stack, Input, Section, Tabs, VirtualList } from 'tgui-modern/components';
 
 import { useRemappedBackend } from './helpers';
 import { TechNode } from './nodes/TechNode';
@@ -47,13 +47,13 @@ export function TechwebOverview(props) {
   }
 
   return (
-    <Flex direction="column" height="100%">
-      <Flex.Item>
-        <Flex justify="space-between" className="Techweb__HeaderSectionTabs">
-          <Flex.Item align="center" className="Techweb__HeaderTabTitle">
+    <Stack direction="column" height="100%">
+      <Stack.Item>
+        <Stack justify="space-between" className="Techweb__HeaderSectionTabs">
+          <Stack.Item align="center" className="Techweb__HeaderTabTitle">
             Web View
-          </Flex.Item>
-          <Flex.Item grow>
+          </Stack.Item>
+          <Stack.Item grow>
             <Tabs>
               <Tabs.Tab
                 selected={!searching && tabIndex === Tab.RESEARCHED}
@@ -75,18 +75,18 @@ export function TechwebOverview(props) {
               </Tabs.Tab>
               {!!searching && <Tabs.Tab selected>Search Results</Tabs.Tab>}
             </Tabs>
-          </Flex.Item>
-          <Flex.Item align="center">
+          </Stack.Item>
+          <Stack.Item align="center">
             <Input
               value={searchText}
               onChange={setSearchText}
               placeholder="Search..."
               expensive
             />
-          </Flex.Item>
-        </Flex>
-      </Flex.Item>
-      <Flex.Item className="Techweb__OverviewNodes" height="100%">
+          </Stack.Item>
+        </Stack>
+      </Stack.Item>
+      <Stack.Item className="Techweb__OverviewNodes" height="100%">
         <Section fill scrollable>
           <VirtualList>
             {displayedNodes.map((n) => (
@@ -94,7 +94,7 @@ export function TechwebOverview(props) {
             ))}
           </VirtualList>
         </Section>
-      </Flex.Item>
-    </Flex>
+      </Stack.Item>
+    </Stack>
   );
 }

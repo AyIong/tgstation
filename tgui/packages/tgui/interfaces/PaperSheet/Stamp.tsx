@@ -1,4 +1,4 @@
-import { classes } from 'tgui-core/react';
+import { classes } from 'tgui-modern/react';
 
 const Z_INDEX_STAMP = 1;
 const Z_INDEX_STAMP_PREVIEW = 2;

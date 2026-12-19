@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { Button, Stack } from 'tgui-core/components';
+import { Button, Stack } from 'tgui-modern/components';
 
 import { RandomizationButton } from './components/RandomizationButton';
 import {

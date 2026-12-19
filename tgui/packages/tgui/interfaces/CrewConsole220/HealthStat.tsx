@@ -1,4 +1,4 @@
-import { Stack } from 'tgui-core/components';
+import { Stack } from 'tgui-modern/components';
 
 import { COLORS } from '../../constants';
 import { STAT_DEAD } from './constants';

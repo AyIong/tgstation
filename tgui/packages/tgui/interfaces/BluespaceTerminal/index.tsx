@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button, Icon } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, Icon } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -255,7 +255,7 @@ export const BluespaceTerminal = () => {
               </div>
               <div className="SpaceNavigation__engine-control ShipSurvey__jump">
                 <Button
-                  icon="circle-nodes"
+                  startIcon="circle-nodes"
                   tooltip="Начать переход к выбранной системе"
                   disabled={jumping || !chosen?.available}
                   onClick={() => chosen && act('jump', { id: chosen.id })}
@@ -265,7 +265,7 @@ export const BluespaceTerminal = () => {
                   </span>
                 </Button>
                 <Button
-                  icon="xmark"
+                  startIcon="xmark"
                   tooltip="Отменить переход"
                   disabled={!jumping || !data.can_cancel}
                   onClick={() => act('cancel')}

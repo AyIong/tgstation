@@ -6,7 +6,7 @@ import {
   LabeledList,
   NumberInput,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { ParticleContext } from '.';
@@ -30,14 +30,13 @@ export const FloatGenerator = (props: FloatGeneratorProps) => {
       <Stack>
         <Stack.Item>
           <Button
-            icon={'question'}
+            startIcon="question"
             onClick={() => setDesc(var_name)}
             tooltip={'View details'}
           />
         </Stack.Item>
         <Stack.Item>
           <Button
-            content="Generator"
             selected={Array.isArray(float)}
             onClick={() =>
               act('edit', {
@@ -47,13 +46,11 @@ export const FloatGenerator = (props: FloatGeneratorProps) => {
                   ? ['num', 0, 1, RandToNumber.UNIFORM_RAND]
                   : 0,
               })
-            }
-          />
+            }>Generator</Button>
         </Stack.Item>
         {!Array.isArray(float) ? (
           <Stack.Item>
             <NumberInput
-              animated
               tickWhileDragging
               minValue={-Infinity}
               maxValue={Infinity}
@@ -64,8 +61,7 @@ export const FloatGenerator = (props: FloatGeneratorProps) => {
                   var: var_name,
                   new_value: value,
                 })
-              }
-            />
+              } />
           </Stack.Item>
         ) : (
           <GeneratorListEntry var_name={var_name} generator={float} />
@@ -84,14 +80,13 @@ export const FloatGeneratorColor = (props: FloatGeneratorColorProps) => {
       <Stack>
         <Stack.Item>
           <Button
-            icon={'question'}
+            startIcon="question"
             onClick={() => setDesc(var_name)}
             tooltip={'View details'}
           />
         </Stack.Item>
         <Stack.Item>
           <Button
-            content="Generator"
             selected={Array.isArray(float)}
             onClick={() =>
               act('edit', {
@@ -101,8 +96,7 @@ export const FloatGeneratorColor = (props: FloatGeneratorColorProps) => {
                   ? ['num', 0, 1, RandToNumber.UNIFORM_RAND]
                   : '#FFFFFF',
               })
-            }
-          />
+            }>Generator</Button>
         </Stack.Item>
         {typeof float === 'string' ? (
           <Stack.Item>
@@ -140,14 +134,13 @@ export const EntryGeneratorNumbersList = (
       <Stack>
         <Stack.Item>
           <Button
-            icon={'question'}
+            startIcon="question"
             onClick={() => setDesc(var_name)}
             tooltip={'View details'}
           />
         </Stack.Item>
         <Stack.Item>
           <Button
-            content="Generator"
             selected={isStringArray(input)}
             onClick={() =>
               act('edit', {
@@ -157,12 +150,11 @@ export const EntryGeneratorNumbersList = (
                   ? ['sphere', [0, 0, 0], [1, 1, 1], RandToNumber.UNIFORM_RAND]
                   : [1, 1, 1],
               })
-            }
-          />
+            }>Generator</Button>
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon="sync"
+            startIcon="sync"
             tooltip={'Toggle Array'}
             selected={Array.isArray(input)}
             onClick={() =>
@@ -177,7 +169,6 @@ export const EntryGeneratorNumbersList = (
         {!Array.isArray(input) ? (
           <Stack.Item>
             <NumberInput
-              animated
               tickWhileDragging
               minValue={-Infinity}
               maxValue={Infinity}
@@ -188,8 +179,7 @@ export const EntryGeneratorNumbersList = (
                   var: var_name,
                   new_value: value,
                 })
-              }
-            />
+              } />
           </Stack.Item>
         ) : isStringArray(input) ? (
           <GeneratorListEntry
@@ -200,7 +190,6 @@ export const EntryGeneratorNumbersList = (
         ) : (
           <Stack.Item>
             <NumberInput
-              animated
               tickWhileDragging
               minValue={-Infinity}
               maxValue={Infinity}
@@ -211,10 +200,8 @@ export const EntryGeneratorNumbersList = (
                   var: var_name,
                   new_value: [value, input![1], input![2]],
                 })
-              }
-            />
+              } />
             <NumberInput
-              animated
               tickWhileDragging
               minValue={-Infinity}
               maxValue={Infinity}
@@ -225,11 +212,9 @@ export const EntryGeneratorNumbersList = (
                   var: var_name,
                   new_value: [input![0], value, input![2]],
                 })
-              }
-            />
+              } />
             {allow_z ? (
               <NumberInput
-                animated
                 tickWhileDragging
                 minValue={-Infinity}
                 maxValue={Infinity}
@@ -240,8 +225,7 @@ export const EntryGeneratorNumbersList = (
                     var: var_name,
                     new_value: [input![0], input![1], value],
                   })
-                }
-              />
+                } />
             ) : null}
           </Stack.Item>
         )}

@@ -6,9 +6,9 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { clamp } from 'tgui-core/math';
-import { createSearch, toTitleCase } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { clamp } from 'tgui-modern/math';
+import { createSearch, toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -151,6 +151,8 @@ const RecipeListBox = (props: RecipeListProps) => {
       {Object.keys(recipes).map((title, index) => {
         const recipe = recipes[title];
         if (isRecipeList(recipe)) {
+          // TODO(tgui-modern): Collapsible `child_mt` was removed.
+          // TODO(tgui-modern): Collapsible `childStyles` was removed.
           return (
             <Collapsible
               key={title}
@@ -202,7 +204,7 @@ const Multipliers = (props: MultiplierProps) => {
       finalResult.push(
         <Button
           bold
-          color={'transparent'}
+          variant="transparent"
           fontSize={0.75}
           width={'32px'}
           onClick={() =>
@@ -222,7 +224,7 @@ const Multipliers = (props: MultiplierProps) => {
     finalResult.push(
       <Button
         bold
-        color={'transparent'}
+        variant="transparent"
         fontSize={0.75}
         width={'32px'}
         onClick={() =>
@@ -266,9 +268,11 @@ const RecipeBox = (props: RecipeBoxProps) => {
       fluid
       base64={
         image
-      } /* Use base64 image if we have it. DmIcon cannot paint grayscale images yet */
-      dmIcon={icon}
-      dmIconState={icon_state}
+      }
+      dmIcon={icon && icon_state ? {
+        icon: icon,
+        icon_state: icon_state
+      } : undefined}
       imageSize={32}
       disabled={!maxMultiplier}
       buttons={
@@ -282,8 +286,7 @@ const RecipeBox = (props: RecipeBoxProps) => {
           ref: ref,
           multiplier: 1,
         })
-      }
-    >
+      }>
       <Stack textAlign={'left'}>
         <Stack.Item grow>{toTitleCase(buttonName)}</Stack.Item>
         <Stack.Item align={'center'} fontSize={0.8} color={'gray'}>

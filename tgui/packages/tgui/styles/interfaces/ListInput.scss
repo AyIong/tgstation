@@ -4,13 +4,13 @@
  */
 
 @use '../colors.scss';
-@use '../base.scss';
+@use '~tgui-modern/styles/functions' as fn;
 
-.ListInput__Section .Section__title {
+.ListInput__Section .section-title {
   flex-shrink: 0;
 }
 
-.ListInput__Section .Section__titleText {
+.ListInput__Section .section-title .left-side {
   font-size: 1rem;
 }
 
@@ -23,7 +23,7 @@
 .ListInput__LoaderProgress {
   position: absolute;
   height: 100%;
-  background-color: colors.bg(var(--color-primary));
+  background-color: colors.bg(var(--primary-color));
   transition-property: background-color, width;
   transition-duration: var(--transition-time-slow);
   transition-timing-function: ease-out;

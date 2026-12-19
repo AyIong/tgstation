@@ -5,7 +5,7 @@ import {
   LabeledList,
   Modal,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import type { SubsystemData } from './types';
 
@@ -35,7 +35,7 @@ export function SubsystemDialog(props: Props) {
           {name}
         </Stack.Item>
         <Stack.Item>
-          <Button color="bad" icon="times" onClick={onClose} />
+          <Button color="bad" startIcon="times" onClick={onClose} />
         </Stack.Item>
       </Stack>
       <Divider />

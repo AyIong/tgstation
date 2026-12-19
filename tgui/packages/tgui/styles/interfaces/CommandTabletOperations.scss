@@ -1,3 +1,4 @@
+// TODO(tgui-modern): check by hand: no equivalent for classes .Section__rest; tgui-core component variables left as is, they do not exist in tgui-modern: --tab-background-selected, --tab-color-selected, --button-color-transparent, --button-background-default, --button-color, --button-background-selected
 .CommandTablet {
   .CommandTabletOps__balances {
     display: grid;
@@ -19,7 +20,7 @@
     gap: 0.5rem 1.5rem;
     margin: 0;
     padding-inline-start: 1.5rem;
-    border-inline-start: var(--border-thickness-tiny) solid var(--tablet-line);
+    border-inline-start: var(--border-width-1) solid var(--tablet-line);
 
     dt {
       color: var(--tablet-muted);
@@ -43,7 +44,7 @@
     strong,
     > :last-child {
       text-align: right;
-      color: var(--color-text);
+      color: var(--text-color);
     }
 
     strong {
@@ -54,18 +55,18 @@
   .CommandTabletOps__paymentRoute {
     grid-column: 1 / -1;
     margin-bottom: 0.35rem;
-    color: var(--color-text);
+    color: var(--text-color);
     overflow-wrap: anywhere;
   }
 
-  .CommandTabletOps__decision.Button {
+  .CommandTabletOps__decision.button {
     margin: 0;
     padding: 0.65rem 0.5rem;
     border-bottom: 1px solid var(--tablet-line);
     border-radius: 0;
     white-space: normal;
 
-    .Button__content {
+    .button-content {
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
@@ -75,11 +76,11 @@
       overflow-wrap: anywhere;
     }
 
-    .Button__content > :first-child {
+    .button-content > :first-child {
       font-weight: bold;
     }
 
-    .Button__content > :last-child {
+    .button-content > :last-child {
       color: var(--tablet-muted);
       font-weight: normal;
     }
@@ -94,7 +95,7 @@
     padding: 0.7rem 0.6rem;
     border: 0;
     border-bottom: 1px solid var(--tablet-line);
-    color: var(--color-text);
+    color: var(--text-color);
     background-color: transparent;
     cursor: var(--cursor-pointer);
     font: inherit;
@@ -147,27 +148,27 @@
       min-height: 0;
     }
 
-    .Tabs.Tabs--vertical {
+    .tabs.vertical {
       margin: 0;
       padding: 0;
     }
 
-    .Tab { padding-block: 0.4rem; }
-    .Tab__text { min-width: 0; }
+    .tab { padding-block: 0.4rem; }
+    .tab-content--text { min-width: 0; }
   }
 
   .CommandTabletOps__product {
     padding: 0.35rem;
-    border-bottom: var(--border-thickness-tiny) solid var(--tablet-line);
+    border-bottom: var(--border-width-1) solid var(--tablet-line);
   }
 
-  .CommandTabletOps__productInfo.Button {
-    --button-color-transparent: var(--color-text);
+  .CommandTabletOps__productInfo.button {
+    --button-color-transparent: var(--text-color);
     padding: 0.25rem;
     white-space: normal;
     line-height: 1.4;
 
-    .Button__content {
+    .button-content {
       display: grid;
       grid-template-columns: 2.7rem minmax(0, 1fr) auto;
       gap: 0.5rem;
@@ -181,8 +182,8 @@
     background: var(--tablet-surface);
     font-variant-numeric: tabular-nums;
 
-    .Stack + .Stack {
-      border-top: var(--border-thickness-tiny) solid var(--tablet-line);
+    .stack + .stack {
+      border-top: var(--border-width-1) solid var(--tablet-line);
     }
   }
 
@@ -191,7 +192,7 @@
     border-radius: var(--button-border-radius);
     padding: 0.3rem 0.45rem;
     background: var(--tablet-raised);
-    color: var(--color-text);
+    color: var(--text-color);
     font: inherit;
     cursor: var(--cursor-pointer);
 
@@ -222,9 +223,9 @@
     width: 100%;
     padding: 0.45rem 0.65rem;
     border: 0;
-    border-bottom: var(--border-thickness-tiny) solid var(--tablet-line);
+    border-bottom: var(--border-width-1) solid var(--tablet-line);
     background: transparent;
-    color: var(--color-text);
+    color: var(--text-color);
     font: inherit;
     text-align: right;
     overflow-wrap: anywhere;
@@ -255,7 +256,7 @@
 
     strong {
       margin-left: auto;
-      color: var(--color-text);
+      color: var(--text-color);
       font-size: 1.333rem;
       text-align: right;
     }
@@ -273,13 +274,13 @@
     overflow-y: auto;
     background: var(--tablet-surface);
 
-    .Button {
+    .button {
       --button-background-default: var(--tablet-surface);
       --adjust-color: 0;
       display: block;
       margin: 0;
       border-radius: 0;
-      border-bottom: var(--border-thickness-tiny) solid var(--tablet-line);
+      border-bottom: var(--border-width-1) solid var(--tablet-line);
       padding: 0.3rem 0.6rem;
       white-space: normal;
       text-align: left;
@@ -287,14 +288,14 @@
       overflow-wrap: anywhere;
     }
 
-    .Button--selected {
+    .button.selected {
       --button-color: var(--tablet-accent);
       --button-background-selected: color-mix(in srgb, var(--tablet-surface) 86%, var(--tablet-accent));
       --adjust-hover: 0;
       box-shadow: inset 0.2rem 0 var(--tablet-accent);
     }
 
-    .Button:focus-visible {
+    .button:focus-visible {
       outline: 0.15rem solid var(--tablet-accent);
       outline-offset: -0.15rem;
     }
@@ -305,7 +306,7 @@
   }
 
   .CommandTabletOps__hubColumns,
-  .CommandTabletOps__hubOffer .Button__content {
+  .CommandTabletOps__hubOffer .button-content {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 8.5rem 7.5rem;
     align-items: center;

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { type HsvaColor, hexToHsva, hsvaToHex } from 'tgui-core/color';
+import { type HsvaColor, hexToHsva, hsvaToHex } from 'tgui-modern/color';
 import {
   Box,
   Button,
@@ -10,7 +10,7 @@ import {
   Image,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import { Hue, SaturationValue } from '../ColorPickerModal/Color';
 import { HexColorInput } from '../ColorPickerModal/TextSetter';
@@ -119,7 +119,7 @@ function AppearanceInput(props: {
   }
   return (
     <Dropdown
-      fluid
+      width="100%"
       selected={String(value)}
       options={(catalog.choices ?? []).map((value) => ({
         value,
@@ -245,7 +245,7 @@ function AppearanceEditor({ appearance }: { appearance: Appearance }) {
             onSelect={(value) => update(activeFeature, value)}
             supplementalInput={
               <Button
-                icon="times"
+                startIcon="times"
                 tooltip="Закрыть каталог"
                 onClick={() => setActiveFeature('')}
               />
@@ -282,7 +282,7 @@ export function DnaConsoleAppearance() {
             position="absolute"
             left="0.5rem"
             top="0.35rem"
-            icon="rotate-right"
+            startIcon="rotate-right"
             tooltip="Повернуть предпросмотр"
             disabled={!data.appearance}
             onClick={() =>

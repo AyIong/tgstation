@@ -11,8 +11,8 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -275,7 +275,7 @@ export const IpcOS = () => {
             <div className="IpcOS__actions">
               <Button
                 fluid
-                icon="up-right-from-square"
+                startIcon="up-right-from-square"
                 onClick={() => openWindow(selection.id)}
               >
                 Открыть
@@ -283,7 +283,7 @@ export const IpcOS = () => {
               {!system && !('builtin' in selection && selection.builtin) && (
                 <Button
                   fluid
-                  icon="trash"
+                  startIcon="trash"
                   disabled={!canManage}
                   onClick={() => act('uninstall', { id: selection.id })}
                 >
@@ -340,7 +340,7 @@ export const IpcOS = () => {
                     <Box color="label">Занимает {program.size} GB.</Box>
                     {program.id === 'humanity' && (
                       <Button
-                        icon="book-open"
+                        startIcon="book-open"
                         disabled={!canManage}
                         onClick={() => act('humanity_open')}
                       >
@@ -356,7 +356,7 @@ export const IpcOS = () => {
                           </NoticeBox>
                         )}
                         <Button
-                          icon="network-wired"
+                          startIcon="network-wired"
                           disabled={
                             !canManage ||
                             !program.running ||
@@ -416,7 +416,7 @@ export const IpcOS = () => {
                           </Button>
                         ))}
                         <Button
-                          icon="plug"
+                          startIcon="plug"
                           disabled={
                             !canManage || !program.running || !!data.calibrating
                           }
@@ -505,7 +505,7 @@ export const IpcOS = () => {
                           </Button>
                         ))}
                         <Button
-                          icon="mug-hot"
+                          startIcon="mug-hot"
                           disabled={
                             !canManage || !program.running || !!data.brewing
                           }
@@ -524,7 +524,7 @@ export const IpcOS = () => {
                         </Box>
                         {!program.passive && (
                           <Button
-                            icon={program.running ? 'stop' : 'play'}
+                            startIcon={program.running ? 'stop' : 'play'}
                             disabled={!canManage}
                             onClick={() => act('toggle', { id: program.id })}
                           >
@@ -545,7 +545,7 @@ export const IpcOS = () => {
                         {program.id === 'neural_crack' && (
                           <Box mt={1}>
                             <Button
-                              icon="bolt"
+                              startIcon="bolt"
                               disabled={!data.neural_available}
                               onClick={() => act('neural_crack')}
                             >
@@ -608,7 +608,7 @@ export const IpcOS = () => {
                               <p>{virusDetails[data.selected_virus ?? '']}</p>
                             </div>
                             <Button
-                              icon="plug"
+                              startIcon="plug"
                               disabled={!canManage}
                               color={data.armed ? 'bad' : undefined}
                               selected={data.armed}
@@ -631,7 +631,7 @@ export const IpcOS = () => {
                                 {data.hijack_targets.map((target) => (
                                   <Button
                                     key={target.ref}
-                                    icon="link"
+                                    startIcon="link"
                                     disabled={!canManage || !target.can_control}
                                     onClick={() =>
                                       act('hijack_start', { ref: target.ref })
@@ -646,7 +646,7 @@ export const IpcOS = () => {
                         )}
                         {!!program.running && program.id === 'pda' && (
                           <Button
-                            icon="tablet"
+                            startIcon="tablet"
                             disabled={!canManage}
                             onClick={() => act('pda_open')}
                           >
@@ -684,7 +684,7 @@ export const IpcOS = () => {
                               </Stack.Item>
                               <Stack.Item>
                                 <Button
-                                  icon="satellite-dish"
+                                  startIcon="satellite-dish"
                                   disabled={!canManage}
                                   onClick={() => act('signal_send')}
                                 >
@@ -713,7 +713,7 @@ export const IpcOS = () => {
                           title={infection.name}
                           buttons={
                             <Button
-                              icon="shield-halved"
+                              startIcon="shield-halved"
                               disabled={
                                 !canManage ||
                                 !infection.os_curable ||
@@ -729,7 +729,7 @@ export const IpcOS = () => {
                         >
                           {infection.cleaning ? (
                             <Box>
-                              <Icon name="spinner" spin mr={1} />
+                              <Icon name="spinner" animation="spin" mr={1} />
                               Очистка: {infection.clean_seconds} с. Можно
                               передвигаться.
                             </Box>
@@ -779,7 +779,7 @@ export const IpcOS = () => {
                               title={`${entry.name} · ${entry.size} GB`}
                               buttons={
                                 <Button
-                                  icon={entry.installed ? 'check' : 'download'}
+                                  startIcon={entry.installed ? 'check' : 'download'}
                                   disabled={
                                     !canManage ||
                                     Boolean(data.download_id) ||

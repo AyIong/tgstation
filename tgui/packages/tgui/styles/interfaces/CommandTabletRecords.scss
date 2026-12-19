@@ -27,7 +27,7 @@
     gap: 0.3rem;
     margin-bottom: 0.9rem;
 
-    .Button { margin: 0; }
+    .button { margin: 0; }
   }
 
   &__task,
@@ -41,7 +41,7 @@
     border: 0;
     border-bottom: 1px solid var(--tablet-line);
     background: var(--tablet-panel);
-    color: var(--color-text);
+    color: var(--text-color);
     font: inherit;
     text-align: left;
     overflow-wrap: anywhere;
@@ -86,7 +86,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  &__detail .LabeledList__cell {
+  &__detail .labeledlist-cell {
     padding-block: 0.15rem;
   }
 
@@ -100,7 +100,7 @@
   &__device {
     grid-template-columns: minmax(0, 1fr) 9rem 12rem;
 
-    .Button {
+    .button {
       justify-self: end;
       max-width: 100%;
       white-space: normal;
@@ -110,7 +110,7 @@
   &__notes {
     margin: 0.75rem 0 0;
     padding-block-start: 0.75rem;
-    border-top: var(--border-thickness-tiny) solid var(--tablet-line);
+    border-top: var(--border-width-1) solid var(--tablet-line);
 
     dt {
       color: var(--tablet-muted);
@@ -137,7 +137,7 @@
     background: var(--tablet-surface);
   }
 
-  &__history .Table__row > .Table__cell {
+  &__history .table-row > .table-cell {
     padding-inline: 0.6rem;
 
     &:first-child { white-space: nowrap; }
@@ -163,7 +163,7 @@
     flex-wrap: wrap;
     gap: 0 0.75rem;
 
-    .Button {
+    .button {
       margin: 0;
       text-decoration: underline;
       text-underline-offset: 0.18em;
@@ -185,7 +185,7 @@
       display: block;
     }
 
-    &__history .Table__row {
+    &__history .table-row {
       display: grid;
       grid-template-columns: 5.5rem minmax(0, 1fr);
       align-items: baseline;
@@ -195,7 +195,7 @@
       padding-block: 0.55rem;
     }
 
-    &__history .Table__cell {
+    &__history .table-cell {
       width: auto;
     }
 
@@ -245,7 +245,7 @@
         grid-column: 1;
       }
 
-      > .Icon {
+      > .icon {
         grid-column: 2;
         grid-row: 1 / 3;
       }

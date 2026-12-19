@@ -5,8 +5,8 @@ import {
   NoticeBox,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -51,11 +51,9 @@ export const AiRestorerContent = (props) => {
       {!!ejectable && (
         <Button
           fluid
-          icon="eject"
-          content={AI_present ? name : '----------'}
+          startIcon="eject"
           disabled={!AI_present}
-          onClick={() => act('PRG_eject')}
-        />
+          onClick={() => act('PRG_eject')}>{AI_present ? name : '----------'}</Button>
       )}
       {!!AI_present && (
         <Section
@@ -87,12 +85,10 @@ export const AiRestorerContent = (props) => {
           )}
           <Button
             fluid
-            icon="plus"
-            content="Begin Reconstruction"
+            startIcon="plus"
             disabled={restoring}
             mt={1}
-            onClick={() => act('PRG_beginReconstruction')}
-          />
+            onClick={() => act('PRG_beginReconstruction')}>Begin Reconstruction</Button>
           <Section title="Laws">
             {laws.map((law) => (
               <Box key={law} className="candystripe">

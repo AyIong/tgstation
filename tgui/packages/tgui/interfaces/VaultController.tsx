@@ -3,9 +3,9 @@ import {
   LabeledList,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -27,11 +27,9 @@ export const VaultController = (props) => {
           title="Lock Status: "
           buttons={
             <Button
-              content={doorstatus ? 'Locked' : 'Unlocked'}
-              icon={doorstatus ? 'lock' : 'unlock'}
+              startIcon={doorstatus ? 'lock' : 'unlock'}
               disabled={stored < max}
-              onClick={() => act('togglelock')}
-            />
+              onClick={() => act('togglelock')}>{doorstatus ? 'Locked' : 'Unlocked'}</Button>
           }
         >
           <VaultList />

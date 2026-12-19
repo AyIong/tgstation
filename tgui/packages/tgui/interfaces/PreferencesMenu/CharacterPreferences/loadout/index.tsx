@@ -12,7 +12,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useServerPrefs } from '../../useServerPrefs';
 import type {
@@ -229,28 +229,29 @@ function LoadoutSelectedItem(props: LoadoutSelectedItemProps) {
       fluid
       textAlign="left"
       imageSize={32}
-      dmIcon={item.icon}
-      dmIconState={item.icon_state}
+      dmIcon={item.icon && item.icon_state ? {
+        icon: item.icon,
+        icon_state: item.icon_state
+      } : undefined}
       buttonsAlt={
         <>
           {!!item.buttons.length && (
             <Button
-              icon="cogs"
-              color="transparent"
+              startIcon="cogs"
+              variant="transparent"
               onClick={() => {
                 setModifyItemDimmer(item);
               }}
             />
           )}
           <Button
-            icon="times"
-            color="transparent"
+            startIcon="times"
+            variant="transparent"
             textColor="red"
             onClick={() => act('select_item', { path: path, deselect: true })}
           />
         </>
-      }
-    >
+      }>
       {item.name}
     </ImageButton>
   );
@@ -274,7 +275,7 @@ function LoadoutSelectedSection(props: LoadoutSelectedSectionProps) {
       buttons={
         <Button.Confirm
           color="red"
-          icon="trash-can"
+          startIcon="trash-can"
           disabled={!loadout_list || Object.keys(loadout_list).length === 0}
           tooltip="Очистить выбранные предметы."
           tooltipPosition="bottom-end"
@@ -306,7 +307,7 @@ function LoadoutPreviewSection() {
         <Stack>
           <Stack.Item>
             <Button
-              icon="chevron-left"
+              startIcon="chevron-left"
               onClick={() =>
                 act('rotate_dummy', {
                   dir: 'left',
@@ -316,7 +317,7 @@ function LoadoutPreviewSection() {
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="chevron-right"
+              startIcon="chevron-right"
               onClick={() =>
                 act('rotate_dummy', {
                   dir: 'right',
@@ -328,8 +329,8 @@ function LoadoutPreviewSection() {
             <Button
               align="center"
               selected={data.job_clothes}
-              color="transparent"
-              icon="user-tie"
+              variant="transparent"
+              startIcon="user-tie"
               tooltip="Показывать профессию"
               tooltipPosition="left"
               onClick={() => act('toggle_job_clothes')}

@@ -100,7 +100,7 @@
     }
   }
 
-  .Button {
+  .button {
     min-height: 24px;
     padding: 3px 8px;
     text-align: center;
@@ -121,7 +121,7 @@
   &__presets {
     margin-top: 8px;
     flex-wrap: wrap;
-    .Button {
+    .button {
       flex: 1;
     }
   }

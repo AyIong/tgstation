@@ -1,4 +1,4 @@
-import { Box, Button, LabeledList, Section } from 'tgui-core/components';
+import { Box, Button, LabeledList, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -29,26 +29,15 @@ export const Teleporter = (props) => {
             )) || (
               <LabeledList>
                 <LabeledList.Item label="Regime">
-                  <Button
-                    content={regime_set}
-                    onClick={() => act('regimeset')}
-                  />
+                  <Button onClick={() => act('regimeset')}>{regime_set}</Button>
                 </LabeledList.Item>
                 <LabeledList.Item label="Target">
-                  <Button
-                    icon="edit"
-                    content={target}
-                    onClick={() => act('settarget')}
-                  />
+                  <Button startIcon="edit" onClick={() => act('settarget')}>{target}</Button>
                 </LabeledList.Item>
                 <LabeledList.Item
                   label="Calibration"
                   buttons={
-                    <Button
-                      icon="tools"
-                      content="Calibrate"
-                      onClick={() => act('calibrate')}
-                    />
+                    <Button startIcon="tools" onClick={() => act('calibrate')}>Calibrate</Button>
                   }
                 >
                   {(calibrating && <Box color="average">In Progress</Box>) ||

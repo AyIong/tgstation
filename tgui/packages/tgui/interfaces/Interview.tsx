@@ -6,8 +6,8 @@ import {
   NoticeBox,
   Section,
   TextArea,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -92,7 +92,7 @@ export const Interview = (props) => {
               <Button
                 onClick={() => act('submit')}
                 disabled={read_only || !allAnswered || !questions.length}
-                icon="envelope"
+                startIcon="envelope"
                 tooltip={
                   !allAnswered &&
                   `Пожалуйста, ответьте на все вопросы.
@@ -203,7 +203,7 @@ const QuestionArea = (props: Question) => {
         <Button
           disabled={!saveAvailable}
           onClick={saveResponse}
-          icon={isSaved ? 'check' : 'save'}
+          startIcon={isSaved ? 'check' : 'save'}
         >
           {isSaved ? 'Saved' : 'Save'}
         </Button>

@@ -6,7 +6,7 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -46,14 +46,12 @@ export const NtosPortraitPrinter = (props) => {
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    content={search_mode}
                     onClick={() => {
                       act('change_search_mode');
                       if (search_string) {
                         setListIndex(0);
                       }
-                    }}
-                  />
+                    }}>{search_mode}</Button>
                 </Stack.Item>
               </Stack>
             </Section>
@@ -98,7 +96,7 @@ export const NtosPortraitPrinter = (props) => {
                   <Stack justify="space-between" align="center">
                     <Stack.Item>
                       <Button
-                        icon="angle-double-left"
+                        startIcon="angle-double-left"
                         disabled={listIndex === 0}
                         onClick={() => setListIndex(0)}
                       />
@@ -106,7 +104,7 @@ export const NtosPortraitPrinter = (props) => {
                     <Stack.Item>
                       <Button
                         disabled={listIndex === 0}
-                        icon="chevron-left"
+                        startIcon="chevron-left"
                         onClick={() => setListIndex(listIndex - 1)}
                       />
                     </Stack.Item>
@@ -115,41 +113,37 @@ export const NtosPortraitPrinter = (props) => {
                         {!!is_console && (
                           <Stack.Item>
                             <Button
-                              icon="print"
-                              content="Print Portrait"
+                              startIcon="print"
                               disabled={!got_paintings}
                               onClick={() =>
                                 act('print', {
                                   selected: paintings[listIndex].ref,
                                 })
-                              }
-                            />
+                              }>Print Portrait</Button>
                           </Stack.Item>
                         )}
                         <Stack.Item>
                           <Button
-                            icon="download"
-                            content="Download"
+                            startIcon="download"
                             disabled={!got_paintings}
                             onClick={() =>
                               act('download', {
                                 selected: paintings[listIndex].ref,
                               })
-                            }
-                          />
+                            }>Download</Button>
                         </Stack.Item>
                       </Stack>
                     </Stack.Item>
                     <Stack.Item>
                       <Button
-                        icon="chevron-right"
+                        startIcon="chevron-right"
                         disabled={listIndex >= paintings.length - 1}
                         onClick={() => setListIndex(listIndex + 1)}
                       />
                     </Stack.Item>
                     <Stack.Item>
                       <Button
-                        icon="angle-double-right"
+                        startIcon="angle-double-right"
                         disabled={listIndex >= paintings.length - 1}
                         onClick={() => setListIndex(paintings.length - 1)}
                       />

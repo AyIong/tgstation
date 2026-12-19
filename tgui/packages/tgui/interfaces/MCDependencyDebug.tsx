@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Box, InfinitePlane, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, InfinitePlane, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -246,6 +246,7 @@ export function MCDependencyDebug(props) {
     }
   }
 
+  // TODO(tgui-modern): InfinitePlane API changed completely (minScale/maxScale/background/planeImage/storageKey/buttons...); migrate by hand.
   return (
     <Window width={1200} height={800} title="Subsystem Dependency Graph">
       <Window.Content

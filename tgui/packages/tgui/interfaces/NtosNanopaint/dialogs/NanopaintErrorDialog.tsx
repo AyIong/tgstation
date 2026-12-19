@@ -1,5 +1,5 @@
 import { sendAct as act } from 'tgui/events/act';
-import { Button, Dimmer, Section, Stack } from 'tgui-core/components';
+import { Button, Dimmer, Section, Stack } from 'tgui-modern/components';
 
 type NanopaintErrorDialogProps = {
   message: string;

@@ -1,8 +1,8 @@
 import { binaryInsertWith } from 'common/collections';
 import type { ReactNode } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Box, Dropdown, Flex } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Dropdown, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import type { PreferencesMenuData } from '../../../types';
 import {
@@ -57,15 +57,15 @@ function GhostFormInput(
     }
 
     const displayText = (
-      <Flex key={name}>
-        <Flex.Item>
+      <Stack key={name}>
+        <Stack.Item>
           <Box
             className={classes([`preferences32x32`, serverData.icons![name]])}
           />
-        </Flex.Item>
+        </Stack.Item>
 
-        <Flex.Item grow={1}>{displayName}</Flex.Item>
-      </Flex>
+        <Stack.Item grow={1}>{displayName}</Stack.Item>
+      </Stack>
     );
 
     displayTexts[name] = displayText;
@@ -85,13 +85,11 @@ function GhostFormInput(
 
   return (
     <Dropdown
-      autoScroll={false}
       selected={props.value}
       placeholder={displayTexts[props.value]}
       onSelected={props.handleSetValue}
       width="100%"
-      options={options}
-    />
+      options={options} />
   );
 }
 

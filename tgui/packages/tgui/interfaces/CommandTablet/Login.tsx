@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Icon } from 'tgui-core/components';
+import { Icon } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import type { CommandData } from './data';
 

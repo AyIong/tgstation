@@ -5,10 +5,10 @@
  */
 
 import { useCallback, useEffect } from 'react';
-import type { Box } from 'tgui-core/components';
-import { addScrollableNode, removeScrollableNode } from 'tgui-core/events';
-import { classes } from 'tgui-core/react';
-import { computeBoxClassName, computeBoxProps } from 'tgui-core/ui';
+import type { Box } from 'tgui-modern/components';
+import { addScrollableNode, removeScrollableNode } from 'tgui-modern/events';
+import { classes } from 'tgui-modern/react';
+import { computeBoxClassName, computeBoxProps } from 'tgui-modern/ui';
 
 type BoxProps = React.ComponentProps<typeof Box>;
 

@@ -11,9 +11,9 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { createSearch, decodeHtmlEntities } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { createSearch, decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -219,7 +219,7 @@ const FilterPanel = (props) => {
           </Table>
         }
       >
-        <Button icon="cog" selected={filterVisible}>
+        <Button startIcon="cog" selected={filterVisible}>
           Type Filter
         </Button>
       </Floating>

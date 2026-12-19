@@ -7,9 +7,9 @@
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { createLogger } from 'tgui/logging';
-import { Tooltip } from 'tgui-core/components';
-import { EventEmitter } from 'tgui-core/events';
-import { classes } from 'tgui-core/react';
+import { Tooltip } from 'tgui-modern/components';
+import { EventEmitter } from 'tgui-modern/events';
+import { classes } from 'tgui-modern/react';
 import { store } from '../events/store';
 import { scrollTrackingAtom } from './atom';
 import {

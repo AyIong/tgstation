@@ -5,8 +5,8 @@ import {
   LabeledList,
   NoticeBox,
   Section,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -41,7 +41,7 @@ export const ExosuitControlConsole = (props) => {
             buttons={
               <>
                 <Button
-                  icon="envelope"
+                  startIcon="envelope"
                   disabled={mech.pilot.length < 1}
                   onClick={() =>
                     act('send_message', {
@@ -52,7 +52,7 @@ export const ExosuitControlConsole = (props) => {
                   Message
                 </Button>
                 <Button
-                  icon="wifi"
+                  startIcon="wifi"
                   color="bad"
                   disabled={mech.emp_recharging}
                   onClick={() =>

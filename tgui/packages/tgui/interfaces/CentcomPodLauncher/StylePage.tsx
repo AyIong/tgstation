@@ -1,5 +1,5 @@
-import { Box, Button, Section } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Button, Section } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import type { PodLauncherData } from './types';
@@ -12,8 +12,8 @@ export function StylePage(props) {
     <Section
       buttons={
         <Button
-          color="transparent"
-          icon="edit"
+          variant="transparent"
+          startIcon="edit"
           onClick={() => act('effectName')}
           selected={effectName}
           tooltip={`

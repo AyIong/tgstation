@@ -9,9 +9,9 @@ import {
   Slider,
   Stack,
   Table,
-} from 'tgui-core/components';
-import { clamp } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { clamp } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
 
@@ -162,8 +162,7 @@ const PrintDialog = (props: PrintDialogProps) => {
                       minValue={image_width > width ? -maxOffsetX : minOffsetX}
                       maxValue={image_width > width ? -minOffsetX : maxOffsetX}
                       value={image_width > width ? -offsetX : offsetX}
-                      onChange={(_event, value) =>
-                        setOffsetX(image_width > width ? -value : value)
+                      onChange={value => setOffsetX(image_width > width ? -value : value)
                       }
                     />
                   </LabeledList.Item>
@@ -177,8 +176,7 @@ const PrintDialog = (props: PrintDialogProps) => {
                         image_height > height ? -minOffsetY : maxOffsetY
                       }
                       value={image_height > height ? -offsetY : offsetY}
-                      onChange={(_event, value) =>
-                        setOffsetY(image_height > height ? -value : value)
+                      onChange={value => setOffsetY(image_height > height ? -value : value)
                       }
                     />
                   </LabeledList.Item>
@@ -331,7 +329,7 @@ const FileTable = (props: FileTableProps) => {
           <Table.Cell collapsing>
             {!!file.alert_able && (
               <Button
-                icon={file.alert_silenced ? 'bell-slash' : 'bell'}
+                startIcon={file.alert_silenced ? 'bell-slash' : 'bell'}
                 color={file.alert_silenced ? 'red' : 'default'}
                 tooltip={file.alert_silenced ? 'Unmute Alerts' : 'Mute Alerts'}
                 onClick={() => onToggleSilence!(file.name)}
@@ -340,22 +338,22 @@ const FileTable = (props: FileTableProps) => {
             {!file.undeletable && (
               <>
                 <Button.Confirm
-                  icon="trash"
-                  confirmIcon="times"
-                  confirmContent=""
+                  startIcon="trash"
+                  confirmedIcon="times"
+                  confirmedContent=""
                   tooltip="Delete"
                   onClick={() => onDelete(file.name)}
                 />
                 {!!usbconnected &&
                   (usbmode ? (
                     <Button
-                      icon="download"
+                      startIcon="download"
                       tooltip="Download"
                       onClick={() => onUpload(file.name)}
                     />
                   ) : (
                     <Button
-                      icon="upload"
+                      startIcon="upload"
                       tooltip="Upload"
                       onClick={() => onUpload(file.name)}
                     />
@@ -364,7 +362,7 @@ const FileTable = (props: FileTableProps) => {
             )}
             {!!file.printable && (
               <Button
-                icon="print"
+                startIcon="print"
                 tooltip="Print"
                 onClick={() => onPrint(file)}
               />

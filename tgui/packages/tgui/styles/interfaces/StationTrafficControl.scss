@@ -1,3 +1,4 @@
+// TODO(tgui-modern): check by hand: no equivalent for classes .Section__buttons, .Button--hasIcon
 .StationTrafficControl,
 .DockController {
   .ShipConsole__header,
@@ -5,7 +6,7 @@
     overflow-wrap: anywhere;
   }
 
-  .Section__title {
+  .section-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -60,7 +61,7 @@
     border-radius: 3px;
   }
 
-  &__request .Button {
+  &__request .button {
     display: inline-flex;
     margin: 0;
     align-items: center;
@@ -68,15 +69,15 @@
   }
 
   &__select,
-  &__request .Button {
+  &__request .button {
     font-family: inherit;
     font-size: inherit;
     min-height: 2.25rem;
   }
 
   &__select:focus-visible,
-  &__request .Button:focus-visible {
-    outline: 2px solid var(--color-text);
+  &__request .button:focus-visible {
+    outline: 2px solid var(--text-color);
     outline-offset: -2px;
   }
 
@@ -84,7 +85,7 @@
     margin-bottom: var(--space-m);
   }
 
-  &__lockdownButton.Button {
+  &__lockdownButton.button {
     display: inline-flex;
     align-items: center;
     line-height: 1.4;
@@ -146,7 +147,7 @@
     gap: var(--space-m);
     margin-bottom: var(--space-m);
 
-    > .Section {
+    > .section {
       margin-bottom: 0;
     }
   }

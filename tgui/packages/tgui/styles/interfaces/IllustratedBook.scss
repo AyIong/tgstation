@@ -1,3 +1,4 @@
+// TODO(tgui-modern): check by hand: tgui-core component variables left as is, they do not exist in tgui-modern: --button-background-default, --button-color, --button-background-disabled
 .IllustratedBook__window {
   display: flex;
   flex-direction: column;
@@ -476,7 +477,7 @@
   font: italic 14px var(--serif);
 }
 
-.IllustratedBook .Button {
+.IllustratedBook .button {
   --button-background-default: #785a43;
   --button-color: #fff3de;
   --button-background-disabled: #5a4b42;

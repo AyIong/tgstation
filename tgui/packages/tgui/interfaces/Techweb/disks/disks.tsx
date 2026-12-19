@@ -1,4 +1,4 @@
-import { Section, VirtualList } from 'tgui-core/components';
+import { Section, VirtualList } from 'tgui-modern/components';
 
 import { useRemappedBackend } from '../helpers';
 import { TechNode } from '../nodes/TechNode';

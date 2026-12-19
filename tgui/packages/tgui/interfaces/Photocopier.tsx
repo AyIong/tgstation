@@ -8,9 +8,9 @@ import {
   Section,
   Slider,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -127,7 +127,7 @@ const Status = (props: StatusProps) => {
       title="Status"
       buttons={
         <Button
-          icon="eject"
+          startIcon="eject"
           disabled={!has_toner}
           onClick={() => act('remove_toner')}
         >
@@ -186,8 +186,10 @@ const Status = (props: StatusProps) => {
               <Stack.Item grow key={paper.type}>
                 <ImageButton
                   fluid
-                  dmIcon={paper.icon}
-                  dmIconState={paper.icon_state}
+                  dmIcon={paper.icon && paper.icon_state ? {
+                    icon: paper.icon,
+                    icon_state: paper.icon_state
+                  } : undefined}
                   tooltip={`${paper.name} amount is ${paper.amount}`}
                   imageSize={32}
                   disabled={!paper.amount}
@@ -196,8 +198,7 @@ const Status = (props: StatusProps) => {
                     act('select_paper_type', {
                       created_paper: paper.type,
                     })
-                  }
-                />
+                  } />
               </Stack.Item>
             ))}
           </Stack>
@@ -234,17 +235,14 @@ const Actions = (props: ActionsProps) => {
             </Stack.Item>
             <Stack.Item grow>
               <Slider
-                animated
                 minValue={1}
                 value={num_copies}
                 maxValue={max_copies}
-                stepPixelSize={10}
-                onChange={(e, value) =>
+                onChange={(value, e) =>
                   act('set_copies', {
                     num_copies: value,
                   })
-                }
-              />
+                } />
             </Stack.Item>
           </Stack>
         </Stack.Item>
@@ -252,7 +250,7 @@ const Actions = (props: ActionsProps) => {
           <Stack.Item>
             <Button
               fluid
-              icon="images"
+              startIcon="images"
               disabled={!can_AI_print}
               onClick={() => act('ai_photo', { code: selectedBlank })}
             >
@@ -265,7 +263,7 @@ const Actions = (props: ActionsProps) => {
             <Stack.Item grow>
               <Button
                 fluid
-                icon="print"
+                startIcon="print"
                 disabled={!selectedBlank}
                 onClick={() => act('print_blank', { code: selectedBlank })}
               >
@@ -275,7 +273,7 @@ const Actions = (props: ActionsProps) => {
             <Stack.Item grow>
               <Button
                 fluid
-                icon="copy"
+                startIcon="copy"
                 disabled={!has_item}
                 onClick={() => act('make_copy')}
               >
@@ -290,7 +288,7 @@ const Actions = (props: ActionsProps) => {
               <Stack.Item grow>
                 <Button
                   fluid
-                  icon="palette"
+                  startIcon="palette"
                   selected={color_mode === 'Color'}
                   onClick={() =>
                     act('color_mode', {
@@ -304,7 +302,7 @@ const Actions = (props: ActionsProps) => {
               <Stack.Item grow>
                 <Button
                   fluid
-                  icon="pen"
+                  startIcon="pen"
                   selected={color_mode === 'Greyscale'}
                   onClick={() =>
                     act('color_mode', {
@@ -321,7 +319,7 @@ const Actions = (props: ActionsProps) => {
         <Stack.Item>
           <Button
             fluid
-            icon={has_item ? 'eject' : 'times'}
+            startIcon={has_item ? 'eject' : 'times'}
             disabled={!has_item}
             onClick={() => act('remove')}
           >
@@ -349,7 +347,7 @@ const Categories = (props: CategoriesProps) => {
       title="Blanks"
       buttons={
         <Button
-          icon="times"
+          startIcon="times"
           tooltip="Close selected blank category"
           disabled={!selectedCategory}
           onClick={() => {
@@ -362,8 +360,8 @@ const Categories = (props: CategoriesProps) => {
         <Stack.Item>
           <Button
             fluid
-            icon="chevron-right"
-            color="transparent"
+            startIcon="chevron-right"
+            variant="transparent"
             selected={selectedCategory === 'All Blanks'}
             onClick={() => {
               setSelectedCategory('All Blanks');
@@ -376,8 +374,8 @@ const Categories = (props: CategoriesProps) => {
           <Stack.Item key={category}>
             <Button
               fluid
-              icon="chevron-right"
-              color="transparent"
+              startIcon="chevron-right"
+              variant="transparent"
               selected={selectedCategory === category}
               onClick={() => {
                 setSelectedCategory(category);
@@ -431,11 +429,9 @@ const Blanks = (props: BlanksProps) => {
           <Stack.Item key={blank.code}>
             <Button
               fluid
-              ellipsis
-              color="transparent"
+              variant="transparent"
               selected={blank.code === selectedBlank}
-              onClick={() => setSelectedBlank(blank.code)}
-            >
+              onClick={() => setSelectedBlank(blank.code)}>
               {blank.name}
             </Button>
           </Stack.Item>

@@ -8,9 +8,9 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { formatPower } from 'tgui-core/format';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { formatPower } from 'tgui-modern/format';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -49,6 +49,8 @@ export const SolarControl = (props) => {
   const capacityData = history.capacity.map((value, i) => [i, value]);
   const maxValue = Math.max(1, ...history.capacity, ...history.supply);
 
+  // TODO(tgui-modern): Chart.Line `strokeColor` -> `color` (CssColors, not an arbitrary string).
+  // TODO(tgui-modern): Chart.Line `fillColor` was removed.
   return (
     <Window width={330} height={330}>
       <Window.Content>
@@ -119,34 +121,24 @@ export const SolarControl = (props) => {
         <Section
           title="Controls"
           buttons={
-            <Button
-              icon="sync"
-              content="Scan for new hardware"
-              onClick={() => act('refresh')}
-            />
+            <Button startIcon="sync" onClick={() => act('refresh')}>Scan for new hardware</Button>
           }
         >
           <LabeledList>
             <LabeledList.Item label="Tracking">
               <Button
-                icon="times"
-                content="Off"
+                startIcon="times"
                 selected={tracking_state === 0}
-                onClick={() => act('tracking', { mode: 0 })}
-              />
+                onClick={() => act('tracking', { mode: 0 })}>Off</Button>
               <Button
-                icon="clock-o"
-                content="Timed"
+                startIcon="clock-o"
                 selected={tracking_state === 1}
-                onClick={() => act('tracking', { mode: 1 })}
-              />
+                onClick={() => act('tracking', { mode: 1 })}>Timed</Button>
               <Button
-                icon="sync"
-                content="Auto"
+                startIcon="sync"
                 selected={tracking_state === 2}
                 disabled={!connected_tracker}
-                onClick={() => act('tracking', { mode: 2 })}
-              />
+                onClick={() => act('tracking', { mode: 2 })}>Auto</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Azimuth">
               <Icon mr={1} name="arrow-up" rotation={azimuth_current} />
@@ -156,12 +148,10 @@ export const SolarControl = (props) => {
                   width="52px"
                   unit="°"
                   step={1}
-                  stepPixelSize={2}
                   minValue={-360}
                   maxValue={+720}
                   value={azimuth_current}
-                  onChange={(value) => act('azimuth', { value })}
-                />
+                  onChange={(value) => act('azimuth', { value })} />
               )}
               {tracking_state === 1 && (
                 <NumberInput
@@ -169,7 +159,6 @@ export const SolarControl = (props) => {
                   width="80px"
                   unit="°/m"
                   step={0.01}
-                  stepPixelSize={1}
                   minValue={-max_rotation_rate - 0.01}
                   maxValue={max_rotation_rate + 0.01}
                   value={azimuth_rate}
@@ -177,8 +166,7 @@ export const SolarControl = (props) => {
                     const sign = Math.sign(rate) > 0 ? '+' : '-';
                     return sign + Math.abs(rate);
                   }}
-                  onChange={(value) => act('azimuth_rate', { value })}
-                />
+                  onChange={(value) => act('azimuth_rate', { value })} />
               )}
               {tracking_state === 2 && (
                 <Box inline color="label" mt="3px">

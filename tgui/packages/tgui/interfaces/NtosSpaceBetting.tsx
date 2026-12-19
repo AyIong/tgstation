@@ -10,8 +10,8 @@ import {
   Section,
   Stack,
   TextArea,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -139,7 +139,7 @@ export const PollsSection = () => {
                       <Stack.Item>
                         <Button.Confirm
                           fluid
-                          icon="minus"
+                          startIcon="minus"
                           tooltip="Lock the ability to place/retract bets. This is irreversible!"
                           onClick={() =>
                             act('lock_betting', { bet_selected: name })
@@ -151,7 +151,7 @@ export const PollsSection = () => {
                     ) : (
                       <Button.Confirm
                         fluid
-                        icon="plus"
+                        startIcon="plus"
                         tooltip="Finalize results as the checked answer being the winner."
                         onClick={() =>
                           act('select_winner', {
@@ -167,7 +167,7 @@ export const PollsSection = () => {
                 <Stack.Item>
                   <Button
                     fluid
-                    icon="minus"
+                    startIcon="minus"
                     disabled={locked}
                     tooltip="If you have any bets, this will remove them and refund the money."
                     onClick={() => act('cancel_bet', { bet_selected: name })}

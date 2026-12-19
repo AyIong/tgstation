@@ -1,7 +1,7 @@
 import { type Dispatch, type SetStateAction, useState } from 'react';
 import { sendAct as act } from 'tgui/events/act';
-import { MenuBar } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { MenuBar } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 type NanopaintMenuBarProps = {
   undoHistory: string[];
@@ -50,35 +50,28 @@ export const NanopaintMenuBar = (props: NanopaintMenuBarProps) => {
   };
   return (
     <MenuBar>
-      <MenuBar.Dropdown
-        entry="file"
-        openWidth="22rem"
-        display="File"
-        {...dropdownProps}
-      >
-        <MenuBar.Dropdown.MenuItem
+      <MenuBar.Dropdown openWidth="22rem" display="File" {...dropdownProps}>
+        <MenuBar.Item
           {...getMenuItemProps('new', 'New', () => act('newDialog'))}
         />
-        <MenuBar.Dropdown.MenuItem
+        <MenuBar.Item
           {...getMenuItemProps('open', 'Open', () => act('openDialog'))}
         />
-        <MenuBar.Dropdown.MenuItem
+        <MenuBar.Item
           {...getMenuItemProps('save', 'Save', () => act('save'))}
           disabled={!workspaceOpen}
         />
-        <MenuBar.Dropdown.MenuItem
+        <MenuBar.Item
           {...getMenuItemProps('saveAs', 'Save As', () => act('saveAsDialog'))}
           disabled={!workspaceOpen}
         />
       </MenuBar.Dropdown>
       <MenuBar.Dropdown
-        entry="edit"
         openWidth="22rem"
         display="Edit"
         disabled={!workspaceOpen}
-        {...dropdownProps}
-      >
-        <MenuBar.Dropdown.MenuItem
+        {...dropdownProps}>
+        <MenuBar.Item
           {...getMenuItemProps(
             'undo',
             `Undo${undoHistory.length > 0 ? ` ${undoHistory[0]}` : ''}`,
@@ -86,7 +79,7 @@ export const NanopaintMenuBar = (props: NanopaintMenuBarProps) => {
           )}
           disabled={undoHistory.length === 0}
         />
-        <MenuBar.Dropdown.MenuItem
+        <MenuBar.Item
           {...getMenuItemProps(
             'redo',
             `Redo${undoHistory.length > 0 ? ` ${redoHistory[0]}` : ''}`,
@@ -95,17 +88,12 @@ export const NanopaintMenuBar = (props: NanopaintMenuBarProps) => {
           disabled={redoHistory.length === 0}
         />
       </MenuBar.Dropdown>
-      <MenuBar.Dropdown
-        entry="view"
-        openWidth="22rem"
-        display="View"
-        {...dropdownProps}
-      >
-        <MenuBar.Dropdown.MenuItem
+      <MenuBar.Dropdown openWidth="22rem" display="View" {...dropdownProps}>
+        <MenuBar.Item
           disabled={!workspaceOpen || zoom === maxZoom}
           {...getMenuItemProps('zoomIn', 'Zoom In', () => setZoom(zoom + 1))}
         />
-        <MenuBar.Dropdown.MenuItem
+        <MenuBar.Item
           disabled={!workspaceOpen || zoom === minZoom}
           {...getMenuItemProps('zoomOut', 'Zoom Out', () => setZoom(zoom - 1))}
         />

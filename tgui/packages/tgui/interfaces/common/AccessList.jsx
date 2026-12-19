@@ -1,5 +1,5 @@
 import { sortBy } from 'es-toolkit';
-import { Button, Flex, Section, Stack, Tabs } from 'tgui-core/components';
+import { Button, Section, Stack, Tabs } from 'tgui-modern/components';
 
 import { useSharedState } from '../../backend';
 
@@ -111,11 +111,11 @@ export const AccessList = (props) => {
           />
         </Stack.Item>
         <Stack.Item>
-          <Flex>
-            <Flex.Item>
+          <Stack>
+            <Stack.Item>
               <RegionTabList accesses={parsedRegions} />
-            </Flex.Item>
-            <Flex.Item>
+            </Stack.Item>
+            <Stack.Item>
               <RegionAccessList
                 accesses={parsedRegions}
                 selectedList={selectedList}
@@ -126,8 +126,8 @@ export const AccessList = (props) => {
                 wildcardSlots={wildcardSlots}
                 showBasic={showBasic}
               />
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </Stack.Item>
       </Stack>
     </Section>
@@ -207,7 +207,9 @@ const RegionTabList = (props) => {
         return (
           <Tabs.Tab
             key={access.name}
-            icon={icon}
+            icon={{
+              name: icon
+            }}
             minWidth={'100%'}
             altSelection
             selected={access.name === selectedAccessName}
@@ -286,8 +288,6 @@ const RegionAccessList = (props) => {
             <Button.Checkbox
               ml={1}
               fluid
-              ellipsis
-              content={entryName}
               disabled={disableButton}
               checked={selectedList.includes(entry.ref)}
               onClick={() =>
@@ -295,8 +295,7 @@ const RegionAccessList = (props) => {
                   entry.ref,
                   selWildcard === 'None' ? null : selWildcard,
                 )
-              }
-            />
+              }>{entryName}</Button.Checkbox>
           </Stack.Item>
         );
       })}

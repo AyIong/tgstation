@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Box, Button, Icon, Input, Section, Table } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { Box, Button, Icon, Input, Section, Table } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { COLORS } from '../constants';

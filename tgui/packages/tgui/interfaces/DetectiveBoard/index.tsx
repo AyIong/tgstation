@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Box, Button, Icon, Stack } from 'tgui-core/components';
+import { Box, Button, Icon, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -342,7 +342,7 @@ export function DetectiveBoard(props) {
                   </Box>
                 </Stack.Item>
                 <Stack.Item align="center" grow={3}>
-                  <Button icon="plus" onClick={() => act('add_case')}>
+                  <Button startIcon="plus" onClick={() => act('add_case')}>
                     Create case
                   </Button>
                 </Stack.Item>

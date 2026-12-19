@@ -1,4 +1,4 @@
-import { Button, Input, LabeledList, Section } from 'tgui-core/components';
+import { Button, Input, LabeledList, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -45,7 +45,7 @@ export const CyborgBootDebug = (props) => {
               label="Designation"
               buttons={
                 <Button
-                  icon="info"
+                  startIcon="info"
                   tooltip={TOOLTIP_NAME}
                   tooltipPosition="left"
                 />
@@ -65,34 +65,28 @@ export const CyborgBootDebug = (props) => {
               label="Servo Motor Functions"
               buttons={
                 <Button
-                  icon="info"
+                  startIcon="info"
                   tooltip={TOOLTIP_LOCOMOTION}
                   tooltipPosition="left"
                 />
               }
             >
               <Button
-                icon={locomotion ? 'unlock' : 'lock'}
-                content={locomotion ? 'Free' : 'Restricted'}
+                startIcon={locomotion ? 'unlock' : 'lock'}
                 color={locomotion ? 'good' : 'bad'}
-                onClick={() => act('locomotion')}
-              />
+                onClick={() => act('locomotion')}>{locomotion ? 'Free' : 'Restricted'}</Button>
             </LabeledList.Item>
             <LabeledList.Item
               label="Cover Panel"
               buttons={
                 <Button
-                  icon="info"
+                  startIcon="info"
                   tooltip={TOOLTIP_PANEL}
                   tooltipPosition="left"
                 />
               }
             >
-              <Button
-                icon={panel ? 'lock' : 'unlock'}
-                content={panel ? 'Locked' : 'Unlocked'}
-                onClick={() => act('panel')}
-              />
+              <Button startIcon={panel ? 'lock' : 'unlock'} onClick={() => act('panel')}>{panel ? 'Locked' : 'Unlocked'}</Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>
@@ -102,52 +96,44 @@ export const CyborgBootDebug = (props) => {
               label="AI Connection Port"
               buttons={
                 <Button
-                  icon="info"
+                  startIcon="info"
                   tooltip={TOOLTIP_AISYNC}
                   tooltipPosition="left"
                 />
               }
             >
-              <Button
-                icon={aisync ? 'unlock' : 'lock'}
-                content={aisync ? 'Open' : 'Closed'}
-                onClick={() => act('aisync')}
-              />
+              <Button startIcon={aisync ? 'unlock' : 'lock'} onClick={() => act('aisync')}>{aisync ? 'Open' : 'Closed'}</Button>
             </LabeledList.Item>
             <LabeledList.Item
               label="Master AI"
               buttons={
                 <Button
-                  icon="info"
+                  startIcon="info"
                   tooltip={TOOLTIP_AI}
                   tooltipPosition="left"
                 />
               }
             >
               <Button
-                icon={!aisync ? 'times' : master ? 'edit' : 'sync'}
-                content={!aisync ? 'None' : master || 'Automatic'}
+                startIcon={!aisync ? 'times' : master ? 'edit' : 'sync'}
                 color={master ? 'default' : 'good'}
                 disabled={!aisync}
-                onClick={() => act('set_ai')}
-              />
+                onClick={() => act('set_ai')}>{!aisync ? 'None' : master || 'Automatic'}</Button>
             </LabeledList.Item>
             <LabeledList.Item
               label="LawSync Port"
               buttons={
                 <Button
-                  icon="info"
+                  startIcon="info"
                   tooltip={TOOLTIP_LAWSYNC}
                   tooltipPosition="top-start"
                 />
               }
             >
               <Button
-                icon={!aisync ? 'lock' : lawsync ? 'unlock' : 'lock'}
-                content={!aisync ? 'Closed' : lawsync ? 'Open' : 'Closed'}
+                startIcon={!aisync ? 'lock' : lawsync ? 'unlock' : 'lock'}
                 disabled={!aisync}
-                onClick={() => act('lawsync')}
-              />
+                onClick={() => act('lawsync')}>{!aisync ? 'Closed' : lawsync ? 'Open' : 'Closed'}</Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>

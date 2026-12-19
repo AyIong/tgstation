@@ -2,12 +2,12 @@ import {
   Box,
   Button,
   Dropdown,
-  Flex,
+  Stack,
   Icon,
   LabeledList,
   Modal,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -28,22 +28,20 @@ export const ShuttleConsole = (props) => {
           fontFamily="monospace"
           textAlign="center"
         >
-          <Flex>
-            <Flex.Item mt={2}>
+          <Stack>
+            <Stack.Item mt={2}>
               <Icon name="minus-circle" />
-            </Flex.Item>
-            <Flex.Item mt={2} ml={2} color="bad">
+            </Stack.Item>
+            <Stack.Item mt={2} ml={2} color="bad">
               {type === 'shuttle' ? 'SHUTTLE LOCKED' : 'BASE LOCKED'}
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
           <Box fontSize="18px" mt={4}>
             <Button
               lineHeight="40px"
-              icon="arrow-circle-right"
-              content="Request Authorization"
+              startIcon="arrow-circle-right"
               color="bad"
-              onClick={() => act('request')}
-            />
+              onClick={() => act('request')}>Request Authorization</Button>
           </Box>
         </Modal>
       )}
@@ -113,11 +111,9 @@ export const ShuttleConsoleContent = (props) => {
               !!blind_drop && (
                 <Button
                   color="bad"
-                  icon="exclamation-triangle"
+                  startIcon="exclamation-triangle"
                   disabled={authorization_required || !blind_drop}
-                  content={'Blind Drop'}
-                  onClick={() => act('random')}
-                />
+                  onClick={() => act('random')}>Blind Drop</Button>
               )
             }
           >
@@ -133,7 +129,6 @@ export const ShuttleConsoleContent = (props) => {
               )) || (
                 <Dropdown
                   mb={1.7}
-                  over
                   width="240px"
                   options={locations.map((location) => location.name)}
                   disabled={locked || authorization_required}
@@ -145,27 +140,24 @@ export const ShuttleConsoleContent = (props) => {
                     act('set_destination', {
                       destination: getLocationIdByName(locations, value),
                     })
-                  }
-                />
+                  } />
               )}
           </LabeledList.Item>
         </LabeledList>
         <Button
           fluid
-          content="Depart"
           disabled={
             !getLocationNameById(locations, destination) ||
             locked ||
             authorization_required
           }
-          icon="arrow-up"
+          startIcon="arrow-up"
           textAlign="center"
           onClick={() =>
             act('move', {
               shuttle_id: destination,
             })
-          }
-        />
+          }>Depart</Button>
       </Section>
     </Section>
   );

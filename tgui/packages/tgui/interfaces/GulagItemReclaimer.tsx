@@ -1,5 +1,5 @@
-import { Button, NoticeBox, Section, Table } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, NoticeBox, Section, Table } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -25,14 +25,12 @@ export const GulagItemReclaimer = (props) => {
                   <Table.Cell>{mob.name}</Table.Cell>
                   <Table.Cell textAlign="right">
                     <Button
-                      content="Retrieve Items"
                       disabled={!can_reclaim}
                       onClick={() =>
                         act('release_items', {
                           mobref: mob.mob,
                         })
-                      }
-                    />
+                      }>Retrieve Items</Button>
                   </Table.Cell>
                 </Table.Row>
               ))}

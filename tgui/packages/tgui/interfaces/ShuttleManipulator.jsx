@@ -2,12 +2,12 @@ import { map } from 'es-toolkit/compat';
 import { useState } from 'react';
 import {
   Button,
-  Flex,
+  Stack,
   LabeledList,
   Section,
   Table,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -47,27 +47,23 @@ export const ShuttleManipulatorStatus = (props) => {
           <Table.Row key={shuttle.id}>
             <Table.Cell>
               <Button
-                content="JMP"
                 key={shuttle.id}
                 onClick={() =>
                   act('jump_to', {
                     type: 'mobile',
                     id: shuttle.id,
                   })
-                }
-              />
+                }>JMP</Button>
             </Table.Cell>
             <Table.Cell>
               <Button
-                content="Fly"
                 key={shuttle.id}
                 disabled={!shuttle.can_fly}
                 onClick={() =>
                   act('fly', {
                     id: shuttle.id,
                   })
-                }
-              />
+                }>Fly</Button>
             </Table.Cell>
             <Table.Cell>{shuttle.name}</Table.Cell>
             <Table.Cell>{shuttle.id}</Table.Cell>
@@ -78,15 +74,13 @@ export const ShuttleManipulatorStatus = (props) => {
                 <>
                   ({shuttle.timeleft})
                   <Button
-                    content="Fast Travel"
                     key={shuttle.id}
                     disabled={!shuttle.can_fast_travel}
                     onClick={() =>
                       act('fast_travel', {
                         id: shuttle.id,
                       })
-                    }
-                  />
+                    }>Fast Travel</Button>
                 </>
               )}
             </Table.Cell>
@@ -108,8 +102,8 @@ export const ShuttleManipulatorTemplates = (props) => {
 
   return (
     <Section>
-      <Flex>
-        <Flex.Item>
+      <Stack>
+        <Stack.Item>
           <Tabs vertical>
             {map(templateObject, (template, templateId) => (
               <Tabs.Tab
@@ -129,8 +123,8 @@ export const ShuttleManipulatorTemplates = (props) => {
               </Tabs.Tab>
             )}
           </Tabs>
-        </Flex.Item>
-        <Flex.Item grow={1} basis={0}>
+        </Stack.Item>
+        <Stack.Item grow={1} basis={0}>
           {selectedTemplateId === 'overmap' &&
             data.overmap_ships?.map((template) => (
               <Section
@@ -139,10 +133,8 @@ export const ShuttleManipulatorTemplates = (props) => {
                 level={2}
                 buttons={
                   <Button
-                    content="Load"
                     tooltip="Load into the overmap or reuse a ship already in the round"
-                    onClick={() => act('load_overmap_ship', { template })}
-                  />
+                    onClick={() => act('load_overmap_ship', { template })}>Load</Button>
                 }
               />
             ))}
@@ -157,14 +149,12 @@ export const ShuttleManipulatorTemplates = (props) => {
                 key={actualTemplate.shuttle_id}
                 buttons={
                   <Button
-                    content={isSelected ? 'Selected' : 'Select'}
                     selected={isSelected}
                     onClick={() =>
                       act('select_template', {
                         shuttle_id: actualTemplate.shuttle_id,
                       })
-                    }
-                  />
+                    }>{isSelected ? 'Selected' : 'Select'}</Button>
                 }
               >
                 {(!!actualTemplate.description ||
@@ -185,8 +175,8 @@ export const ShuttleManipulatorTemplates = (props) => {
               </Section>
             );
           })}
-        </Flex.Item>
-      </Flex>
+        </Stack.Item>
+      </Stack>
     </Section>
   );
 };
@@ -225,14 +215,12 @@ export const ShuttleManipulatorModification = (props) => {
                   label="Status"
                   buttons={
                     <Button
-                      content="Jump To"
                       onClick={() =>
                         act('jump_to', {
                           type: 'mobile',
                           id: existingShuttle.id,
                         })
-                      }
-                    />
+                      }>Jump To</Button>
                   }
                 >
                   {existingShuttle.status}
@@ -245,31 +233,25 @@ export const ShuttleManipulatorModification = (props) => {
           )}
           <Section level={2} title="Status">
             <Button
-              content="Load"
               color="good"
               onClick={() =>
                 act('load', {
                   shuttle_id: selected.shuttle_id,
                 })
-              }
-            />
+              }>Load</Button>
             <Button
-              content="Preview"
               onClick={() =>
                 act('preview', {
                   shuttle_id: selected.shuttle_id,
                 })
-              }
-            />
+              }>Preview</Button>
             <Button
-              content="Replace"
               color="bad"
               onClick={() =>
                 act('replace', {
                   shuttle_id: selected.shuttle_id,
                 })
-              }
-            />
+              }>Replace</Button>
           </Section>
         </>
       ) : (

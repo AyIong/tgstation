@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { Button, NoticeBox, Stack, Table } from 'tgui-core/components';
+import { Button, NoticeBox, Stack, Table } from 'tgui-modern/components';
 
 import { PageSelect } from '../components/PageSelect';
 import { ScrollableSection } from '../components/ScrollableSection';
@@ -71,7 +71,7 @@ function InventoryDetails(props) {
                   book_id: book.ref,
                 })
               }
-              icon="times"
+              startIcon="times"
             >
               Clear Record
             </Button>

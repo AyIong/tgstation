@@ -3,7 +3,6 @@ import {
   Button,
   ColorBox,
   Divider,
-  Flex,
   Icon,
   Image,
   Input,
@@ -11,7 +10,7 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -74,7 +73,7 @@ const ConfigDisplay = (props) => {
     <Section title="Designs">
       <LabeledList>
         <LabeledList.Item label="Design Type">
-          <Button icon="cogs" onClick={() => act('select_config')} />
+          <Button startIcon="cogs" onClick={() => act('select_config')} />
           <Input
             value={data.greyscale_config}
             onBlur={(value) =>
@@ -95,7 +94,7 @@ const ColorDisplay = (props) => {
       <LabeledList>
         <LabeledList.Item label="Full Color String">
           <Button
-            icon="dice"
+            startIcon="dice"
             onClick={() => act('random_all_colors')}
             tooltip="Randomizes all color groups."
           />
@@ -114,12 +113,12 @@ const ColorDisplay = (props) => {
           >
             <ColorBox color={item.value} />{' '}
             <Button
-              icon="palette"
+              startIcon="palette"
               onClick={() => act('pick_color', { color_index: item.index })}
               tooltip="Brings up a color pick window to replace this color group."
             />
             <Button
-              icon="dice"
+              startIcon="dice"
               onClick={() => act('random_color', { color_index: item.index })}
               tooltip="Randomizes the color for this color group."
             />
@@ -141,25 +140,25 @@ const PreviewCompassSelect = (props) => {
   return (
     <Box>
       <Stack vertical>
-        <Flex>
+        <Stack>
           <SingleDirection dir={Direction.NorthWest} />
           <SingleDirection dir={Direction.North} />
           <SingleDirection dir={Direction.NorthEast} />
-        </Flex>
-        <Flex>
+        </Stack>
+        <Stack>
           <SingleDirection dir={Direction.West} />
-          <Flex.Item grow={1} basis={0}>
+          <Stack.Item grow={1} basis={0}>
             <Button lineHeight={3} m={-0.2} fluid>
               <Icon name="arrows-alt" size={1.5} m="20%" />
             </Button>
-          </Flex.Item>
+          </Stack.Item>
           <SingleDirection dir={Direction.East} />
-        </Flex>
-        <Flex>
+        </Stack>
+        <Stack>
           <SingleDirection dir={Direction.SouthWest} />
           <SingleDirection dir={Direction.South} />
           <SingleDirection dir={Direction.SouthEast} />
-        </Flex>
+        </Stack>
       </Stack>
     </Box>
   );
@@ -169,7 +168,7 @@ const SingleDirection = (props) => {
   const { dir } = props;
   const { data, act } = useBackend<GreyscaleMenuData>();
   return (
-    <Flex.Item grow={1} basis={0}>
+    <Stack.Item grow={1} basis={0}>
       <Button
         tooltip={`Sets the direction of the preview sprite to ${dir}`}
         disabled={`${dir}` === data.sprites_dir}
@@ -181,7 +180,7 @@ const SingleDirection = (props) => {
       >
         {DirectionAbbreviation[dir]}
       </Button>
-    </Flex.Item>
+    </Stack.Item>
   );
 };
 
@@ -189,18 +188,16 @@ const IconStatesDisplay = (props) => {
   const { data, act } = useBackend<GreyscaleMenuData>();
   return (
     <Section title="Icon States">
-      <Flex>
+      <Stack>
         {data.sprites.icon_states.map((item) => (
-          <Flex.Item key={item}>
+          <Stack.Item key={item}>
             <Button
               mx={0.5}
-              content={item ? item : 'Blank State'}
               disabled={item === data.icon_state}
-              onClick={() => act('select_icon_state', { new_icon_state: item })}
-            />
-          </Flex.Item>
+              onClick={() => act('select_icon_state', { new_icon_state: item })}>{item ? item : 'Blank State'}</Button>
+          </Stack.Item>
         ))}
-      </Flex>
+      </Stack>
     </Section>
   );
 };
@@ -273,7 +270,7 @@ const SingleSprite = (props) => {
 const LoadingAnimation = () => {
   return (
     <Box height={0} mt="-100%">
-      <Icon name="cog" height={22.7} opacity={0.5} size={25} spin />
+      <Icon name="cog" height={22.7} opacity={0.5} size={25} animation="spin" />
     </Box>
   );
 };
@@ -286,47 +283,35 @@ export const GreyscaleModifyMenu = (props) => {
         <ConfigDisplay />
         <ColorDisplay />
         <IconStatesDisplay />
-        <Flex direction="column">
+        <Stack direction="column">
           {!!data.unlocked && (
-            <Flex.Item justify="flex-start">
+            <Stack.Item justify="flex-start">
               <Button
-                content={
-                  <Icon name="file-image-o" spin={data.monitoring_files} />
-                }
                 tooltip="Continuously checks files for changes and reloads when necessary. WARNING: Very expensive"
                 selected={data.monitoring_files}
                 onClick={() => act('toggle_mass_refresh')}
                 width={1.9}
-                mr={-0.2}
-              />
+                mr={-0.2}>{<Icon name="file-image-o" animation={data.monitoring_files ? 'spin' : undefined} />}</Button>
               <Button
-                content="Refresh Icon File"
                 tooltip="Loads the json configuration and icon file fresh from disk. This is useful to avoid restarting the server to see changes. WARNING: Expensive"
-                onClick={() => act('refresh_file')}
-              />
+                onClick={() => act('refresh_file')}>Refresh Icon File</Button>
               <Button
-                content="Save Icon File"
                 tooltip="Saves the icon to a temp file in tmp/. This is useful if you want to use a generated icon elsewhere or just view a more accurate representation"
-                onClick={() => act('save_dmi')}
-              />
-            </Flex.Item>
+                onClick={() => act('save_dmi')}>Save Icon File</Button>
+            </Stack.Item>
           )}
-          <Flex.Item>
+          <Stack.Item>
             <Button
-              content="Apply"
               tooltip="Applies changes made to the object this menu was created from."
               color="red"
-              onClick={() => act('apply')}
-            />
+              onClick={() => act('apply')}>Apply</Button>
             <Button.Checkbox
-              content="Full Preview"
               tooltip="Generates and displays the full sprite generation process instead of just the final output."
               disabled={!data.generate_full_preview && !data.unlocked}
               checked={data.generate_full_preview}
-              onClick={() => act('toggle_full_preview')}
-            />
-          </Flex.Item>
-        </Flex>
+              onClick={() => act('toggle_full_preview')}>Full Preview</Button.Checkbox>
+          </Stack.Item>
+        </Stack>
         <PreviewDisplay />
         {!!data.refreshing && <LoadingAnimation />}
       </Window.Content>

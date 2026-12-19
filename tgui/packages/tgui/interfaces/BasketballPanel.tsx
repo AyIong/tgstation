@@ -1,4 +1,4 @@
-import { Button, NoticeBox, Section, Stack } from 'tgui-core/components';
+import { Button, NoticeBox, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -28,18 +28,16 @@ export const BasketballPanel = (props) => {
               buttons={
                 <>
                   <Button
-                    icon="clipboard-check"
+                    startIcon="clipboard-check"
                     tooltipPosition="bottom-start"
                     tooltip={`
                     Signs you up for the next game. If there
                     is an ongoing one, you will be signed up
                     for the next.
                   `}
-                    content="Sign Up"
-                    onClick={() => act('basketball_signup')}
-                  />
+                    onClick={() => act('basketball_signup')}>Sign Up</Button>
                   <Button
-                    icon="basketball"
+                    startIcon="basketball"
                     disabled={data.total_votes < data.players_min}
                     onClick={() => act('basketball_start')}
                   >

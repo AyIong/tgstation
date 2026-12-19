@@ -1,5 +1,5 @@
-import { Button } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -18,7 +18,7 @@ export const NtosGasAnalyzer = (props) => {
       <NtosWindow.Content scrollable>
         {!!clickAtmozphereCompatible && (
           <Button
-            icon={'sync'}
+            startIcon="sync"
             onClick={() => act('scantoggle')}
             fluid
             textAlign="center"

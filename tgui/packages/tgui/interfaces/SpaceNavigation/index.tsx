@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Button, Icon } from 'tgui-core/components';
+import { Button, Icon } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -339,7 +339,7 @@ function Navigation({ data }: { data: NavigationData }) {
               {panel !== 'scanner' && overviewPages > 1 && (
                 <div className="SpaceNavigation__overview-pages">
                   <Button
-                    icon="chevron-left"
+                    startIcon="chevron-left"
                     aria-label="Предыдущая страница обзора"
                     disabled={currentPage === 0}
                     onClick={() => setOverviewPage(currentPage - 1)}
@@ -348,7 +348,7 @@ function Navigation({ data }: { data: NavigationData }) {
                     {currentPage + 1}/{overviewPages}
                   </span>
                   <Button
-                    icon="chevron-right"
+                    startIcon="chevron-right"
                     aria-label="Следующая страница обзора"
                     disabled={currentPage === overviewPages - 1}
                     onClick={() => setOverviewPage(currentPage + 1)}
@@ -549,7 +549,7 @@ function Navigation({ data }: { data: NavigationData }) {
           <div className="SpaceNavigation__engine-control">
             <Button
               className="SpaceNavigation__engine"
-              icon="power-off"
+              startIcon="power-off"
               selected={!!data.engines_running}
               tooltip={
                 data.engines_running
@@ -571,7 +571,7 @@ function Navigation({ data }: { data: NavigationData }) {
             </Button>
             <Button
               className="SpaceNavigation__engine"
-              icon="compass"
+              startIcon="compass"
               selected={!!data.flight_assist}
               tooltip="Ассистент полёта"
               aria-label="Ассистент полёта"
@@ -607,7 +607,7 @@ function Navigation({ data }: { data: NavigationData }) {
               {data.board.jumps.map((route) => (
                 <Button
                   key={route.id}
-                  icon="meteor"
+                  startIcon="meteor"
                   disabled={!route.available}
                   tooltip={`Блюспейс-переход · ${route.name}`}
                   onClick={() => act('jump', { value: route.id })}
@@ -617,7 +617,7 @@ function Navigation({ data }: { data: NavigationData }) {
               ))}
               {data.board.transponder && (
                 <Button
-                  icon="broadcast-tower"
+                  startIcon="broadcast-tower"
                   selected={!!data.board.transponder.enabled}
                   tooltip={data.board.transponder.callsign || 'Транспондер'}
                   onClick={() => act('transponder')}
@@ -808,7 +808,7 @@ function Navigation({ data }: { data: NavigationData }) {
                   data.engines <= 0
                 }
                 className="SpaceNavigation__auto"
-                icon="route"
+                startIcon="route"
                 aria-label="Автопилот"
                 tooltip="Автопилот к выбранной цели"
                 selected={!!data.autopilot}
@@ -819,7 +819,7 @@ function Navigation({ data }: { data: NavigationData }) {
               <div className="SpaceNavigation__brakes">
                 <Button
                   className="SpaceNavigation__stop"
-                  icon="pause"
+                  startIcon="pause"
                   aria-label="Торможение"
                   selected={!!data.braking}
                   tooltip={

@@ -4,16 +4,17 @@
  */
 
 @use 'sass:meta';
-@use 'base';
-@use '~tgui-core/styles';
+
+@use '~tgui-modern/styles';
+@use '~tgui-modern/styles/components';
 
 // Core styles
 @include meta.load-css('./reset.scss');
 @include meta.load-css('./css-variables.scss');
 
 // Tgui core bulk imports
-@include meta.load-css('~tgui-core/styles/all-atomic.scss');
-@include meta.load-css('~tgui-core/styles/all-themes.scss');
+@include meta.load-css('~tgui-modern/styles/atomic/_all-atomic.scss');
+@include meta.load-css('~tgui-modern/styles/themes/_all-themes.scss');
 
 // Interfaces
 @include meta.load-css('./interfaces/Accounting.scss');
@@ -91,8 +92,8 @@
 @include meta.load-css('~highlight.js/scss/a11y-dark.scss');
 
 // NT Theme
-.Layout__content {
-  background-image: url('tgui-core/assets/bg-nanotrasen.svg');
+.layout-content {
+  background-image: url('tgui-modern/assets/bg-nanotrasen.svg');
   background-size: 70% 70%;
   background-position: center;
   background-repeat: no-repeat;

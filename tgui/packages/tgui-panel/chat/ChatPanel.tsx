@@ -6,7 +6,7 @@
 
 import { useAtom, useAtomValue } from 'jotai';
 import { useEffect, useRef } from 'react';
-import { Button } from 'tgui-core/components';
+import { Button } from 'tgui-modern/components';
 import {
   chatPagesRecordAtom,
   currentPageIdAtom,
@@ -65,7 +65,7 @@ export function ChatPanel(props: Props) {
       {!scrollTracking && (
         <Button
           className="Chat__scrollButton"
-          icon="arrow-down"
+          startIcon="arrow-down"
           onClick={() => chatRenderer.scrollToBottom()}
         >
           Scroll to bottom

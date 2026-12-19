@@ -1,4 +1,4 @@
-import { Box, Button, NoticeBox, Section, Stack } from 'tgui-core/components';
+import { Box, Button, NoticeBox, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -51,7 +51,7 @@ export function PirateCrew() {
                       </Stack.Item>
                       <Stack.Item>
                         <Button
-                          icon="arrow-up"
+                          startIcon="arrow-up"
                           tooltip="Повысить приоритет"
                           disabled={index === 0 || seconds_left <= 0}
                           onClick={() =>
@@ -59,7 +59,7 @@ export function PirateCrew() {
                           }
                         />
                         <Button
-                          icon="arrow-down"
+                          startIcon="arrow-down"
                           tooltip="Понизить приоритет"
                           disabled={
                             index === ranking.length - 1 || seconds_left <= 0

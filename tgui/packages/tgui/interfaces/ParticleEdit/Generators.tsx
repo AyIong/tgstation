@@ -1,4 +1,4 @@
-import { Dropdown, NumberInput, Stack } from 'tgui-core/components';
+import { Dropdown, NumberInput, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import {
@@ -65,7 +65,6 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
         A:
         {typeof A === 'number' ? (
           <NumberInput
-            animated
             tickWhileDragging
             value={A}
             minValue={0}
@@ -77,12 +76,10 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 new_value: [type, value, B, RandToNumber[rand_type]],
               })
             }
-            maxValue={Infinity}
-          />
+            maxValue={Infinity} />
         ) : (
           <>
             <NumberInput
-              animated
               tickWhileDragging
               value={A[0]}
               step={1}
@@ -99,10 +96,8 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 })
               }
               minValue={-Infinity}
-              maxValue={Infinity}
-            />
+              maxValue={Infinity} />
             <NumberInput
-              animated
               tickWhileDragging
               value={A[1]}
               step={1}
@@ -114,10 +109,8 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 })
               }
               minValue={-Infinity}
-              maxValue={Infinity}
-            />
+              maxValue={Infinity} />
             <NumberInput
-              animated
               tickWhileDragging
               value={A[2]}
               step={1}
@@ -129,8 +122,7 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 })
               }
               minValue={-Infinity}
-              maxValue={Infinity}
-            />
+              maxValue={Infinity} />
           </>
         )}
       </Stack.Item>
@@ -138,7 +130,6 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
         B:
         {typeof B === 'number' ? (
           <NumberInput
-            animated
             tickWhileDragging
             value={B}
             step={1}
@@ -150,12 +141,10 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
               })
             }
             minValue={-Infinity}
-            maxValue={Infinity}
-          />
+            maxValue={Infinity} />
         ) : (
           <>
             <NumberInput
-              animated
               tickWhileDragging
               value={B[0]}
               step={1}
@@ -172,10 +161,8 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 })
               }
               minValue={-Infinity}
-              maxValue={Infinity}
-            />
+              maxValue={Infinity} />
             <NumberInput
-              animated
               tickWhileDragging
               value={B[1]}
               step={1}
@@ -192,10 +179,8 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 })
               }
               minValue={-Infinity}
-              maxValue={Infinity}
-            />
+              maxValue={Infinity} />
             <NumberInput
-              animated
               tickWhileDragging
               value={B[2]}
               step={1}
@@ -212,8 +197,7 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 })
               }
               minValue={-Infinity}
-              maxValue={Infinity}
-            />
+              maxValue={Infinity} />
           </>
         )}
       </Stack.Item>

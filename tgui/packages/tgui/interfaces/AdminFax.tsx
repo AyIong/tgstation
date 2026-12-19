@@ -11,7 +11,7 @@ import {
   Stack,
   TextArea,
   Tooltip,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -94,7 +94,7 @@ export function AdminFax() {
           title="Fax Menu"
           buttons={
             <Button
-              icon="arrow-up"
+              startIcon="arrow-up"
               disabled={!fax}
               onClick={() =>
                 act('follow', {
@@ -108,7 +108,7 @@ export function AdminFax() {
         >
           <Dropdown
             placeholder="Choose fax machine..."
-            fluid
+            width="100%"
             selected={fax}
             options={faxes}
             onSelected={setFax}
@@ -118,7 +118,7 @@ export function AdminFax() {
           title="Paper"
           buttons={
             <Button
-              icon="eye"
+              startIcon="eye"
               disabled={!saved}
               onClick={() =>
                 act('preview', {
@@ -171,7 +171,7 @@ export function AdminFax() {
                     </Stack.Item>
                     <Stack.Item>
                         <Button 
-                            icon="user" 
+                            startIcon="user" 
                             tooltip="Use my character's name"
                             onClick={() => act('use_current_user')}
                         >
@@ -215,7 +215,7 @@ export function AdminFax() {
             <Stack.Divider />
             <Stack.Item>
               <Dropdown
-                fluid
+                width="100%"
                 options={stamps}
                 selected="Choose stamp(optional)"
                 onSelected={(value) => {
@@ -262,9 +262,7 @@ export function AdminFax() {
                       value={stampAngle}
                       minValue={0}
                       maxValue={360}
-                      animated={false}
-                      onChange={(_event, value) => setStampAngle(value)}
-                    />
+                      onChange={value => setStampAngle(value)} />
                   </Box>
                 </>
               )}
@@ -274,7 +272,7 @@ export function AdminFax() {
         <Section title="Actions">
           <Button
             disabled={!saved || !fax}
-            icon="paper-plane"
+            startIcon="paper-plane"
             onClick={() =>
               act('send', {
                 faxName: fax,
@@ -284,7 +282,7 @@ export function AdminFax() {
             Send
           </Button>
           <Button
-            icon="floppy-disk"
+            startIcon="floppy-disk"
             color="green"
             onClick={handleSave}
           >
@@ -292,7 +290,7 @@ export function AdminFax() {
           </Button>
           <Button
             disabled={!saved}
-            icon="circle-plus"
+            startIcon="circle-plus"
             onClick={() =>
               act('createPaper', {
                 faxName: fax,
@@ -320,12 +318,12 @@ function SourceButtons(props: SourceButtonsProps) {
     <Tooltip content={tooltip}>
       <Stack fill>
         <Stack.Item grow>
-          <Button fluid icon="n" onClick={() => stateSetter(options[0])}>
+          <Button fluid startIcon="n" onClick={() => stateSetter(options[0])}>
             Nanotrasen
           </Button>
         </Stack.Item>
         <Stack.Item grow>
-          <Button fluid icon="s" onClick={() => stateSetter(options[1])}>
+          <Button fluid startIcon="s" onClick={() => stateSetter(options[1])}>
             Syndicate
           </Button>
         </Stack.Item>

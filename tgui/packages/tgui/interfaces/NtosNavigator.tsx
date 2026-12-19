@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Button, Icon, NoticeBox, Stack } from 'tgui-core/components';
+import { Box, Button, Icon, NoticeBox, Stack } from 'tgui-modern/components';
 import { useBackend } from '../backend';
 import type { Direction } from '../constants';
 import { NtosWindow } from '../layouts';

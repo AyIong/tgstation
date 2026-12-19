@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { Icon, Input, Stack } from 'tgui-core/components';
+import { Icon, Input, Stack } from 'tgui-modern/components';
 
 type RequiredProps = {
   /** The state variable. */

@@ -3,7 +3,6 @@ import {
   Box,
   Button,
   Dropdown,
-  Flex,
   Image,
   Input,
   LabeledList,
@@ -11,9 +10,9 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { capitalize } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { capitalize } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -147,11 +146,11 @@ const Stats = (props) => {
   return (
     <>
       <Section title="Pet Stats">
-        <Flex>
-          <Flex.Item>
+        <Stack>
+          <Stack.Item>
             <PetIcon our_pet_state={pet_state} />
-          </Flex.Item>
-          <Flex.Item>
+          </Stack.Item>
+          <Stack.Item>
             <Stack vertical position="absolute" right={1}>
               <Stack.Item>Current Level: {level}</Stack.Item>
               <Stack.Item mt={3}>
@@ -179,8 +178,8 @@ const Stats = (props) => {
                 />
               </Stack.Item>
             </Stack>
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       </Section>
       <Section title="Pet Location" style={{ padding: '5px' }}>
         <Stack>
@@ -257,7 +256,7 @@ const PetTricks = (props) => {
       buttons={
         <Button.Input
           buttonText="Rename Trick"
-          color="transparent"
+          variant="transparent"
           onCommit={setTrickName}
         />
       }
@@ -384,21 +383,21 @@ const Customization = (props) => {
               <Stack.Item grow>
                 <Button
                   selected={selectedGender === PetGender.male}
-                  icon="mars"
+                  startIcon="mars"
                   onClick={() => setSelectedGender(PetGender.male)}
                 />
               </Stack.Item>
               <Stack.Item grow>
                 <Button
                   selected={selectedGender === PetGender.female}
-                  icon="venus"
+                  startIcon="venus"
                   onClick={() => setSelectedGender(PetGender.female)}
                 />
               </Stack.Item>
               <Stack.Item grow>
                 <Button
                   selected={selectedGender === PetGender.neuter}
-                  icon="neuter"
+                  startIcon="neuter"
                   onClick={() => setSelectedGender(PetGender.neuter)}
                 />
               </Stack.Item>
@@ -440,8 +439,8 @@ const AllPetUpdates = (props) => {
               textAlign="center"
               style={{ borderRadius: '1em', border: '1px solid white' }}
             >
-              <Flex>
-                <Flex.Item
+              <Stack>
+                <Stack.Item
                   width="25%"
                   style={{
                     borderRight: '1px solid white',
@@ -463,8 +462,8 @@ const AllPetUpdates = (props) => {
                       />
                     </Stack.Item>
                   </Stack>
-                </Flex.Item>
-                <Flex.Item style={{ padding: '10px' }} grow>
+                </Stack.Item>
+                <Stack.Item style={{ padding: '10px' }} grow>
                   {update.update_name.substring(0, 6)} {update.update_message}
                   <Button
                     fluid
@@ -472,8 +471,8 @@ const AllPetUpdates = (props) => {
                     ml="75%"
                     mt="5%"
                     selected={update.update_already_liked}
-                    color="transparent"
-                    icon="thumbs-up"
+                    variant="transparent"
+                    startIcon="thumbs-up"
                     onClick={() =>
                       act('like_update', {
                         update_reference: update.update_id,
@@ -482,8 +481,8 @@ const AllPetUpdates = (props) => {
                   >
                     {update.update_likers}
                   </Button>
-                </Flex.Item>
-              </Flex>
+                </Stack.Item>
+              </Stack>
             </Box>
           </Stack.Item>
         ))}

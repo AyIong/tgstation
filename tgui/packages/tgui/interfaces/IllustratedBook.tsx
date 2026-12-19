@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { type BindingColor, BookCover } from './IllustratedBook/BookCover';
@@ -164,7 +164,7 @@ function PageEditor(props: { draft: Draft; close: () => void }) {
         ) : null}
         <div className="IllustratedBook__tools">
           <Button
-            icon="check"
+            startIcon="check"
             disabled={
               !dirty ||
               stale ||
@@ -188,7 +188,7 @@ function PageEditor(props: { draft: Draft; close: () => void }) {
           </Button>
           {dirty ? (
             <Button.Confirm
-              confirmContent="Закрыть без сохранения?"
+              confirmedContent="Закрыть без сохранения?"
               onClick={close}
             >
               Отмена
@@ -243,7 +243,7 @@ export function IllustratedBook() {
         {!!data.readingPage && (
           <div className="IllustratedBook__reading">
             <span role="status">Вы читаете страницу {data.readingPage}</span>
-            <Button icon="stop" onClick={() => act('stop_reading')}>
+            <Button startIcon="stop" onClick={() => act('stop_reading')}>
               Остановить чтение
             </Button>
           </div>
@@ -265,13 +265,13 @@ export function IllustratedBook() {
               {!!canEdit && !draft && (
                 <div className="IllustratedBook__metadata">
                   <Button
-                    icon="feather"
+                    startIcon="feather"
                     onClick={() => act('edit_title', { revision })}
                   >
                     Название
                   </Button>
                   <Button
-                    icon="signature"
+                    startIcon="signature"
                     onClick={() => act('edit_author', { revision })}
                   >
                     Автор
@@ -304,11 +304,9 @@ export function IllustratedBook() {
                               !data.readingPage &&
                               !!(page.text.trim() || page.caption?.trim()) && (
                                 <Button
-                                  icon={
-                                    data.readAloudVoiceEnabled
-                                      ? 'volume-high'
-                                      : 'comment'
-                                  }
+                                  startIcon={data.readAloudVoiceEnabled
+                                    ? 'volume-high'
+                                    : 'comment'}
                                   aria-label={`${readLabel} · страница ${number}`}
                                   tooltip={
                                     data.readAloudVoiceEnabled
@@ -323,7 +321,7 @@ export function IllustratedBook() {
                             {!!canEdit && (
                               <>
                                 <Button
-                                  icon="pen-nib"
+                                  startIcon="pen-nib"
                                   onClick={() =>
                                     setDraft({ page, number, revision })
                                   }
@@ -331,16 +329,16 @@ export function IllustratedBook() {
                                   Править
                                 </Button>
                                 <Button
-                                  icon="file-circle-plus"
+                                  startIcon="file-circle-plus"
                                   tooltip="Вставить пустую страницу следом"
                                   disabled={pages.length >= data.maxPages}
                                   onClick={() => insertAfter(number)}
                                 />
                                 {pages.length > 1 && (
                                   <Button.Confirm
-                                    icon="trash"
+                                    startIcon="trash"
                                     tooltip="Удалить эту страницу"
-                                    confirmContent="Удалить лист?"
+                                    confirmedContent="Удалить лист?"
                                     onClick={() => act('delete_page', target)}
                                   />
                                 )}
@@ -348,7 +346,7 @@ export function IllustratedBook() {
                             )}
                             {!!canIllustrate && (
                               <Button
-                                icon="image"
+                                startIcon="image"
                                 tooltip="Использовать снимок или картину из руки"
                                 onClick={() => act('attach_image', target)}
                               >
@@ -357,9 +355,9 @@ export function IllustratedBook() {
                             )}
                             {!!canEdit && !!page.image && (
                               <Button.Confirm
-                                icon="eraser"
+                                startIcon="eraser"
                                 tooltip="Убрать иллюстрацию"
-                                confirmContent="Убрать рисунок?"
+                                confirmedContent="Убрать рисунок?"
                                 onClick={() => act('remove_image', target)}
                               />
                             )}
@@ -371,7 +369,7 @@ export function IllustratedBook() {
                       ) : canEdit && pages.length < data.maxPages ? (
                         <div className="IllustratedBook__newPage">
                           <Button
-                            icon="plus"
+                            startIcon="plus"
                             onClick={() => insertAfter(pages.length)}
                           >
                             Добавить страницу
@@ -388,7 +386,7 @@ export function IllustratedBook() {
               aria-label="Перелистывание"
             >
               <Button
-                icon="chevron-left"
+                startIcon="chevron-left"
                 disabled={!!draft || (!data.hasBookCover && current === 0)}
                 onClick={() => turn(current - 1)}
               >
@@ -399,7 +397,7 @@ export function IllustratedBook() {
               </span>
               {!!data.hasBookCover && !draft && (
                 <Button
-                  icon="bookmark"
+                  startIcon="bookmark"
                   selected={pinnedHere}
                   disabled={!bookmark.ready}
                   onClick={() =>
@@ -416,11 +414,9 @@ export function IllustratedBook() {
                 </Button>
               )}
               <Button
-                icon="chevron-right"
-                iconPosition="right"
+                endIcon="chevron-right"
                 disabled={!!draft || current === lastSpread}
-                onClick={() => turn(current + 1)}
-              >
+                onClick={() => turn(current + 1)}>
                 Вперёд
               </Button>
             </nav>

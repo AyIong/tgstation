@@ -6,8 +6,8 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -115,7 +115,7 @@ const IntroductionSection = (props) => {
       style={{ overflowY: 'auto' }}
       buttons={
         <Button
-          icon="dna"
+          startIcon="dna"
           tooltipPosition="left"
           tooltip={`Absorbed DNA`}
           color="purple"
@@ -252,7 +252,7 @@ const MemoriesSection = (props) => {
       title="Украденные воспоминания"
       buttons={
         <Button
-          icon="info"
+          startIcon="info"
           tooltipPosition="left"
           tooltip={`
             Поглощая цели, вы можете

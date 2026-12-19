@@ -1,4 +1,4 @@
-import { Button, Section, Stack } from 'tgui-core/components';
+import { Button, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { REVERSE_OPTIONS } from './constants';
@@ -20,7 +20,7 @@ export function ReverseMenu(props) {
     <Section
       buttons={
         <Button
-          icon={effectReverse ? 'toggle-on' : 'toggle-off'}
+          startIcon={effectReverse ? 'toggle-on' : 'toggle-off'}
           onClick={() => {
             act('effectReverse');
             if (tab === 2) {
@@ -56,7 +56,7 @@ export function ReverseMenu(props) {
             </Button>
             <Button
               disabled={!customDropoff}
-              icon="trash"
+              startIcon="trash"
               inline
               onClick={() => {
                 act('clearDropoffTurf');
@@ -79,7 +79,7 @@ export function ReverseMenu(props) {
               <Button
                 disabled={!effectReverse}
                 key={i}
-                icon={option.icon}
+                startIcon={option.icon}
                 inline
                 onClick={() =>
                   act('reverseOption', {

@@ -5,7 +5,7 @@ import {
   NoticeBox,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -31,12 +31,10 @@ const GravityGeneratorContent = (props) => {
       <LabeledList>
         <LabeledList.Item label="Power">
           <Button
-            icon={breaker ? 'power-off' : 'times'}
-            content={breaker ? 'On' : 'Off'}
+            startIcon={breaker ? 'power-off' : 'times'}
             selected={breaker}
             disabled={!operational}
-            onClick={() => act('gentoggle')}
-          />
+            onClick={() => act('gentoggle')}>{breaker ? 'On' : 'Off'}</Button>
         </LabeledList.Item>
         <LabeledList.Item label="Gravity Charge">
           <ProgressBar

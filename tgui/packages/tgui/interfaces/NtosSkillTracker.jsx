@@ -5,7 +5,7 @@ import {
   ProgressBar,
   Section,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -72,7 +72,7 @@ export const NtosSkillTracker = (props) => {
                     <Table.Row className="candystripe">
                       <Table.Cell textAlign="center" colSpan={3}>
                         <Button
-                          icon="trophy"
+                          startIcon="trophy"
                           style={{ margin: '8px' }}
                           onClick={() =>
                             act('PRG_reward', { skill: skill.name })

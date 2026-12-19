@@ -5,7 +5,7 @@ import {
   Icon,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';

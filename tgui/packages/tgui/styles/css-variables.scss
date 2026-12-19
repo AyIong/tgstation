@@ -6,8 +6,8 @@
 
 :root {
   /* TitleBar */
-  --titlebar-background: var(--color-secondary);
-  --titlebar-text: var(--color-text-translucent-light);
-  --titlebar-shadow-color: var(--color-border-dark);
-  --titlebar-shadow-core: var(--color-border-dark);
+  --titlebar-background: var(--secondary-color);
+  --titlebar-text: var(--text-color-translucent-light);
+  --titlebar-shadow-color: var(--border-color-dark);
+  --titlebar-shadow-core: var(--border-color-dark);
 }

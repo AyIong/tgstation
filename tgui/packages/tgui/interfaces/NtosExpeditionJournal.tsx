@@ -10,7 +10,7 @@ import {
   Stack,
   Tabs,
   TextArea,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -92,21 +92,27 @@ export const NtosExpeditionJournal = () => {
         </NoticeBox>
         <Tabs>
           <Tabs.Tab
-            icon="clipboard-list"
+            icon={{
+              name: 'clipboard-list'
+            }}
             selected={tab === 0}
             onClick={() => setTab(0)}
           >
             Задания
           </Tabs.Tab>
           <Tabs.Tab
-            icon="bullseye"
+            icon={{
+              name: 'bullseye'
+            }}
             selected={tab === 1}
             onClick={() => setTab(1)}
           >
             Цели
           </Tabs.Tab>
           <Tabs.Tab
-            icon="book"
+            icon={{
+              name: 'book'
+            }}
             selected={tab === 2}
             onClick={() => setTab(2)}
           >
@@ -170,7 +176,7 @@ const GoalSection = (props: { goal: Goal }) => {
     <Section
       title={`${goal.id}: ${goal.text}`}
       buttons={
-        <Button icon="print" onClick={() => act('print', { goal: goal.id })}>
+        <Button startIcon="print" onClick={() => act('print', { goal: goal.id })}>
           Печать отчёта
         </Button>
       }
@@ -196,7 +202,7 @@ const GoalSection = (props: { goal: Goal }) => {
           {goal.records.map((id) => (
             <Button
               key={id}
-              icon="times"
+              startIcon="times"
               onClick={() =>
                 act('unlink_record', { goal: goal.id, record: id })
               }
@@ -266,7 +272,7 @@ const ContractSection = (props: { contract: Contract }) => {
           <>
             {canAccept && (
               <Button
-                icon="check"
+                startIcon="check"
                 color="good"
                 onClick={() =>
                   act('accept_contract', { contract: contract.id })
@@ -276,7 +282,7 @@ const ContractSection = (props: { contract: Contract }) => {
               </Button>
             )}
             <Button
-              icon="times"
+              startIcon="times"
               color="bad"
               onClick={() => act('decline_contract', { contract: contract.id })}
             >

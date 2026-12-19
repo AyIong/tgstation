@@ -5,7 +5,7 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -38,33 +38,27 @@ export const SentienceFunBalloon = (props) => {
                   minValue={1}
                   maxValue={100}
                   step={1}
-                  stepPixelSize={15}
                   onChange={(value) =>
                     act('effect_range', {
                       updated_range: value,
                     })
-                  }
-                />
+                  } />
               </LabeledList.Item>
               <LabeledList.Item label="Make group into antagonists?">
                 <Button.Checkbox
-                  icon={data.antag ? 'user-secret' : 'times'}
-                  content={data.antag ? 'Yes' : 'No'}
+                  startIcon={data.antag ? 'user-secret' : 'times'}
                   selected={data.antag}
-                  onClick={() => act('select_antag')}
-                />
+                  onClick={() => act('select_antag')}>{data.antag ? 'Yes' : 'No'}</Button.Checkbox>
               </LabeledList.Item>
             </LabeledList>
           </Section>
           <Section>
             <Button.Confirm
               fluid
-              icon="magic"
+              startIcon="magic"
               color="good"
               textAlign="center"
-              content="Pop Balloon"
-              onClick={() => act('pop')}
-            />
+              onClick={() => act('pop')}>Pop Balloon</Button.Confirm>
           </Section>
         </Stack>
       </Window.Content>

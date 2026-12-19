@@ -1,5 +1,5 @@
-import { Button, Section } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, Section } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -31,50 +31,40 @@ export const BrigTimer = (props) => {
           buttons={
             <>
               <Button
-                icon="clock-o"
-                content={timing ? 'Stop' : 'Start'}
+                startIcon="clock-o"
                 selected={timing}
-                onClick={() => act(timing ? 'stop' : 'start')}
-              />
+                onClick={() => act(timing ? 'stop' : 'start')}>{timing ? 'Stop' : 'Start'}</Button>
               <Button
-                icon="lightbulb-o"
-                content={flash_charging ? 'Recharging' : 'Flash'}
+                startIcon="lightbulb-o"
                 disabled={flash_charging}
-                onClick={() => act('flash')}
-              />
+                onClick={() => act('flash')}>{flash_charging ? 'Recharging' : 'Flash'}</Button>
             </>
           }
         >
           <Button
-            icon="fast-backward"
+            startIcon="fast-backward"
             onClick={() => act('time', { adjust: -600 })}
           />
           <Button
-            icon="backward"
+            startIcon="backward"
             onClick={() => act('time', { adjust: -100 })}
           />{' '}
           {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}{' '}
-          <Button icon="forward" onClick={() => act('time', { adjust: 100 })} />
+          <Button startIcon="forward" onClick={() => act('time', { adjust: 100 })} />
           <Button
-            icon="fast-forward"
+            startIcon="fast-forward"
             onClick={() => act('time', { adjust: 600 })}
           />
           <br />
           <Button
-            icon="hourglass-start"
-            content={data.presets.short + "m"} // BANDASTATION EDIT - Verbose presets
-            onClick={() => act('preset', { preset: 'short' })}
-          />
+            startIcon="hourglass-start"
+            onClick={() => act('preset', { preset: 'short' })}>{data.presets.short + "m"}</Button>
           <Button
-            icon="hourglass-start"
-            content={data.presets.medium + "m"} // BANDASTATION EDIT - Verbose presets
-            onClick={() => act('preset', { preset: 'medium' })}
-          />
+            startIcon="hourglass-start"
+            onClick={() => act('preset', { preset: 'medium' })}>{data.presets.medium + "m"}</Button>
           <Button
-            icon="hourglass-start"
-            content={data.presets.long + "m"} // BANDASTATION EDIT - Verbose presets
-            onClick={() => act('preset', { preset: 'long' })}
-          />
+            startIcon="hourglass-start"
+            onClick={() => act('preset', { preset: 'long' })}>{data.presets.long + "m"}</Button>
         </Section>
       </Window.Content>
     </Window>

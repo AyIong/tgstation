@@ -1,5 +1,5 @@
 import { Component, type RefObject } from 'react';
-import { clamp } from 'tgui-core/math';
+import { clamp } from 'tgui-modern/math';
 
 import { useBackend } from '../../backend';
 import { Stamp } from './Stamp';

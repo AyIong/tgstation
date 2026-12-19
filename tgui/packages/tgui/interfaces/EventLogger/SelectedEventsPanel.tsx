@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Box, Button, Section } from 'tgui-core/components';
+import { Box, Button, Section } from 'tgui-modern/components';
 import { sanitizeText } from '../../sanitize';
 import type { EventEntry, Track } from './types';
 import {
@@ -89,11 +89,9 @@ export function SelectedEventsPanel(props: SelectedEventsPanelProps) {
                 <LogTypeBadge log_type={evt.log_type} />
                 {coord && (
                   <Button
-                    icon="location-arrow"
-                    compact
+                    startIcon="location-arrow"
                     tooltip={`TP to (${coord.x},${coord.y},${coord.z})`}
-                    onClick={() => act('teleport_to_event', { id: evt.id })}
-                  />
+                    onClick={() => act('teleport_to_event', { id: evt.id })} />
                 )}
                 <Box inline color="label" mr={0.5}>
                   #{evt.id}

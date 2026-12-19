@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { Dropdown, Tooltip } from 'tgui-core/components';
+import { Dropdown, Tooltip } from 'tgui-modern/components';
 
 import type { PreferencesMenuData } from '../types';
 
@@ -46,11 +46,11 @@ export const JobSlotDropdown = (props: JobSlotDropdownProps) => {
     >
       <div>
         <Dropdown
-          noChevron
           iconOnly={currentSlotNumber === 0}
-          icon={currentSlotNumber === 0 ? 'user' : undefined}
+          icon={{
+            name: currentSlotNumber === 0 ? 'user' : undefined
+          }}
           width="auto"
-          menuWidth="auto"
           selected={String(currentSlotNumber)}
           options={slotOptions}
           onSelected={(value: number | string) => {
@@ -59,8 +59,7 @@ export const JobSlotDropdown = (props: JobSlotDropdownProps) => {
               job: name,
               profile: slot > 0 ? slot : -1,
             });
-          }}
-        />
+          }} />
       </div>
     </Tooltip>
   );

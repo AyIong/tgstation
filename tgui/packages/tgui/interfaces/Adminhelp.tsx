@@ -6,8 +6,8 @@ import {
   NoticeBox,
   Stack,
   TextArea,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -87,7 +87,7 @@ export const Adminhelp = (props) => {
                       }
                     }}
                     color={requestForAdmin ? 'orange' : 'blue'}
-                    icon={requestForAdmin ? 'check-square-o' : 'square-o'}
+                    startIcon={requestForAdmin ? 'check-square-o' : 'square-o'}
                     disabled={bannedFromUrgentAhelp}
                     tooltip={
                       bannedFromUrgentAhelp

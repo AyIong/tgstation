@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { NoticeBox, VirtualList } from 'tgui-core/components';
+import { NoticeBox, VirtualList } from 'tgui-modern/components';
 
 import { Scrubber } from '../../common/AtmosControls';
 import type { AirAlarmData } from '../types';

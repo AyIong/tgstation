@@ -1,10 +1,10 @@
 @mixin palette {
   --tablet-accent: var(--color-gold);
   --tablet-surface: hsl(from var(--color-blue) h 25 10);
-  --tablet-muted: color-mix(in srgb, var(--color-white) 72%, var(--tablet-surface));
-  --tablet-panel: color-mix(in srgb, var(--tablet-surface) 96%, var(--color-white));
-  --tablet-raised: color-mix(in srgb, var(--tablet-surface) 89%, var(--color-white));
-  --tablet-line: color-mix(in srgb, var(--tablet-surface) 82%, var(--color-white));
+  --tablet-muted: color-mix(in srgb, white 72%, var(--tablet-surface));
+  --tablet-panel: color-mix(in srgb, var(--tablet-surface) 96%, white);
+  --tablet-raised: color-mix(in srgb, var(--tablet-surface) 89%, white);
+  --tablet-line: color-mix(in srgb, var(--tablet-surface) 82%, white);
 }
 
 @mixin navigation {
@@ -14,7 +14,7 @@
   position: relative;
   gap: 0.35rem;
   padding: 0.55rem 0.8rem 0.4rem;
-  background: color-mix(in srgb, var(--tablet-surface) 75%, var(--color-black));
+  background: color-mix(in srgb, var(--tablet-surface) 75%, black);
 
   &::before {
     content: '';
@@ -50,12 +50,12 @@
 
   button:hover {
     background: var(--tablet-raised);
-    color: var(--color-text);
+    color: var(--text-color);
   }
 
   button[aria-current='page'],
   button[aria-pressed='true'] {
-    color: var(--color-text);
+    color: var(--text-color);
     background: var(--tablet-raised);
     box-shadow: inset 0 -0.18rem var(--tablet-accent);
   }

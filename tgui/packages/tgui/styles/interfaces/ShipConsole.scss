@@ -1,5 +1,6 @@
+// TODO(tgui-modern): check by hand: no equivalent for classes .Table__row--header; tgui-core component variables left as is, they do not exist in tgui-modern: --section-separator-color, --button-background-disabled, --button-background-selected, --progress-bar-background, --progress-bar-fill, --progress-bar-border-radius, --progress-bar-color
 // Instrument palette shared by the bridge and the smaller onboard terminals.
-.Layout__content.Window__content.ShipConsole,
+.layout-content.Window__content.ShipConsole,
 .SpaceNavigation--bridge {
   --nav-ink: #e2edf0;
   --nav-screen: #071118;
@@ -70,46 +71,46 @@
     box-shadow: inset 0 1px 5px #03080c, 0 1px #546570;
   }
 
-  .Section {
+  .section {
     border: 2px solid #111b22;
     border-bottom-color: #4a5b63;
     border-radius: 4px;
     box-shadow: inset 0 0 0 1px #263d46, 0 1px 3px #060e14;
   }
-  .Section__title {
+  .section-title {
     background: #132732;
     border-bottom-width: 1px;
   }
-  .Section__titleText,
+  .section-title .left-side,
   .Table__row--header {
     font: bold 12px/1.4 Consolas, monospace;
     letter-spacing: 0.8px;
     text-transform: uppercase;
     color: var(--nav-phosphor);
   }
-  .LabeledList__label {
+  .labeledlist-cell.label {
     color: var(--nav-muted);
   }
-  .Table__row:not(.Table__row--header) > .Table__cell {
+  .table-row:not(.Table__row--header) > .table-cell {
     padding-block: 4px;
     border-top: 1px solid #203641;
   }
-  .Table__cell + .Table__cell {
+  .table-cell + .table-cell {
     padding-left: 6px;
   }
-  .Button--color--bad {
+  .button.pal-bad {
     background: #722e28;
     color: #ffcdc0;
   }
-  .Button--color--good {
+  .button.pal-good {
     background: #17524b;
     color: #a0f4dc;
   }
-  .Button--fluid {
+  .button.fluid {
     line-height: 2.2;
     text-align: center;
   }
-  .NoticeBox {
+  .noticebox {
     font-style: normal;
     border-left: 3px solid var(--noticebox-background);
     background: color-mix(in srgb, var(--noticebox-background) 14%, var(--nav-screen));
@@ -121,7 +122,7 @@
 .ShipCombatPower,
 .ShipDropPods,
 .ShipWeapons__presets {
-  .Button--color--default {
+  .button.pal-primary {
     color: #d3e2e8;
     background: linear-gradient(#3a4c57, #20313d);
     border: 1px solid #0b151c;
@@ -129,21 +130,21 @@
     box-shadow: inset 0 -2px #17232c, 0 1px #091116;
     border-radius: 4px;
 
-    &.Button--selected {
+    &.button.selected {
       color: #8ffff0;
       border-color: #50b6ad;
       background: linear-gradient(#1e4a4b, #103339);
       box-shadow: inset 0 -2px #5fead9, 0 0 6px #65e9e72b;
     }
-    &:hover:not(.Button--disabled, :disabled) {
+    &:hover:not(.disabled, :disabled) {
       filter: brightness(1.2);
     }
-    &:active:not(.Button--disabled, :disabled) {
+    &:active:not(.disabled, :disabled) {
       box-shadow: inset 0 2px 6px #040911;
     }
   }
 
-  .ProgressBar {
+  .progressbar {
     --progress-bar-background: #0e202a;
     --progress-bar-fill: #63dfcf;
     --progress-bar-border-radius: 2px;
@@ -152,7 +153,7 @@
     font: bold 12px/1.6 Consolas, monospace;
     text-shadow: 0 1px 2px black;
   }
-  .ProgressBar__fill {
+  .progressbar-fill {
     background: linear-gradient(transparent 78%, var(--progress-bar-color) 78%),
       color-mix(in srgb, var(--progress-bar-color) 31%, #0a1922);
     &::after {

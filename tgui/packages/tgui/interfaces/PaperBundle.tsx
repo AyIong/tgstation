@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import { Box, Button, Section, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -46,7 +46,7 @@ export function PaperBundle() {
             <Stack align="center">
               <Stack.Item>
                 <Button
-                  icon="chevron-left"
+                  startIcon="chevron-left"
                   tooltip="Предыдущая страница"
                   disabled={page <= 1}
                   onClick={() => act('previous', pageParams)}
@@ -57,7 +57,7 @@ export function PaperBundle() {
               </Stack.Item>
               <Stack.Item>
                 <Button
-                  icon="chevron-right"
+                  startIcon="chevron-right"
                   tooltip="Следующая страница"
                   disabled={page >= page_count}
                   onClick={() => act('next', pageParams)}
@@ -66,7 +66,7 @@ export function PaperBundle() {
               <Stack.Item grow>{page_name}</Stack.Item>
               <Stack.Item>
                 <Button
-                  icon="eye"
+                  startIcon="eye"
                   disabled={!page_ref}
                   onClick={() => act('open', pageParams)}
                 >
@@ -75,7 +75,7 @@ export function PaperBundle() {
               </Stack.Item>
               <Stack.Item>
                 <Button
-                  icon="eject"
+                  startIcon="eject"
                   disabled={!can_remove}
                   onClick={() => act('remove', pageParams)}
                 >

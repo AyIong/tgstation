@@ -5,8 +5,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -76,7 +76,9 @@ const PipeTypeSection = (props) => {
         {categories.map((category, i) => (
           <Tabs.Tab
             key={category.cat_name}
-            icon={ICON_BY_CATEGORY_NAME[category.cat_name]}
+            icon={{
+              name: ICON_BY_CATEGORY_NAME[category.cat_name]
+            }}
             selected={category.cat_name === shownCategory.cat_name}
             onClick={() => setCategoryName(category.cat_name)}
           >
@@ -88,7 +90,6 @@ const PipeTypeSection = (props) => {
         <Button
           key={recipe.pipe_index}
           fluid
-          ellipsis
           tooltip={recipe.pipe_name}
           onClick={() =>
             act('pipe_type', {
@@ -96,8 +97,7 @@ const PipeTypeSection = (props) => {
               pipe_dir: recipe.dir,
               category: shownCategory.cat_name,
             })
-          }
-        >
+          }>
           {recipe.pipe_name}
         </Button>
       ))}

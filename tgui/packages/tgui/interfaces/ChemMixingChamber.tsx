@@ -6,9 +6,9 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { round, toFixed } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { round, toFixed } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -50,7 +50,6 @@ export const ChemMixingChamber = (props) => {
                       width="65px"
                       unit="K"
                       step={10}
-                      stepPixelSize={3}
                       value={round(targetTemp, 0.1)}
                       minValue={0}
                       maxValue={1000}
@@ -58,8 +57,7 @@ export const ChemMixingChamber = (props) => {
                         act('temperature', {
                           target: value,
                         })
-                      }
-                    />
+                      } />
                   </Stack.Item>
                 </Stack>
               }
@@ -108,15 +106,13 @@ export const ChemMixingChamber = (props) => {
                   <Stack fill>
                     <Stack.Item grow>
                       <Button
-                        content="Add Reagent"
                         color="good"
-                        icon="plus"
+                        startIcon="plus"
                         onClick={() =>
                           act('add', {
                             amount: reagentQuantity,
                           })
-                        }
-                      />
+                        }>Add Reagent</Button>
                     </Stack.Item>
                     <Stack.Item>
                       <NumberInput
@@ -125,10 +121,8 @@ export const ChemMixingChamber = (props) => {
                         minValue={1}
                         maxValue={100}
                         step={1}
-                        stepPixelSize={3}
                         width="39px"
-                        onChange={(value) => setReagentQuantity(value)}
-                      />
+                        onChange={(value) => setReagentQuantity(value)} />
                       <Box inline mr={1} />
                     </Stack.Item>
                   </Stack>
@@ -146,7 +140,7 @@ export const ChemMixingChamber = (props) => {
                           </Stack.Item>
                           <Stack.Item>
                             <Button
-                              icon="minus"
+                              startIcon="minus"
                               color="bad"
                               onClick={() =>
                                 act('remove', {

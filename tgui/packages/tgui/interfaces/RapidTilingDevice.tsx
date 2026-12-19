@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Box, Button, Section, Stack, Tabs } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
-import { capitalizeAll } from 'tgui-core/string';
+import { Box, Button, Section, Stack, Tabs } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
+import { capitalizeAll } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -57,15 +57,12 @@ const DirectionSelect = (props) => {
         {tile_dirs.map((dir) => (
           <Stack.Item key={dir}>
             <Button.Checkbox
-              content={dir}
-              color="transparent"
               checked={dir === selected_direction}
               onClick={() =>
                 act('set_dir', {
                   dir: dir,
                 })
-              }
-            />
+              }>{dir}</Button.Checkbox>
           </Stack.Item>
         ))}
       </Stack>
@@ -113,7 +110,7 @@ const TileDesignSection = (props) => {
         <Button
           key={i + 1}
           fluid
-          color="transparent"
+          variant="transparent"
           selected={
             recipe.name === selected_recipe &&
             shownCategory.category_name === selected_category

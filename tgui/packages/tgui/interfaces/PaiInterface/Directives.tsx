@@ -5,8 +5,8 @@ import {
   LabeledList,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { decodeHtmlEntities } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { DIRECTIVE_COMPREHENSION, DIRECTIVE_ORDER } from './constants';
 import type { PaiData } from './types';

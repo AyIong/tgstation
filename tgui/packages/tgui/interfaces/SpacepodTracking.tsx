@@ -1,4 +1,4 @@
-import { Box, LabeledList, ProgressBar, Section } from 'tgui-core/components';
+import { Box, LabeledList, ProgressBar, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

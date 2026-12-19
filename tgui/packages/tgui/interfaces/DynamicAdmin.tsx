@@ -4,7 +4,6 @@ import {
   Box,
   Button,
   Dropdown,
-  Flex,
   Input,
   LabeledList,
   NoticeBox,
@@ -12,9 +11,9 @@ import {
   Stack,
   Tabs,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -162,12 +161,12 @@ const StatusPanel = () => {
             key={name}
             label={`${readableRulesesetCategory(name)} Ruleset Count`}
           >
-            <Flex>
-              <Flex.Item>{count}</Flex.Item>
+            <Stack>
+              <Stack.Item>{count}</Stack.Item>
               {(name !== 'roundstart' || !roundstarted) && (
-                <Flex.Item ml={1}>
+                <Stack.Item ml={1}>
                   <Button
-                    icon="plus"
+                    startIcon="plus"
                     tooltip="Add one max ruleset of this type"
                     tooltipPosition="right"
                     onClick={() =>
@@ -176,12 +175,12 @@ const StatusPanel = () => {
                       })
                     }
                   />
-                </Flex.Item>
+                </Stack.Item>
               )}
               {(name !== 'roundstart' || !roundstarted) && (
-                <Flex.Item ml={0.5}>
+                <Stack.Item ml={0.5}>
                   <Button
-                    icon="times"
+                    startIcon="times"
                     disabled={count === 0}
                     tooltip="Set max ruleset of this type to 0"
                     tooltipPosition="right"
@@ -192,36 +191,36 @@ const StatusPanel = () => {
                       })
                     }
                   />
-                </Flex.Item>
+                </Stack.Item>
               )}
-            </Flex>
+            </Stack>
           </LabeledList.Item>
         ))}
       {time_until_lights > 0 ? (
         <LabeledList.Item label="Light Midround Start">
-          <Flex>
-            <Flex.Item>
+          <Stack>
+            <Stack.Item>
               <Box>{formatTime(time_until_lights)}</Box>
-            </Flex.Item>
-            <Flex.Item>
+            </Stack.Item>
+            <Stack.Item>
               <Button ml={1} onClick={() => act('light_start_now')}>
                 Start Now
               </Button>
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </LabeledList.Item>
       ) : (
         <>
           <LabeledList.Item label="Light Midround Cooldown">
-            <Flex>
-              <Flex.Item>
+            <Stack>
+              <Stack.Item>
                 <Box>
                   {time_until_next_midround > 0
                     ? formatTime(time_until_next_midround)
                     : `Next dynamic tick (${formatTime(next_dynamic_tick)})`}
                 </Box>
-              </Flex.Item>
-              <Flex.Item>
+              </Stack.Item>
+              <Stack.Item>
                 <Button
                   ml={1}
                   disabled={time_until_next_midround <= 0}
@@ -229,12 +228,12 @@ const StatusPanel = () => {
                 >
                   Reset Cooldown
                 </Button>
-              </Flex.Item>
-            </Flex>
+              </Stack.Item>
+            </Stack>
           </LabeledList.Item>
           <LabeledList.Item label="Light Midround Chance">
-            <Flex>
-              <Flex.Item>
+            <Stack>
+              <Stack.Item>
                 <Box
                   inline
                   style={{
@@ -245,41 +244,41 @@ const StatusPanel = () => {
                     {light_midround_chance}%
                   </Tooltip>
                 </Box>
-              </Flex.Item>
-              <Flex.Item>
+              </Stack.Item>
+              <Stack.Item>
                 <Button ml={1} onClick={() => act('max_light_chance')}>
                   {light_chance_maxxed ? 'Reset' : 'Set to 100%'}
                 </Button>
-              </Flex.Item>
-            </Flex>
+              </Stack.Item>
+            </Stack>
           </LabeledList.Item>
         </>
       )}
       {time_until_heavies > 0 ? (
         <LabeledList.Item label="Heavy Midround Start">
-          <Flex>
-            <Flex.Item>
+          <Stack>
+            <Stack.Item>
               <Box>{formatTime(time_until_heavies)}</Box>
-            </Flex.Item>
-            <Flex.Item>
+            </Stack.Item>
+            <Stack.Item>
               <Button ml={1} onClick={() => act('heavy_start_now')}>
                 Start Now
               </Button>
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </LabeledList.Item>
       ) : (
         <>
           <LabeledList.Item label="Heavy Midround Cooldown">
-            <Flex>
-              <Flex.Item>
+            <Stack>
+              <Stack.Item>
                 <Box>
                   {time_until_next_midround > 0
                     ? formatTime(time_until_next_midround)
                     : `Next dynamic tick (${formatTime(next_dynamic_tick)})`}
                 </Box>
-              </Flex.Item>
-              <Flex.Item>
+              </Stack.Item>
+              <Stack.Item>
                 <Button
                   ml={1}
                   disabled={time_until_next_midround <= 0}
@@ -287,12 +286,12 @@ const StatusPanel = () => {
                 >
                   Reset Cooldown
                 </Button>
-              </Flex.Item>
-            </Flex>
+              </Stack.Item>
+            </Stack>
           </LabeledList.Item>
           <LabeledList.Item label="Heavy Midround Chance">
-            <Flex>
-              <Flex.Item>
+            <Stack>
+              <Stack.Item>
                 <Box
                   inline
                   style={{
@@ -303,41 +302,41 @@ const StatusPanel = () => {
                     {heavy_midround_chance}%
                   </Tooltip>
                 </Box>
-              </Flex.Item>
-              <Flex.Item>
+              </Stack.Item>
+              <Stack.Item>
                 <Button ml={1} onClick={() => act('max_heavy_chance')}>
                   {heavy_chance_maxxed ? 'Reset' : 'Set to 100%'}
                 </Button>
-              </Flex.Item>
-            </Flex>
+              </Stack.Item>
+            </Stack>
           </LabeledList.Item>
         </>
       )}
       {time_until_latejoins > 0 ? (
         <LabeledList.Item label="Latejoin Start">
-          <Flex>
-            <Flex.Item>
+          <Stack>
+            <Stack.Item>
               <Box>{formatTime(time_until_latejoins)}</Box>
-            </Flex.Item>
-            <Flex.Item>
+            </Stack.Item>
+            <Stack.Item>
               <Button ml={1} onClick={() => act('latejoin_start_now')}>
                 Start Now
               </Button>
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </LabeledList.Item>
       ) : (
         <>
           <LabeledList.Item label="Latejoin Cooldown">
-            <Flex>
-              <Flex.Item>
+            <Stack>
+              <Stack.Item>
                 <Box>
                   {time_until_next_latejoin
                     ? formatTime(time_until_next_latejoin)
                     : 'Next latejoin'}
                 </Box>
-              </Flex.Item>
-              <Flex.Item>
+              </Stack.Item>
+              <Stack.Item>
                 <Button
                   ml={1}
                   disabled={time_until_next_latejoin <= 0}
@@ -345,12 +344,12 @@ const StatusPanel = () => {
                 >
                   Reset Cooldown
                 </Button>
-              </Flex.Item>
-            </Flex>
+              </Stack.Item>
+            </Stack>
           </LabeledList.Item>
           <LabeledList.Item label="Latejoin Chance">
-            <Flex>
-              <Flex.Item>
+            <Stack>
+              <Stack.Item>
                 <Box
                   inline
                   style={{
@@ -365,13 +364,13 @@ const StatusPanel = () => {
                     {latejoin_chance}% ({failed_latejoins} failed attempts)
                   </Tooltip>
                 </Box>
-              </Flex.Item>
-              <Flex.Item>
+              </Stack.Item>
+              <Stack.Item>
                 <Button ml={1} onClick={() => act('max_latejoin_chance')}>
                   {latejoin_chance_maxxed ? 'Reset' : 'Set to 100%'}
                 </Button>
-              </Flex.Item>
-            </Flex>
+              </Stack.Item>
+            </Stack>
           </LabeledList.Item>
         </>
       )}
@@ -470,7 +469,7 @@ const RulesetsPanel = () => {
                 <Stack.Item key={ruleset.id}>
                   <Button
                     mr={0.5}
-                    icon="times"
+                    startIcon="times"
                     tooltip="Remove from queue"
                     onClick={() =>
                       act('remove_queued_ruleset', {
@@ -496,8 +495,8 @@ const RulesetsPanel = () => {
             ) : (
               active_rulesets.map((ruleset) => (
                 <Stack.Item key={ruleset.id}>
-                  <Flex>
-                    <Flex.Item
+                  <Stack>
+                    <Stack.Item
                       style={
                         ruleset.hidden
                           ? { textDecoration: 'line-through' }
@@ -505,11 +504,11 @@ const RulesetsPanel = () => {
                       }
                     >
                       {ruleset.name} ({ruleset.id})
-                    </Flex.Item>
-                    <Flex.Item ml={1}>
+                    </Stack.Item>
+                    <Stack.Item ml={1}>
                       <Button.Checkbox
                         checked={ruleset.hidden}
-                        icon="times"
+                        startIcon="times"
                         tooltip="If checked, this ruleset
                           will not show in the roundend report."
                         onClick={() =>
@@ -518,8 +517,8 @@ const RulesetsPanel = () => {
                           })
                         }
                       />
-                    </Flex.Item>
-                  </Flex>
+                    </Stack.Item>
+                  </Stack>
                   <BlockQuote>
                     Selected: {getPlayerString(ruleset.selected_players)}
                   </BlockQuote>
@@ -571,12 +570,12 @@ const RulesetsPanel = () => {
                       .sort((a, b) => (a.name > b.name ? 1 : -1))
                       .map((ruleset, index) => (
                         <Stack.Item key={ruleset.id}>
-                          <Flex>
+                          <Stack>
                             {ruleset_category === 'roundstart' ||
                             ruleset_category === 'latejoin' ? (
-                              <Flex.Item>
+                              <Stack.Item>
                                 <Button
-                                  icon="plus"
+                                  startIcon="plus"
                                   tooltip={
                                     ruleset_category === 'roundstart' &&
                                     roundstarted
@@ -594,11 +593,11 @@ const RulesetsPanel = () => {
                                     })
                                   }
                                 />
-                              </Flex.Item>
+                              </Stack.Item>
                             ) : (
-                              <Flex.Item>
+                              <Stack.Item>
                                 <Button
-                                  icon="play"
+                                  startIcon="play"
                                   tooltip="Execute this ruleset"
                                   tooltipPosition="right"
                                   onClick={() =>
@@ -607,11 +606,11 @@ const RulesetsPanel = () => {
                                     })
                                   }
                                 />
-                              </Flex.Item>
+                              </Stack.Item>
                             )}
                             {(ruleset_category !== 'roundstart' ||
                               !roundstarted) && (
-                              <Flex.Item>
+                              <Stack.Item>
                                 <Button.Checkbox
                                   ml={0.5}
                                   tooltipPosition="right"
@@ -631,9 +630,9 @@ const RulesetsPanel = () => {
                                     })
                                   }
                                 />
-                              </Flex.Item>
+                              </Stack.Item>
                             )}
-                            <Flex.Item
+                            <Stack.Item
                               style={{
                                 borderBottom:
                                   '2px dotted rgba(255, 255, 255, 0.8)',
@@ -643,8 +642,8 @@ const RulesetsPanel = () => {
                               <Tooltip content={`ID: ${ruleset.id}`}>
                                 {ruleset.name}
                               </Tooltip>
-                            </Flex.Item>
-                          </Flex>
+                            </Stack.Item>
+                          </Stack>
                         </Stack.Item>
                       ))}
                   </Stack>

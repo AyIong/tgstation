@@ -1,4 +1,4 @@
-import { Icon, Stack, Tooltip } from 'tgui-core/components';
+import { Icon, Stack, Tooltip } from 'tgui-modern/components';
 
 export function ShowPing(props) {
   const { user } = props;

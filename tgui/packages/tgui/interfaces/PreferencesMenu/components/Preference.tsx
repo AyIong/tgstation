@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Stack } from 'tgui-core/components';
+import { Stack } from 'tgui-modern/components';
 
 type PreferenceProps = {
   id: string;

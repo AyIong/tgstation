@@ -7,8 +7,8 @@ import {
   Stack,
   Table,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -115,7 +115,6 @@ function LobbyDisplay(props) {
         ) : (
           <Dropdown
             width={10}
-            noChevron
             selected={lobby.name}
             options={['Close', 'View']}
             onSelected={(value) =>
@@ -123,8 +122,7 @@ function LobbyDisplay(props) {
                 id: lobby.name,
                 func: value,
               })
-            }
-          />
+            } />
         )}
       </Table.Cell>
       <Table.Cell>{lobby.map}</Table.Cell>

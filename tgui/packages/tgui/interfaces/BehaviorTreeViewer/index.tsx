@@ -13,7 +13,7 @@ import {
   InfinitePlane,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { resolveAsset } from '../../assets';
 import { useBackend } from '../../backend';
@@ -509,6 +509,7 @@ export function BehaviorTreeViewer() {
     [animNow],
   );
 
+  // TODO(tgui-modern): InfinitePlane API changed completely (minScale/maxScale/background/planeImage/storageKey/buttons...); migrate by hand.
   return (
     <Window title="Behavior Tree Viewer" width={1200} height={700}>
       <Window.Content
@@ -542,7 +543,7 @@ export function BehaviorTreeViewer() {
               </Stack.Item>
               <Stack.Item>
                 <Button
-                  icon="crosshairs"
+                  startIcon="crosshairs"
                   color={awaiting_pick ? 'yellow' : 'default'}
                   onClick={() => act('pick_target')}
                 >
@@ -551,7 +552,7 @@ export function BehaviorTreeViewer() {
               </Stack.Item>
               <Stack.Item>
                 <Button
-                  icon="times"
+                  startIcon="times"
                   color="red"
                   disabled={!mob_name}
                   onClick={() => act('clear')}

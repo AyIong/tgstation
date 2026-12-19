@@ -7,7 +7,7 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -79,11 +79,7 @@ export const AtmosControlConsole = (props) => {
               title={selectedChamber ? selectedChamber.name : 'Chamber Reading'}
               buttons={
                 !!reconnecting && (
-                  <Button
-                    icon="undo"
-                    content="Reconnect"
-                    onClick={() => act('reconnect')}
-                  />
+                  <Button startIcon="undo" onClick={() => act('reconnect')}>Reconnect</Button>
                 )
               }
             >
@@ -105,23 +101,17 @@ export const AtmosControlConsole = (props) => {
                       <LabeledList>
                         <LabeledList.Item label="Input Injector">
                           <Button
-                            icon={
-                              selectedChamber.input_info.active
-                                ? 'power-off'
-                                : 'times'
-                            }
-                            content={
-                              selectedChamber.input_info.active
-                                ? 'Injecting'
-                                : 'Off'
-                            }
+                            startIcon={selectedChamber.input_info.active
+                              ? 'power-off'
+                              : 'times'}
                             selected={selectedChamber.input_info.active}
                             onClick={() =>
                               act('toggle_input', {
                                 chamber: selectedChamber.id,
                               })
-                            }
-                          />
+                            }>{selectedChamber.input_info.active
+                              ? 'Injecting'
+                              : 'Off'}</Button>
                         </LabeledList.Item>
                         <LabeledList.Item label="Input Rate">
                           <NumberInput
@@ -149,23 +139,17 @@ export const AtmosControlConsole = (props) => {
                       <LabeledList>
                         <LabeledList.Item label="Output Regulator">
                           <Button
-                            icon={
-                              selectedChamber.output_info.active
-                                ? 'power-off'
-                                : 'times'
-                            }
-                            content={
-                              selectedChamber.output_info.active
-                                ? 'Open'
-                                : 'Closed'
-                            }
+                            startIcon={selectedChamber.output_info.active
+                              ? 'power-off'
+                              : 'times'}
                             selected={selectedChamber.output_info.active}
                             onClick={() =>
                               act('toggle_output', {
                                 chamber: selectedChamber.id,
                               })
-                            }
-                          />
+                            }>{selectedChamber.output_info.active
+                              ? 'Open'
+                              : 'Closed'}</Button>
                         </LabeledList.Item>
                         <LabeledList.Item label="Output Pressure">
                           <NumberInput

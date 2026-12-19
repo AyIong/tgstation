@@ -9,8 +9,8 @@ import {
   NumberInput,
   Section,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import type { HypertorusFilter } from '.';
 import { HelpDummy, HoverHelp } from './helpers';
@@ -93,17 +93,15 @@ const ComboKnob = (props: ComboProps) => {
         minValue={minValue}
         maxValue={maxValue}
         step={step}
-        stepPixelSize={1}
-        onChange={(_, v) => act(parameter, { [parameter]: v })}
-        {...rest}
-      />
+        onChange={v => act(parameter, { [parameter]: v })}
+        {...rest} />
       <Button
         fluid
         position="absolute"
         top="-2px"
         right="-20px"
-        color="transparent"
-        icon="fast-forward"
+        variant="transparent"
+        startIcon="fast-forward"
         onClick={() => act(parameter, { [parameter]: maxValue })}
       />
       <Button
@@ -111,8 +109,8 @@ const ComboKnob = (props: ComboProps) => {
         position="absolute"
         top="16px"
         right="-20px"
-        color="transparent"
-        icon="undo"
+        variant="transparent"
+        startIcon="undo"
         onClick={() => act(parameter, { [parameter]: defaultValue })}
       />
       <Button
@@ -120,8 +118,8 @@ const ComboKnob = (props: ComboProps) => {
         position="absolute"
         top="34px"
         right="-20px"
-        color="transparent"
-        icon="fast-backward"
+        variant="transparent"
+        startIcon="fast-backward"
         onClick={() => act(parameter, { [parameter]: minValue })}
       />
     </Box>
@@ -219,11 +217,9 @@ export const HypertorusWasteRemove = (props) => {
           }
         >
           <Button
-            icon={waste_remove ? 'power-off' : 'times'}
-            content={waste_remove ? 'Вкл' : 'Выкл'}
+            startIcon={waste_remove ? 'power-off' : 'times'}
             selected={waste_remove}
-            onClick={() => act('waste_remove')}
-          />
+            onClick={() => act('waste_remove')}>{waste_remove ? 'Вкл' : 'Выкл'}</Button>
         </LabeledList.Item>
         <LabeledList.Item
           label={
@@ -234,7 +230,6 @@ export const HypertorusWasteRemove = (props) => {
           }
         >
           <NumberInput
-            animated
             tickWhileDragging
             value={mod_filtering_rate}
             unit="mol/s"
@@ -245,8 +240,7 @@ export const HypertorusWasteRemove = (props) => {
               act('mod_filtering_rate', {
                 mod_filtering_rate: value,
               })
-            }
-          />
+            } />
         </LabeledList.Item>
         <LabeledList.Item
           label={

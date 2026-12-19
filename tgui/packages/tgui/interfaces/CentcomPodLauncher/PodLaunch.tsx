@@ -1,4 +1,4 @@
-import { Box, Button } from 'tgui-core/components';
+import { Box, Button } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { useCompact } from './hooks';

@@ -6,7 +6,7 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import type { CommandData } from './data';
 import { Credits, EntrySelect } from './Fields';
@@ -94,18 +94,16 @@ export function History(props: {
       </Stack.Item>
       <Stack.Item>
         <Button
-          icon="chevron-left"
+          startIcon="chevron-left"
           disabled={currentPage === 0}
           onClick={() => changePage(currentPage - 1)}
         >
           Назад
         </Button>
         <Button
-          icon="chevron-right"
-          iconPosition="right"
+          endIcon="chevron-right"
           disabled={currentPage === lastPage}
-          onClick={() => changePage(currentPage + 1)}
-        >
+          onClick={() => changePage(currentPage + 1)}>
           Далее
         </Button>
       </Stack.Item>
@@ -119,12 +117,12 @@ export function History(props: {
         reference && (
           <>
             <Button
-              icon="arrow-left"
+              startIcon="arrow-left"
               onClick={() => props.openOrder(reference)}
             >
               К заявке
             </Button>
-            <Button color="transparent" onClick={props.openAll}>
+            <Button variant="transparent" onClick={props.openAll}>
               Весь журнал
             </Button>
           </>
@@ -144,7 +142,7 @@ export function History(props: {
               placeholder="Поиск по журналу"
             />
             <Button
-              icon="sliders"
+              startIcon="sliders"
               selected={filtersOpen}
               aria-expanded={filtersOpen}
               onClick={() => setFiltersOpen(!filtersOpen)}
@@ -208,9 +206,9 @@ export function History(props: {
             <Box mt={0.5} color="label">
               {matches} из {total}
               <Button
-                color="transparent"
+                variant="transparent"
                 ml={0.5}
-                icon="xmark"
+                startIcon="xmark"
                 onClick={() => {
                   setFilters(emptyFilters);
                   requestHistory(0, emptyFilters);
@@ -283,11 +281,7 @@ export function History(props: {
                     <strong>{typeNames[entry.type] ?? entry.type}</strong>
                     {entryReference &&
                       (link ? (
-                        <Button
-                          compact
-                          color="transparent"
-                          onClick={() => link(entryReference)}
-                        >
+                        <Button variant="transparent" onClick={() => link(entryReference)}>
                           {links.orders.has(entryReference)
                             ? 'Заявка'
                             : 'Поручение'}{' '}

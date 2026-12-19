@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Section, Stack } from 'tgui-core/components';
+import { Section, Stack } from 'tgui-modern/components';
 
 import { Window } from '../../layouts';
 import { Lookup } from './Lookup';

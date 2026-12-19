@@ -1,4 +1,4 @@
-import { Box, Button, Icon, ProgressBar, Section } from 'tgui-core/components';
+import { Box, Button, Icon, ProgressBar, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -13,20 +13,16 @@ export const NtosSpectreMeter = (props) => {
           <Box>
             <Button
               inline
-              icon="cog"
-              content={auto_mode ? 'Auto' : 'Manual'}
+              startIcon="cog"
               onClick={() => act('toggle_mode')}
               selected={auto_mode}
-              tooltip="Toggle automatic scanning. Can be noisy"
-            />
+              tooltip="Toggle automatic scanning. Can be noisy">{auto_mode ? 'Auto' : 'Manual'}</Button>
             <Button
               inline
-              icon="magnifying-glass"
-              content="Scan"
+              startIcon="magnifying-glass"
               disabled={auto_mode || on_cooldown}
               tooltip="Has cooldown of about 2 seconds"
-              onClick={() => act('manual_scan')}
-            />
+              onClick={() => act('manual_scan')}>Scan</Button>
           </Box>
           <ProgressBar
             value={spook_value}
@@ -45,9 +41,9 @@ export const NtosSpectreMeter = (props) => {
               fontFamily="Comic Sans MS"
               fluid
             >
-              <Icon spin name="ghost" />
+              <Icon animation="spin" name="ghost" />
               {` Spookiness: ${spook_value}% `}
-              <Icon spin name="ghost" />
+              <Icon animation="spin" name="ghost" />
             </Box>
           </ProgressBar>
         </Section>

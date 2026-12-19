@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useBackend, useLocalState } from 'tgui/backend';
-import { Box, Button, Input, Section, Stack } from 'tgui-core/components';
+import { Box, Button, Input, Section, Stack } from 'tgui-modern/components';
 
 import {
   getDefaultPrintDescription,
@@ -77,7 +77,7 @@ export const RecordPrint = (props) => {
       buttons={
         <>
           <Button
-            icon="question"
+            startIcon="question"
             onClick={() => swapTabs(PRINTOUT.Missing)}
             selected={printType === PRINTOUT.Missing}
             tooltip="Печатает постер с фото и описанием."
@@ -87,7 +87,7 @@ export const RecordPrint = (props) => {
           </Button>
           <Button
             disabled={innocent}
-            icon="file-alt"
+            startIcon="file-alt"
             onClick={() => swapTabs(PRINTOUT.Rapsheet)}
             selected={printType === PRINTOUT.Rapsheet}
             tooltip={`Печатает бумагу с записями охраны.${
@@ -99,7 +99,7 @@ export const RecordPrint = (props) => {
           </Button>
           <Button
             disabled={innocent}
-            icon="handcuffs"
+            startIcon="handcuffs"
             onClick={() => swapTabs(PRINTOUT.Wanted)}
             selected={printType === PRINTOUT.Wanted}
             tooltip={`Печатает постер с фото и преступлениями.${
@@ -109,7 +109,7 @@ export const RecordPrint = (props) => {
           >
             Розыск
           </Button>
-          <Button color="bad" icon="times" onClick={reset} />
+          <Button color="bad" startIcon="times" onClick={reset} />
         </>
       }
       fill
@@ -121,7 +121,7 @@ export const RecordPrint = (props) => {
           <Box>Введите заголовок:</Box>
           <Input onChange={setHeader} maxLength={7} value={header} />
           <Button
-            icon="sync"
+            startIcon="sync"
             onClick={() => clearField('header')}
             tooltip="Сбросить"
           />
@@ -130,7 +130,7 @@ export const RecordPrint = (props) => {
           <Box>Введите псевдоним:</Box>
           <Input onChange={setAlias} maxLength={42} value={alias} width="55%" />
           <Button
-            icon="sync"
+            startIcon="sync"
             onClick={() => clearField('alias')}
             tooltip="Сбросить"
           />
@@ -148,7 +148,7 @@ export const RecordPrint = (props) => {
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="sync"
+                startIcon="sync"
                 onClick={() => clearField('description')}
                 tooltip="Сбросить"
               />

@@ -1,6 +1,6 @@
 import { sortBy } from 'es-toolkit';
 import { useMemo } from 'react';
-import { Box, Dropdown, Stack } from 'tgui-core/components';
+import { Box, Dropdown, Stack } from 'tgui-modern/components';
 
 import type {
   Feature,

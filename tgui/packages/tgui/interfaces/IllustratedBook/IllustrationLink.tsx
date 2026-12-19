@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button } from 'tgui-core/components';
+import { Button } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import type { Book } from '../IllustratedBook';
 
@@ -36,7 +36,7 @@ export function IllustrationLink(props: {
     return (
       <div className="IllustratedBook__tools">
         <Button
-          icon="link"
+          startIcon="link"
           disabled={disabled}
           onClick={() => link.changeUrl('')}
         >
@@ -58,7 +58,7 @@ export function IllustrationLink(props: {
       </label>
       <div className="IllustratedBook__tools">
         <Button
-          icon="image"
+          startIcon="image"
           disabled={disabled || !url.trim() || (!!requestId && !preview?.error)}
           onClick={() => {
             const id = `${Date.now()}-${++requestSequence}`;

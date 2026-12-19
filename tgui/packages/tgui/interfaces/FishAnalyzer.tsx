@@ -1,17 +1,7 @@
 import { useState } from 'react';
-import {
-  Box,
-  Button,
-  DmIcon,
-  Flex,
-  Icon,
-  Input,
-  ProgressBar,
-  Section,
-  Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { Box, Button, DmIcon, Icon, Input, ProgressBar, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -129,8 +119,8 @@ const FishItem = (props) => {
   return (
     <Stack vertical>
       <Stack.Item minHeight="105px">
-        <Flex>
-          <Flex.Item width="40px">
+        <Stack>
+          <Stack.Item width="40px">
             <Stack vertical>
               <Stack.Item>
                 <DmIcon
@@ -148,8 +138,8 @@ const FishItem = (props) => {
                 {fish.fish_size} cm
               </Stack.Item>
             </Stack>
-          </Flex.Item>
-          <Flex.Item grow ml={1}>
+          </Stack.Item>
+          <Stack.Item grow ml={1}>
             <Stack vertical>
               <Stack.Item style={{ fontSize: '13px', fontWeight: 'bold' }}>
                 {dissectName(fish.fish_name).toUpperCase()}
@@ -167,7 +157,7 @@ const FishItem = (props) => {
               </Stack.Item>
               <Stack.Item mt={2}>
                 {fish.fish_traits.length === 0 ? (
-                  <Button color="transparent" tooltip="Fish has no traits!">
+                  <Button variant="transparent" tooltip="Fish has no traits!">
                     None
                   </Button>
                 ) : (
@@ -175,7 +165,7 @@ const FishItem = (props) => {
                     {fish.fish_traits.map((trait, index) => (
                       <Stack.Item mt={-1} key={index}>
                         <Button
-                          color="transparent"
+                          variant="transparent"
                           tooltip={
                             <Stack vertical>
                               <Stack.Item>
@@ -193,8 +183,8 @@ const FishItem = (props) => {
                 )}
               </Stack.Item>
             </Stack>
-          </Flex.Item>
-          <Flex.Item grow ml={2}>
+          </Stack.Item>
+          <Stack.Item grow ml={2}>
             <Stack vertical>
               <Stack.Item>
                 Health:{' '}
@@ -234,12 +224,12 @@ const FishItem = (props) => {
                 )}
               </Stack.Item>
             </Stack>
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       </Stack.Item>
       <Stack.Item>
-        <Flex>
-          <Flex.Item
+        <Stack>
+          <Stack.Item
             width="25%"
             grow
             style={{
@@ -247,8 +237,8 @@ const FishItem = (props) => {
             }}
           >
             {fish.fish_min_temp}k - {fish.fish_max_temp}k
-          </Flex.Item>
-          <Flex.Item
+          </Stack.Item>
+          <Stack.Item
             ml={3}
             grow
             style={{
@@ -256,8 +246,8 @@ const FishItem = (props) => {
             }}
           >
             {dissectName(fish.fish_fluid_type)}
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       </Stack.Item>
     </Stack>
   );
@@ -267,16 +257,16 @@ const EvolutionItem = (props) => {
   const { evolution, fish } = props;
 
   return (
-    <Flex>
-      <Flex.Item mt={1}>
+    <Stack>
+      <Stack.Item mt={1}>
         <DmIcon
           icon={fish.fish_icon}
           icon_state={fish.fish_icon_state}
           height="32px"
           width="32px"
         />
-      </Flex.Item>
-      <Flex.Item>
+      </Stack.Item>
+      <Stack.Item>
         <Stack ml={0.5} vertical align="center">
           <Stack.Item mt={2} style={{ fontSize: '8px' }}>
             {evolution.evolution_probability}%
@@ -285,8 +275,8 @@ const EvolutionItem = (props) => {
             <Icon style={{ fontSize: '15px' }} color="red" name="arrow-right" />
           </Stack.Item>
         </Stack>
-      </Flex.Item>
-      <Flex.Item>
+      </Stack.Item>
+      <Stack.Item>
         <DmIcon
           mt={1}
           icon={evolution.evolution_icon}
@@ -294,8 +284,8 @@ const EvolutionItem = (props) => {
           height="32px"
           width="32px"
         />
-      </Flex.Item>
-    </Flex>
+      </Stack.Item>
+    </Stack>
   );
 };
 

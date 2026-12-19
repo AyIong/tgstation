@@ -12,10 +12,10 @@ import {
   Tabs,
   Tooltip,
   VirtualList,
-} from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
-import { type BooleanLike, classes } from 'tgui-core/react';
-import { capitalize } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { useFuzzySearch } from 'tgui-modern/hooks';
+import { type BooleanLike, classes } from 'tgui-modern/react';
+import { capitalize } from 'tgui-modern/string';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { MaterialAccessBar } from './Fabrication/MaterialAccessBar';
@@ -87,14 +87,18 @@ export const OreSilo = (props: Data) => {
           <Stack.Item>
             <Tabs fluid>
               <Tabs.Tab
-                icon="plug"
+                icon={{
+                  name: 'plug'
+                }}
                 selected={currentTab === Tab.Machines}
                 onClick={() => setCurrentTab(Tab.Machines)}
               >
                 Connections
               </Tabs.Tab>
               <Tabs.Tab
-                icon="book-bookmark"
+                icon={{
+                  name: 'book-bookmark'
+                }}
                 selected={currentTab === Tab.Logs}
                 onClick={() => setCurrentTab(Tab.Logs)}
               >
@@ -295,7 +299,7 @@ const LogsList = (props: LogsListProps) => {
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="close"
+                startIcon="close"
                 onClick={() => setQuery('')}
                 disabled={!query}
               />
@@ -394,7 +398,7 @@ const LogEntry = (props: Log) => {
           <Stack.Item>
             <Button
               disabled
-              icon={expanded ? 'arrow-down' : 'arrow-right'}
+              startIcon={expanded ? 'arrow-down' : 'arrow-right'}
               color="disabled"
             />
           </Stack.Item>
@@ -414,7 +418,7 @@ const LogEntry = (props: Log) => {
             {` ${formatAmount(action, amount)} ${noun}`}
           </Stack.Item>
           <Stack.Item style={{ display: 'flex', alignItems: 'center' }}>
-            <Button icon="user" color="gray">
+            <Button startIcon="user" color="gray">
               {user_data.name} ({user_data.assignment})
             </Button>
           </Stack.Item>

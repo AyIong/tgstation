@@ -12,8 +12,8 @@ import {
   mouseButtonToByond,
   setupMouseButtonPassthrough,
 } from 'tgui/mouseButtons';
-import { canStealFocus, globalEvents } from 'tgui-core/events';
-import { vecLength, vecSubtract } from 'tgui-core/vector';
+import { canStealFocus, globalEvents } from 'tgui-modern/events';
+import { vecLength, vecSubtract } from 'tgui-modern/vector';
 
 // Empyrically determined number for the smallest possible
 // text you can select with the mouse.

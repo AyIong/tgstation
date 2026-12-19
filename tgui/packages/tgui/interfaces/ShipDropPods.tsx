@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -165,7 +165,7 @@ function DropControl({ data }: { data: Data }) {
               {distanceLabel(data.launch_range, data.au_scale)}
             </span>
             <Button
-              icon="satellite-dish"
+              startIcon="satellite-dish"
               disabled={!data.scan_ready}
               selected={!!data.radar?.active_enabled}
               {...buttonRole}
@@ -243,7 +243,7 @@ function DropControl({ data }: { data: Data }) {
                       : null}
                 </small>
                 <Button
-                  icon="wrench"
+                  startIcon="wrench"
                   disabled={!launcher.can_assemble}
                   onClick={() => act('assemble', { launcher: launcher.id })}
                 >
@@ -275,7 +275,7 @@ function DropControl({ data }: { data: Data }) {
             <div role="status">{blocker || 'Готово к пуску'}</div>
             <Button
               className="ShipDropPods__fire"
-              icon="rocket"
+              startIcon="rocket"
               disabled={!!blocker}
               onClick={() => {
                 if (!blocker && launcher && target && landingSection) {

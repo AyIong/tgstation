@@ -12,8 +12,8 @@ import {
   Stack,
   Table,
   Tooltip,
-} from 'tgui-core/components';
-import { capitalizeFirst } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalizeFirst } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { Fallback } from './Fallback';
@@ -62,15 +62,13 @@ export function PlantAnalyzerSeedStats(props) {
             <Stack.Item width="100%">
               <Button
                 fluid
-                icon="scissors"
+                startIcon="scissors"
                 disabled={1}
                 color="teal"
-                ellipsis
                 tooltip={
                   'Using secateurs on the plant will produce a graft \
                   containing the listed gene.'
-                }
-              >
+                }>
                 {getTraitInfo(seed_data.graft_gene, trait_db)?.name ||
                   'No graft gene'}
               </Button>
@@ -83,16 +81,14 @@ export function PlantAnalyzerSeedStats(props) {
                       <Stack.Item key={`preview_${mutation}`} width="100%">
                         <Button
                           fluid
-                          ellipsis
-                          icon="dna"
+                          startIcon="dna"
                           disabled={1}
                           color="olive"
                           textColor="black"
                           tooltip={
                             'Once sufficiently unstable the plant may mutate \
                     into the listed plant.'
-                          }
-                        >
+                          }>
                           {mutation}
                         </Button>
                       </Stack.Item>
@@ -247,16 +243,12 @@ export function PlantAnalyzerSeedStats(props) {
                 return (
                   <Stack.Item key={`${trait}_removable`} width="100%">
                     <Button
-                      ellipsis
                       fluid
-                      color={
-                        seed_data.core_traits.includes(trait)
-                          ? 'transparent'
-                          : 'blue'
-                      }
+                      color={!seed_data.core_traits.includes(trait) && 'blue'}
+                      variant="transparent"
                       disabled={1}
                       tooltip={traitInfo?.description}
-                      icon={traitInfo?.icon}
+                      startIcon={traitInfo?.icon}
                     >
                       {traitInfo?.name || 'Unknown Trait'}
                     </Button>
@@ -277,13 +269,7 @@ export function PlantAnalyzerSeedStats(props) {
                 {Object.entries(collapsible.data).map(
                   ([dataText, dataTooltip]) => (
                     <Stack.Item key={dataText} width="100%">
-                      <Button
-                        ellipsis
-                        fluid
-                        color="transparent"
-                        disabled={1}
-                        tooltip={dataTooltip}
-                      >
+                      <Button fluid variant="transparent" disabled={1} tooltip={dataTooltip}>
                         {dataText}
                       </Button>
                     </Stack.Item>
@@ -373,10 +359,10 @@ export function PlantAnalyzerSeedChems(props) {
                   {totalPercentage > 100 && (
                     <Blink>
                       <Button
-                        icon="exclamation-triangle"
+                        startIcon="exclamation-triangle"
                         ml={1}
                         disabled={1}
-                        color="transparent"
+                        variant="transparent"
                         tooltip="Exceeds 100% - each reagent
                         will be proportionally reduced in the product."
                       />

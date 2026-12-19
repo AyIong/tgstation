@@ -3,8 +3,8 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -27,7 +27,7 @@ export const Electropack = (props) => {
           <LabeledList>
             <LabeledList.Item label="Power">
               <Button
-                icon={power ? 'power-off' : 'times'}
+                startIcon={power ? 'power-off' : 'times'}
                 selected={power}
                 onClick={() => act('power')}
               >
@@ -38,7 +38,7 @@ export const Electropack = (props) => {
               label="Frequency"
               buttons={
                 <Button
-                  icon="sync"
+                  startIcon="sync"
                   onClick={() =>
                     act('reset', {
                       reset: 'freq',
@@ -50,11 +50,9 @@ export const Electropack = (props) => {
               }
             >
               <NumberInput
-                animated
                 tickWhileDragging
                 unit="kHz"
                 step={0.2}
-                stepPixelSize={6}
                 minValue={minFrequency / 10}
                 maxValue={maxFrequency / 10}
                 value={frequency / 10}
@@ -64,14 +62,13 @@ export const Electropack = (props) => {
                   act('freq', {
                     freq: value,
                   })
-                }
-              />
+                } />
             </LabeledList.Item>
             <LabeledList.Item
               label="Code"
               buttons={
                 <Button
-                  icon="sync"
+                  startIcon="sync"
                   onClick={() =>
                     act('reset', {
                       reset: 'code',
@@ -83,10 +80,8 @@ export const Electropack = (props) => {
               }
             >
               <NumberInput
-                animated
                 tickWhileDragging
                 step={1}
-                stepPixelSize={6}
                 minValue={1}
                 maxValue={100}
                 value={code}
@@ -95,8 +90,7 @@ export const Electropack = (props) => {
                   act('code', {
                     code: value,
                   })
-                }
-              />
+                } />
             </LabeledList.Item>
           </LabeledList>
         </Section>

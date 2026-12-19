@@ -1,4 +1,4 @@
-import { Box, Button, Section, Table, Tooltip } from 'tgui-core/components';
+import { Box, Button, Section, Table, Tooltip } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -98,7 +98,7 @@ export const HotkeysHelp = (props) => {
         <Section
           title="Sorted by Key"
           buttons={
-            <Button icon="wrench" onClick={() => act('open_keybindings')}>
+            <Button startIcon="wrench" onClick={() => act('open_keybindings')}>
               Open Hotkey Settings
             </Button>
           }

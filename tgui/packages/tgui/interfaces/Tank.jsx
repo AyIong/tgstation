@@ -4,9 +4,9 @@ import {
   NumberInput,
   RoundGauge,
   Section,
-} from 'tgui-core/components';
-import { formatSiUnit } from 'tgui-core/format';
-import { toFixed } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { formatSiUnit } from 'tgui-modern/format';
+import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -52,7 +52,7 @@ export const Tank = (props) => {
             </LabeledControls.Item>
             <LabeledControls.Item label="Pressure Regulator">
               <Button
-                icon="fast-backward"
+                startIcon="fast-backward"
                 disabled={data.ReleasePressure === data.minReleasePressure}
                 onClick={() =>
                   act('pressure', {
@@ -61,7 +61,6 @@ export const Tank = (props) => {
                 }
               />
               <NumberInput
-                animated
                 value={parseFloat(data.releasePressure)}
                 width="65px"
                 unit="kPa"
@@ -72,10 +71,9 @@ export const Tank = (props) => {
                   act('pressure', {
                     pressure: value,
                   })
-                }
-              />
+                } />
               <Button
-                icon="fast-forward"
+                startIcon="fast-forward"
                 disabled={data.ReleasePressure === data.maxReleasePressure}
                 onClick={() =>
                   act('pressure', {
@@ -84,15 +82,13 @@ export const Tank = (props) => {
                 }
               />
               <Button
-                icon="undo"
-                content=""
+                startIcon="undo"
                 disabled={data.ReleasePressure === data.defaultReleasePressure}
                 onClick={() =>
                   act('pressure', {
                     pressure: 'reset',
                   })
-                }
-              />
+                }></Button>
             </LabeledControls.Item>
           </LabeledControls>
         </Section>

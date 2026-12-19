@@ -6,7 +6,7 @@ import {
   Divider,
   LabeledList,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { logger } from '../../logging';

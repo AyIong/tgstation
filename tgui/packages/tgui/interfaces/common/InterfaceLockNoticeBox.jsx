@@ -1,4 +1,4 @@
-import { Button, Flex, NoticeBox } from 'tgui-core/components';
+import { Button, Stack, NoticeBox } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 
@@ -29,24 +29,22 @@ export const InterfaceLockNoticeBox = (props) => {
   if (siliconUser) {
     return (
       <NoticeBox color="grey">
-        <Flex align="center">
-          <Flex.Item>Состояние блокировки интерфейса:</Flex.Item>
-          <Flex.Item grow={1} />
-          <Flex.Item>
+        <Stack align="center">
+          <Stack.Item>Состояние блокировки интерфейса:</Stack.Item>
+          <Stack.Item grow={1} />
+          <Stack.Item>
             <Button
               m={0}
               color={locked ? 'red' : 'green'}
-              icon={locked ? 'lock' : 'unlock'}
-              content={locked ? 'Заблокирован' : 'Разблокирован'}
+              startIcon={locked ? 'lock' : 'unlock'}
               disabled={preventLocking}
               onClick={() => {
                 if (onLockStatusChange) {
                   onLockStatusChange(!locked);
                 }
-              }}
-            />
-          </Flex.Item>
-        </Flex>
+              }}>{locked ? 'Заблокирован' : 'Разблокирован'}</Button>
+          </Stack.Item>
+        </Stack>
       </NoticeBox>
     );
   }

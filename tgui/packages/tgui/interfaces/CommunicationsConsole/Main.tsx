@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Box, Button, Flex, Modal, Section } from 'tgui-core/components';
-import { capitalize } from 'tgui-core/string';
+import { Box, Button, Stack, Modal, Section } from 'tgui-modern/components';
+import { capitalize } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { AlertButton } from './AlertButton';
@@ -48,7 +48,7 @@ export function PageMain(props) {
         <Section title="Emergency Shuttle">
           {shuttleCalled ? (
             <Button.Confirm
-              icon="space-shuttle"
+              startIcon="space-shuttle"
               color="bad"
               disabled={!canRecallShuttles || !shuttleRecallable}
               tooltip={
@@ -64,7 +64,7 @@ export function PageMain(props) {
             </Button.Confirm>
           ) : (
             <Button
-              icon="space-shuttle"
+              startIcon="space-shuttle"
               disabled={shuttleCanEvacOrFailReason !== 1}
               tooltip={
                 shuttleCanEvacOrFailReason !== 1
@@ -91,14 +91,14 @@ export function PageMain(props) {
 
       {!!canSetAlertLevel && (
         <Section title="Alert Level">
-          <Flex justify="space-between">
-            <Flex.Item>
+          <Stack justify="space-between">
+            <Stack.Item>
               <Box>
                 Currently on <b>{capitalize(alertLevel)}</b> Alert
               </Box>
-            </Flex.Item>
+            </Stack.Item>
 
-            <Flex.Item>
+            <Stack.Item>
               <AlertButton
                 alertLevel="green"
                 onClick={() => setNewAlertLevel('green')}
@@ -108,16 +108,16 @@ export function PageMain(props) {
                 alertLevel="blue"
                 onClick={() => setNewAlertLevel('blue')}
               />
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </Section>
       )}
 
       <Section title="Functions">
-        <Flex direction="column">
+        <Stack direction="column">
           {!!canMakeAnnouncement && (
             <Button
-              icon="bullhorn"
+              startIcon="bullhorn"
               onClick={() => act('makePriorityAnnouncement')}
             >
               Make Priority Announcement
@@ -126,8 +126,8 @@ export function PageMain(props) {
 
           {!!canToggleEmergencyAccess && (
             <Button.Confirm
-              icon="id-card-o"
-              confirmIcon="id-card-o"
+              startIcon="id-card-o"
+              confirmedIcon="id-card-o"
               color={emergencyAccess ? 'bad' : undefined}
               onClick={() => act('toggleEmergencyAccess')}
             >
@@ -138,7 +138,7 @@ export function PageMain(props) {
 
           {!syndicate && (
             <Button
-              icon="desktop"
+              startIcon="desktop"
               onClick={() =>
                 act('setState', { state: ShuttleState.CHANGING_STATUS })
               }
@@ -148,7 +148,7 @@ export function PageMain(props) {
           )}
 
           <Button
-            icon="envelope-o"
+            startIcon="envelope-o"
             onClick={() => act('setState', { state: ShuttleState.MESSAGES })}
           >
             Message List
@@ -156,7 +156,7 @@ export function PageMain(props) {
 
           {canBuyShuttles !== 0 && (
             <Button
-              icon="shopping-cart"
+              startIcon="shopping-cart"
               disabled={canBuyShuttles !== 1}
               // canBuyShuttles is a string detailing the fail reason
               // if one can be given
@@ -172,7 +172,7 @@ export function PageMain(props) {
 
           {!!canMessageAssociates && (
             <Button
-              icon="comment-o"
+              startIcon="comment-o"
               disabled={!importantActionReady}
               onClick={() => setMessagingAssociates(true)}
             >
@@ -182,7 +182,7 @@ export function PageMain(props) {
 
           {!!canRequestNuke && (
             <Button
-              icon="radiation"
+              startIcon="radiation"
               disabled={!importantActionReady}
               onClick={() => setRequestingNukeCodes(true)}
             >
@@ -193,7 +193,7 @@ export function PageMain(props) {
           {/** BANDASTATION ADDITION - START */}
           {!!canRequestERT && (
             <Button
-              icon="people-group"
+              startIcon="people-group"
               disabled={!importantActionReady}
               onClick={() => setRequestingERT(true)}
             >
@@ -203,11 +203,11 @@ export function PageMain(props) {
           {/** BANDASTATION ADDITION - END */}
 
           {!!emagged && !syndicate && (
-            <Button icon="undo" onClick={() => act('restoreBackupRoutingData')}>
+            <Button startIcon="undo" onClick={() => act('restoreBackupRoutingData')}>
               Restore Backup Routing Data
             </Button>
           )}
-        </Flex>
+        </Stack>
       </Section>
 
       {!!canMessageAssociates && messagingAssociates && (
@@ -280,14 +280,14 @@ export function PageMain(props) {
 
       {!!canSetAlertLevel && showAlertLevelConfirm && (
         <Modal>
-          <Flex direction="column" textAlign="center" width="300px">
-            <Flex.Item fontSize="16px" mb={2}>
+          <Stack direction="column" textAlign="center" width="300px">
+            <Stack.Item fontSize="16px" mb={2}>
               Swipe ID to confirm change
-            </Flex.Item>
+            </Stack.Item>
 
-            <Flex.Item mr={2} mb={1}>
+            <Stack.Item mr={2} mb={1}>
               <Button
-                icon="id-card-o"
+                startIcon="id-card-o"
                 color="good"
                 fontSize="16px"
                 onClick={() => {
@@ -301,43 +301,43 @@ export function PageMain(props) {
               </Button>
 
               <Button
-                icon="times"
+                startIcon="times"
                 color="bad"
                 fontSize="16px"
                 onClick={() => setNewAlertLevel('')}
               >
                 Cancel
               </Button>
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </Modal>
       )}
 
       {!!canSendToSectors && sectors.length > 0 && (
         <Section title="Allied Sectors">
-          <Flex direction="column">
+          <Stack direction="column">
             {sectors.map((sectorName) => (
-              <Flex.Item key={sectorName}>
+              <Stack.Item key={sectorName}>
                 <Button
                   disabled={!importantActionReady}
                   onClick={() => setMessagingSector(sectorName)}
                 >
                   Send a message to station in {sectorName} sector
                 </Button>
-              </Flex.Item>
+              </Stack.Item>
             ))}
 
             {sectors.length > 2 && (
-              <Flex.Item>
+              <Stack.Item>
                 <Button
                   disabled={!importantActionReady}
                   onClick={() => setMessagingSector('all')}
                 >
                   Send a message to all allied station
                 </Button>
-              </Flex.Item>
+              </Stack.Item>
             )}
-          </Flex>
+          </Stack>
         </Section>
       )}
 

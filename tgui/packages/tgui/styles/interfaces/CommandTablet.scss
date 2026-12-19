@@ -1,6 +1,7 @@
+// TODO(tgui-modern): check by hand: no equivalent for classes .Section__buttons, .Section__rest, .Button--color--danger, .Dropdown__control, .Dropdown__input; tgui-core component variables left as is, they do not exist in tgui-modern: --dropdown-menu-background, --dropdown-menu-color, --dropdown-entry-background-hover, --dropdown-entry-background-selected, --dropdown-menu-blur, --section-separator-color, --section-separator-thickness, --button-background-default, --button-background-selected, --button-color, --button-color-transparent, --tab-color, ... (+4)
 @use 'command-terminal';
 
-body:has(.CommandTablet) .Dropdown__menu--wrapper,
+body:has(.CommandTablet) .dropdown-menu-wrapper,
 .CommandTabletLogin,
 .CommandTablet {
   @include command-terminal.palette;
@@ -8,47 +9,47 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper,
 }
 
 // Floating renders menus outside the window content.
-body:has(.CommandTablet) .Dropdown__menu--wrapper {
-  --dropdown-menu-background: color-mix(in srgb, var(--tablet-surface) 92%, var(--color-white));
-  --dropdown-menu-color: var(--color-white);
-  --dropdown-entry-background-hover: color-mix(in srgb, var(--tablet-surface) 80%, var(--color-white));
+body:has(.CommandTablet) .dropdown-menu-wrapper {
+  --dropdown-menu-background: color-mix(in srgb, var(--tablet-surface) 92%, white);
+  --dropdown-menu-color: white;
+  --dropdown-entry-background-hover: color-mix(in srgb, var(--tablet-surface) 80%, white);
   --dropdown-entry-background-selected: color-mix(in srgb, var(--tablet-surface) 77%, var(--tablet-accent));
   --dropdown-menu-blur: none;
 }
 
 .CommandTablet {
   --tablet-small: 1.167rem;
-  --tablet-muted: color-mix(in srgb, var(--color-white) 78%, var(--tablet-surface));
-  --tablet-line: color-mix(in srgb, var(--tablet-surface) 75%, var(--color-white));
-  --color-text: var(--color-white);
+  --tablet-muted: color-mix(in srgb, white 78%, var(--tablet-surface));
+  --tablet-line: color-mix(in srgb, var(--tablet-surface) 75%, white);
+  --text-color: white;
   --color-label: var(--tablet-muted);
-  --color-good: color-mix(in srgb, var(--color-green) 61%, var(--color-white));
-  --color-bad: color-mix(in srgb, var(--color-red) 58%, var(--color-white));
-  --color-average: color-mix(in srgb, var(--color-violet) 32%, var(--color-white));
-  --color-primary: color-mix(in srgb, var(--color-blue) 56%, var(--color-white));
+  --color-good: color-mix(in srgb, var(--color-green) 61%, white);
+  --color-bad: color-mix(in srgb, var(--color-red) 58%, white);
+  --color-average: color-mix(in srgb, var(--color-violet) 32%, white);
+  --primary-color: color-mix(in srgb, var(--color-blue) 56%, white);
   --section-background: var(--tablet-panel);
-  --section-title-color: var(--color-text);
+  --section-title-color: var(--text-color);
   --section-separator-color: var(--tablet-line);
   --section-separator-thickness: 1px;
   --button-background-default: var(--tablet-raised);
   --button-background-selected: color-mix(in srgb, var(--tablet-accent) 14%, var(--tablet-raised));
-  --button-color: var(--color-text);
+  --button-color: var(--text-color);
   --button-color-transparent: var(--tablet-muted);
-  --button-height: 2.75rem;
+  --base-height: 2.75rem;
   --tab-color: var(--tablet-muted);
   --tab-background-hover: var(--tablet-raised);
   --input-background: var(--tablet-surface);
-  --input-border-color: color-mix(in srgb, var(--tablet-surface) 58%, var(--color-white));
-  --input-color: var(--color-text);
+  --input-border-color: color-mix(in srgb, var(--tablet-surface) 58%, white);
+  --input-color: var(--text-color);
   --input-color-placeholder: var(--tablet-muted);
   --input-border-color-focus: var(--tablet-accent);
-  --candystripe-odd: color-mix(in srgb, var(--tablet-panel) 96%, var(--color-white));
+  --candystripe-odd: color-mix(in srgb, var(--tablet-panel) 96%, white);
   display: flex;
   flex-direction: column;
   height: 100%;
   min-width: 0;
   background-color: var(--tablet-surface);
-  color: var(--color-text);
+  color: var(--text-color);
   font-size: 1.333rem;
   line-height: 1.4;
   scrollbar-color: var(--tablet-line) var(--tablet-surface);
@@ -100,7 +101,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
 
   &__logout:hover {
     background: var(--tablet-raised);
-    color: var(--color-text);
+    color: var(--text-color);
   }
 
   &__body {
@@ -110,7 +111,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
     padding: 0.9rem 1rem 1rem;
     overflow-wrap: anywhere;
     scrollbar-gutter: stable;
-    background: url('tgui-core/assets/bg-nanotrasen.svg') no-repeat
+    background: url('tgui-modern/assets/bg-nanotrasen.svg') no-repeat
       right 1.5rem bottom 1.25rem / min(36%, 19rem) auto;
   }
 
@@ -122,15 +123,15 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
     border-bottom: 1px solid var(--tablet-line);
     background: var(--tablet-raised);
 
-    .Icon {
+    .icon {
       margin-right: 0.6em;
     }
 
-    &[data-kind='bad'] .Icon {
+    &[data-kind='bad'] .icon {
       color: var(--color-bad);
     }
 
-    &[data-kind='good'] .Icon {
+    &[data-kind='good'] .icon {
       color: var(--color-good);
     }
   }
@@ -154,7 +155,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
     font-variant-numeric: tabular-nums;
   }
 
-  .Section {
+  .section {
     margin-bottom: 0.65rem;
 
     &:last-child {
@@ -162,7 +163,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
     }
   }
 
-  .Section__title {
+  .section-title {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -171,10 +172,10 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
     padding: 0.75rem 0.9rem;
   }
 
-  .Section .Section__title .Section__titleText {
+  .section .section-title .section-title .left-side {
     flex: 1 1 14rem;
     min-width: 0;
-    color: var(--color-text);
+    color: var(--text-color);
     font-size: 1.667rem;
     line-height: 1.25;
     overflow-wrap: anywhere;
@@ -188,7 +189,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
     align-items: center;
     margin: 0;
 
-    .Button {
+    .button {
       margin: 0;
     }
 
@@ -197,57 +198,57 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
     }
   }
 
-  .Section:not(.Section--fitted) > .Section__rest > .Section__content {
+  .section:not(.fitted) > .Section__rest > .section-content {
     padding: 0.8rem 0.9rem;
   }
 
-  .Button,
-  .Input,
+  .button,
+  .input,
   &__select,
-  .Tab,
-  .LabeledList__label--nowrap,
+  .tab,
+  .labeledlist-cell.nowrap,
   .color-label {
     font-size: var(--tablet-small);
   }
 
-  .Button {
+  .button {
     max-width: 100%;
     white-space: normal;
     --adjust-color: 0;
   }
 
-  .Button--selected {
-    --button-color: color-mix(in srgb, var(--tablet-accent) 78%, var(--color-white));
+  .button.selected {
+    --button-color: color-mix(in srgb, var(--tablet-accent) 78%, white);
     --adjust-hover: 3;
   }
 
-  .Button.CommandTablet__primary {
+  .button.CommandTablet__primary {
     --color: var(--tablet-accent);
-    --button-color: var(--color-black);
+    --button-color: black;
     font-weight: bold;
   }
 
-  .Button--color--bad,
+  .button.pal-bad,
   .Button--color--danger {
     --color: color-mix(in srgb, var(--color-red) 35%, var(--tablet-panel));
-    --button-color: var(--color-white);
+    --button-color: white;
   }
 
-  .Button.Button--disabled {
+  .button.disabled {
     --button-background-disabled: var(--tablet-raised);
     --button-disabled-opacity: 1;
-    --button-color: color-mix(in srgb, var(--color-white) 62%, var(--tablet-surface));
+    --button-color: color-mix(in srgb, white 62%, var(--tablet-surface));
   }
 
-  .Input,
+  .input,
   &__select,
   .Dropdown__control,
   .Dropdown__input {
-    min-height: var(--button-height);
+    min-height: var(--base-height);
     max-width: 100%;
   }
 
-  .Input::placeholder {
+  .input::placeholder {
     font-style: normal;
   }
 
@@ -258,7 +259,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
     padding: 0.2rem 0.45rem;
     border: 1px solid var(--input-border-color);
     border-radius: var(--input-border-radius);
-    color: var(--color-text);
+    color: var(--text-color);
     background-color: var(--tablet-raised);
     color-scheme: dark;
     font-family: inherit;
@@ -274,7 +275,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
     display: inline-block;
     max-width: 100%;
     padding: 0.15rem 0.55rem;
-    border-radius: var(--border-radius-tiny);
+    border-radius: var(--border-radius-1);
     background-color: color-mix(in srgb, currentColor 11%, transparent);
     font-size: var(--tablet-small);
     font-weight: normal;
@@ -288,11 +289,11 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
     align-items: center;
     gap: 0.65rem;
 
-    > .Button {
+    > .button {
       margin: 0;
     }
 
-    > .Input {
+    > .input {
       flex: 1 1 18rem;
       min-width: 0;
     }
@@ -313,7 +314,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
   }
 
   &__nav button:focus-visible {
-    outline-color: var(--color-white);
+    outline-color: white;
     outline-offset: 1px;
   }
 
@@ -328,7 +329,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
       scrollbar-gutter: auto;
     }
 
-    .Section__title {
+    .section-title {
       padding: 0.6rem 0.7rem;
     }
   }
@@ -345,7 +346,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
         font-size: var(--tablet-small);
       }
 
-      .Icon {
+      .icon {
         font-size: 1.2rem;
       }
     }
@@ -361,7 +362,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
 .CommandTabletLogin {
   --login-accent: var(--tablet-accent);
   --login-surface: var(--tablet-surface);
-  --login-text: var(--color-white);
+  --login-text: white;
   --login-muted: var(--tablet-muted);
   display: grid;
   grid-template-rows: minmax(min-content, 1fr) auto;
@@ -372,7 +373,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
   background-color: var(--login-surface);
 
   &--frozen {
-    --login-accent: color-mix(in srgb, var(--color-bad) 75%, var(--color-white));
+    --login-accent: color-mix(in srgb, var(--color-bad) 75%, white);
   }
 
   &__stage {
@@ -382,7 +383,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
     justify-content: center;
     padding: 2rem 1.5rem;
     text-align: center;
-    background: url('tgui-core/assets/bg-nanotrasen.svg') no-repeat center /
+    background: url('tgui-modern/assets/bg-nanotrasen.svg') no-repeat center /
       min(80%, 43rem) auto;
   }
 
@@ -469,7 +470,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
   }
 
   &__controls {
-    background: color-mix(in srgb, var(--login-surface) 75%, var(--color-black));
+    background: color-mix(in srgb, var(--login-surface) 75%, black);
 
     &::before {
       content: '';
@@ -489,12 +490,12 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
     align-items: baseline;
     gap: 0.65rem;
     padding: 0.8rem 1.4rem;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--border-color);
     color: var(--login-text);
     line-height: 1.45;
     overflow-wrap: anywhere;
 
-    .Icon {
+    .icon {
       color: var(--color-average);
     }
   }
@@ -535,17 +536,17 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
   }
 
   &__primary {
-    color: var(--color-black);
+    color: black;
     background: var(--login-accent);
     font-weight: bold;
 
     &:enabled:hover {
-      background: color-mix(in srgb, var(--login-accent) 80%, var(--color-white));
+      background: color-mix(in srgb, var(--login-accent) 80%, white);
     }
 
     &:disabled {
       color: var(--login-muted);
-      background: var(--color-border);
+      background: var(--border-color);
       cursor: default;
     }
   }
@@ -556,7 +557,7 @@ body:has(.CommandTablet) .Dropdown__menu--wrapper {
 
     &:hover {
       color: var(--login-text);
-      background: var(--color-border);
+      background: var(--border-color);
     }
   }
 

@@ -3,7 +3,7 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -31,18 +31,14 @@ export const GulagTeleporterConsole = (props) => {
           buttons={
             <>
               <Button
-                content={teleporter_state_open ? 'Open' : 'Closed'}
                 disabled={teleporter_lock}
                 selected={teleporter_state_open}
-                onClick={() => act('toggle_open')}
-              />
+                onClick={() => act('toggle_open')}>{teleporter_state_open ? 'Open' : 'Closed'}</Button>
               <Button
-                icon={teleporter_lock ? 'lock' : 'unlock'}
-                content={teleporter_lock ? 'Locked' : 'Unlocked'}
+                startIcon={teleporter_lock ? 'lock' : 'unlock'}
                 selected={teleporter_lock}
                 disabled={teleporter_state_open}
-                onClick={() => act('teleporter_lock')}
-              />
+                onClick={() => act('teleporter_lock')}>{teleporter_lock ? 'Locked' : 'Unlocked'}</Button>
             </>
           }
         >
@@ -52,10 +48,7 @@ export const GulagTeleporterConsole = (props) => {
               color={teleporter ? 'good' : 'bad'}
               buttons={
                 !teleporter && (
-                  <Button
-                    content="Reconnect"
-                    onClick={() => act('scan_teleporter')}
-                  />
+                  <Button onClick={() => act('scan_teleporter')}>Reconnect</Button>
                 )
               }
             >
@@ -66,10 +59,7 @@ export const GulagTeleporterConsole = (props) => {
               color={beacon ? 'good' : 'bad'}
               buttons={
                 !beacon && (
-                  <Button
-                    content="Reconnect"
-                    onClick={() => act('scan_beacon')}
-                  />
+                  <Button onClick={() => act('scan_beacon')}>Reconnect</Button>
                 )
               }
             >
@@ -80,11 +70,7 @@ export const GulagTeleporterConsole = (props) => {
         <Section title="Prisoner Details">
           <LabeledList>
             <LabeledList.Item label="Prisoner ID">
-              <Button
-                fluid
-                content={id ? id_name : 'No ID'}
-                onClick={() => act('handle_id')}
-              />
+              <Button fluid onClick={() => act('handle_id')}>{id ? id_name : 'No ID'}</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Point Goal">
               <NumberInput
@@ -105,12 +91,10 @@ export const GulagTeleporterConsole = (props) => {
         </Section>
         <Button
           fluid
-          content="Process Prisoner"
           disabled={!can_teleport}
           textAlign="center"
           color="bad"
-          onClick={() => act('teleport')}
-        />
+          onClick={() => act('teleport')}>Process Prisoner</Button>
       </Window.Content>
     </Window>
   );

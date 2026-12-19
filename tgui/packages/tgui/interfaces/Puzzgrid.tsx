@@ -1,7 +1,7 @@
 import { range } from 'es-toolkit';
 import type { PropsWithChildren } from 'react';
-import { Box, Button, FitText, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, FitText, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -32,7 +32,6 @@ const PuzzgridButton = (
 ) => {
   return (
     <Button
-      verticalAlignContent="middle"
       style={{
         width: '100%',
         height: '100%',
@@ -41,8 +40,7 @@ const PuzzgridButton = (
         verticalAlign: 'middle',
         whiteSpace: 'normal',
       }}
-      {...props}
-    >
+      {...props}>
       <FitText maxFontSize={17} maxWidth={CELL_WIDTH}>
         {props.children}
       </FitText>

@@ -1,4 +1,4 @@
-import { Button, LabeledList, Section } from 'tgui-core/components';
+import { Button, LabeledList, Section, Divider } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -33,11 +33,9 @@ export const AiAirlock = (props) => {
               color={statusMain.color}
               buttons={
                 <Button
-                  icon="lightbulb-o"
+                  startIcon="lightbulb-o"
                   disabled={!data.power.main}
-                  content="Disrupt"
-                  onClick={() => act('disrupt-main')}
-                />
+                  onClick={() => act('disrupt-main')}>Disrupt</Button>
               }
             >
               {data.power.main ? 'Online' : 'Offline'}{' '}
@@ -51,11 +49,9 @@ export const AiAirlock = (props) => {
               color={statusBackup.color}
               buttons={
                 <Button
-                  icon="lightbulb-o"
+                  startIcon="lightbulb-o"
                   disabled={!data.power.backup}
-                  content="Disrupt"
-                  onClick={() => act('disrupt-backup')}
-                />
+                  onClick={() => act('disrupt-backup')}>Disrupt</Button>
               }
             >
               {data.power.backup ? 'Online' : 'Offline'}{' '}
@@ -70,23 +66,17 @@ export const AiAirlock = (props) => {
               buttons={
                 <>
                   <Button
-                    icon="wrench"
+                    startIcon="wrench"
                     disabled={!(data.wires.shock && data.shock === 0)}
-                    content="Restore"
-                    onClick={() => act('shock-restore')}
-                  />
+                    onClick={() => act('shock-restore')}>Restore</Button>
                   <Button
-                    icon="bolt"
+                    startIcon="bolt"
                     disabled={!data.wires.shock}
-                    content="Temporary"
-                    onClick={() => act('shock-temp')}
-                  />
+                    onClick={() => act('shock-temp')}>Temporary</Button>
                   <Button
-                    icon="bolt"
+                    startIcon="bolt"
                     disabled={!data.wires.shock}
-                    content="Permanent"
-                    onClick={() => act('shock-perm')}
-                  />
+                    onClick={() => act('shock-perm')}>Permanent</Button>
                 </>
               }
             >
@@ -104,12 +94,10 @@ export const AiAirlock = (props) => {
               color="bad"
               buttons={
                 <Button
-                  icon={data.id_scanner ? 'power-off' : 'times'}
-                  content={data.id_scanner ? 'Enabled' : 'Disabled'}
+                  startIcon={data.id_scanner ? 'power-off' : 'times'}
                   selected={data.id_scanner}
                   disabled={!data.wires.id_scanner}
-                  onClick={() => act('idscan-toggle')}
-                />
+                  onClick={() => act('idscan-toggle')}>{data.id_scanner ? 'Enabled' : 'Disabled'}</Button>
               }
             >
               {!data.wires.id_scanner && '[Wires have been cut!]'}
@@ -118,25 +106,21 @@ export const AiAirlock = (props) => {
               label="Emergency Access"
               buttons={
                 <Button
-                  icon={data.emergency ? 'power-off' : 'times'}
-                  content={data.emergency ? 'Enabled' : 'Disabled'}
+                  startIcon={data.emergency ? 'power-off' : 'times'}
                   selected={data.emergency}
-                  onClick={() => act('emergency-toggle')}
-                />
+                  onClick={() => act('emergency-toggle')}>{data.emergency ? 'Enabled' : 'Disabled'}</Button>
               }
             />
-            <LabeledList.Divider />
+            <Divider />
             <LabeledList.Item
               label="Door Bolts"
               color="bad"
               buttons={
                 <Button
-                  icon={data.locked ? 'lock' : 'unlock'}
-                  content={data.locked ? 'Lowered' : 'Raised'}
+                  startIcon={data.locked ? 'lock' : 'unlock'}
                   selected={data.locked}
                   disabled={!data.wires.bolts}
-                  onClick={() => act('bolt-toggle')}
-                />
+                  onClick={() => act('bolt-toggle')}>{data.locked ? 'Lowered' : 'Raised'}</Button>
               }
             >
               {!data.wires.bolts && '[Wires have been cut!]'}
@@ -146,12 +130,10 @@ export const AiAirlock = (props) => {
               color="bad"
               buttons={
                 <Button
-                  icon={data.feedback ? 'power-off' : 'times'}
-                  content={data.feedback ? 'Enabled' : 'Disabled'}
+                  startIcon={data.feedback ? 'power-off' : 'times'}
                   selected={data.feedback}
                   disabled={!data.wires.feedback}
-                  onClick={() => act('light-toggle')}
-                />
+                  onClick={() => act('light-toggle')}>{data.feedback ? 'Enabled' : 'Disabled'}</Button>
               }
             >
               {!data.wires.feedback && '[Wires have been cut!]'}
@@ -161,12 +143,10 @@ export const AiAirlock = (props) => {
               color="bad"
               buttons={
                 <Button
-                  icon={data.safe ? 'power-off' : 'times'}
-                  content={data.safe ? 'Enabled' : 'Disabled'}
+                  startIcon={data.safe ? 'power-off' : 'times'}
                   selected={data.safe}
                   disabled={!data.wires.safe}
-                  onClick={() => act('safe-toggle')}
-                />
+                  onClick={() => act('safe-toggle')}>{data.safe ? 'Enabled' : 'Disabled'}</Button>
               }
             >
               {!data.wires.safe && '[Wires have been cut!]'}
@@ -176,28 +156,24 @@ export const AiAirlock = (props) => {
               color="bad"
               buttons={
                 <Button
-                  icon={data.speed ? 'power-off' : 'times'}
-                  content={data.speed ? 'Enabled' : 'Disabled'}
+                  startIcon={data.speed ? 'power-off' : 'times'}
                   selected={data.speed}
                   disabled={!data.wires.timing}
-                  onClick={() => act('speed-toggle')}
-                />
+                  onClick={() => act('speed-toggle')}>{data.speed ? 'Enabled' : 'Disabled'}</Button>
               }
             >
               {!data.wires.timing && '[Wires have been cut!]'}
             </LabeledList.Item>
-            <LabeledList.Divider />
+            <Divider />
             <LabeledList.Item
               label="Door Control"
               color="bad"
               buttons={
                 <Button
-                  icon={data.opened ? 'sign-out-alt' : 'sign-in-alt'}
-                  content={data.opened ? 'Open' : 'Closed'}
+                  startIcon={data.opened ? 'sign-out-alt' : 'sign-in-alt'}
                   selected={data.opened}
                   disabled={data.locked || data.welded}
-                  onClick={() => act('open-close')}
-                />
+                  onClick={() => act('open-close')}>{data.opened ? 'Open' : 'Closed'}</Button>
               }
             >
               {!!(data.locked || data.welded) && (

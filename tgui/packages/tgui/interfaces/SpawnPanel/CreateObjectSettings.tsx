@@ -9,7 +9,7 @@ import {
   Slider,
   Stack,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import {
@@ -313,12 +313,10 @@ export function CreateObjectSettings(props: CreateObjectSettingsProps) {
                       maxValue={7}
                       step={1}
                       lineHeight={1}
-                      stepPixelSize={25}
                       value={direction}
                       format={(value) => dirValues[value].toString()}
-                      onChange={(e, value) => updateDirection(value)}
-                      disabled={isAnyPreciseModeActive}
-                    />
+                      onChange={(value, e) => updateDirection(value)}
+                      disabled={isAnyPreciseModeActive} />
                   </Stack.Item>
                 </Stack>
               </Table.Cell>
@@ -329,7 +327,7 @@ export function CreateObjectSettings(props: CreateObjectSettingsProps) {
                 <Stack>
                   <Stack.Item>
                     <Button
-                      icon={cordsType ? 'a' : 'r'}
+                      startIcon={cordsType ? 'a' : 'r'}
                       fontSize="14"
                       onClick={() => {
                         const newCordsType = cordsType ? 0 : 1;
@@ -387,7 +385,7 @@ export function CreateObjectSettings(props: CreateObjectSettingsProps) {
               <Stack vertical>
                 <Stack.Item>
                   <Button
-                    icon="gear"
+                    startIcon="gear"
                     onClick={() => setAdvancedSettings(true)}
                     style={{
                       height: '22px',
@@ -401,7 +399,7 @@ export function CreateObjectSettings(props: CreateObjectSettingsProps) {
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    icon="trash"
+                    startIcon="trash"
                     style={{
                       height: '22px',
                       width: '22px',
@@ -420,12 +418,10 @@ export function CreateObjectSettings(props: CreateObjectSettingsProps) {
                       width: '22px',
                       lineHeight: '22px',
                     }}
-                    icon={
-                      spawnLocation === 'At a marked object' ||
-                      spawnLocation === 'In the marked object'
-                        ? 'thumbtack'
-                        : 'eye-dropper'
-                    }
+                    startIcon={spawnLocation === 'At a marked object' ||
+                    spawnLocation === 'In the marked object'
+                      ? 'thumbtack'
+                      : 'eye-dropper'}
                     onClick={() => {
                       act('toggle-precise-mode', {
                         newPreciseType:
@@ -462,7 +458,7 @@ export function CreateObjectSettings(props: CreateObjectSettingsProps) {
                       fontSize: '20px',
                       alignContent: 'center',
                     }}
-                    icon={spawnLocationIcons[spawnLocation]}
+                    startIcon={spawnLocationIcons[spawnLocation]}
                     selected={isTargetMode && isPreciseModeActive}
                   >
                     SPAWN

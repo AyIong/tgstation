@@ -1,5 +1,5 @@
-import { Box, Button } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Button } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import type { DataCase } from './types';
@@ -43,24 +43,26 @@ export function BoardTabs(props) {
           {current_case - 1 === index && (
             <>
               <Button
-                color="transparent"
+                variant="transparent"
                 className="BoardTab__Button"
-                icon="times"
-                iconColor="black"
-                onClick={() => act('remove_case', { case_ref: item.ref })}
-              />
+                startIcon={{
+                  name: 'times',
+                  color: 'black'
+                }}
+                onClick={() => act('remove_case', { case_ref: item.ref })} />
               <Button
-                color="transparent"
+                variant="transparent"
                 className="BoardTab__Button"
-                icon="pen"
-                iconColor="black"
-                onClick={() => act('rename_case', { case_ref: item.ref })}
-              />
+                startIcon={{
+                  name: 'pen',
+                  color: 'black'
+                }}
+                onClick={() => act('rename_case', { case_ref: item.ref })} />
             </>
           )}
         </BoardTab>
       ))}
-      <Button color="transparent" icon="plus" onClick={() => act('add_case')} />
+      <Button variant="transparent" startIcon="plus" onClick={() => act('add_case')} />
     </Box>
   );
 }

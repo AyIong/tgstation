@@ -4,8 +4,8 @@ import {
   Button,
   LabeledList,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -37,19 +37,12 @@ export const CargoHoldTerminal = (props) => {
           title="Cargo Pad"
           buttons={
             <>
+              <Button startIcon="sync" disabled={!pad} onClick={() => act('recalc')}>Recalculate Value</Button>
               <Button
-                icon={'sync'}
-                content={'Recalculate Value'}
-                disabled={!pad}
-                onClick={() => act('recalc')}
-              />
-              <Button
-                icon={sending ? 'times' : 'arrow-up'}
-                content={sending ? 'Stop Sending' : 'Send Goods'}
+                startIcon={sending ? 'times' : 'arrow-up'}
                 selected={sending}
                 disabled={!pad}
-                onClick={() => act(sending ? 'stop' : 'send')}
-              />
+                onClick={() => act(sending ? 'stop' : 'send')}>{sending ? 'Stop Sending' : 'Send Goods'}</Button>
             </>
           }
         >

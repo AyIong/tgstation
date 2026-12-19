@@ -1,5 +1,5 @@
-import { Box, Button, Image, NoticeBox, Section } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Image, NoticeBox, Section } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -61,7 +61,7 @@ export const DestructiveAnalyzer = (props) => {
           title={loaded_item}
           buttons={
             <Button
-              icon="eject"
+              startIcon="eject"
               tooltip="Ejects the item currently inside the machine."
               onClick={() => act('eject_item')}
             />
@@ -89,7 +89,7 @@ export const DestructiveAnalyzer = (props) => {
                 </>
               )}
               <Button.Confirm
-                icon="hammer"
+                startIcon="hammer"
                 tooltip={
                   already_deconstructed
                     ? 'This item item has already been deconstructed, and will not give any additional information.'
@@ -105,7 +105,7 @@ export const DestructiveAnalyzer = (props) => {
           )}
           {node_data.map((node) => (
             <Button.Confirm
-              icon="cash-register"
+              startIcon="cash-register"
               mt={1}
               disabled={!node.node_hidden}
               key={node.node_path}

@@ -3,9 +3,9 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { decodeHtmlEntities } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { getGasLabel } from '../../constants';
@@ -62,19 +62,17 @@ export const Vent = (props: VentProps) => {
       buttons={
         <>
           <Button
-            icon={power ? 'power-off' : 'times'}
+            startIcon={power ? 'power-off' : 'times'}
             selected={power}
             disabled={integrity <= 0}
-            content={power ? 'On' : 'Off'}
             onClick={() =>
               act('power', {
                 ref: refID,
                 val: Number(!power),
               })
-            }
-          />
+            }>{power ? 'On' : 'Off'}</Button>
           <Button
-            icon="gauge-high"
+            startIcon="gauge-high"
             color={overclock ? 'green' : 'yellow'}
             disabled={integrity <= 0}
             onClick={() =>
@@ -99,40 +97,34 @@ export const Vent = (props: VentProps) => {
         </LabeledList.Item>
         <LabeledList.Item label="Mode">
           <Button
-            icon="sign-in-alt"
-            content={direction ? 'Pressurizing' : 'Siphoning'}
+            startIcon="sign-in-alt"
             color={!direction && 'danger'}
             onClick={() =>
               act('direction', {
                 ref: refID,
                 val: Number(!direction),
               })
-            }
-          />
+            }>{direction ? 'Pressurizing' : 'Siphoning'}</Button>
         </LabeledList.Item>
         <LabeledList.Item label="Pressure Regulator">
           <Button
-            icon="sign-in-alt"
-            content="Internal"
+            startIcon="sign-in-alt"
             selected={incheck}
             onClick={() =>
               act('incheck', {
                 ref: refID,
                 val: checks,
               })
-            }
-          />
+            }>Internal</Button>
           <Button
-            icon="sign-out-alt"
-            content="External"
+            startIcon="sign-out-alt"
             selected={excheck}
             onClick={() =>
               act('excheck', {
                 ref: refID,
                 val: checks,
               })
-            }
-          />
+            }>External</Button>
         </LabeledList.Item>
         {!!incheck && (
           <LabeledList.Item label="Internal Target">
@@ -151,15 +143,13 @@ export const Vent = (props: VentProps) => {
               }
             />
             <Button
-              icon="undo"
+              startIcon="undo"
               disabled={intdefault}
-              content="Reset"
               onClick={() =>
                 act('reset_internal_pressure', {
                   ref: refID,
                 })
-              }
-            />
+              }>Reset</Button>
           </LabeledList.Item>
         )}
         {!!excheck && (
@@ -179,15 +169,13 @@ export const Vent = (props: VentProps) => {
               }
             />
             <Button
-              icon="undo"
+              startIcon="undo"
               disabled={extdefault}
-              content="Reset"
               onClick={() =>
                 act('reset_external_pressure', {
                   ref: refID,
                 })
-              }
-            />
+              }>Reset</Button>
           </LabeledList.Item>
         )}
       </LabeledList>
@@ -203,49 +191,43 @@ export const Scrubber = (props: ScrubberProps) => {
       title={decodeHtmlEntities(long_name)}
       buttons={
         <Button
-          icon={power ? 'power-off' : 'times'}
-          content={power ? 'On' : 'Off'}
+          startIcon={power ? 'power-off' : 'times'}
           selected={power}
           onClick={() =>
             act('power', {
               ref: refID,
               val: Number(!power),
             })
-          }
-        />
+          }>{power ? 'On' : 'Off'}</Button>
       }
     >
       <LabeledList>
         <LabeledList.Item label="Mode">
           <Button
-            icon={scrubbing ? 'filter' : 'sign-in-alt'}
+            startIcon={scrubbing ? 'filter' : 'sign-in-alt'}
             color={!scrubbing && 'danger'}
-            content={scrubbing ? 'Scrubbing' : 'Siphoning'}
             onClick={() =>
               act('scrubbing', {
                 ref: refID,
                 val: Number(!scrubbing),
               })
-            }
-          />
+            }>{scrubbing ? 'Scrubbing' : 'Siphoning'}</Button>
           <Button
-            icon={widenet ? 'expand' : 'compress'}
+            startIcon={widenet ? 'expand' : 'compress'}
             selected={widenet}
-            content={widenet ? 'Expanded range' : 'Normal range'}
             onClick={() =>
               act('widenet', {
                 ref: refID,
                 val: Number(!widenet),
               })
-            }
-          />
+            }>{widenet ? 'Expanded range' : 'Normal range'}</Button>
         </LabeledList.Item>
         <LabeledList.Item label="Filters">
           {(scrubbing &&
             filter_types.map((filter) => (
               <Button
                 key={filter.gas_id}
-                icon={filter.enabled ? 'check-square-o' : 'square-o'}
+                startIcon={filter.enabled ? 'check-square-o' : 'square-o'}
                 tooltip={filter.gas_name}
                 selected={filter.enabled}
                 onClick={() =>

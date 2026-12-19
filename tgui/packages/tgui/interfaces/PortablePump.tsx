@@ -3,7 +3,7 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -68,7 +68,7 @@ export const PortablePump = (props) => {
             </LabeledList.Item>
             <LabeledList.Item label="Presets">
               <Button
-                icon="minus"
+                startIcon="minus"
                 disabled={targetPressure === minPressure}
                 onClick={() =>
                   act('pressure', {
@@ -77,7 +77,7 @@ export const PortablePump = (props) => {
                 }
               />
               <Button
-                icon="sync"
+                startIcon="sync"
                 disabled={targetPressure === defaultPressure}
                 onClick={() =>
                   act('pressure', {
@@ -86,7 +86,7 @@ export const PortablePump = (props) => {
                 }
               />
               <Button
-                icon="plus"
+                startIcon="plus"
                 disabled={targetPressure === maxPressure}
                 onClick={() =>
                   act('pressure', {

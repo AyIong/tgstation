@@ -1,13 +1,4 @@
-import {
-  Box,
-  Button,
-  Flex,
-  LabeledList,
-  NoticeBox,
-  Section,
-  Stack,
-  Tabs,
-} from 'tgui-core/components';
+import { Box, Button, LabeledList, NoticeBox, Section, Stack, Tabs } from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
@@ -37,11 +28,9 @@ const DopplerArrayContent = (props) => {
       <Button
         textAlign="center"
         fluid
-        icon="eject"
-        content="Eject Disk"
+        startIcon="eject"
         disabled={!disk}
-        onClick={() => act('eject_disk')}
-      />
+        onClick={() => act('eject_disk')}>Eject Disk</Button>
     </Section>
   );
   const DopplerArrayRecords = (
@@ -51,7 +40,9 @@ const DopplerArrayContent = (props) => {
           <Tabs vertical>
             {records.map((record) => (
               <Tabs.Tab
-                icon="file"
+                icon={{
+                  name: 'file'
+                }}
                 key={record.name}
                 selected={record.name === activeRecordName}
                 onClick={() => setActiveRecordName(record.name)}
@@ -68,18 +59,15 @@ const DopplerArrayContent = (props) => {
               buttons={
                 <>
                   <Button.Confirm
-                    icon="trash"
-                    content="Delete"
+                    startIcon="trash"
                     color="bad"
                     onClick={() =>
                       act('delete_record', {
                         ref: activeRecord.ref,
                       })
-                    }
-                  />
+                    }>Delete</Button.Confirm>
                   <Button
-                    icon="floppy-disk"
-                    content="Save"
+                    startIcon="floppy-disk"
                     disabled={!disk}
                     tooltip="Save the record selected to an inserted data disk."
                     tooltipPosition="bottom"
@@ -87,8 +75,7 @@ const DopplerArrayContent = (props) => {
                       act('save_record', {
                         ref: activeRecord.ref,
                       })
-                    }
-                  />
+                    }>Save</Button>
                 </>
               }
             >
@@ -140,15 +127,15 @@ const DopplerArrayContent = (props) => {
     </Section>
   );
   return (
-    <Flex direction="column" height="100%">
-      <Flex.Item grow>
+    <Stack direction="column" height="100%">
+      <Stack.Item grow>
         {!records.length ? (
           <NoticeBox>No Records</NoticeBox>
         ) : (
           DopplerArrayRecords
         )}
-      </Flex.Item>
-      <Flex.Item>{DopplerArrayFooter}</Flex.Item>
-    </Flex>
+      </Stack.Item>
+      <Stack.Item>{DopplerArrayFooter}</Stack.Item>
+    </Stack>
   );
 };

@@ -20,8 +20,8 @@
   pointer-events: all;
   background-color: var(--nanomap-background);
   color: hsla(0, 0%, 100%, 0.66);
-  border: var(--border-thickness-tiny) solid var(--color-border);
-  border-radius: var(--border-radius-large);
+  border: var(--border-width-1) solid var(--border-color);
+  border-radius: var(--border-radius-3);
   box-shadow: var(--nanomap-shadow);
   backdrop-filter: var(--nanomap-blur);
 
@@ -59,10 +59,10 @@
   --nanomap-blur: saturate(150%) var(--blur-medium);
   --nanomap-shadow: 0 1px 0.2rem hsla(0, 0%, 0%, 0.75);
   --nanomap-background: hsl(
-    from var(--color-base) h s calc(l - var(--adjust-color)) / 0.85
+    from var(--background-color) h s calc(l - var(--adjust-color)) / 0.85
   );
   padding: var(--space-m);
-  background-color: var(--color-section);
+  background-color: var(--section-background);
 
   &__Controls {
     display: flex;
@@ -73,7 +73,7 @@
     padding: 0 var(--space-m);
     z-index: 10;
 
-    .Button {
+    .button {
       @include nanoButton();
     }
 
@@ -82,7 +82,7 @@
       inset: 0;
       height: 100%;
       background-color: hsl(from var(--color-green) h s calc(l + 10) / 0.33);
-      border-radius: var(--border-radius-large);
+      border-radius: var(--border-radius-3);
       transition: width var(--transition-time-medium);
       z-index: -1;
     }
@@ -92,7 +92,7 @@
     padding: var(--space-m) 0;
     z-index: 10;
 
-    .Button {
+    .button {
       @include nanoButton();
     }
   }
@@ -100,14 +100,14 @@
   &__Minimap {
     user-select: none;
     background-color: var(--nanomap-background);
-    border: var(--border-thickness-tiny) solid var(--color-border);
-    border-radius: var(--border-radius-large);
+    border: var(--border-width-1) solid var(--border-color);
+    border-radius: var(--border-radius-3);
     box-shadow: var(--nanomap-shadow);
     backdrop-filter: var(--nanomap-blur);
 
     .rzpp-preview {
-      border: var(--border-thickness-tiny) solid
-        hsl(from var(--color-border) h s l / 0.33) !important;
+      border: var(--border-width-1) solid
+        hsl(from var(--border-color) h s l / 0.33) !important;
       box-shadow: hsla(0, 0%, 0%, 0.33) 0px 0px 0px 9999px !important;
     }
   }
@@ -119,13 +119,13 @@
     padding: 0;
     height: 2em;
     width: 2em;
-    border: 2px solid hsl(from var(--color-border-dark) h s l / 0.5);
-    border-radius: var(--border-radius-small);
+    border: 2px solid hsl(from var(--border-color-dark) h s l / 0.5);
+    border-radius: var(--border-radius-2);
     transition-property: background-color, border-color, transform;
     transition-duration: var(--transition-time-medium);
 
     &--circular {
-      border-radius: var(--border-radius-circular);
+      border-radius: var(--border-radius-c);
     }
 
     &--wrapper {
@@ -155,8 +155,8 @@
     &--highlighted {
       position: absolute;
       inset: 0;
-      border: var(--border-thickness-tiny) solid var(--color-good);
-      border-radius: var(--border-radius-circular);
+      border: var(--border-width-1) solid var(--color-good);
+      border-radius: var(--border-radius-c);
       filter: drop-shadow(0 0 1px hsla(0, 0%, 0%, 0.5));
       animation: 1.5s highlighted infinite;
     }
@@ -185,7 +185,7 @@
       display: none;
     }
 
-    .Icon {
+    .icon {
       position: absolute;
       transform: translate(-0.25em, 0.2em);
     }
@@ -267,7 +267,7 @@
       inset: unset;
       padding: 0;
 
-      .Button {
+      .button {
         pointer-events: all;
       }
     }

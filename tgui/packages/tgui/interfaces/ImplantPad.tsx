@@ -4,8 +4,8 @@ import {
   Divider,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -38,7 +38,7 @@ export const ImplantPad = (props) => {
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="eject"
+              startIcon="eject"
               disabled={!has_case}
               onClick={() => act('eject_implant')}
             >

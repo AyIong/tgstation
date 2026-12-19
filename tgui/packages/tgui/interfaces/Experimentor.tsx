@@ -6,9 +6,9 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { toTitleCase } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -135,14 +135,12 @@ const ItemPreview = (props: ItemPreviewProps) => {
             <Button
               fluid
               color="bad"
-              icon="eject"
+              startIcon="eject"
               height="100%"
               fontSize={1.5}
               tooltip="Eject"
               textAlign="center"
-              onClick={() => onEject()}
-              verticalAlignContent="middle"
-            />
+              onClick={() => onEject()} />
           </Stack.Item>
           <Stack.Item grow>
             <Section fill bold textAlign="center">
@@ -225,10 +223,8 @@ const ExperimentButtons = (props: ExperimentButtonsProps) => {
               textAlign="center"
               disabled={disabled || !exp.isAvailable}
               tooltip={exp.name}
-              verticalAlignContent="middle"
-              icon={exp.fa_icon}
-              onClick={() => onExperiment(exp.id)}
-            />
+              startIcon={exp.fa_icon}
+              onClick={() => onExperiment(exp.id)} />
           </Stack.Item>
         ))}
         <Stack.Item grow>
@@ -239,11 +235,9 @@ const ExperimentButtons = (props: ExperimentButtonsProps) => {
               height={3}
               fontSize={1.6}
               textAlign="center"
-              icon={discoverExperiment.fa_icon}
-              verticalAlignContent="middle"
+              startIcon={discoverExperiment.fa_icon}
               disabled={!isRelic || disabled || !discoverExperiment.isAvailable}
-              onClick={() => onExperiment(discoverExperiment.id)}
-            >
+              onClick={() => onExperiment(discoverExperiment.id)}>
               Discover!
             </Button>
           )}

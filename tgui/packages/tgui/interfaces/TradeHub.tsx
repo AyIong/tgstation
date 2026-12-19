@@ -6,10 +6,10 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Box, Icon, ProgressBar, Section } from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
-import { type BooleanLike, classes } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+import { Box, Icon, ProgressBar, Section } from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
+import { type BooleanLike, classes } from 'tgui-modern/react';
+import { createSearch } from 'tgui-modern/string';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import '../styles/themes/trade-hub.scss';

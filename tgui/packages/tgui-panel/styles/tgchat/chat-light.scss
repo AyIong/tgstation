@@ -11,7 +11,7 @@ body {
   padding: 0;
   margin: 0;
   height: 100%;
-  color: var(--color-black);
+  color: black;
 }
 
 body {
@@ -289,7 +289,7 @@ h6 {
 
 h1.alert,
 h2.alert {
-  color: var(--color-black);
+  color: black;
 }
 
 em {
@@ -345,7 +345,7 @@ em {
 
 .binarysay {
   color: hsl(114, 86.5%, 40.8%);
-  background-color: var(--color-black);
+  background-color: black;
   display: block;
 }
 
@@ -440,7 +440,7 @@ em {
 
 h1.alert,
 h2.alert {
-  color: var(--color-black);
+  color: black;
 }
 
 .userdanger {
@@ -501,12 +501,12 @@ h2.alert {
 }
 
 .minoralert {
-  color: var(--color-black);
+  color: black;
   font-size: 125%;
 }
 
 .priorityannounce {
-  color: var(--color-black);
+  color: black;
   font-weight: bold;
   font-size: 225%;
 }

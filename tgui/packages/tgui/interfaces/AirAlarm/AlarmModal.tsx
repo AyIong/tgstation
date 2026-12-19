@@ -1,4 +1,4 @@
-import { Box, Button, Modal, NumberInput, Section } from 'tgui-core/components';
+import { Box, Button, Modal, NumberInput, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { AirAlarmData, EditingModalProps } from './types';
@@ -11,7 +11,7 @@ export function AlarmEditingModal(props: EditingModalProps) {
     <Modal>
       <Section
         title="Threshold Value Editor"
-        buttons={<Button onClick={() => finish()} icon="times" color="red" />}
+        buttons={<Button onClick={() => finish()} startIcon="times" color="red" />}
       >
         <Box mb={1.5}>
           Editing the {typeName.toLowerCase()} value for {name.toLowerCase()}

@@ -1,4 +1,4 @@
-import { Button, Dimmer, Section, Stack } from 'tgui-core/components';
+import { Button, Dimmer, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -18,8 +18,8 @@ const MemoryQuality = (props) => {
   if (quality === STORY_VALUE_KEY) {
     return (
       <Button
-        icon="key"
-        color="transparent"
+        startIcon="key"
+        variant="transparent"
         tooltipPosition="right"
         tooltip={`
           This is a key memory. It contains important information
@@ -31,8 +31,8 @@ const MemoryQuality = (props) => {
   if (quality === STORY_VALUE_SHIT) {
     return (
       <Button
-        icon="poop"
-        color="transparent"
+        startIcon="poop"
+        variant="transparent"
         tooltipPosition="right"
         tooltip={`
           This memory is not interesting at all! It does not make for
@@ -44,8 +44,8 @@ const MemoryQuality = (props) => {
   if (quality === STORY_VALUE_NONE) {
     return (
       <Button
-        icon="star"
-        color="transparent"
+        startIcon="star"
+        variant="transparent"
         tooltipPosition="right"
         tooltip={`
           This memory pretty bland. It would make for some pretty
@@ -57,7 +57,7 @@ const MemoryQuality = (props) => {
   if (quality === STORY_VALUE_MEH) {
     return (
       <Button
-        icon="star"
+        startIcon="star"
         style={{
           background:
             'linear-gradient(to right, #964B30, #D68B60, #B66B30, #D68B60, #964B30);',
@@ -73,7 +73,7 @@ const MemoryQuality = (props) => {
   if (quality === STORY_VALUE_OKAY) {
     return (
       <Button
-        icon="star"
+        startIcon="star"
         style={{
           background:
             'linear-gradient(to right, #636363, #a3a3a3, #6e6e6e, #a3a3a3, #636363);',
@@ -89,7 +89,7 @@ const MemoryQuality = (props) => {
   if (quality === STORY_VALUE_AMAZING) {
     return (
       <Button
-        icon="star"
+        startIcon="star"
         style={{
           background:
             'linear-gradient(to right, #AA771C, #BCB68A, #B38728, #BCB68A, #AA771C);',
@@ -105,7 +105,7 @@ const MemoryQuality = (props) => {
   if (quality === STORY_VALUE_LEGENDARY) {
     return (
       <Button
-        icon="crown"
+        startIcon="crown"
         style={{
           background:
             'linear-gradient(to right, #56A5B3, #75D4E2, #56A5B3, #75D4E2, #56A5B3)',
@@ -121,7 +121,7 @@ const MemoryQuality = (props) => {
   // Default return / error
   return (
     <Button
-      icon="question"
+      startIcon="question"
       tooltipPosition="right"
       tooltip={`
         This memory has no valid quality assigned. We have no idea how good
@@ -142,13 +142,13 @@ export const MemoryPanel = (props) => {
           title="Memories"
           buttons={
             <Button
-              color="transparent"
+              variant="transparent"
               tooltip={`
                 These are your memories. You gain them from doing notable things
                 and you can use them in art!
               `}
               tooltipPosition="bottom-start"
-              icon="info"
+              startIcon="info"
             />
           }
         />

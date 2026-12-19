@@ -8,8 +8,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
+} from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -139,7 +139,6 @@ export const BlackMarketUplink = (props) => {
                   <Stack.Item>{`${formatMoney(item.cost)} cr`}</Stack.Item>
                   <Stack.Item>
                     <Button
-                      content="Buy"
                       disabled={
                         !has_account || !item.amount || item.cost > money
                       }
@@ -149,8 +148,7 @@ export const BlackMarketUplink = (props) => {
                           market: viewing_market,
                           category: viewing_category,
                         })
-                      }
-                    />
+                      }>Buy</Button>
                   </Stack.Item>
                 </Stack>
                 {item.desc}
@@ -192,7 +190,6 @@ const ShipmentSelector = (props: ShipmentSelectorProps) => {
               <Box mt={1}>{data.delivery_method_description[method.name]}</Box>
               <Button
                 mt={2}
-                content={`${formatMoney(totalCost)} cr`}
                 disabled={!has_account || money < totalCost}
                 onClick={() => {
                   act('buy', {
@@ -203,13 +200,12 @@ const ShipmentSelector = (props: ShipmentSelectorProps) => {
                     total: totalCost,
                   });
                   onClose();
-                }}
-              />
+                }}>{`${formatMoney(totalCost)} cr`}</Button>
             </Stack.Item>
           );
         })}
       </Stack>
-      <Button content="Cancel" color="bad" onClick={onClose} />
+      <Button color="bad" onClick={onClose}>Cancel</Button>
     </Modal>
   );
 };

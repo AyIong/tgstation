@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Icon, Section, Stack } from 'tgui-core/components';
+import { Icon, Section, Stack } from 'tgui-modern/components';
 
 import type { PreferencesMenuData } from '../types';
 import { JobSlotDropdown } from './JobSlotDropdown';

@@ -10,8 +10,8 @@ import {
   Stack,
   Tabs,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 
@@ -67,7 +67,7 @@ export const GenericUplink = (props: GenericUplinkProps) => {
                   fluid
                   lineHeight={2}
                   textAlign="center"
-                  icon={compactMode ? 'maximize' : 'minimize'}
+                  startIcon={compactMode ? 'maximize' : 'minimize'}
                   tooltip={compactMode ? 'Подробный' : 'Компактный'}
                   onClick={() => setCompactMode(!compactMode)}
                 />
@@ -148,7 +148,7 @@ export type ItemListProps = {
 const ItemList = (props: ItemListProps) => {
   const { compactMode, items, handleBuy } = props;
   const fallback = (
-    <Icon m={compactMode ? '10px' : '26px'} name="spinner" spin />
+    <Icon m={compactMode ? '10px' : '26px'} name="spinner" animation="spin" />
   );
   return (
     <Section fill scrollable>

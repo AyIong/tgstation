@@ -1,5 +1,5 @@
-import { Box, Button, Section, Table } from 'tgui-core/components';
-import { toTitleCase } from 'tgui-core/string';
+import { Box, Button, Section, Table } from 'tgui-modern/components';
+import { toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

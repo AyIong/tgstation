@@ -10,7 +10,7 @@ import {
   Stack,
   Tabs,
   Tooltip,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -97,7 +97,9 @@ export const AntagInfoVampire = () => {
               {tabs.map((tab, index) => (
                 <Tabs.Tab
                   key={tab.label}
-                  icon={tab.icon}
+                  icon={{
+                    name: tab.icon
+                  }}
                   selected={currentTab === index}
                   onClick={() => setCurrentTab(index)}
                 >
@@ -146,7 +148,9 @@ const SpecializationInfo = () => {
           {subclasses.map((subclass, index) => (
             <Tabs.Tab
               key={subclass.id}
-              icon={subclass.id === selected_subclass ? 'check' : 'info'}
+              icon={{
+                name: subclass.id === selected_subclass ? 'check' : 'info'
+              }}
               selected={currentTab === index}
               onClick={() => setCurrentTab(index)}
             >
@@ -203,7 +207,7 @@ function SpecializationContent(props: SpecializationContentProps) {
           <Box lineHeight={1.6}>{specialization.description}</Box>
           <Box my={1}>
             <Button
-              icon={selected ? 'check' : canSelect ? 'plus' : 'lock'}
+              startIcon={selected ? 'check' : canSelect ? 'plus' : 'lock'}
               color={selected ? 'good' : 'red'}
               disabled={!canSelect || selected}
               tooltip={selectionTooltip}

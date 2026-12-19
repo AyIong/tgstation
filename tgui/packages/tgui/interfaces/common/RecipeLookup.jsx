@@ -2,11 +2,11 @@ import {
   Box,
   Button,
   Chart,
-  Flex,
+  Stack,
   Icon,
   LabeledList,
   Tooltip,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 
@@ -25,13 +25,14 @@ export const RecipeLookup = (props) => {
     bookmarkedReactions.add(bookmark);
   };
 
+  // TODO(tgui-modern): Chart.Line `fillColor` was removed.
   return (
     <LabeledList>
       <LabeledList.Item bold label="Recipe">
         <Icon name="circle" mr={1} color={recipe.reagentCol} />
         {recipe.name}
         <Button
-          icon="arrow-left"
+          startIcon="arrow-left"
           ml={3}
           disabled={recipe.subReactIndex === 1}
           onClick={() =>
@@ -41,7 +42,7 @@ export const RecipeLookup = (props) => {
           }
         />
         <Button
-          icon="arrow-right"
+          startIcon="arrow-right"
           disabled={recipe.subReactIndex === recipe.subReactLen}
           onClick={() =>
             act('increment_index', {
@@ -51,7 +52,7 @@ export const RecipeLookup = (props) => {
         />
         {bookmarkedReactions && (
           <Button
-            icon="book"
+            startIcon="book"
             color="green"
             disabled={bookmarkedReactions.has(getReaction(recipe.id)[0])}
             onClick={() => {
@@ -66,15 +67,13 @@ export const RecipeLookup = (props) => {
           {recipe.products.map((product) => (
             <Button
               key={product.name}
-              icon="vial"
+              startIcon="vial"
               disabled={product.hasProduct}
-              content={`${product.ratio}u ${product.name}`}
               onClick={() =>
                 act('reagent_click', {
                   id: product.id,
                 })
-              }
-            />
+              }>{`${product.ratio}u ${product.name}`}</Button>
           ))}
         </LabeledList.Item>
       )}
@@ -82,18 +81,16 @@ export const RecipeLookup = (props) => {
         {recipe.reactants.map((reactant) => (
           <Box key={reactant.id}>
             <Button
-              icon="vial"
+              startIcon="vial"
               color={reactant.color}
-              content={`${reactant.ratio}u ${reactant.name}`}
               onClick={() =>
                 act('reagent_click', {
                   id: reactant.id,
                 })
-              }
-            />
+              }>{`${reactant.ratio}u ${reactant.name}`}</Button>
             {!!reactant.tooltipBool && (
               <Button
-                icon="flask"
+                startIcon="flask"
                 color="purple"
                 tooltip={reactant.tooltip}
                 tooltipPosition="right"
@@ -113,28 +110,24 @@ export const RecipeLookup = (props) => {
             <Box key={catalyst.id}>
               {(catalyst.tooltipBool && (
                 <Button
-                  icon="vial"
+                  startIcon="vial"
                   color={catalyst.color}
-                  content={`${catalyst.ratio}u ${catalyst.name}`}
                   tooltip={catalyst.tooltip}
                   tooltipPosition={'right'}
                   onClick={() =>
                     act('reagent_click', {
                       id: catalyst.id,
                     })
-                  }
-                />
+                  }>{`${catalyst.ratio}u ${catalyst.name}`}</Button>
               )) || (
                 <Button
-                  icon="vial"
+                  startIcon="vial"
                   color={catalyst.color}
-                  content={`${catalyst.ratio}u ${catalyst.name}`}
                   onClick={() =>
                     act('reagent_click', {
                       id: catalyst.id,
                     })
-                  }
-                />
+                  }>{`${catalyst.ratio}u ${catalyst.name}`}</Button>
               )}
             </Box>
           ))}
@@ -143,12 +136,10 @@ export const RecipeLookup = (props) => {
       {recipe.reqContainer && (
         <LabeledList.Item bold label="Container">
           <Button
-            color="transparent"
+            variant="transparent"
             textColor="white"
             tooltipPosition="right"
-            content={recipe.reqContainer}
-            tooltip="The required container for this reaction to occur in."
-          />
+            tooltip="The required container for this reaction to occur in.">{recipe.reqContainer}</Button>
         </LabeledList.Item>
       )}
       <LabeledList.Item bold label="Purity">
@@ -208,7 +199,7 @@ export const RecipeLookup = (props) => {
             />
           )}
         </Box>
-        <Flex justify="space-between">
+        <Stack justify="space-between">
           <Tooltip
             content={
               recipe.isColdRecipe
@@ -216,14 +207,14 @@ export const RecipeLookup = (props) => {
                 : 'The minimum temperature needed for this reaction to start. Heating it up past this point will increase the reaction rate.'
             }
           >
-            <Flex.Item
+            <Stack.Item
               position="relative"
               textColor={recipe.isColdRecipe && 'red'}
             >
               {recipe.isColdRecipe
                 ? `${recipe.explodeTemp}K`
                 : `${recipe.tempMin}K`}
-            </Flex.Item>
+            </Stack.Item>
           </Tooltip>
 
           {recipe.explosive && (
@@ -234,17 +225,17 @@ export const RecipeLookup = (props) => {
                   : 'The temperature at which it is overheated, causing negative effects on the reaction.'
               }
             >
-              <Flex.Item
+              <Stack.Item
                 position="relative"
                 textColor={!recipe.isColdRecipe && 'red'}
               >
                 {recipe.isColdRecipe
                   ? `${recipe.tempMin}K`
                   : `${recipe.explodeTemp}K`}
-              </Flex.Item>
+              </Stack.Item>
             </Tooltip>
           )}
-        </Flex>
+        </Stack>
       </LabeledList.Item>
       <LabeledList.Item bold label="Dynamics">
         <LabeledList>

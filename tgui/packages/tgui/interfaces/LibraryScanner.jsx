@@ -1,4 +1,4 @@
-import { Button, NoticeBox, Section, Stack } from 'tgui-core/components';
+import { Button, NoticeBox, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -30,7 +30,7 @@ const BookScanning = (props) => {
             <Button
               fluid
               textAlign="center"
-              icon="eject"
+              startIcon="eject"
               onClick={() => act('eject')}
               disabled={!has_book}
             >
@@ -43,7 +43,7 @@ const BookScanning = (props) => {
               textAlign="center"
               onClick={() => act('scan')}
               color="good"
-              icon="qrcode"
+              startIcon="qrcode"
               disabled={!has_book}
             >
               Scan Book
@@ -53,7 +53,7 @@ const BookScanning = (props) => {
             <Button
               fluid
               textAlign="center"
-              icon="fire"
+              startIcon="fire"
               onClick={() => act('clear')}
               color="bad"
               disabled={!has_cache}

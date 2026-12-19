@@ -7,8 +7,8 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { Experiment } from '../../ExperimentConfigure';
 import { MaterialCostSequence } from '../../Fabrication/MaterialCostSequence';
 import { type ResearchData, useRemappedBackend } from '../helpers';
@@ -118,7 +118,7 @@ export function TechNode(props: Props) {
             {tier > 0 &&
               (can_unlock && (is_free || queue_nodes.length === 0) ? (
                 <Button
-                  icon="lightbulb"
+                  startIcon="lightbulb"
                   disabled={!can_unlock || tier > 1 || queue_nodes.length > 0}
                   onClick={() => act('researchNode', { node_path: path })}
                 >
@@ -126,19 +126,19 @@ export function TechNode(props: Props) {
                 </Button>
               ) : enqueued_by_user ? (
                 <Button
-                  icon="trash"
+                  startIcon="trash"
                   color="bad"
                   onClick={() => act('dequeueNode', { node_path: path })}
                 >
                   Dequeue
                 </Button>
               ) : path in queue_nodes && !enqueued_by_user ? (
-                <Button icon="check" color="good">
+                <Button startIcon="check" color="good">
                   Queued
                 </Button>
               ) : (
                 <Button
-                  icon="lightbulb"
+                  startIcon="lightbulb"
                   disabled={
                     !have_experiments_done ||
                     path in queue_nodes ||
@@ -151,7 +151,7 @@ export function TechNode(props: Props) {
               ))}
             {!nodetails && (
               <Button
-                icon="tasks"
+                startIcon="tasks"
                 onClick={() => {
                   setTechwebRoute({ route: 'details', selectedNode: path });
                 }}

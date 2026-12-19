@@ -10,7 +10,7 @@ import {
   Stack,
   Table,
   Tooltip,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';

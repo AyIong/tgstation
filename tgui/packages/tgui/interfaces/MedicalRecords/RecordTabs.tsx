@@ -12,7 +12,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { JOB2ICON } from '../common/JobToIcon';
 import { isRecordMatch } from '../SecurityRecords/helpers';
 import type { MedicalRecord, MedicalRecordData } from './types';
@@ -61,7 +61,7 @@ export const MedicalRecordTabs = (props) => {
           <Stack.Item>
             <Button
               disabled
-              icon="plus"
+              startIcon="plus"
               tooltip="Вставьте фотографию метр-на-метр в терминал, чтобы добавить запись. Вам не нужно включать экран."
             >
               Создать
@@ -69,12 +69,10 @@ export const MedicalRecordTabs = (props) => {
           </Stack.Item>
           <Stack.Item>
             <Button.Confirm
-              content="Очистить"
-              icon="trash"
+              startIcon="trash"
               disabled={!station_z}
               onClick={() => act('purge_records')}
-              tooltip="Очищает всю базу данных."
-            />
+              tooltip="Очищает всю базу данных.">Очистить</Button.Confirm>
           </Stack.Item>
         </Stack>
       </Stack.Item>

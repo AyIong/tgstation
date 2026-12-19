@@ -1,5 +1,5 @@
 import type { Dispatch } from 'react';
-import type { BooleanLike } from 'tgui-core/react';
+import type { BooleanLike } from 'tgui-modern/react';
 
 export type ManagerData = {
   emojis: Record<string, null>; // That's FUCKING CURSED SHIT

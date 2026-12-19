@@ -6,8 +6,8 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { type BooleanLike, classes } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { type BooleanLike, classes } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -256,7 +256,7 @@ function LockdownControl({ lockdown }: { lockdown: LockdownStatus }) {
         <Stack.Item className="StationTrafficControl__actions">
           <Button
             className="StationTrafficControl__lockdownButton"
-            icon="lock-open"
+            startIcon="lock-open"
             color={canLift ? 'good' : undefined}
             disabled={!canLift}
             onClick={() => act('lift_lockdown')}

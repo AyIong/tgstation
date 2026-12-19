@@ -7,9 +7,9 @@ import {
   Slider,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { round } from 'tgui-core/math';
-import { type BooleanLike, classes } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { round } from 'tgui-modern/math';
+import { type BooleanLike, classes } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -137,7 +137,7 @@ const LightControl = (props: LightControlProps) => {
             <Stack.Item>
               <Button
                 fontSize="16px"
-                icon="brush"
+                startIcon="brush"
                 tooltip="Change light color"
                 textColor={info.color}
                 onClick={() => act('change_color')}
@@ -147,7 +147,7 @@ const LightControl = (props: LightControlProps) => {
               <Button
                 fontSize="16px"
                 color={on ? 'good' : 'bad'}
-                icon="power-off"
+                startIcon="power-off"
                 tooltip="Enable/Disable the light"
                 onClick={() =>
                   act('set_on', {
@@ -158,7 +158,7 @@ const LightControl = (props: LightControlProps) => {
               <Button
                 fontSize="16px"
                 color="purple"
-                icon="handcuffs"
+                startIcon="handcuffs"
                 tooltip="Isolate this light for a bit"
                 onClick={() => act('isolate')}
               />
@@ -186,14 +186,12 @@ const LightControl = (props: LightControlProps) => {
             color="blue"
             minValue={0}
             maxValue={10}
-            onChange={(e, value) =>
+            onChange={(value, e) =>
               act('set_range', {
                 value: value,
               })
             }
-            step={0.1}
-            stepPixelSize={5}
-          />
+            step={0.1} />
           <Slider
             unit="intensity"
             value={info.power}
@@ -201,14 +199,12 @@ const LightControl = (props: LightControlProps) => {
             minValue={-1}
             maxValue={5}
             format={(value) => round(value, 2).toString()}
-            onChange={(e, value) =>
+            onChange={(value, e) =>
               act('set_power', {
                 value: value,
               })
             }
-            step={0.1}
-            stepPixelSize={10}
-          />
+            step={0.1} />
         </Stack.Item>
       </Stack>
     </Section>
@@ -223,6 +219,7 @@ const LightInfo = (props: LightInfoProps) => {
   const { act } = useBackend();
   const { light } = props;
   const { light_info } = light;
+  // TODO(tgui-modern): Slider has no inline onChange; if it comes from spread props, its signature changed from (event, value) to (value, event?).
   return (
     <Section>
       <Stack vertical justify="space-between" fill>
@@ -237,12 +234,12 @@ const LightInfo = (props: LightInfoProps) => {
               </Box>
             </Stack.Item>
             <Stack.Item>
-              <Button fontSize="16px" icon="brush" textColor={light_info.color}>
+              <Button fontSize="16px" startIcon="brush" textColor={light_info.color}>
                 {light_info.color}
               </Button>
               <Button
                 fontSize="16px"
-                icon="upload"
+                startIcon="upload"
                 tooltip="Use template"
                 onClick={() =>
                   act('mirror_template', {
@@ -314,7 +311,7 @@ const DirectionButton = (props: DirectedButtonProps) => {
   const { dir, icon } = props;
   return (
     <Button
-      icon={icon}
+      startIcon={icon}
       selected={direction & dir}
       onClick={() =>
         act('set_dir', {
@@ -335,15 +332,12 @@ const AngleSelect = (props) => {
       value={angle}
       minValue={0}
       maxValue={360}
-      animated
       size={2.2}
       step={5}
-      stepPixelSize={10}
-      onChange={(e, value) =>
+      onChange={(value, e) =>
         act('set_angle', {
           value: value,
         })
-      }
-    />
+      } />
   );
 };

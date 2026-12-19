@@ -6,7 +6,7 @@
   display: table-cell;
   padding: 0;
   margin: 0;
-  border: var(--border-thickness-tiny) solid var(--color-white);
+  border: var(--border-width-1) solid white;
   vertical-align: bottom;
 }
 
@@ -46,12 +46,12 @@
 .Roulette__lowertable {
   margin-top: 8px;
   border-collapse: collapse;
-  border: var(--border-thickness-tiny) solid var(--color-white);
+  border: var(--border-width-1) solid white;
   border-spacing: 0;
 }
 
 .Roulette__lowertable--cell {
-  border: var(--border-thickness-small) solid var(--color-white);
+  border: var(--border-width-2) solid white;
   padding: 0px;
   margin: 0px;
 }
@@ -68,7 +68,7 @@
 }
 
 .Roulette__lowertable--spinresult-black {
-  background-color: var(--color-black);
+  background-color: black;
 }
 
 .Roulette__lowertable--spinresult-red {

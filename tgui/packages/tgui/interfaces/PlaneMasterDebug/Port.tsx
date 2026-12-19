@@ -1,5 +1,5 @@
-import { Box, Button, Floating, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Button, Floating, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import { BlendColors, type Filter, type Plane, type Relay } from './types';

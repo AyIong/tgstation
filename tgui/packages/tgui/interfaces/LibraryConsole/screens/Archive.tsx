@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { NoticeBox, Stack } from 'tgui-core/components';
+import { NoticeBox, Stack } from 'tgui-modern/components';
 
 import { PageSelect } from '../components/PageSelect';
 import { SearchAndDisplay } from '../components/Search';

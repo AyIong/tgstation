@@ -8,7 +8,7 @@ import {
   LabeledList,
   NumberInput,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { ParticleContext } from '.';
@@ -40,12 +40,11 @@ export const EntryFloat = (props: EntryFloatProps) => {
   return (
     <LabeledList.Item label={name}>
       <Button
-        icon={'question'}
+        startIcon="question"
         onClick={() => setDesc(var_name)}
         tooltip={'View details'}
       />
       <NumberInput
-        animated
         tickWhileDragging
         value={float}
         minValue={0}
@@ -56,8 +55,7 @@ export const EntryFloat = (props: EntryFloatProps) => {
             var: var_name,
             new_value: value,
           })
-        }
-      />
+        } />
     </LabeledList.Item>
   );
 };
@@ -69,12 +67,11 @@ export const EntryCoord = (props: EntryCoordProps) => {
   return (
     <LabeledList.Item label={name}>
       <Button
-        icon={'question'}
+        startIcon="question"
         onClick={() => setDesc(var_name)}
         tooltip={'View details'}
       />
       <NumberInput
-        animated
         tickWhileDragging
         minValue={-Infinity}
         maxValue={Infinity}
@@ -85,10 +82,8 @@ export const EntryCoord = (props: EntryCoordProps) => {
             var: var_name,
             new_value: [value, coord?.[1], coord?.[2]],
           })
-        }
-      />
+        } />
       <NumberInput
-        animated
         tickWhileDragging
         minValue={-Infinity}
         maxValue={Infinity}
@@ -99,10 +94,8 @@ export const EntryCoord = (props: EntryCoordProps) => {
             var: var_name,
             new_value: [coord?.[0], value, coord?.[2]],
           })
-        }
-      />
+        } />
       <NumberInput
-        animated
         tickWhileDragging
         minValue={-Infinity}
         maxValue={Infinity}
@@ -113,8 +106,7 @@ export const EntryCoord = (props: EntryCoordProps) => {
             var: var_name,
             new_value: [coord?.[0], coord?.[1], value],
           })
-        }
-      />
+        } />
     </LabeledList.Item>
   );
 };
@@ -143,7 +135,7 @@ export const EntryGradient = (props: EntryGradientProps) => {
       <Stack>
         <Stack.Item>
           <Button
-            icon={'question'}
+            startIcon="question"
             onClick={() => setDesc(var_name)}
             tooltip={'View details'}
           />
@@ -151,7 +143,7 @@ export const EntryGradient = (props: EntryGradientProps) => {
         <Stack.Item>
           <Button
             tooltip={'Loop'}
-            icon={'sync'}
+            startIcon="sync"
             selected={!!isLooping}
             onClick={() =>
               act('edit', {
@@ -199,7 +191,7 @@ export const EntryGradient = (props: EntryGradientProps) => {
                   }
                 />
                 <Button
-                  icon="minus"
+                  startIcon="minus"
                   tooltip="Remove entry"
                   onClick={() =>
                     act('edit', {
@@ -214,7 +206,7 @@ export const EntryGradient = (props: EntryGradientProps) => {
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon={'add'}
+            startIcon="add"
             tooltip={'Add new entry'}
             onClick={() =>
               act('edit', {
@@ -245,7 +237,7 @@ export const EntryTransform = (props: EntryTransformProps) => {
       <Stack>
         <Stack.Item>
           <Button
-            icon={'question'}
+            startIcon="question"
             onClick={() => setDesc(var_name)}
             tooltip={'View details'}
           />
@@ -261,7 +253,6 @@ export const EntryTransform = (props: EntryTransformProps) => {
         <Stack.Item>
           {transform?.map((value, index) => (
             <NumberInput
-              animated
               tickWhileDragging
               key={index}
               value={value}
@@ -275,8 +266,7 @@ export const EntryTransform = (props: EntryTransformProps) => {
                     i === index ? value : x,
                   ),
                 })
-              }
-            />
+              } />
           ))}
         </Stack.Item>
       </Stack>
@@ -293,7 +283,7 @@ export const EntryIcon = (props: EntryIconStateProps) => {
       <Stack>
         <Stack.Item>
           <Button
-            icon={'question'}
+            startIcon="question"
             onClick={() => setDesc(var_name)}
             tooltip={'View details'}
           />
@@ -307,7 +297,6 @@ export const EntryIcon = (props: EntryIconStateProps) => {
               </Stack.Item>
               <Stack.Item>
                 <NumberInput
-                  animated
                   tickWhileDragging
                   minValue={0}
                   maxValue={Infinity}
@@ -319,11 +308,10 @@ export const EntryIcon = (props: EntryIconStateProps) => {
                       var_mod: P_DATA_ICON_WEIGHT,
                       new_value: [icon_name, value],
                     })
-                  }
-                />
+                  } />
               </Stack.Item>
               <Button
-                icon={'minus'}
+                startIcon="minus"
                 onClick={() =>
                   act('edit', {
                     var: var_name,
@@ -345,7 +333,7 @@ export const EntryIcon = (props: EntryIconStateProps) => {
         )}
         <Stack.Item>
           <Button
-            icon={'add'}
+            startIcon="add"
             onClick={() =>
               act('edit', {
                 var: var_name,
@@ -372,7 +360,7 @@ export const EntryIconState = (props: EntryIconStateProps) => {
       <Stack>
         <Stack.Item>
           <Button
-            icon={'question'}
+            startIcon="question"
             onClick={() => setDesc(var_name)}
             tooltip={'View details'}
           />
@@ -399,7 +387,6 @@ export const EntryIconState = (props: EntryIconStateProps) => {
               </Stack.Item>
               <Stack.Item>
                 <NumberInput
-                  animated
                   tickWhileDragging
                   minValue={0}
                   maxValue={Infinity}
@@ -410,12 +397,11 @@ export const EntryIconState = (props: EntryIconStateProps) => {
                       var: var_name,
                       new_value: editWeightOf(icon_state, iconstate, value),
                     })
-                  }
-                />
+                  } />
               </Stack.Item>
               <Stack.Item>
                 <Button
-                  icon={'minus'}
+                  startIcon="minus"
                   onClick={() =>
                     act('edit', {
                       var: var_name,
@@ -445,7 +431,7 @@ export const EntryIconState = (props: EntryIconStateProps) => {
           </>
         )}
         <Button
-          icon={'plus'}
+          startIcon="plus"
           onClick={() =>
             act('edit', {
               var: var_name,

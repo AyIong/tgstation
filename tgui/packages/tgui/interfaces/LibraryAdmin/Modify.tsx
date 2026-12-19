@@ -5,8 +5,8 @@ import {
   Stack,
   Table,
   TextArea,
-} from 'tgui-core/components';
-import { capitalize } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalize } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -60,7 +60,7 @@ export function ModifyPage(props) {
                 book_id: modifyTarget,
               })
             }
-            icon="book-reader"
+            startIcon="book-reader"
           >
             View
           </Button>
@@ -70,7 +70,7 @@ export function ModifyPage(props) {
             textAlign="right"
             onClick={() => act('toggle_raw')}
             color={view_raw ? 'purple' : 'blue'}
-            icon={view_raw ? 'theater-masks' : 'glasses'}
+            startIcon={view_raw ? 'theater-masks' : 'glasses'}
           >
             {view_raw ? 'Raw' : 'Normal'}
           </Button>
@@ -88,7 +88,7 @@ export function ModifyPage(props) {
         <Stack.Item>
           <Button
             disabled={!can_db_request}
-            icon="upload"
+            startIcon="upload"
             fontSize="18px"
             color="good"
             onClick={() => {
@@ -116,7 +116,7 @@ export function ModifyPage(props) {
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon="times"
+            startIcon="times"
             fontSize="18px"
             color="bad"
             onClick={() => {

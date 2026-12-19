@@ -4,8 +4,8 @@ import {
   Button,
   LabeledList,
   Section,
-} from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
+} from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
 
 import { useBackend } from '../../backend';
 import type { CargoData } from './types';

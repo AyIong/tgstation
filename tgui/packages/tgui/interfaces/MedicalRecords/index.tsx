@@ -1,6 +1,6 @@
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
-import { Box, Button, Icon, NoticeBox, Stack } from 'tgui-core/components';
+import { Box, Button, Icon, NoticeBox, Stack } from 'tgui-modern/components';
 
 import { MedicalRecordTabs } from './RecordTabs';
 import { MedicalRecordView } from './RecordView';
@@ -39,7 +39,7 @@ const UnauthorizedView = (props) => {
         <Stack.Item>
           <NoticeBox align="right">
             Вы не вошли.
-            <Button ml={2} icon="lock-open" onClick={() => act('login')}>
+            <Button ml={2} startIcon="lock-open" onClick={() => act('login')}>
               Войти
             </Button>
           </NoticeBox>
@@ -67,7 +67,7 @@ const AuthView = (props) => {
               Обеспечивайте безопасность рабочего места.
               <Button
                 align="right"
-                icon="lock"
+                startIcon="lock"
                 color="good"
                 ml={2}
                 onClick={() => act('logout')}

@@ -1,12 +1,12 @@
 import { useBackend } from 'tgui/backend';
 import {
-  Flex,
+  Stack,
   LabeledControls,
   RoundGauge,
   Section,
-} from 'tgui-core/components';
-import { formatSiUnit } from 'tgui-core/format';
-import { toFixed } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { formatSiUnit } from 'tgui-modern/format';
+import { toFixed } from 'tgui-modern/math';
 
 type Data = {
   apc_energy: number;
@@ -56,8 +56,8 @@ export const HypertorusParameters = (props) => {
 
   return (
     <Section title="Состояние реактора">
-      <Flex className="hypertorus-parameters" justify="space-between" wrap>
-        <Flex.Item grow="360" minWidth="120px">
+      <Stack className="hypertorus-parameters" justify="space-between" wrap>
+        <Stack.Item grow="360" minWidth="120px">
           <LabeledControls justify="space-around" wrap>
             <LabeledControls.Item label="Целостность реактора">
               <RoundGauge
@@ -106,8 +106,8 @@ export const HypertorusParameters = (props) => {
               />
             </LabeledControls.Item>
           </LabeledControls>
-        </Flex.Item>
-        <Flex.Item grow="140" minWidth="140px" align="center">
+        </Stack.Item>
+        <Stack.Item grow="140" minWidth="140px" align="center">
           <LabeledControls justify="space-around">
             <LabeledControls.Item label="Уровень синтеза">
               <RoundGauge
@@ -125,8 +125,8 @@ export const HypertorusParameters = (props) => {
               />
             </LabeledControls.Item>
           </LabeledControls>
-        </Flex.Item>
-        <Flex.Item grow="360" minWidth="120px">
+        </Stack.Item>
+        <Stack.Item grow="360" minWidth="120px">
           <LabeledControls justify="space-around" wrap>
             <LabeledControls.Item label="Тепловыделение">
               <RoundGauge
@@ -175,8 +175,8 @@ export const HypertorusParameters = (props) => {
               />
             </LabeledControls.Item>
           </LabeledControls>
-        </Flex.Item>
-      </Flex>
+        </Stack.Item>
+      </Stack>
     </Section>
   );
 };

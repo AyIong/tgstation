@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { Button, Icon, Input, Section, Stack } from 'tgui-core/components';
+import { Button, Icon, Input, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { OrbitContext } from '.';
@@ -81,8 +81,8 @@ export function OrbitSearchBar(props) {
         <Stack.Divider />
         <Stack.Item>
           <Button
-            color="transparent"
-            icon={viewMode}
+            variant="transparent"
+            startIcon={viewMode}
             onClick={swapViewMode}
             tooltip={`Color scheme: ${viewModeTitle}`}
             tooltipPosition="bottom-start"
@@ -91,19 +91,19 @@ export function OrbitSearchBar(props) {
         {!!data.can_observe && (
           <Stack.Item>
             <Button
-              color={autoObserve ? 'good' : 'transparent'}
-              icon={autoObserve ? 'toggle-on' : 'toggle-off'}
+              color={autoObserve && 'good'}
+              variant="transparent"
+              startIcon={autoObserve ? 'toggle-on' : 'toggle-off'}
               onClick={() => setAutoObserve(!autoObserve)}
               tooltip={`Toggle Auto-Observe. When active, you'll
             see the UI / full inventory of whoever you're orbiting. Neat!`}
-              tooltipPosition="bottom-start"
-            />
+              tooltipPosition="bottom-start" />
           </Stack.Item>
         )}
         <Stack.Item>
           <Button
-            color="transparent"
-            icon="sync-alt"
+            variant="transparent"
+            startIcon="sync-alt"
             onClick={() => act('refresh')}
             tooltip="Refresh"
             tooltipPosition="bottom-start"
@@ -111,8 +111,8 @@ export function OrbitSearchBar(props) {
         </Stack.Item>
         <Stack.Item>
           <Button
-            color="transparent"
-            icon="passport"
+            variant="transparent"
+            startIcon="passport"
             onClick={() => setRealNameDisplay(!realNameDisplay)}
             selected={realNameDisplay}
             tooltip="Toggle real name display. When active, you'll see real
@@ -122,8 +122,8 @@ export function OrbitSearchBar(props) {
         </Stack.Item>
         <Stack.Item>
           <Button
-            color="transparent"
-            icon="sliders-h"
+            variant="transparent"
+            startIcon="sliders-h"
             onClick={() => setBladeOpen(!bladeOpen)}
             selected={bladeOpen}
             tooltip="Toggle settings blade"

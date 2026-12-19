@@ -6,8 +6,8 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -53,7 +53,7 @@ export const NinjaMindScan = () => {
           <Stack mt={1} wrap="wrap">
             <Stack.Item>
               <Button
-                icon="brain"
+                startIcon="brain"
                 disabled={!patient || !!scanning || !!completed}
                 onClick={() => act('scan')}
               >
@@ -62,7 +62,7 @@ export const NinjaMindScan = () => {
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="door-open"
+                startIcon="door-open"
                 disabled={!patient}
                 onClick={() => act('release')}
               >
@@ -71,7 +71,7 @@ export const NinjaMindScan = () => {
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="satellite-dish"
+                startIcon="satellite-dish"
                 disabled={!patient}
                 onClick={() => act('return')}
               >

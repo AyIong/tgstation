@@ -1,5 +1,5 @@
 import { useAtom } from 'jotai';
-import { Box, Button, Divider } from 'tgui-core/components';
+import { Box, Button, Divider } from 'tgui-modern/components';
 import { tabAtom } from '.';
 import { Tab } from './types';
 
@@ -10,11 +10,11 @@ export function TableOfContents(props) {
 
   return (
     <Box textAlign="center">
-      <Button lineHeight={lineHeightToc} fluid icon="pen" disabled>
+      <Button lineHeight={lineHeightToc} fluid startIcon="pen" disabled>
         Смена имени
       </Button>
 
-      <Button lineHeight={lineHeightToc} fluid icon="clipboard" disabled>
+      <Button lineHeight={lineHeightToc} fluid startIcon="clipboard" disabled>
         Содержание
       </Button>
 
@@ -22,7 +22,7 @@ export function TableOfContents(props) {
       <Button
         lineHeight={lineHeightToc}
         fluid
-        icon="fire"
+        startIcon="fire"
         onClick={() => setTabIndex(Tab.Defensive)}
       >
         Смертельные заклинания
@@ -31,7 +31,7 @@ export function TableOfContents(props) {
       <Button
         lineHeight={lineHeightToc}
         fluid
-        icon="shield-alt"
+        startIcon="shield-alt"
         onClick={() => setTabIndex(Tab.Defensive)}
       >
         Защитные заклинания
@@ -40,7 +40,7 @@ export function TableOfContents(props) {
       <Button
         lineHeight={lineHeightToc}
         fluid
-        icon="globe-americas"
+        startIcon="globe-americas"
         onClick={() => setTabIndex(Tab.Assistance)}
       >
         Магическое перемещение
@@ -48,7 +48,7 @@ export function TableOfContents(props) {
       <Button
         lineHeight={lineHeightToc}
         fluid
-        icon="users"
+        startIcon="users"
         onClick={() => setTabIndex(Tab.Assistance)}
       >
         Помощь и призыв
@@ -57,7 +57,7 @@ export function TableOfContents(props) {
       <Button
         lineHeight={lineHeightToc}
         fluid
-        icon="crown"
+        startIcon="crown"
         onClick={() => setTabIndex(Tab.Rituals)}
       >
         Испытания
@@ -65,7 +65,7 @@ export function TableOfContents(props) {
       <Button
         lineHeight={lineHeightToc}
         fluid
-        icon="magic"
+        startIcon="magic"
         onClick={() => setTabIndex(Tab.Rituals)}
       >
         Ритуалы
@@ -74,7 +74,7 @@ export function TableOfContents(props) {
       <Button
         lineHeight={lineHeightToc}
         fluid
-        icon="thumbs-up"
+        startIcon="thumbs-up"
         onClick={() => setTabIndex(Tab.Randomize)}
       >
         Одобренные наборы волшебника
@@ -82,7 +82,7 @@ export function TableOfContents(props) {
       <Button
         lineHeight={lineHeightToc}
         fluid
-        icon="dice"
+        startIcon="dice"
         onClick={() => setTabIndex(Tab.Randomize)}
       >
         Мистический рандомайзер
@@ -91,7 +91,7 @@ export function TableOfContents(props) {
       <Button
         lineHeight={lineHeightToc}
         fluid
-        icon="cog"
+        startIcon="cog"
         onClick={() => setTabIndex(Tab.TableOfContents2)}
       >
         Перки

@@ -1,5 +1,5 @@
-import { Box, Button, Flex, Section, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -27,9 +27,9 @@ export const CTFPanel = (props) => {
     <Window title="CTF Panel" width={700} height={600}>
       <Window.Content scrollable>
         {'teams' in data ? (
-          <Flex align="center" wrap="wrap" textAlign="center" m={-0.5}>
+          <Stack align="center" wrap="wrap" textAlign="center" m={-0.5}>
             {data.teams.map((team) => (
-              <Flex.Item key={team.name} width="49%" m={0.5} mb={8}>
+              <Stack.Item key={team.name} width="49%" m={0.5} mb={8}>
                 <Section key={team.name} title={`${team.color} Team`}>
                   <Stack fill mb={1}>
                     <Stack.Item grow>
@@ -48,7 +48,6 @@ export const CTFPanel = (props) => {
                   </Stack>
 
                   <Button
-                    content="Jump"
                     fontSize="18px"
                     fluid
                     color={team.color.toLowerCase()}
@@ -56,11 +55,9 @@ export const CTFPanel = (props) => {
                       act('jump', {
                         refs: team.refs,
                       })
-                    }
-                  />
+                    }>Jump</Button>
 
                   <Button
-                    content="Join"
                     fontSize="18px"
                     fluid
                     color={team.color.toLowerCase()}
@@ -68,12 +65,11 @@ export const CTFPanel = (props) => {
                       act('join', {
                         refs: team.refs,
                       })
-                    }
-                  />
+                    }>Join</Button>
                 </Section>
-              </Flex.Item>
+              </Stack.Item>
             ))}
-          </Flex>
+          </Stack>
         ) : (
           <Stack fill align="center" justify="center" vertical>
             <Stack.Item mb={5}>

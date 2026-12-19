@@ -5,8 +5,8 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import { useModifyState } from './hooks';
@@ -124,7 +124,7 @@ export function SearchAndDisplay(props) {
                 textAlign="right"
                 onClick={() => act('refresh')}
                 color={params_changed ? 'good' : ''}
-                icon="rotate-right"
+                startIcon="rotate-right"
               >
                 Refresh
               </Button>
@@ -133,7 +133,7 @@ export function SearchAndDisplay(props) {
                 textAlign="right"
                 onClick={() => act('clear_data')}
                 color="bad"
-                icon="fire"
+                startIcon="fire"
               >
                 Reset Search
               </Button>
@@ -143,7 +143,7 @@ export function SearchAndDisplay(props) {
                 textAlign="right"
                 onClick={() => act('toggle_raw')}
                 color={view_raw ? 'purple' : 'blue'}
-                icon={view_raw ? 'theater-masks' : 'glasses'}
+                startIcon={view_raw ? 'theater-masks' : 'glasses'}
               >
                 {view_raw ? 'Raw' : 'Normal'}
               </Button>
@@ -151,7 +151,7 @@ export function SearchAndDisplay(props) {
                 textAlign="right"
                 onClick={() => act('toggle_deleted')}
                 color={show_deleted ? 'purple' : 'green'}
-                icon={show_deleted ? 'trash' : 'mountain-sun'}
+                startIcon={show_deleted ? 'trash' : 'mountain-sun'}
               >
                 {show_deleted ? 'All' : 'Undeleted'}
               </Button>
@@ -177,7 +177,7 @@ export function SearchAndDisplay(props) {
                     book_id: book.id,
                   })
                 }
-                icon="book-reader"
+                startIcon="book-reader"
               >
                 {book.id}
               </Button>
@@ -196,7 +196,7 @@ export function SearchAndDisplay(props) {
                       book_id: book.id,
                     });
                   }}
-                  icon="undo"
+                  startIcon="undo"
                   color="blue"
                 >
                   Restore
@@ -210,7 +210,7 @@ export function SearchAndDisplay(props) {
                       book_id: book.id,
                     });
                   }}
-                  icon="hammer"
+                  startIcon="hammer"
                   color="violet"
                 >
                   Delete

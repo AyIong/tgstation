@@ -8,7 +8,7 @@ import {
 } from 'common/verb-constants';
 import { useAtomValue } from 'jotai';
 import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
-import { throttle } from 'tgui-core/timer';
+import { throttle } from 'tgui-modern/timer';
 
 import { settingsAtom } from '../settings/atoms';
 import {

@@ -1,4 +1,4 @@
-import { Box, Button, LabeledList, Section } from 'tgui-core/components';
+import { Box, Button, LabeledList, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -27,11 +27,9 @@ export const BodyEntry = (props) => {
       level={2}
       buttons={
         <Button
-          content={occupiedMap[body.occupied]}
           selected={body.occupied === 'owner'}
           color={body.occupied === 'stranger' && 'bad'}
-          onClick={() => swapFunc()}
-        />
+          onClick={() => swapFunc()}>{occupiedMap[body.occupied]}</Button>
       }
     >
       <LabeledList>

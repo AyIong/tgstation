@@ -1,4 +1,4 @@
-import { Box, Button, Stack } from 'tgui-core/components';
+import { Box, Button, Stack } from 'tgui-modern/components';
 
 export const CircuitInfo = (props) => {
   const { name, desc, notices, ...rest } = props;
@@ -10,12 +10,7 @@ export const CircuitInfo = (props) => {
           <Stack vertical>
             {notices.map((val, index) => (
               <Stack.Item key={index}>
-                <Button
-                  content={val.content}
-                  color={val.color}
-                  icon={val.icon}
-                  fluid
-                />
+                <Button color={val.color} startIcon={val.icon} fluid>{val.content}</Button>
               </Stack.Item>
             ))}
           </Stack>

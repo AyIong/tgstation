@@ -1,5 +1,5 @@
 import { sortBy } from 'es-toolkit';
-import { Button, Section, Stack } from 'tgui-core/components';
+import { Button, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -56,21 +56,17 @@ export const StationAlertConsoleContent = (props) => {
                     <Button
                       textAlign="center"
                       width="100px"
-                      icon={alert.cameras ? 'video' : ''}
+                      startIcon={alert.cameras ? 'video' : ''}
                       disabled={!alert.cameras}
-                      content={
-                        alert.cameras === 1
-                          ? `${alert.cameras} Camera`
-                          : alert.cameras > 1
-                            ? `${alert.cameras} Cameras`
-                            : 'No Camera'
-                      }
                       onClick={() =>
                         act('select_camera', {
                           alert: alert.ref,
                         })
-                      }
-                    />
+                      }>{alert.cameras === 1
+                        ? `${alert.cameras} Camera`
+                        : alert.cameras > 1
+                          ? `${alert.cameras} Cameras`
+                          : 'No Camera'}</Button>
                   </Stack.Item>
                 )}
               </Stack>

@@ -1,6 +1,6 @@
 /** biome-ignore-all lint/complexity/useLiteralKeys: <explanation> */
 /** biome-ignore-all lint/style/useTemplate: <explanation> */
-import { Button, Collapsible, LabeledList, Stack } from 'tgui-core/components';
+import { Button, Collapsible, LabeledList, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -52,7 +52,7 @@ export const RuNamesReviewPanel = (props) => {
               <Stack.Item grow>
                 <Button.Confirm
                   fluid
-                  confirmContent="Вы уверены?"
+                  confirmedContent="Вы уверены?"
                   color="green"
                   onClick={() =>
                     act('approve', {
@@ -66,7 +66,7 @@ export const RuNamesReviewPanel = (props) => {
               <Stack.Item grow>
                 <Button.Confirm
                   fluid
-                  confirmContent="Вы уверены?"
+                  confirmedContent="Вы уверены?"
                   color="red"
                   onClick={() =>
                     act('deny', {

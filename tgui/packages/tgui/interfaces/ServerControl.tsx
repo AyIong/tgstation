@@ -4,8 +4,8 @@ import {
   NoticeBox,
   Section,
   Table,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -77,15 +77,13 @@ export const ServerControl = (props) => {
                     mt={1}
                     tooltip={server.server_details}
                     color={server.server_disabled ? 'bad' : 'good'}
-                    content={server.server_disabled ? 'Offline' : 'Online'}
                     fluid
                     textAlign="center"
                     onClick={() =>
                       act('lockdown_server', {
                         selected_server: server.server_ref,
                       })
-                    }
-                  />
+                    }>{server.server_disabled ? 'Offline' : 'Online'}</Button>
                 </>
               ))}
             </Table>
@@ -117,15 +115,13 @@ export const ServerControl = (props) => {
                   <Button
                     mt={1}
                     color={console.console_locked ? 'bad' : 'good'}
-                    content={console.console_locked ? 'LOCKED' : 'UNLOCKED'}
                     fluid
                     textAlign="center"
                     onClick={() =>
                       act('lock_console', {
                         selected_console: console.console_ref,
                       })
-                    }
-                  />
+                    }>{console.console_locked ? 'LOCKED' : 'UNLOCKED'}</Button>
                 </>
               ))}
             </Table>

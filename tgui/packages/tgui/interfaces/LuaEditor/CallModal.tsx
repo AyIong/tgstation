@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
-import { Button, Modal, Section } from 'tgui-core/components';
+import { Button, Modal, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { ListMapper } from './ListMapper';
@@ -24,12 +24,11 @@ export const CallModal = (props: CallModalProps) => {
       <Section
         fill
         scrollable
-        scrollableHorizontal
         title="Call Function/Task"
         buttons={
           <Button
             color="red"
-            icon="window-close"
+            startIcon="window-close"
             onClick={() => {
               setModal(undefined);
               setToCall(undefined);
@@ -38,8 +37,7 @@ export const CallModal = (props: CallModalProps) => {
           >
             Cancel
           </Button>
-        }
-      >
+        }>
         <ListMapper name="Arguments" list={callArguments} editable />
         <Button
           onClick={() => {

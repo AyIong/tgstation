@@ -1,4 +1,4 @@
-import { LabeledList, Section, Stack } from 'tgui-core/components';
+import { LabeledList, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

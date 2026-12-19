@@ -1,6 +1,6 @@
-import { globalEvents } from 'tgui-core/events';
-import { acquireHotKey } from 'tgui-core/hotkeys';
-import { KEY_BACKSPACE, KEY_F11, KEY_F12 } from 'tgui-core/keycodes';
+import { globalEvents } from 'tgui-modern/events';
+import { acquireHotKey } from 'tgui-modern/hotkeys';
+import { KEY_BACKSPACE, KEY_F11, KEY_F12 } from 'tgui-modern/keycodes';
 import { kitchenSinkAtom, store } from '../events/store';
 
 export function setDebugHotKeys(): void {

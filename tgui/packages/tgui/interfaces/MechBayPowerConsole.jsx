@@ -4,8 +4,8 @@ import {
   NoticeBox,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
-import { formatEnergy } from 'tgui-core/format';
+} from 'tgui-modern/components';
+import { formatEnergy } from 'tgui-modern/format';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -22,11 +22,7 @@ export const MechBayPowerConsole = (props) => {
           title="Mech status"
           textAlign="center"
           buttons={
-            <Button
-              icon="sync"
-              content="Sync"
-              onClick={() => act('reconnect')}
-            />
+            <Button startIcon="sync" onClick={() => act('reconnect')}>Sync</Button>
           }
         >
           <LabeledList>

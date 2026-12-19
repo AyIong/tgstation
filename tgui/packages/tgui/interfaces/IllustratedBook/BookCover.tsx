@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Icon } from 'tgui-core/components';
+import { Button, Icon } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import type { Book } from '../IllustratedBook';
 import { IllustrationLink, useIllustrationLink } from './IllustrationLink';
@@ -143,7 +143,7 @@ export function BookCover(props: {
                 <>
                   {data.canIllustrate ? (
                     <Button
-                      icon="image"
+                      startIcon="image"
                       disabled={stale || colorChanged}
                       tooltip={
                         colorChanged && 'Сначала сохраните цвет переплёта'
@@ -163,12 +163,12 @@ export function BookCover(props: {
                   )}
                   {!!data.coverImage && !!data.canEdit && (
                     <Button.Confirm
-                      icon="eraser"
+                      startIcon="eraser"
                       disabled={stale || colorChanged}
                       tooltip={
                         colorChanged && 'Сначала сохраните цвет переплёта'
                       }
-                      confirmContent="Убрать изображение?"
+                      confirmedContent="Убрать изображение?"
                       onClick={() => {
                         setSubmitted('remove');
                         act('remove_cover', { revision });
@@ -195,7 +195,7 @@ export function BookCover(props: {
               )}
               {(colorChanged || link.url !== undefined) && (
                 <Button
-                  icon="check"
+                  startIcon="check"
                   disabled={
                     (link.url !== undefined && !link.preview?.image) ||
                     stale ||
@@ -219,7 +219,7 @@ export function BookCover(props: {
                   Сохранить обложку
                 </Button>
               )}
-              <Button icon="arrow-left" onClick={closeEditor}>
+              <Button startIcon="arrow-left" onClick={closeEditor}>
                 К обложке
               </Button>
             </section>
@@ -245,7 +245,7 @@ export function BookCover(props: {
             </button>
             <div className="IllustratedBook__tools">
               {(bookmarkedSpread > 0 || (bookmarkedSpread === 0 && pinned)) && (
-                <Button icon="bookmark" onClick={() => open(bookmarkedSpread)}>
+                <Button startIcon="bookmark" onClick={() => open(bookmarkedSpread)}>
                   {pinned ? 'К закладке' : 'Продолжить чтение'}
                   {' · разворот '}
                   {bookmarkedSpread + 1}
@@ -253,7 +253,7 @@ export function BookCover(props: {
               )}
               {(!!data.canEdit || !!data.canIllustrate) && (
                 <Button
-                  icon="pen-nib"
+                  startIcon="pen-nib"
                   onClick={() => setRevision(data.revision)}
                 >
                   Оформить обложку

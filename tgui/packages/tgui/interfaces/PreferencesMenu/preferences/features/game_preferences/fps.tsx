@@ -1,4 +1,4 @@
-import { Button, Dropdown, NumberInput } from 'tgui-core/components';
+import { Button, Dropdown, NumberInput } from 'tgui-modern/components';
 
 import type { Feature, FeatureNumericData, FeatureValueProps } from '../base';
 
@@ -37,7 +37,7 @@ function FpsInput(props: FeatureValueProps<number, number, FpsServerData>) {
           }}
         />
         <Button
-          icon="undo"
+          startIcon="undo"
           tooltip="Reset"
           onClick={() => handleSetValue(-1)}
         />

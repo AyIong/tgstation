@@ -6,9 +6,9 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { decodeHtmlEntities } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -69,7 +69,7 @@ const PaiDownload = (props) => {
             <Stack.Item>
               <Button
                 color="good"
-                icon="bell"
+                startIcon="bell"
                 onClick={() => act('request')}
                 tooltip="Request more candidates from beyond."
               >
@@ -103,7 +103,7 @@ const CandidateDisplay = (props: { candidate: Candidate; index: number }) => {
   return (
     <Section
       buttons={
-        <Button icon="save" onClick={() => act('download', { ckey })}>
+        <Button startIcon="save" onClick={() => act('download', { ckey })}>
           Download
         </Button>
       }
@@ -174,7 +174,7 @@ const PaiOptions = (props) => {
       <LabeledList>
         <LabeledList.Item label="Master">
           {master || (
-            <Button icon="dna" onClick={() => act('set_dna')}>
+            <Button startIcon="dna" onClick={() => act('set_dna')}>
               Imprint
             </Button>
           )}
@@ -189,7 +189,7 @@ const PaiOptions = (props) => {
         </LabeledList.Item>
         <LabeledList.Item label="Holoform">
           <Button
-            icon={can_holo ? 'toggle-on' : 'toggle-off'}
+            startIcon={can_holo ? 'toggle-on' : 'toggle-off'}
             onClick={() => act('toggle_holo')}
             selected={can_holo}
           >
@@ -198,7 +198,7 @@ const PaiOptions = (props) => {
         </LabeledList.Item>
         <LabeledList.Item label="Leash">
           <Button
-            icon={leashed ? 'toggle-on' : 'toggle-off'}
+            startIcon={leashed ? 'toggle-on' : 'toggle-off'}
             onClick={() => act('toggle_leash')}
             selected={leashed}
           >
@@ -209,7 +209,7 @@ const PaiOptions = (props) => {
           <Stack>
             <Stack.Item>
               <Button
-                icon="fa-circle-minus"
+                startIcon="fa-circle-minus"
                 onClick={() => act('decrease_range')}
                 disabled={range === range_min}
               />
@@ -217,7 +217,7 @@ const PaiOptions = (props) => {
             <Stack.Item mt={0.5}>{range}</Stack.Item>
             <Stack.Item>
               <Button
-                icon="fa-circle-plus"
+                startIcon="fa-circle-plus"
                 onClick={() => act('increase_range')}
                 disabled={range === range_max}
               />
@@ -226,7 +226,7 @@ const PaiOptions = (props) => {
         </LabeledList.Item>
         <LabeledList.Item label="Transmit">
           <Button
-            icon={transmit ? 'toggle-on' : 'toggle-off'}
+            startIcon={transmit ? 'toggle-on' : 'toggle-off'}
             onClick={() => act('toggle_radio', { option: 'transmit' })}
             selected={transmit}
           >
@@ -235,7 +235,7 @@ const PaiOptions = (props) => {
         </LabeledList.Item>
         <LabeledList.Item label="Receive">
           <Button
-            icon={receive ? 'toggle-on' : 'toggle-off'}
+            startIcon={receive ? 'toggle-on' : 'toggle-off'}
             onClick={() => act('toggle_radio', { option: 'receive' })}
             selected={receive}
           >
@@ -243,15 +243,15 @@ const PaiOptions = (props) => {
           </Button>
         </LabeledList.Item>
         <LabeledList.Item label="Troubleshoot">
-          <Button icon="comment" onClick={() => act('fix_speech')}>
+          <Button startIcon="comment" onClick={() => act('fix_speech')}>
             Fix Speech
           </Button>
-          <Button icon="edit" onClick={() => act('set_laws')}>
+          <Button startIcon="edit" onClick={() => act('set_laws')}>
             Set Laws
           </Button>
         </LabeledList.Item>
         <LabeledList.Item label="Personality">
-          <Button icon="trash" onClick={() => act('wipe_pai')}>
+          <Button startIcon="trash" onClick={() => act('wipe_pai')}>
             Erase
           </Button>
         </LabeledList.Item>
@@ -259,7 +259,7 @@ const PaiOptions = (props) => {
       {!!emagged && (
         <Button
           color="bad"
-          icon="bug"
+          startIcon="bug"
           mt={1}
           onClick={() => act('reset_software')}
         >

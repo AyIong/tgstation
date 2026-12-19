@@ -7,8 +7,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -49,20 +49,16 @@ export const ForensicsSpoofer = (props) => {
                 <Stack.Item width="50%">
                   <Button
                     width="100%"
-                    icon={silent ? 'eye-slash' : 'eye'}
-                    content={silent ? 'Silent Mode: On' : 'Silent Mode: Off'}
+                    startIcon={silent ? 'eye-slash' : 'eye'}
                     tooltip="On Silent Mode this device will make the same sounds and sights as an actual Forensics Scanner."
-                    onClick={() => act('stealth')}
-                  />
+                    onClick={() => act('stealth')}>{silent ? 'Silent Mode: On' : 'Silent Mode: Off'}</Button>
                 </Stack.Item>
                 <Stack.Item width="50%">
                   <Button
                     width="100%"
-                    icon={scanmode ? 'magnifying-glass' : 'share-from-square'}
-                    content={scanmode ? 'Mode: Scan' : 'Mode: Apply'}
+                    startIcon={scanmode ? 'magnifying-glass' : 'share-from-square'}
                     color={scanmode ? 'blue' : 'red'}
-                    onClick={() => act('scanmode')}
-                  />
+                    onClick={() => act('scanmode')}>{scanmode ? 'Mode: Scan' : 'Mode: Apply'}</Button>
                 </Stack.Item>
               </Stack>
             </Section>
@@ -71,7 +67,9 @@ export const ForensicsSpoofer = (props) => {
             <Section fill>
               <Tabs fluid>
                 <Tabs.Tab
-                  icon="fingerprint"
+                  icon={{
+                    name: 'fingerprint'
+                  }}
                   selected={currentTab === 0}
                   onClick={() => setTab(0)}
                   width="50%"
@@ -79,7 +77,9 @@ export const ForensicsSpoofer = (props) => {
                   Fingerprints {Object.keys(fingerprints).length}/{max_storage}
                 </Tabs.Tab>
                 <Tabs.Tab
-                  icon="shirt"
+                  icon={{
+                    name: 'shirt'
+                  }}
                   selected={currentTab === 1}
                   width="50%"
                   onClick={() => setTab(1)}

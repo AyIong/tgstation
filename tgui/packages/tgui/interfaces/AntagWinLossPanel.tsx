@@ -10,7 +10,7 @@ import {
 	Stack,
 	Table,
 	Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -115,53 +115,44 @@ type RoleSortField = 'name' | 'total' | 'wins' | 'losses' | 'winrate';
 function OutcomeBadge({ outcome }: { outcome: number }) {
 	if (outcome === 1) {
 		return (
-			<Button
-				compact
-				color="good"
-				style={{
+            <Button
+                color="good"
+                style={{
 					pointerEvents: 'none',
 					cursor: 'default',
 					minWidth: '85px',
 					textAlign: 'center',
 					margin: 0,
-				}}
-			>
-				Победа
-			</Button>
-		);
+				}}>Победа
+                            </Button>
+        );
 	}
 	if (outcome === 0) {
 		return (
-			<Button
-				compact
-				color="bad"
-				style={{
+            <Button
+                color="bad"
+                style={{
 					pointerEvents: 'none',
 					cursor: 'default',
 					minWidth: '85px',
 					textAlign: 'center',
 					margin: 0,
-				}}
-			>
-				Поражение
-			</Button>
-		);
+				}}>Поражение
+                            </Button>
+        );
 	}
 	return (
-		<Button
-			compact
-			color="default"
-			style={{
+        <Button
+            color="default"
+            style={{
 				pointerEvents: 'none',
 				cursor: 'default',
 				minWidth: '85px',
 				textAlign: 'center',
 				margin: 0,
-			}}
-		>
-			Без условий
-		</Button>
-	);
+			}}>Без условий
+                    </Button>
+    );
 }
 
 function StatusBadge({ status }: { status: Antagonist['status'] }) {
@@ -240,23 +231,23 @@ function HistoryRefreshButton({
 	onRefresh: () => void;
 }) {
 	return (
-		<Button
-			icon="sync"
-			iconSpin={loading}
-			disabled={loading}
-			compact
-			width="195px"
-			textAlign="center"
-			tooltip={
+        <Button
+            startIcon={{
+                name: 'sync',
+                animation: loading ? 'spin' : undefined
+            }}
+            disabled={loading}
+            width="195px"
+            textAlign="center"
+            tooltip={
 				loading
 					? 'Загрузка данных из базы данных...'
 					: 'Запросить свежие данные из базы данных'
 			}
-			onClick={onRefresh}
-		>
-			{loading ? 'Загрузка данных...' : 'Обновить данные из БД'}
-		</Button>
-	);
+            onClick={onRefresh}>
+            {loading ? 'Загрузка данных...' : 'Обновить данные из БД'}
+        </Button>
+    );
 }
 
 export function AntagWinLossPanel() {
@@ -364,18 +355,22 @@ export function AntagWinLossPanel() {
 		: [];
 
 	return (
-		<Window title="Статистика антагонистов" width={920} height={660}>
-			<Window.Content scrollable>
+        <Window title="Статистика антагонистов" width={920} height={660}>
+            <Window.Content scrollable>
 				<Tabs mb={1.5}>
 					<Tabs.Tab
-						icon="user-secret"
+						icon={{
+                            name: 'user-secret'
+                        }}
 						selected={activeTab === 'current'}
 						onClick={() => setActiveTab('current')}
 					>
 						Текущий раунд
 					</Tabs.Tab>
 					<Tabs.Tab
-						icon="database"
+						icon={{
+                            name: 'database'
+                        }}
 						selected={activeTab === 'history'}
 						onClick={() => {
 						setActiveTab('history');
@@ -389,12 +384,7 @@ export function AntagWinLossPanel() {
 				</Tabs>
 
 				{activeTab === 'current' && (
-					<Button
-						icon="sync"
-						compact
-						mb={1}
-						onClick={() => act('refresh_current')}
-					>
+					<Button startIcon="sync" mb={1} onClick={() => act('refresh_current')}>
 						Обновить текущий раунд
 					</Button>
 				)}
@@ -542,8 +532,8 @@ export function AntagWinLossPanel() {
 														? `${team.members_alive}/${team.members_count} живы`
 														: `${team.members_count} участников`;
 												return (
-													<Table.Row key={`${team.name}-${idx}`}>
-														<Table.Cell py={0.75} verticalAlign="middle">
+                                                    <Table.Row key={`${team.name}-${idx}`}>
+                                                        <Table.Cell py={0.75} verticalAlign="middle">
 															<Box bold fontSize="13px">
 																{team.name}
 															</Box>
@@ -551,18 +541,17 @@ export function AntagWinLossPanel() {
 																{membersDisplay}
 															</Box>
 														</Table.Cell>
-														<Table.Cell py={0.75} textAlign="center" verticalAlign="middle">
+                                                        <Table.Cell py={0.75} textAlign="center" verticalAlign="middle">
 															<Button
-																icon="users"
-																compact
-																color={
+                                                                startIcon="users"
+                                                                color={
 																	team.members_alive !== undefined &&
 																	team.members_alive > 0
 																		? 'good'
 																		: undefined
 																}
-																onClick={() => act('check_teams')}
-																tooltip={
+                                                                onClick={() => act('check_teams')}
+                                                                tooltip={
 																	team.members && team.members.length > 0 ? (
 																		<Stack vertical g={0.5} style={{ maxWidth: '320px' }}>
 																			<Box bold color="label">
@@ -583,12 +572,11 @@ export function AntagWinLossPanel() {
 																	) : (
 																		'Открыть Check Teams (нет участников)'
 																	)
-																}
-															>
+																}>
 																Участники ({team.members?.length || team.members_count})
 															</Button>
 														</Table.Cell>
-														<Table.Cell py={0.75} verticalAlign="middle">
+                                                        <Table.Cell py={0.75} verticalAlign="middle">
 															{team.objectives.length === 0 ? (
 																<Box color="label" italic>
 																	Нет общих целей команды
@@ -601,11 +589,11 @@ export function AntagWinLossPanel() {
 																</Stack>
 															)}
 														</Table.Cell>
-														<Table.Cell py={0.75} textAlign="center" verticalAlign="middle">
+                                                        <Table.Cell py={0.75} textAlign="center" verticalAlign="middle">
 															<OutcomeBadge outcome={team.outcome} />
 														</Table.Cell>
-													</Table.Row>
-												);
+                                                    </Table.Row>
+                                                );
 											})}
 										</Table>
 									</Section>
@@ -633,8 +621,8 @@ export function AntagWinLossPanel() {
 											</Stack.Item>
 											{searchQuery && (
 												<Button
-													icon="times"
-													color="transparent"
+													startIcon="times"
+													variant="transparent"
 													tooltip="Очистить поиск"
 													onClick={() => setSearchQuery('')}
 												/>
@@ -650,7 +638,7 @@ export function AntagWinLossPanel() {
 											<Button
 												color={filterStatus === 'alive' ? 'good' : undefined}
 												selected={filterStatus === 'alive'}
-												icon="heartbeat"
+												startIcon="heartbeat"
 												onClick={() => setFilterStatus('alive')}
 											>
 												Живые
@@ -658,21 +646,21 @@ export function AntagWinLossPanel() {
 											<Button
 												color={filterStatus === 'dead' ? 'bad' : undefined}
 												selected={filterStatus === 'dead'}
-												icon="skull"
+												startIcon="skull"
 												onClick={() => setFilterStatus('dead')}
 											>
 												Мёртвые
 											</Button>
 											<Button
 												selected={filterStatus === 'win'}
-												icon="trophy"
+												startIcon="trophy"
 												onClick={() => setFilterStatus('win')}
 											>
 												Победа
 											</Button>
 											<Button
 												selected={filterStatus === 'loss'}
-												icon="times-circle"
+												startIcon="times-circle"
 												onClick={() => setFilterStatus('loss')}
 											>
 												Поражение
@@ -740,41 +728,35 @@ export function AntagWinLossPanel() {
 												).length;
 
 													return (
-														<Table.Row key={antag.antag_ref}>
-															<Table.Cell bold py={0.5} verticalAlign="middle">
+                                                        <Table.Row key={antag.antag_ref}>
+                                                            <Table.Cell bold py={0.5} verticalAlign="middle">
 																{antag.key}
 															</Table.Cell>
-															<Table.Cell py={0.5} verticalAlign="middle">
+                                                            <Table.Cell py={0.5} verticalAlign="middle">
 																{antag.char_name}
 															</Table.Cell>
-															<Table.Cell py={0.5} verticalAlign="middle">
+                                                            <Table.Cell py={0.5} verticalAlign="middle">
 																{antag.role}
 															</Table.Cell>
-															<Table.Cell py={0.5} verticalAlign="middle">
+                                                            <Table.Cell py={0.5} verticalAlign="middle">
 																{antag.team || (
 																	<Box color="label" italic>
 																		Одиночка
 																	</Box>
 																)}
 															</Table.Cell>
-															<Table.Cell py={0.5} verticalAlign="middle">
+                                                            <Table.Cell py={0.5} verticalAlign="middle">
 																<StatusBadge status={antag.status} />
 															</Table.Cell>
-															<Table.Cell py={0.5} textAlign="center" verticalAlign="middle">
+                                                            <Table.Cell py={0.5} textAlign="center" verticalAlign="middle">
 																<Button
-																	icon="bullseye"
+																	startIcon="bullseye"
 																	style={{ margin: 0 }}
-																	color={
-																		totalCount === 0
-																			? 'transparent'
-																			: completedCount === totalCount
-																			? 'good'
-																			: completedCount > 0
-																			? 'average'
-																			: undefined
-																	}
+																	color={totalCount !== 0 && (completedCount === totalCount ? 'good' : completedCount > 0
+                                                                        ? 'average'
+                                                                        : undefined)}
+																	variant="transparent"
 																	disabled={!antag.mind_ref}
-																	compact
 																	tooltip={
 																		antag.objectives.length === 0 ? (
 																			<Box italic>Нет целей</Box>
@@ -801,65 +783,57 @@ export function AntagWinLossPanel() {
 																	Цели{totalCount > 0 && ` (${completedCount}/${totalCount})`}
 																</Button>
 															</Table.Cell>
-															<Table.Cell py={0.5} textAlign="center" verticalAlign="middle">
+                                                            <Table.Cell py={0.5} textAlign="center" verticalAlign="middle">
 																<OutcomeBadge outcome={antag.outcome} />
 															</Table.Cell>
-															<Table.Cell py={0.5} textAlign="center" verticalAlign="middle">
+                                                            <Table.Cell py={0.5} textAlign="center" verticalAlign="middle">
 																<Stack align="center" justify="center" g={0.5}>
 																	<Button
-																		icon="comment"
-																		tooltip="Личное сообщение игроку"
-																		disabled={!antag.ckey}
-																		compact
-																		onClick={() => act('pm', { ckey: antag.ckey })}
-																	>
+                                                                        startIcon="comment"
+                                                                        tooltip="Личное сообщение игроку"
+                                                                        disabled={!antag.ckey}
+                                                                        onClick={() => act('pm', { ckey: antag.ckey })}>
 																		PM
 																	</Button>
 																	<Button
-																		icon="eye"
-																		tooltip="Следить за персонажем"
-																		disabled={!antag.mob_ref}
-																		compact
-																		onClick={() =>
+                                                                        startIcon="eye"
+                                                                        tooltip="Следить за персонажем"
+                                                                        disabled={!antag.mob_ref}
+                                                                        onClick={() =>
 																			act('follow', { mob_ref: antag.mob_ref })
-																		}
-																	>
+																		}>
 																		FLW
 																	</Button>
 																	<Button
-																		icon="user"
-																		tooltip="Панель игрока"
-																		disabled={!antag.mob_ref}
-																		compact
-																		onClick={() =>
+                                                                        startIcon="user"
+                                                                        tooltip="Панель игрока"
+                                                                        disabled={!antag.mob_ref}
+                                                                        onClick={() =>
 																			act('player_panel', {
 																				mob_ref: antag.mob_ref,
 																				mind_ref: antag.mind_ref,
 																			})
-																		}
-																	>
+																		}>
 																		PP
 																	</Button>
 																	{can_view_variables && (
 																		<Button
-																			icon="wrench"
-																			tooltip="Просмотр переменных (VV)"
-																			disabled={!antag.mob_ref && !antag.mind_ref}
-																			compact
-																			onClick={() =>
+                                                                            startIcon="wrench"
+                                                                            tooltip="Просмотр переменных (VV)"
+                                                                            disabled={!antag.mob_ref && !antag.mind_ref}
+                                                                            onClick={() =>
 																				act('vv', {
 																					target_ref:
 																						antag.mob_ref || antag.mind_ref,
 																				})
-																			}
-																		>
+																			}>
 																			VV
 																		</Button>
 																	)}
 																</Stack>
 															</Table.Cell>
-														</Table.Row>
-													);
+                                                        </Table.Row>
+                                                    );
 												})}
 											</Table>
 										</Section>
@@ -882,12 +856,10 @@ export function AntagWinLossPanel() {
 									</Box>
 									{[10, 25, 50, 100].map((limit) => (
 										<Button
-											key={limit}
-											selected={history_limit === limit}
-											disabled={history_status === 'loading'}
-											compact
-											onClick={() => act('set_limit', { limit })}
-										>
+                                            key={limit}
+                                            selected={history_limit === limit}
+                                            disabled={history_status === 'loading'}
+                                            onClick={() => act('set_limit', { limit })}>
 											{limit}
 										</Button>
 									))}
@@ -1040,11 +1012,9 @@ export function AntagWinLossPanel() {
 											<Table.Row header>
 												<Table.Cell>
 													<Button
-														color="transparent"
-														compact
-														style={{ paddingLeft: 0 }}
-														onClick={() => handleRoleSort('name')}
-													>
+                                                        variant="transparent"
+                                                        style={{ paddingLeft: 0 }}
+                                                        onClick={() => handleRoleSort('name')}>
 														Роль антагониста{' '}
 														{roleSortKey === 'name' && (
 															<Icon
@@ -1055,11 +1025,9 @@ export function AntagWinLossPanel() {
 												</Table.Cell>
 												<Table.Cell width="130px">
 													<Button
-														color="transparent"
-														compact
-														style={{ paddingLeft: 0 }}
-														onClick={() => handleRoleSort('total')}
-													>
+                                                        variant="transparent"
+                                                        style={{ paddingLeft: 0 }}
+                                                        onClick={() => handleRoleSort('total')}>
 														Всего игроков{' '}
 														{roleSortKey === 'total' && (
 															<Icon
@@ -1070,11 +1038,9 @@ export function AntagWinLossPanel() {
 												</Table.Cell>
 												<Table.Cell width="100px">
 													<Button
-														color="transparent"
-														compact
-														style={{ paddingLeft: 0 }}
-														onClick={() => handleRoleSort('wins')}
-													>
+                                                        variant="transparent"
+                                                        style={{ paddingLeft: 0 }}
+                                                        onClick={() => handleRoleSort('wins')}>
 														Побед{' '}
 														{roleSortKey === 'wins' && (
 															<Icon
@@ -1085,11 +1051,9 @@ export function AntagWinLossPanel() {
 												</Table.Cell>
 												<Table.Cell width="100px">
 													<Button
-														color="transparent"
-														compact
-														style={{ paddingLeft: 0 }}
-														onClick={() => handleRoleSort('losses')}
-													>
+                                                        variant="transparent"
+                                                        style={{ paddingLeft: 0 }}
+                                                        onClick={() => handleRoleSort('losses')}>
 														Поражений{' '}
 														{roleSortKey === 'losses' && (
 															<Icon
@@ -1099,11 +1063,7 @@ export function AntagWinLossPanel() {
 													</Button>
 												</Table.Cell>
 												<Table.Cell width="150px" textAlign="center">
-													<Button
-														color="transparent"
-														compact
-														onClick={() => handleRoleSort('winrate')}
-													>
+													<Button variant="transparent" onClick={() => handleRoleSort('winrate')}>
 														Доля побед (%){' '}
 														{roleSortKey === 'winrate' && (
 															<Icon
@@ -1199,6 +1159,6 @@ export function AntagWinLossPanel() {
 							</>
 						) : null)}
 			</Window.Content>
-		</Window>
-	);
+        </Window>
+    );
 }

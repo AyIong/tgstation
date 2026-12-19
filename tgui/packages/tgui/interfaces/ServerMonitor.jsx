@@ -1,15 +1,5 @@
 import { useState } from 'react';
-import {
-  Button,
-  Divider,
-  Flex,
-  Input,
-  LabeledList,
-  NoticeBox,
-  Section,
-  Stack,
-  Table,
-} from 'tgui-core/components';
+import { Button, Divider, Input, LabeledList, NoticeBox, Section, Stack, Table } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -20,16 +10,16 @@ const PacketInfo = (props) => {
 
   return (
     <Stack.Item>
-      <Flex justify="space-between">
-        <Flex.Item align="left">{packet.name}</Flex.Item>
-        <Flex.Item align="right">
+      <Stack justify="space-between">
+        <Stack.Item align="left">{packet.name}</Stack.Item>
+        <Stack.Item align="right">
           <Button
-            icon="trash"
+            startIcon="trash"
             color="red"
             onClick={() => act('delete_packet', { ref: packet.ref })}
           />
-        </Flex.Item>
-      </Flex>
+        </Stack.Item>
+      </Stack>
       <LabeledList>
         <LabeledList.Item label="Data Type">{packet.type}</LabeledList.Item>
         <LabeledList.Item label="Source">
@@ -53,11 +43,7 @@ const ServerScreen = (props) => {
         <Section
           title="Server Information"
           buttons={
-            <Button
-              content="Main Menu"
-              icon="home"
-              onClick={() => act('return_home')}
-            />
+            <Button startIcon="home" onClick={() => act('return_home')}>Main Menu</Button>
           }
         >
           <LabeledList>
@@ -99,10 +85,7 @@ const MainScreen = (props) => {
             placeholder="Network ID"
             onEnter={() => act('scan_network', { network_id: networkId })}
           />
-          <Button
-            content="Scan"
-            onClick={() => act('scan_network', { network_id: networkId })}
-          />
+          <Button onClick={() => act('scan_network', { network_id: networkId })}>Scan</Button>
         </Section>
       </Stack.Item>
       <Stack.Item grow>
@@ -112,12 +95,10 @@ const MainScreen = (props) => {
           title="Detected Telecommunication Servers"
           buttons={
             <Button
-              content="Clear Buffer"
-              icon="trash"
+              startIcon="trash"
               color="red"
               disabled={servers.length === 0}
-              onClick={() => act('clear_buffer')}
-            />
+              onClick={() => act('clear_buffer')}>Clear Buffer</Button>
           }
         >
           <Table>
@@ -131,10 +112,7 @@ const MainScreen = (props) => {
                 <Table.Cell>{s.ref}</Table.Cell>
                 <Table.Cell>{s.id}</Table.Cell>
                 <Table.Cell>
-                  <Button
-                    content={s.name}
-                    onClick={() => act('view_server', { server: s.ref })}
-                  />
+                  <Button onClick={() => act('view_server', { server: s.ref })}>{s.name}</Button>
                 </Table.Cell>
               </Table.Row>
             ))}

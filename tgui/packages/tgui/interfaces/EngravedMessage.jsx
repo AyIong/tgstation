@@ -1,5 +1,5 @@
-import { Box, Button, LabeledList, Section, Stack } from 'tgui-core/components';
-import { decodeHtmlEntities } from 'tgui-core/string';
+import { Box, Button, LabeledList, Section, Stack } from 'tgui-modern/components';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -29,20 +29,18 @@ export const EngravedMessage = (props) => {
             <Stack.Item grow={1.05}>
               <Button
                 fluid
-                icon="arrow-up"
-                content={` ${num_likes}`}
+                startIcon="arrow-up"
                 disabled={is_creator}
                 selected={has_liked}
                 textAlign="center"
                 fontSize="16px"
                 lineHeight="24px"
-                onClick={() => act('like')}
-              />
+                onClick={() => act('like')}>{` ${num_likes}`}</Button>
             </Stack.Item>
             <Stack.Item grow={1}>
               <Button
                 fluid
-                icon="circle"
+                startIcon="circle"
                 disabled={is_creator}
                 selected={!has_disliked && !has_liked}
                 textAlign="center"
@@ -54,15 +52,13 @@ export const EngravedMessage = (props) => {
             <Stack.Item grow={1.05}>
               <Button
                 fluid
-                icon="arrow-down"
-                content={` ${num_dislikes}`}
+                startIcon="arrow-down"
                 disabled={is_creator}
                 selected={has_disliked}
                 textAlign="center"
                 fontSize="16px"
                 lineHeight="24px"
-                onClick={() => act('dislike')}
-              />
+                onClick={() => act('dislike')}>{` ${num_dislikes}`}</Button>
             </Stack.Item>
           </Stack>
         </Section>
@@ -75,12 +71,7 @@ export const EngravedMessage = (props) => {
           <Section
             title="Admin Panel"
             buttons={
-              <Button
-                icon="times"
-                content="Delete"
-                color="bad"
-                onClick={() => act('delete')}
-              />
+              <Button startIcon="times" color="bad" onClick={() => act('delete')}>Delete</Button>
             }
           >
             <LabeledList>

@@ -5,8 +5,8 @@
  */
 
 import { useAtomValue } from 'jotai';
-import { Button, Collapsible, Flex, Knob, Section } from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+import { Button, Collapsible, Stack, Knob, Section } from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 import { useSettings } from '../settings/use-settings';
 import { metaAtom, playingAtom } from './atoms';
 import { player } from './handlers';
@@ -34,9 +34,9 @@ export function NowPlayingWidget(props) {
     : upload_date;
 
   return (
-    <Flex align="center">
+    <Stack align="center">
       {playing ? (
-        <Flex.Item
+        <Stack.Item
           mx={0.5}
           grow={1}
           style={{
@@ -49,60 +49,58 @@ export function NowPlayingWidget(props) {
             <Collapsible title={title || 'Unknown Track'} color="blue">
               <Section>
                 {link !== 'Song Link Hidden' && (
-                  <Flex.Item grow={1} color="label">
+                  <Stack.Item grow={1} color="label">
                     URL: <a href={link}>{link}</a>
-                  </Flex.Item>
+                  </Stack.Item>
                 )}
-                <Flex.Item grow={1} color="label">
+                <Stack.Item grow={1} color="label">
                   Duration: {duration}
-                </Flex.Item>
+                </Stack.Item>
                 {artist !== 'Song Artist Hidden' &&
                   artist !== 'Unknown Artist' && (
-                    <Flex.Item grow={1} color="label">
+                    <Stack.Item grow={1} color="label">
                       Artist: {artist}
-                    </Flex.Item>
+                    </Stack.Item>
                   )}
                 {album !== 'Song Album Hidden' && album !== 'Unknown Album' && (
-                  <Flex.Item grow={1} color="label">
+                  <Stack.Item grow={1} color="label">
                     Album: {album}
-                  </Flex.Item>
+                  </Stack.Item>
                 )}
                 {upload_date !== 'Song Upload Date Hidden' &&
                   upload_date !== 'Unknown Date' && (
-                    <Flex.Item grow={1} color="label">
+                    <Stack.Item grow={1} color="label">
                       Uploaded: {date}
-                    </Flex.Item>
+                    </Stack.Item>
                   )}
               </Section>
             </Collapsible>
           }
-        </Flex.Item>
+        </Stack.Item>
       ) : (
-        <Flex.Item grow={1} color="label">
+        <Stack.Item grow={1} color="label">
           Nothing to play.
-        </Flex.Item>
+        </Stack.Item>
       )}
       {playing && (
-        <Flex.Item mx={0.5} fontSize="0.9em">
-          <Button tooltip="Stop" icon="stop" onClick={() => player.stop()} />
-        </Flex.Item>
+        <Stack.Item mx={0.5} fontSize="0.9em">
+          <Button tooltip="Stop" startIcon="stop" onClick={() => player.stop()} />
+        </Stack.Item>
       )}
-      <Flex.Item mx={0.5} fontSize="0.9em">
+      <Stack.Item mx={0.5} fontSize="0.9em">
         <Knob
           minValue={0}
           maxValue={1}
           value={settings.adminMusicVolume}
           step={0.0025}
-          stepPixelSize={1}
           format={(value) => `${toFixed(value * 100)}%`}
-          onChange={(e, value) => {
+          onChange={(value, e) => {
             updateSettings({
               adminMusicVolume: value,
             });
             player.setVolume(value);
-          }}
-        />
-      </Flex.Item>
-    </Flex>
+          }} />
+      </Stack.Item>
+    </Stack>
   );
 }

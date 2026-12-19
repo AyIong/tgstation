@@ -6,7 +6,7 @@ import {
   Section,
   Stack,
   TextArea,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -72,17 +72,17 @@ export function AiLawChangeRequest() {
                         </Box>
                       </Stack.Item>
                       <Stack.Item>
-                        <Button icon="code" onClick={() => act('vv')}>
+                        <Button startIcon="code" onClick={() => act('vv')}>
                           VV
                         </Button>
                       </Stack.Item>
                       <Stack.Item>
-                        <Button icon="message" onClick={() => act('pm')}>
+                        <Button startIcon="message" onClick={() => act('pm')}>
                           PM
                         </Button>
                       </Stack.Item>
                       <Stack.Item>
-                        <Button icon="ghost" onClick={() => act('flw')}>
+                        <Button startIcon="ghost" onClick={() => act('flw')}>
                           FLW
                         </Button>
                       </Stack.Item>
@@ -137,7 +137,7 @@ export function AiLawChangeRequest() {
                   <Button.Confirm
                     lineHeight="2em"
                     fluid
-                    icon="check"
+                    startIcon="check"
                     color="good"
                     textAlign="center"
                     onClick={() => act('confirm', { laws: lawInputs })}
@@ -148,11 +148,11 @@ export function AiLawChangeRequest() {
                 <Stack.Item grow>
                   <Button.Confirm
                     fluid
-                    icon="ban"
+                    startIcon="ban"
                     color="bad"
                     textAlign="center"
                     onClick={() => act('reject')}
-                    confirmContent="ОТКЛОНИТЬ?"
+                    confirmedContent="ОТКЛОНИТЬ?"
                     lineHeight="2em"
                   >
                     ОТКЛОНИТЬ
@@ -162,11 +162,11 @@ export function AiLawChangeRequest() {
             ) : (
               <Button.Confirm
                 fluid
-                icon="check"
+                startIcon="check"
                 textAlign="center"
                 onClick={() => act('submit', { laws: lawInputs })}
                 style={{ fontSize: '20px' }}
-                confirmContent="ОТПРАВИТЬ?"
+                confirmedContent="ОТПРАВИТЬ?"
               >
                 ОТПРАВИТЬ
               </Button.Confirm>

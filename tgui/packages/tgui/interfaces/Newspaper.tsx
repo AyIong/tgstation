@@ -1,5 +1,5 @@
-import { Box, Button, Divider, Image, Section } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Divider, Image, Section } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -43,7 +43,7 @@ export const Newspaper = (props) => {
       <Window.Content backgroundColor="#858387" scrollable>
         <Section>
           <Button
-            icon="arrow-left"
+            startIcon="arrow-left"
             width="49%"
             disabled={!current_page}
             onClick={() => act('prev_page')}
@@ -51,7 +51,7 @@ export const Newspaper = (props) => {
             Previous Page
           </Button>
           <Button
-            icon="arrow-right"
+            startIcon="arrow-right"
             width="50%"
             disabled={current_page === channels.length + 1}
             onClick={() => act('next_page')}

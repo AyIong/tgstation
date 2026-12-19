@@ -5,8 +5,8 @@ import {
   ProgressBar,
   Section,
   Table,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -118,10 +118,8 @@ const GeneratorTableEntry = (props: GeneratorTableEntryProps) => {
           bold
           disabled={recovering}
           selected={active}
-          content={active ? 'On' : 'Off'}
-          icon="power-off"
-          onClick={() => act('toggle_shields', { id })}
-        />
+          startIcon="power-off"
+          onClick={() => act('toggle_shields', { id })}>{active ? 'On' : 'Off'}</Button>
       </Table.Cell>
     </Table.Row>
   );

@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from 'react';
-import type { Box } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import type { Box } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 export type RGB = {
   r: number;

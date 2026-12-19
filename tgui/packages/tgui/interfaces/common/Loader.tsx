@@ -1,5 +1,5 @@
-import { Box } from 'tgui-core/components';
-import { clamp01 } from 'tgui-core/math';
+import { Box } from 'tgui-modern/components';
+import { clamp01 } from 'tgui-modern/math';
 
 export const Loader = (props) => {
   const { value } = props;

@@ -1,4 +1,4 @@
-import { NoticeBox } from 'tgui-core/components';
+import { NoticeBox } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';

@@ -4,7 +4,6 @@ import {
   Dimmer,
   DmIcon,
   Dropdown,
-  Flex,
   Icon,
   Knob,
   LabeledList,
@@ -12,9 +11,9 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { capitalizeFirst } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { capitalizeFirst } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -66,8 +65,8 @@ export const Aquarium = (props) => {
             <Settings />
           </Stack.Item>
           <Stack.Item grow>
-            <Flex>
-              <Flex.Item height="300px" width="75%">
+            <Stack>
+              <Stack.Item height="300px" width="75%">
                 <Section fill title="Fish" scrollable>
                   <Stack wrap>
                     {fishData.map((fish) => (
@@ -88,11 +87,11 @@ export const Aquarium = (props) => {
                     ))}
                   </Stack>
                 </Section>
-              </Flex.Item>
-              <Flex.Item ml={1} grow>
+              </Stack.Item>
+              <Stack.Item ml={1} grow>
                 <PropTypes />
-              </Flex.Item>
-            </Flex>
+              </Stack.Item>
+            </Stack>
           </Stack.Item>
         </Stack>
       </Window.Content>
@@ -111,8 +110,8 @@ const FishInfo = (props: FishInfoProps) => {
   return (
     <Stack vertical>
       <Stack.Item>
-        <Flex>
-          <Flex.Item width="40px">
+        <Stack>
+          <Stack.Item width="40px">
             <DmIcon
               style={{ borderRadius: '1em', background: '#151326' }}
               icon={fish.fish_icon}
@@ -120,8 +119,8 @@ const FishInfo = (props: FishInfoProps) => {
               height="40px"
               width="40px"
             />
-          </Flex.Item>
-          <Flex.Item grow>
+          </Stack.Item>
+          <Stack.Item grow>
             <Stack vertical>
               <Stack.Item
                 ml={1}
@@ -137,32 +136,32 @@ const FishInfo = (props: FishInfoProps) => {
                 )}
               </Stack.Item>
             </Stack>
-          </Flex.Item>
-          <Flex.Item>
-            <Flex>
+          </Stack.Item>
+          <Stack.Item>
+            <Stack>
               <Button
                 fluid
-                icon="arrow-up"
-                color="transparent"
+                startIcon="arrow-up"
+                variant="transparent"
                 onClick={() =>
                   act('remove_item', {
                     item_reference: fish.fish_ref,
                   })
                 }
               />
-            </Flex>
-          </Flex.Item>
-        </Flex>
+            </Stack>
+          </Stack.Item>
+        </Stack>
       </Stack.Item>
       <Stack.Item grow>
-        <Flex>
-          <Flex.Item width="50%">
+        <Stack>
+          <Stack.Item width="50%">
             <Button
               textAlign="center"
               mt={1}
               fluid
-              color="transparent"
-              icon="paw"
+              variant="transparent"
+              startIcon="paw"
               style={{
                 padding: '3px',
                 borderRadius: '1em',
@@ -176,16 +175,16 @@ const FishInfo = (props: FishInfoProps) => {
             >
               Pet
             </Button>
-          </Flex.Item>
-          <Flex.Item width="50%">
+          </Stack.Item>
+          <Stack.Item width="50%">
             <Button.Input
               textAlign="center"
               mt={1}
               ml={1}
               fluid
-              icon="keyboard"
+              startIcon="keyboard"
               buttonText="Rename"
-              color="transparent"
+              variant="transparent"
               onCommit={(value) => {
                 act('rename_fish', {
                   fish_reference: fish.fish_ref,
@@ -199,8 +198,8 @@ const FishInfo = (props: FishInfoProps) => {
               }}
               value={fish.fish_name}
             />
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       </Stack.Item>
     </Stack>
   );
@@ -217,30 +216,30 @@ const PropTypes = (props) => {
           <Stack.Item className="candystripe" key={prop.prop_ref}>
             <Button
               fluid
-              color="transparent"
+              variant="transparent"
               onClick={() =>
                 act('remove_item', {
                   item_reference: prop.prop_ref,
                 })
               }
             >
-              <Flex>
-                <Flex.Item>
+              <Stack>
+                <Stack.Item>
                   <DmIcon
                     icon={prop.prop_icon}
                     icon_state={prop.prop_icon_state}
                     height="40px"
                     width="40px"
                   />
-                </Flex.Item>
-                <Flex.Item
+                </Stack.Item>
+                <Stack.Item
                   ml={1}
                   mt={1}
                   style={{ fontSize: '11px', fontWeight: 'bold' }}
                 >
                   {capitalizeFirst(prop.prop_name)}
-                </Flex.Item>
-              </Flex>
+                </Stack.Item>
+              </Stack>
             </Button>
           </Stack.Item>
         ))}
@@ -287,8 +286,8 @@ const Settings = (props) => {
   } = data;
 
   return (
-    <Flex fill>
-      <Flex.Item grow>
+    <Stack fill>
+      <Stack.Item grow>
         <Section fill title="Temperature">
           {!!lockedFluidTemp && <LockedSection />}
           <Knob
@@ -300,35 +299,30 @@ const Settings = (props) => {
             minValue={minTemperature}
             maxValue={maxTemperature}
             step={1}
-            stepPixelSize={1}
-            onChange={(_, value) =>
-              act('temperature', {
-                temperature: value,
-              })
-            }
-          />
+            onChange={value => act('temperature', {
+              temperature: value,
+            })
+            } />
         </Section>
-      </Flex.Item>
-      <Flex.Item ml={1} grow>
+      </Stack.Item>
+      <Stack.Item ml={1} grow>
         <Section fill title="Fluid">
           {!!lockedFluidTemp && <LockedSection />}
-          <Flex direction="column" mb={1}>
+          <Stack direction="column" mb={1}>
             {fluidTypes.map((f) => (
-              <Flex.Item className="candystripe" key={f}>
+              <Stack.Item className="candystripe" key={f}>
                 <Button
                   textAlign="center"
                   fluid
-                  color="transparent"
-                  content={f}
+                  variant="transparent"
                   selected={fluidType === f}
-                  onClick={() => act('fluid', { fluid: f })}
-                />
-              </Flex.Item>
+                  onClick={() => act('fluid', { fluid: f })}>{f}</Button>
+              </Stack.Item>
             ))}
-          </Flex>
+          </Stack>
         </Section>
-      </Flex.Item>
-      <Flex.Item ml={1} grow>
+      </Stack.Item>
+      <Stack.Item ml={1} grow>
         <Section fill title="Settings">
           <Box mt={2}>
             <LabeledList>
@@ -368,8 +362,8 @@ const Settings = (props) => {
             </LabeledList>
           </Box>
         </Section>
-      </Flex.Item>
-    </Flex>
+      </Stack.Item>
+    </Stack>
   );
 };
 function dissectName(input: string): string {

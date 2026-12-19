@@ -9,8 +9,9 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+  Divider,
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -91,7 +92,7 @@ export const VotePanel = (props) => {
                   <Stack>
                     <Stack.Item>
                       <Button
-                        icon="refresh"
+                        startIcon="refresh"
                         disabled={LastVoteTime + VoteCD <= 0}
                         onClick={() => act('resetCooldown')}
                       >
@@ -192,7 +193,7 @@ const VoteOptions = (props) => {
                       voteName: option.name,
                     })
                   }
-                  icon="play"
+                  startIcon="play"
                 />
               </Stack.Item>
               <Stack.Item>
@@ -250,7 +251,7 @@ const ChoicesPanel = (props) => {
                   )}
                 {(currentVote.displayStatistics || user.isLowerAdmin) ? `${choice.votes} Votes` : null}
               </LabeledList.Item>
-              <LabeledList.Divider />
+              <Divider />
             </Box>
           ))}
         </LabeledList>
@@ -287,7 +288,7 @@ const ChoicesPanel = (props) => {
                 ) : null}
                 {choice.votes} Votes
               </LabeledList.Item>
-              <LabeledList.Divider />
+              <Divider />
             </Box>
           ))}
         </LabeledList>

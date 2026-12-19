@@ -1,3 +1,4 @@
+// TODO(tgui-modern): check by hand: no equivalent for variables --secondary-lightness-adjustment, --base-gradient-spread; tgui-core component variables left as is, they do not exist in tgui-modern: --button-color, --button-background-default, --button-background-selected, --button-background-caution, --button-background-danger, --input-color-placeholder
 /**
  * Copyright (c) 2020 Paul Bruner
  * SPDX-License-Identifier: MIT
@@ -5,24 +6,24 @@
 
 .theme-paper:root {
   // Base
-  --color-base: hsl(0, 0%, 90%);
+  --background-color: hsl(0, 0%, 90%);
   --secondary-lightness-adjustment: -3;
-  --color-section: hsla(0, 0%, 0%, 0.1);
-  --color-primary: var(--color-white);
-  --color-text: var(--color-black);
-  --color-scrollbar-base: var(--color-white);
-  --color-scrollbar-thumb: var(--color-light-grey);
+  --section-background: hsla(0, 0%, 0%, 0.1);
+  --primary-color: white;
+  --text-color: black;
+  --scrollbar-track: white;
+  --scrollbar-thumb: var(--color-neutral-lighter);
   --border-primary-saturation: 0;
   --base-gradient-spread: 0;
 
   // Components
-  --button-color: var(--color-black);
+  --button-color: black;
   --button-background-default: hsl(50, 50%, 90%);
   --button-background-selected: hsl(0, 100%, 30%);
   --button-background-caution: hsl(30, 90%, 40%);
   --button-background-danger: hsl(60, 100%, 30%);
 
-  .Layout__content {
+  .layout-content {
     background-image: none;
   }
 
@@ -32,7 +33,7 @@
     width: 120px;
     border: none;
     background: transparent;
-    border-bottom: 1px solid var(--color-black);
+    border-bottom: 1px solid black;
     outline: none;
     background-color: hsla(60, 100%, 60%, 0.8);
     padding: 0 4px;
@@ -74,7 +75,7 @@
     }
   }
 
-  .Section__title {
+  .section-title {
     border-bottom: none;
 
     &Text {

@@ -9,8 +9,8 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -87,7 +87,7 @@ export const AutomatedAnnouncement = (props) => {
                     buttons={
                       <>
                         <Button
-                          icon="info"
+                          startIcon="info"
                           tooltip={
                             (entry.generalTooltip
                               ? `${entry.generalTooltip}\n`
@@ -102,7 +102,7 @@ export const AutomatedAnnouncement = (props) => {
                           tooltipPosition="left"
                         />
                         <Button
-                          icon={entry.enabled ? 'power-off' : 'times'}
+                          startIcon={entry.enabled ? 'power-off' : 'times'}
                           selected={entry.enabled}
                           disabled={!entry.modifiable}
                           tooltip={

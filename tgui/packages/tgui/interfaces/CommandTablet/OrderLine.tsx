@@ -6,7 +6,7 @@ import {
   LabeledList,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import {
   type CommandData,
@@ -165,7 +165,7 @@ export function OrderLine({
                     className={
                       receivable ? undefined : 'CommandTablet__primary'
                     }
-                    icon="truck"
+                    startIcon="truck"
                     ml={1}
                     disabled={!quantity || quantity > deliverable}
                     onClick={() =>
@@ -183,7 +183,7 @@ export function OrderLine({
                 {!!receivable && (
                   <Button
                     className="CommandTablet__primary"
-                    icon="box-open"
+                    startIcon="box-open"
                     ml={1}
                     disabled={!quantity || quantity > acceptable}
                     onClick={() =>
@@ -289,7 +289,7 @@ export function OrderLine({
             {!!canAccept && (
               <Button
                 className="CommandTablet__primary"
-                icon={cargoOrder ? 'warehouse' : 'check'}
+                startIcon={cargoOrder ? 'warehouse' : 'check'}
                 onClick={() => act('accept_order', { id: order.id })}
               >
                 {cargoOrder ? 'Выдать со станции' : 'Принять в работу'}
@@ -298,7 +298,7 @@ export function OrderLine({
             {!!canFulfill && (
               <Button
                 className="CommandTablet__primary"
-                icon="box-open"
+                startIcon="box-open"
                 onClick={() => act('fulfill_order', { id: order.id })}
               >
                 Готово к выдаче · {order.count} шт.
@@ -311,7 +311,7 @@ export function OrderLine({
                     ? 'CommandTablet__primary'
                     : undefined
                 }
-                icon="file-invoice"
+                startIcon="file-invoice"
                 id="tablet-prepare-proposal"
                 onClick={(event) => propose(event.currentTarget)}
               >
@@ -325,9 +325,9 @@ export function OrderLine({
             {!!approvable && (
               <Button.Confirm
                 className="CommandTablet__primary"
-                icon="check"
+                startIcon="check"
                 disabled={insufficient}
-                confirmContent="Утвердить и зарезервировать"
+                confirmedContent="Утвердить и зарезервировать"
                 key={order.offerRevision}
                 onClick={() =>
                   act('approve_order', {
@@ -354,10 +354,10 @@ export function OrderLine({
               >
                 {!!canDecline && (
                   <Button.Confirm
-                    icon="xmark"
+                    startIcon="xmark"
                     color="bad"
                     {...buttonState(!comment.trim())}
-                    confirmContent="Подтвердить отказ"
+                    confirmedContent="Подтвердить отказ"
                     onClick={() =>
                       act('decline_order', {
                         id: order.id,
@@ -370,7 +370,7 @@ export function OrderLine({
                 )}
                 {!!approvable && (
                   <Button
-                    icon="rotate-left"
+                    startIcon="rotate-left"
                     {...buttonState(!comment.trim())}
                     onClick={() =>
                       act('return_order', {
@@ -385,10 +385,10 @@ export function OrderLine({
                 )}
                 {!!cancelable && (
                   <Button.Confirm
-                    icon="xmark"
+                    startIcon="xmark"
                     color="bad"
                     {...buttonState(!comment.trim())}
-                    confirmContent="Подтвердить отмену"
+                    confirmedContent="Подтвердить отмену"
                     onClick={() =>
                       act('cancel_order', {
                         id: order.id,

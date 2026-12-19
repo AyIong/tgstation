@@ -1,14 +1,6 @@
 import { useState } from 'react';
-import {
-  Button,
-  DmIcon,
-  Flex,
-  Icon,
-  Input,
-  Section,
-  Stack,
-} from 'tgui-core/components';
-import { createSearch, toTitleCase } from 'tgui-core/string';
+import { Button, DmIcon, Icon, Input, Section, Stack } from 'tgui-modern/components';
+import { createSearch, toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -56,34 +48,32 @@ export const OreContainer = (props) => {
             <Section title="Stock" fill scrollable>
               <Stack wrap>
                 {ores_filtered.map((ore) => (
-                  <Flex.Item key={ore.id}>
-                    <Flex direction="column" m={0.5} textAlign="center">
-                      <Flex.Item>
+                  <Stack.Item key={ore.id}>
+                    <Stack direction="column" m={0.5} textAlign="center">
+                      <Stack.Item>
                         <DmIcon
                           height="64px"
                           width="64px"
                           icon={ore.icon}
                           icon_state={ore.icon_state}
-                          fallback={<Icon name="spinner" size={2} spin />}
+                          fallback={<Icon name="spinner" size={2} animation="spin" />}
                         />
-                      </Flex.Item>
-                      <Flex.Item>
+                      </Stack.Item>
+                      <Stack.Item>
                         <Orename ore_name={toTitleCase(ore.name)} />
-                      </Flex.Item>
-                      <Flex.Item>Amount: {ore.amount}</Flex.Item>
-                      <Flex.Item>
+                      </Stack.Item>
+                      <Stack.Item>Amount: {ore.amount}</Stack.Item>
+                      <Stack.Item>
                         <Button
-                          content="Withdraw"
-                          color="transparent"
+                          variant="transparent"
                           onClick={() =>
                             act('withdraw', {
                               reference: ore.id,
                             })
-                          }
-                        />
-                      </Flex.Item>
-                    </Flex>
-                  </Flex.Item>
+                          }>Withdraw</Button>
+                      </Stack.Item>
+                    </Stack>
+                  </Stack.Item>
                 ))}
               </Stack>
             </Section>

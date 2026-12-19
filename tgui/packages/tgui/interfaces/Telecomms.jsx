@@ -1,7 +1,7 @@
 import {
   Box,
   Button,
-  Flex,
+  Stack,
   Input,
   LabeledControls,
   LabeledList,
@@ -9,7 +9,7 @@ import {
   NumberInput,
   Section,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -46,12 +46,10 @@ export const Telecomms = (props) => {
               label="Power"
               buttons={
                 <Button
-                  icon={toggled ? 'power-off' : 'times'}
-                  content={toggled ? 'On' : 'Off'}
+                  startIcon={toggled ? 'power-off' : 'times'}
                   color={toggled ? 'good' : 'bad'}
                   disabled={!multitool}
-                  onClick={() => act('toggle')}
-                />
+                  onClick={() => act('toggle')}>{toggled ? 'On' : 'Off'}</Button>
               }
             />
             <LabeledList.Item
@@ -79,11 +77,9 @@ export const Telecomms = (props) => {
               label="Prefabrication"
               buttons={
                 <Button
-                  icon={prefab ? 'check' : 'times'}
+                  startIcon={prefab ? 'check' : 'times'}
                   color={prefab ? 'good' : 'bad'}
-                  content={prefab ? 'True' : 'False'}
-                  disabled={'True'}
-                />
+                  disabled={'True'}>{prefab ? 'True' : 'False'}</Button>
               }
             />
           </LabeledList>
@@ -122,14 +118,12 @@ export const Telecomms = (props) => {
                       animate
                       unit="kHz"
                       step={0.2}
-                      stepPixelSize={10}
                       minValue={minfreq / 10}
                       maxValue={maxfreq / 10}
                       value={changefrequency / 10}
-                      onChange={(value) => act('change_freq', { value })}
-                    />
+                      onChange={(value) => act('change_freq', { value })} />
                     <Button
-                      icon="times"
+                      startIcon="times"
                       color="bad"
                       disabled={changefrequency === 0}
                       onClick={() => act('change_freq', { value: 10001 })}
@@ -141,17 +135,13 @@ export const Telecomms = (props) => {
             {type === 'relay' && (
               <Section title="Relay">
                 <Button
-                  content={'Receiving'}
-                  icon={receiving ? 'volume-up' : 'volume-mute'}
+                  startIcon={receiving ? 'volume-up' : 'volume-mute'}
                   color={receiving ? '' : 'bad'}
-                  onClick={() => act('receive')}
-                />
+                  onClick={() => act('receive')}>Receiving</Button>
                 <Button
-                  content={'Broadcasting'}
-                  icon={broadcasting ? 'microphone' : 'microphone-slash'}
+                  startIcon={broadcasting ? 'microphone' : 'microphone-slash'}
                   color={broadcasting ? '' : 'bad'}
-                  onClick={() => act('broadcast')}
-                />
+                  onClick={() => act('broadcast')}>Broadcasting</Button>
               </Section>
             )}
             <Section title="Linked Network Entities">
@@ -163,7 +153,7 @@ export const Telecomms = (props) => {
                     </Table.Cell>
                     {!!multitool && (
                       <Button
-                        icon="times"
+                        startIcon="times"
                         color="bad"
                         disabled={!multitool}
                         onClick={() => act('unlink', { value: entry.index })}
@@ -200,7 +190,7 @@ export const Telecomms = (props) => {
                     <Table.Cell />
                     {!!multitool && (
                       <Button
-                        icon="times"
+                        startIcon="times"
                         color="bad"
                         disabled={!multitool}
                         onClick={() => act('delete', { value: entry })}
@@ -239,15 +229,13 @@ export const Telecomms = (props) => {
                         animate
                         unit="kHz"
                         step={0.2}
-                        stepPixelSize={10}
                         minValue={minfreq / 10}
                         maxValue={maxfreq / 10}
                         value={frequency / 10}
-                        onChange={(value) => act('tempfreq', { value })}
-                      />
+                        onChange={(value) => act('tempfreq', { value })} />
                     </Table.Cell>
                     <Button
-                      icon={'plus'}
+                      startIcon="plus"
                       disabled={!multitool}
                       onClick={() => act('freq')}
                     />
@@ -260,7 +248,7 @@ export const Telecomms = (props) => {
                 title="Frequencies Settings"
                 buttons={
                   <Button
-                    icon="plus"
+                    startIcon="plus"
                     color="good"
                     onClick={() => act('add_freq_info')}
                   />
@@ -269,18 +257,18 @@ export const Telecomms = (props) => {
                 <Table>
                   {frequencyinfos.map((freq) => (
                     <Table.Row key={freq.frequency} className="candystripe">
-                      <Flex justify="space-between" align="center">
-                        <Flex.Item bold>{freq.frequency / 10} kHz</Flex.Item>
-                        <Flex.Item>
+                      <Stack justify="space-between" align="center">
+                        <Stack.Item bold>{freq.frequency / 10} kHz</Stack.Item>
+                        <Stack.Item>
                           <Box inline color={freq.color} ml={2}>
                             [{freq.name}]
                           </Box>
-                        </Flex.Item>
-                        <Flex.Item>
+                        </Stack.Item>
+                        <Stack.Item>
                           {!!multitool && (
                             <>
                               <Button
-                                icon="wrench"
+                                startIcon="wrench"
                                 color="good"
                                 disabled={!multitool}
                                 onClick={() =>
@@ -290,7 +278,7 @@ export const Telecomms = (props) => {
                                 }
                               />
                               <Button
-                                icon="times"
+                                startIcon="times"
                                 color="bad"
                                 disabled={!multitool}
                                 onClick={() =>
@@ -301,8 +289,8 @@ export const Telecomms = (props) => {
                               />
                             </>
                           )}
-                        </Flex.Item>
-                      </Flex>
+                        </Stack.Item>
+                      </Stack>
                     </Table.Row>
                   ))}
                 </Table>
@@ -316,25 +304,13 @@ export const Telecomms = (props) => {
                   </Box>
                 )}
                 <LabeledControls m={1}>
+                  <Button startIcon="plus" disabled={!multitool} onClick={() => act('buffer')}>Add Machine</Button>
+                  <Button startIcon="link" disabled={!multibuff} onClick={() => act('link')}>Link</Button>
                   <Button
-                    icon={'plus'}
-                    content={'Add Machine'}
-                    disabled={!multitool}
-                    onClick={() => act('buffer')}
-                  />
-                  <Button
-                    icon={'link'}
-                    content={'Link'}
-                    disabled={!multibuff}
-                    onClick={() => act('link')}
-                  />
-                  <Button
-                    icon="times"
+                    startIcon="times"
                     color="bad"
-                    content={'Flush'}
                     disabled={!multibuff}
-                    onClick={() => act('flush')}
-                  />
+                    onClick={() => act('flush')}>Flush</Button>
                 </LabeledControls>
               </Section>
             )}

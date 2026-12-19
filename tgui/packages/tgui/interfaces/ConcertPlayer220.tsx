@@ -7,8 +7,8 @@ import {
   Section,
   Slider,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -54,7 +54,7 @@ export const ConcertPlayer220 = () => {
           title="Playback"
           buttons={
             <Button
-              icon="eject"
+              startIcon="eject"
               tooltip="Eject disk"
               disabled={!data.disk}
               onClick={() => act('eject')}
@@ -64,17 +64,11 @@ export const ConcertPlayer220 = () => {
           <Stack align="center">
             <Stack.Item>
               <Button
-                icon={data.playing ? 'stop' : 'play'}
-                content={data.playing ? 'Stop' : 'Play'}
+                startIcon={data.playing ? 'stop' : 'play'}
                 selected={data.playing}
                 disabled={!selected || !data.operational}
-                onClick={() => act('play')}
-              />
-              <Button.Checkbox
-                checked={data.loop}
-                content="Loop"
-                onClick={() => act('loop')}
-              />
+                onClick={() => act('play')}>{data.playing ? 'Stop' : 'Play'}</Button>
+              <Button.Checkbox checked={data.loop} onClick={() => act('loop')}>Loop</Button.Checkbox>
             </Stack.Item>
             <Stack.Item grow>
               <Slider
@@ -83,7 +77,7 @@ export const ConcertPlayer220 = () => {
                 maxValue={100}
                 step={1}
                 format={(value) => `${Math.round(value)}%`}
-                onChange={(_, value) => act('volume', { value })}
+                onChange={value => act('volume', { value })}
               />
             </Stack.Item>
           </Stack>
@@ -92,19 +86,15 @@ export const ConcertPlayer220 = () => {
           title={data.disk || 'No disk'}
           buttons={
             <Button
-              icon="upload"
-              content={
-                data.busy
-                  ? 'Recording...'
-                  : data.upload_cooldown
-                    ? `Record OGG (${data.upload_cooldown}s)`
-                    : 'Record OGG'
-              }
+              startIcon="upload"
               disabled={
                 locked || data.upload_cooldown > 0 || data.tracks.length >= 12
               }
-              onClick={() => act('upload')}
-            />
+              onClick={() => act('upload')}>{data.busy
+                ? 'Recording...'
+                : data.upload_cooldown
+                  ? `Record OGG (${data.upload_cooldown}s)`
+                  : 'Record OGG'}</Button>
           }
         >
           <Box color="label" mb={1}>
@@ -116,7 +106,7 @@ export const ConcertPlayer220 = () => {
                 <Stack align="center">
                   <Stack.Item>
                     <Button
-                      icon={track.selected ? 'check' : 'music'}
+                      startIcon={track.selected ? 'check' : 'music'}
                       selected={track.selected}
                       tooltip="Select track"
                       onClick={() => act('select', { ref: track.ref })}
@@ -144,7 +134,7 @@ export const ConcertPlayer220 = () => {
                   {data.can_write && (
                     <Stack.Item>
                       <Button
-                        icon="arrow-up"
+                        startIcon="arrow-up"
                         tooltip="Move up"
                         disabled={locked || index === 0}
                         onClick={() =>
@@ -152,13 +142,13 @@ export const ConcertPlayer220 = () => {
                         }
                       />
                       <Button
-                        icon="arrow-down"
+                        startIcon="arrow-down"
                         tooltip="Move down"
                         disabled={locked || index === data.tracks.length - 1}
                         onClick={() => act('move', { ref: track.ref, value: 1 })}
                       />
                       <Button.Confirm
-                        icon="trash"
+                        startIcon="trash"
                         tooltip="Erase track"
                         disabled={locked}
                         onClick={() => act('remove', { ref: track.ref })}

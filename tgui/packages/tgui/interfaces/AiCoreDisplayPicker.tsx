@@ -1,13 +1,5 @@
 import { useState } from 'react';
-import {
-  Box,
-  DmIcon,
-  Flex,
-  ImageButton,
-  Input,
-  Section,
-  Stack,
-} from 'tgui-core/components';
+import { Box, DmIcon, ImageButton, Input, Section, Stack } from 'tgui-modern/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -54,9 +46,9 @@ const AiCoreDisplayPickerContent = () => {
     <Stack fill vertical>
       <Stack.Item>
         <Section title="Current AI Core Display">
-          <Flex align="center" justify="center" direction="column">
+          <Stack align="center" justify="center" direction="column">
             {current_icon && (
-              <Flex.Item mb={2}>
+              <Stack.Item mb={2}>
                 <Box
                   style={{
                     border: '2px solid #4a9eff',
@@ -72,14 +64,14 @@ const AiCoreDisplayPickerContent = () => {
                     height="64px"
                   />
                 </Box>
-              </Flex.Item>
+              </Stack.Item>
             )}
-            <Flex.Item>
+            <Stack.Item>
               <Box fontSize="1.2em" textAlign="center" bold color="good">
                 {current_display}
               </Box>
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </Section>
       </Stack.Item>
 
@@ -121,12 +113,13 @@ const OptionsList = ({ options }: { options: CoreDisplayOption[] }) => {
       {options.map((option) => (
         <ImageButton
           key={option.name}
-          dmIcon={option.icon}
-          dmIconState={option.icon_state}
+          dmIcon={option.icon && option.icon_state ? {
+            icon: option.icon,
+            icon_state: option.icon_state
+          } : undefined}
           onClick={() => act('select_option', { option: option.name })}
           imageSize={64}
-          tooltip={option.name}
-        >
+          tooltip={option.name}>
           {option.name}
         </ImageButton>
       ))}

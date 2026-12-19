@@ -5,7 +5,7 @@ import {
   InfinitePlane,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { resolveAsset } from '../../assets';
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -510,6 +510,7 @@ export function PlaneMasterDebug() {
   const [zoomToY, setZoomToY] = useState<number>();
   const [zoomToPlane, setZoomToPlane] = useState<string>();
 
+  // TODO(tgui-modern): InfinitePlane API changed completely (minScale/maxScale/background/planeImage/storageKey/buttons...); migrate by hand.
   return (
     <PlaneDebugContext.Provider
       value={{
@@ -555,7 +556,6 @@ export function PlaneMasterDebug() {
                 options={planes.map((plane) => plane.name).sort()}
                 placeholder="Find Plane"
                 selected={zoomToPlane}
-                searchInput
                 onSelected={(value) => {
                   setZoomToPlane(value);
                   const locatedPlane = planes.find(
@@ -567,8 +567,7 @@ export function PlaneMasterDebug() {
                     setZoomToX(position.x + (zoomToX === position.x ? 0.1 : 0));
                     setZoomToY(position.y + (zoomToY === position.y ? 0.1 : 0));
                   }
-                }}
-              />
+                }} />
             </Stack.Item>
             {!!enable_group_view && (
               <Tooltip
@@ -586,9 +585,9 @@ export function PlaneMasterDebug() {
             )}
             <Stack.Item>
               <Button
-                color="transparent"
+                variant="transparent"
                 tooltip="Debugger Documentation"
-                icon="question"
+                startIcon="question"
                 selected={infoOpen}
                 onClick={() => setInfoOpen(true)}
               />
@@ -596,35 +595,35 @@ export function PlaneMasterDebug() {
             {!!(mob_ref !== our_ref) && (
               <Stack.Item>
                 <Button
-                  color="transparent"
+                  variant="transparent"
                   tooltip="Reset Mob Focus"
-                  icon="magnifying-glass"
+                  startIcon="magnifying-glass"
                   onClick={() => act('reset_mob')}
                 />
               </Stack.Item>
             )}
             <Stack.Item>
               <Button
-                color="transparent"
+                variant="transparent"
                 tooltip="View Mirroring"
-                icon={our_ref !== mob_ref ? 'ghost' : 'eye'}
+                startIcon={our_ref !== mob_ref ? 'ghost' : 'eye'}
                 selected={tracking_active}
                 onClick={() => act('toggle_mirroring')}
               />
             </Stack.Item>
             <Stack.Item>
               <Button
-                color="transparent"
+                variant="transparent"
                 tooltip="View Mob Variables"
-                icon="pen"
+                startIcon="pen"
                 onClick={() => act('vv_mob')}
               />
             </Stack.Item>
             <Stack.Item>
               <Button
-                color="transparent"
+                variant="transparent"
                 tooltip="Rebuild Plane Masters"
-                icon="recycle"
+                startIcon="recycle"
                 onClick={() => act('rebuild')}
               />
             </Stack.Item>

@@ -1,4 +1,4 @@
-import { Button, Section } from 'tgui-core/components';
+import { Button, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { SOUNDS } from './constants';
@@ -12,8 +12,8 @@ export function PodSounds(props) {
     <Section
       buttons={
         <Button
-          color="transparent"
-          icon="volume-up"
+          variant="transparent"
+          startIcon="volume-up"
           onClick={() => act('soundVolume')}
           selected={soundVolume !== defaultSoundVolume}
           tooltip={`Sound Volume:${soundVolume}`}

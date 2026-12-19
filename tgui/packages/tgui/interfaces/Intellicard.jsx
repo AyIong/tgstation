@@ -4,7 +4,7 @@ import {
   LabeledList,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -29,12 +29,7 @@ export const Intellicard = (props) => {
           title={name || 'Empty Card'}
           buttons={
             !!name && (
-              <Button
-                icon="trash"
-                content={wiping ? 'Stop Wiping' : 'Wipe'}
-                disabled={isDead}
-                onClick={() => act('wipe')}
-              />
+              <Button startIcon="trash" disabled={isDead} onClick={() => act('wipe')}>{wiping ? 'Stop Wiping' : 'Wipe'}</Button>
             )
           }
         >
@@ -56,18 +51,8 @@ export const Intellicard = (props) => {
                 />
               </LabeledList.Item>
               <LabeledList.Item label="Settings">
-                <Button
-                  icon="signal"
-                  content="Wireless Activity"
-                  selected={wireless}
-                  onClick={() => act('wireless')}
-                />
-                <Button
-                  icon="microphone"
-                  content="Subspace Radio"
-                  selected={radio}
-                  onClick={() => act('radio')}
-                />
+                <Button startIcon="signal" selected={wireless} onClick={() => act('wireless')}>Wireless Activity</Button>
+                <Button startIcon="microphone" selected={radio} onClick={() => act('radio')}>Subspace Radio</Button>
               </LabeledList.Item>
               <LabeledList.Item label="Laws">
                 {laws.map((law) => (

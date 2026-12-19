@@ -1,5 +1,5 @@
-import { Button, LabeledList, Section } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, LabeledList, Section } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -26,30 +26,24 @@ export const TurretControl = (props) => {
           <LabeledList>
             <LabeledList.Item label="Turret Status">
               <Button
-                icon={enabled ? 'power-off' : 'times'}
-                content={enabled ? 'Enabled' : 'Disabled'}
+                startIcon={enabled ? 'power-off' : 'times'}
                 selected={enabled}
                 disabled={isLocked}
-                onClick={() => act('power')}
-              />
+                onClick={() => act('power')}>{enabled ? 'Enabled' : 'Disabled'}</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Turret Mode">
               <Button
-                icon={lethal ? 'exclamation-triangle' : 'minus-circle'}
-                content={lethal ? 'Lethal' : 'Stun'}
+                startIcon={lethal ? 'exclamation-triangle' : 'minus-circle'}
                 color={lethal ? 'bad' : 'average'}
                 disabled={isLocked}
-                onClick={() => act('mode')}
-              />
+                onClick={() => act('mode')}>{lethal ? 'Lethal' : 'Stun'}</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Target Cyborgs">
               <Button
-                icon={shootCyborgs ? 'check' : 'times'}
-                content={shootCyborgs ? 'Yes' : 'No'}
+                startIcon={shootCyborgs ? 'check' : 'times'}
                 selected={shootCyborgs}
                 disabled={isLocked}
-                onClick={() => act('shoot_silicons')}
-              />
+                onClick={() => act('shoot_silicons')}>{shootCyborgs ? 'Yes' : 'No'}</Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>

@@ -1,16 +1,5 @@
 import { useState } from 'react';
-import {
-  Box,
-  Button,
-  Dropdown,
-  Flex,
-  Icon,
-  Image,
-  Input,
-  LabeledList,
-  Section,
-  Stack,
-} from 'tgui-core/components';
+import { Box, Button, Dropdown, Icon, Image, Input, LabeledList, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -126,8 +115,8 @@ export const PetBuilder = (props) => {
   return (
     <Window title="Create Your Pet!" width={665} height={325}>
       <Window.Content>
-        <Flex width="50%">
-          <Flex.Item>
+        <Stack width="50%">
+          <Stack.Item>
             <Stack vertical>
               <Stack.Item>
                 <PetSelector
@@ -163,21 +152,21 @@ export const PetBuilder = (props) => {
                       borderRadius: '1em',
                     }}
                   >
-                    <Flex>
-                      <Flex.Item>
+                    <Stack>
+                      <Stack.Item>
                         <Icon name="paw" />
-                      </Flex.Item>
-                      <Flex.Item ml={1}>Finalize Pet!</Flex.Item>
-                      <Flex.Item>
+                      </Stack.Item>
+                      <Stack.Item ml={1}>Finalize Pet!</Stack.Item>
+                      <Stack.Item>
                         <Icon ml={1} name="paw" />
-                      </Flex.Item>
-                    </Flex>
+                      </Stack.Item>
+                    </Stack>
                   </Button>
                 </Section>
               </Stack.Item>
             </Stack>
-          </Flex.Item>
-          <Flex.Item ml={1}>
+          </Stack.Item>
+          <Stack.Item ml={1}>
             <Section width="350px">
               <PetDetails
                 selectedName={selectedName}
@@ -185,15 +174,15 @@ export const PetBuilder = (props) => {
                 selectedGender={selectedGender}
                 setSelectedGender={setSelectedGender}
               />
-              <Flex>
-                <Flex.Item width="80px">
+              <Stack>
+                <Stack.Item width="80px">
                   <CarrierSelector
                     selectedCarrier={selectedCarrier}
                     carrier_options={carrier_options}
                     setSelectedCarrier={setSelectedCarrier}
                   />
-                </Flex.Item>
-                <Flex.Item ml={5} grow>
+                </Stack.Item>
+                <Stack.Item ml={5} grow>
                   <TrickSequence
                     ml={5}
                     TrickName={TrickName}
@@ -203,11 +192,11 @@ export const PetBuilder = (props) => {
                     UpdateSequence={UpdateSequence}
                     carrier_options={carrier_options}
                   />
-                </Flex.Item>
-              </Flex>
+                </Stack.Item>
+              </Stack>
             </Section>
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       </Window.Content>
     </Window>
   );
@@ -223,41 +212,41 @@ const PetSelector = ({
   <Section>
     <Stack vertical>
       <Stack.Item>
-        <Flex style={{ borderBottom: '2px solid #6f1d94' }}>
-          <Flex.Item>
+        <Stack style={{ borderBottom: '2px solid #6f1d94' }}>
+          <Stack.Item>
             <Button
-              color="transparent"
-              icon="arrow-left"
+              variant="transparent"
+              startIcon="arrow-left"
               style={{ fontSize: '16px' }}
               onClick={() => ScrollPetSpecies('previous')}
             />
-          </Flex.Item>
-          <Flex.Item grow textAlign="center" style={{ fontSize: '16px' }}>
+          </Stack.Item>
+          <Stack.Item grow textAlign="center" style={{ fontSize: '16px' }}>
             {selectedSpecie}
-          </Flex.Item>
-          <Flex.Item>
+          </Stack.Item>
+          <Stack.Item>
             <Button
-              color="transparent"
-              icon="arrow-right"
+              variant="transparent"
+              startIcon="arrow-right"
               style={{ fontSize: '16px' }}
               onClick={() => ScrollPetSpecies('next')}
             />
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       </Stack.Item>
       {selectedPet && (
         <Stack.Item mt={5}>
-          <Flex>
-            <Flex.Item>
+          <Stack>
+            <Stack.Item>
               <Button
                 mt={5}
-                color="transparent"
-                icon="arrow-left"
+                variant="transparent"
+                startIcon="arrow-left"
                 style={{ fontSize: '20px' }}
                 onClick={() => ScrollPetOptions('previous')}
               />
-            </Flex.Item>
-            <Flex.Item grow textAlign="center">
+            </Stack.Item>
+            <Stack.Item grow textAlign="center">
               <IconDisplay
                 item={{
                   icon: selectedPet.pet_icon,
@@ -271,17 +260,17 @@ const PetSelector = ({
                   width: 11,
                 }}
               />
-            </Flex.Item>
-            <Flex.Item>
+            </Stack.Item>
+            <Stack.Item>
               <Button
                 mt={5}
-                color="transparent"
+                variant="transparent"
                 style={{ fontSize: '20px' }}
-                icon="arrow-right"
+                startIcon="arrow-right"
                 onClick={() => ScrollPetOptions('next')}
               />
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </Stack.Item>
       )}
     </Stack>
@@ -295,8 +284,8 @@ const PetDetails = ({
   setSelectedGender,
 }: any) => (
   <Stack vertical width="85%">
-    <Flex style={{ borderBottom: '1px solid gray' }}>
-      <Flex.Item>
+    <Stack style={{ borderBottom: '1px solid gray' }}>
+      <Stack.Item>
         <Stack vertical>
           <Stack.Item style={{ fontSize: '16px' }}>Pet Name</Stack.Item>
           <Stack.Item>
@@ -312,16 +301,16 @@ const PetDetails = ({
             />
           </Stack.Item>
         </Stack>
-      </Flex.Item>
-      <Flex.Item>
+      </Stack.Item>
+      <Stack.Item>
         <Icon
           style={{ transform: 'rotate(30deg)', fontSize: '30px' }}
           ml={8}
           mt={1}
           name="paw"
         />
-      </Flex.Item>
-    </Flex>
+      </Stack.Item>
+    </Stack>
     <Stack.Item>
       <Stack vertical>
         <Stack.Item style={{ fontSize: '16px' }}>Pet Gender</Stack.Item>
@@ -330,21 +319,21 @@ const PetDetails = ({
             <Stack.Item grow ml={2} mb={2}>
               <Button
                 selected={selectedGender === PetGender.male}
-                icon="mars"
+                startIcon="mars"
                 onClick={() => setSelectedGender(PetGender.male)}
               />
             </Stack.Item>
             <Stack.Item grow>
               <Button
                 selected={selectedGender === PetGender.female}
-                icon="venus"
+                startIcon="venus"
                 onClick={() => setSelectedGender(PetGender.female)}
               />
             </Stack.Item>
             <Stack.Item grow>
               <Button
                 selected={selectedGender === PetGender.neuter}
-                icon="neuter"
+                startIcon="neuter"
                 onClick={() => setSelectedGender(PetGender.neuter)}
               />
             </Stack.Item>
@@ -371,7 +360,7 @@ const TrickSequence = ({
     buttons={
       <Button.Input
         buttonText="Rename"
-        color="transparent"
+        variant="transparent"
         onCommit={setTrickName}
         value={TrickName}
       />
@@ -399,8 +388,8 @@ const CarrierSelector = ({
   carrier_options,
   setSelectedCarrier,
 }: any) => (
-  <Flex grow>
-    <Flex.Item width="100%">
+  <Stack grow>
+    <Stack.Item width="100%">
       <Stack vertical>
         <Stack.Item>
           <Image
@@ -427,6 +416,6 @@ const CarrierSelector = ({
           />
         </Stack.Item>
       </Stack>
-    </Flex.Item>
-  </Flex>
+    </Stack.Item>
+  </Stack>
 );

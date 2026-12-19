@@ -5,8 +5,8 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { capitalizeAll, capitalizeFirst } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalizeAll, capitalizeFirst } from 'tgui-modern/string';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 

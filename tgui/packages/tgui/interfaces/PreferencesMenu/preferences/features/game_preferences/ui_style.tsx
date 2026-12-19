@@ -1,5 +1,5 @@
-import { Box, Dropdown, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Dropdown, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import {
   type FeatureChoiced,

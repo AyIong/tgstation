@@ -6,8 +6,8 @@ import {
   ImageButton,
   NoticeBox,
   Stack,
-} from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { createSearch } from 'tgui-modern/string';
 
 import type { LoadoutCategory, LoadoutItem, LoadoutManagerData } from './base';
 
@@ -36,7 +36,7 @@ export function ItemIcon(props: Props) {
 
   return (
     <DmIcon
-      fallback={<Icon name="spinner" spin color="gray" />}
+      fallback={<Icon name="spinner" animation="spin" color="gray" />}
       icon={icon_to_use}
       icon_state={icon_state_to_use}
       style={{
@@ -116,12 +116,14 @@ export function ItemDisplay(props: DisplayProps) {
       imageSize={90}
       tooltip={tooltipInfo()}
       tooltipPosition={'bottom-start'}
-      dmIcon={item.icon}
-      dmIconState={item.icon_state}
+      dmIcon={item.icon && item.icon_state ? {
+        icon: item.icon,
+        icon_state: item.icon_state
+      } : undefined}
       buttons={item.information.map((info) => (
         <Button
           key={info.icon}
-          icon={info.icon}
+          startIcon={info.icon}
           tooltip={info.tooltip}
           tooltipPosition="top-start"
           color="unset"
@@ -139,8 +141,7 @@ export function ItemDisplay(props: DisplayProps) {
           path: item.path,
           deselect: active,
         })
-      }
-    >
+      }>
       <span style={{ textTransform: 'capitalize' }}>{item.name}</span>
     </ImageButton>
   );

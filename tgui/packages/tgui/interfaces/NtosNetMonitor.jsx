@@ -7,7 +7,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -29,7 +29,9 @@ export const NtosNetMonitor = (props) => {
         <Stack.Item>
           <Tabs>
             <Tabs.Tab
-              icon="network-wired"
+              icon={{
+                name: 'network-wired'
+              }}
               lineHeight="23px"
               selected={tab_main === 1}
               onClick={() => setTab_main(1)}
@@ -37,7 +39,9 @@ export const NtosNetMonitor = (props) => {
               NtNet
             </Tabs.Tab>
             <Tabs.Tab
-              icon="tablet"
+              icon={{
+                name: 'tablet'
+              }}
               lineHeight="23px"
               selected={tab_main === 2}
               onClick={() => setTab_main(2)}
@@ -84,13 +88,11 @@ const MainPage = (props) => {
             buttons={
               <Button.Confirm
                 color={relay.is_operational ? 'good' : 'bad'}
-                content={relay.is_operational ? 'ENABLED' : 'DISABLED'}
                 onClick={() =>
                   act('toggle_relay', {
                     ref: relay.ref,
                   })
-                }
-              />
+                }>{relay.is_operational ? 'ENABLED' : 'DISABLED'}</Button.Confirm>
             }
           />
         ))}
@@ -111,17 +113,10 @@ const MainPage = (props) => {
             buttons={
               <>
                 <Button
-                  icon={idsstatus ? 'power-off' : 'times'}
-                  content={idsstatus ? 'ENABLED' : 'DISABLED'}
+                  startIcon={idsstatus ? 'power-off' : 'times'}
                   selected={idsstatus}
-                  onClick={() => act('toggleIDS')}
-                />
-                <Button
-                  icon="sync"
-                  content="Reset"
-                  color="bad"
-                  onClick={() => act('resetIDS')}
-                />
+                  onClick={() => act('toggleIDS')}>{idsstatus ? 'ENABLED' : 'DISABLED'}</Button>
+                <Button startIcon="sync" color="bad" onClick={() => act('resetIDS')}>Reset</Button>
               </>
             }
           />
@@ -129,11 +124,7 @@ const MainPage = (props) => {
         <Section
           title="System Log"
           buttons={
-            <Button.Confirm
-              icon="trash"
-              content="Clear Logs"
-              onClick={() => act('purgelogs')}
-            />
+            <Button.Confirm startIcon="trash" onClick={() => act('purgelogs')}>Clear Logs</Button.Confirm>
           }
         >
           {ntnetlogs.map((log) => (
@@ -170,19 +161,15 @@ const TabletPage = (props) => {
                 title={tablet.name}
                 buttons={
                   <Button.Confirm
-                    icon={tablet.enabled_spam ? 'unlock' : 'lock'}
+                    startIcon={tablet.enabled_spam ? 'unlock' : 'lock'}
                     color={tablet.enabled_spam ? 'good' : 'default'}
-                    content={
-                      tablet.enabled_spam
-                        ? 'Restrict Mass PDA'
-                        : 'Allow Mass PDA'
-                    }
                     onClick={() =>
                       act('toggle_mass_pda', {
                         ref: tablet.ref,
                       })
-                    }
-                  />
+                    }>{tablet.enabled_spam
+                      ? 'Restrict Mass PDA'
+                      : 'Allow Mass PDA'}</Button.Confirm>
                 }
               />
             ))}

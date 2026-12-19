@@ -13,8 +13,8 @@ import {
   Section,
   Stack,
   TextArea,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { chatRenderer } from '../chat/renderer';
 import { characterProfilesAtom, currentCharacterAtom } from '../game/atoms';
@@ -40,8 +40,8 @@ export function TextHighlightSettings(props) {
         <Stack.Item>
           <Box>
             <Button
-              color="transparent"
-              icon="plus"
+              variant="transparent"
+              startIcon="plus"
               onClick={() => addHighlight()}
             >
               Add Highlight Setting
@@ -58,7 +58,7 @@ export function TextHighlightSettings(props) {
       </Stack>
       <Divider />
       <Box>
-        <Button icon="check" onClick={() => chatRenderer.rebuildChat()}>
+        <Button startIcon="check" onClick={() => chatRenderer.rebuildChat()}>
           Apply now
         </Button>
         <Box inline fontSize="0.9em" ml={1} color="label">
@@ -264,13 +264,12 @@ function TextHighlightSetting(props) {
             maxValue={1}
             value={soundVolume}
             step={0.01}
-            stepPixelSize={1}
             style={{
               opacity: playSound ? 1 : 0.45,
               pointerEvents: playSound ? 'auto' : 'none',
             }}
             format={(value) => `${toFixed(value * 100)}%`}
-            onChange={(_event, value) => {
+            onChange={value => {
               if (!playSound) {
                 return;
               }
@@ -278,8 +277,7 @@ function TextHighlightSetting(props) {
                 id,
                 soundVolume: value,
               });
-            }}
-          />
+            }} />
         </Stack.Item>
 
         <Stack.Item>
@@ -326,7 +324,7 @@ function TextHighlightSetting(props) {
             }
           >
             <Box inline>
-              <Button color="transparent" icon="user">
+              <Button variant="transparent" startIcon="user">
                 {characterFilter.length
                   ? `Characters: ${characterFilter.length}`
                   : 'Characters: all'}
@@ -362,7 +360,7 @@ function TextHighlightSetting(props) {
             }
           >
             <Box inline>
-              <Button color="transparent" icon="user-tag">
+              <Button variant="transparent" startIcon="user-tag">
                 {jobCount ? `Jobs: ${jobCount}` : 'Jobs: all'}
               </Button>
             </Box>
@@ -370,8 +368,8 @@ function TextHighlightSetting(props) {
         </Stack.Item>
         <Stack.Item>
           <Button
-            color="transparent"
-            icon="times"
+            variant="transparent"
+            startIcon="times"
             onClick={() => removeHighlight(id)}
           >
             Delete

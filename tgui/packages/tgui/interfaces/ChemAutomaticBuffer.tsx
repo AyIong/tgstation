@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { Button, LabeledList, NumberInput } from 'tgui-core/components';
+import { Button, LabeledList, NumberInput } from 'tgui-modern/components';
 import { Window } from '../layouts';
 
 type Data = {

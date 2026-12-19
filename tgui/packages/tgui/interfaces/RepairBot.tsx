@@ -1,15 +1,8 @@
 import { useBackend } from 'tgui/backend';
 import { BotControl, BotSettings } from 'tgui/interfaces/SimpleBot';
 import { Window } from 'tgui/layouts';
-import {
-  Button,
-  DmIcon,
-  Flex,
-  NoticeBox,
-  Section,
-  Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, DmIcon, NoticeBox, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 type Data = {
   can_hack: BooleanLike;
@@ -74,11 +67,11 @@ function RepairBotMats(props) {
   return (
     <Section title="Materials" minHeight="100px">
       {repairbot_materials.length === 0 && <NoticeBox>No Materials!</NoticeBox>}
-      <Flex style={{ padding: '0% 25%' }}>
+      <Stack style={{ padding: '0% 25%' }}>
         {repairbot_materials.map((mat) => (
-          <Flex.Item grow key={mat.material_ref}>
+          <Stack.Item grow key={mat.material_ref}>
             <Button
-              color="transparent"
+              variant="transparent"
               onClick={() =>
                 act('remove_item', {
                   item_reference: mat.material_ref,
@@ -92,9 +85,9 @@ function RepairBotMats(props) {
                 width="48px"
               />
             </Button>
-          </Flex.Item>
+          </Stack.Item>
         ))}
-      </Flex>
+      </Stack>
     </Section>
   );
 }

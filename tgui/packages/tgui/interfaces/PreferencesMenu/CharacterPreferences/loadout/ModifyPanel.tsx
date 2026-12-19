@@ -1,15 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import {
-  Box,
-  Button,
-  Dimmer,
-  DmIcon,
-  Flex,
-  Icon,
-  LabeledList,
-  Section,
-  Stack,
-} from 'tgui-core/components';
+import { Box, Button, Dimmer, DmIcon, Icon, LabeledList, Section, Stack } from 'tgui-modern/components';
 
 import type {
   FAIcon,
@@ -65,7 +55,7 @@ function LoadoutModifyButton(props: ButtonProps) {
 
   return (
     <Button
-      icon={button.button_icon}
+      startIcon={button.button_icon}
       tooltip={button.tooltip_text}
       disabled={!button.act_key}
       color={buttonIsActive ? 'green' : 'default'}
@@ -104,9 +94,9 @@ function LoadoutModifyButtons(props: ButtonsProps) {
         <LabeledList>
           {!!modifyItemDimmer.reskins && (
             <LabeledList.Item label="Styles" verticalAlign="middle">
-              <Flex wrap width="100%">
+              <Stack wrap width="100%">
                 {modifyItemDimmer.reskins.map((reskin) => (
-                  <Flex.Item key={reskin.tooltip} mr={1} mb={1}>
+                  <Stack.Item key={reskin.tooltip} mr={1} mb={1}>
                     <Button
                       tooltip={reskin.tooltip}
                       color={
@@ -122,7 +112,7 @@ function LoadoutModifyButtons(props: ButtonsProps) {
                     >
                       {modifyItemDimmer.icon ? (
                         <DmIcon
-                          fallback={<Icon name="spinner" spin color="gray" />}
+                          fallback={<Icon name="spinner" animation="spin" color="gray" />}
                           icon={reskin.skin_icon || modifyItemDimmer.icon}
                           icon_state={reskin.skin_icon_state}
                           style={{
@@ -134,9 +124,9 @@ function LoadoutModifyButtons(props: ButtonsProps) {
                         <Box>{reskin.name}</Box>
                       )}
                     </Button>
-                  </Flex.Item>
+                  </Stack.Item>
                 ))}
-              </Flex>
+              </Stack>
             </LabeledList.Item>
           )}
           {modifyItemDimmer.buttons.map((button) => (
@@ -198,32 +188,32 @@ export function LoadoutModifyDimmer(props: DimmerProps) {
         }}
       >
         <Stack.Item height="20px" p={0.5} mb={1}>
-          <Flex justify="flex-end">
-            <Flex.Item>
+          <Stack justify="flex-end">
+            <Stack.Item>
               <Button
-                icon="times"
+                startIcon="times"
                 color="red"
                 onClick={() => {
                   setModifyItemDimmer(null);
                   act('close_greyscale_menu');
                 }}
               />
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </Stack.Item>
         <Stack.Item width="100%" height="100%">
-          <Flex>
-            <Flex.Item mr={1}>
+          <Stack>
+            <Stack.Item mr={1}>
               <Section width="90px" height="160px">
                 <LoadoutModifyItemDisplay modifyItemDimmer={modifyItemDimmer} />
               </Section>
-            </Flex.Item>
-            <Flex.Item width="310px">
+            </Stack.Item>
+            <Stack.Item width="310px">
               <Section fill>
                 <LoadoutModifyButtons modifyItemDimmer={modifyItemDimmer} />
               </Section>
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </Stack.Item>
         <Stack.Item>
           <Stack justify="center" p={0.5}>

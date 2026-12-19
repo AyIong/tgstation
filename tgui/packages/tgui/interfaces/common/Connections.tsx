@@ -1,4 +1,4 @@
-import { classes } from 'tgui-core/react';
+import { classes } from 'tgui-modern/react';
 
 import { CSS_COLORS } from '../../constants';
 

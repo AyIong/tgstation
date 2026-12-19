@@ -1,5 +1,5 @@
 import { loadStyleSheet } from 'common/assets';
-import { EventBus } from 'tgui-core/eventbus';
+import { EventBus } from 'tgui-modern/eventbus';
 import { playMusic, stopMusic } from '../audio/handlers';
 import {
   abortInstrumentTransfer,

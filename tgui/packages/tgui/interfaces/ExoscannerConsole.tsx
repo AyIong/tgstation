@@ -8,8 +8,9 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { formatTime } from 'tgui-core/format';
+  Divider,
+} from 'tgui-modern/components';
+import { formatTime } from 'tgui-modern/format';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -41,7 +42,7 @@ const ScanFailedModal = (props) => {
           <Box color="bad">SCAN FAILURE!</Box>
         </Stack.Item>
         <Stack.Item>
-          <Button content="Confirm" onClick={() => act('confirm_fail')} />
+          <Button onClick={() => act('confirm_fail')}>Confirm</Button>
         </Stack.Item>
       </Stack>
     </Modal>
@@ -70,10 +71,7 @@ const ScanSelectionSection = (props) => {
           fill
           title="Site Data"
           buttons={
-            <Button
-              content="Back"
-              onClick={() => act('select_site', { site_ref: null })}
-            />
+            <Button onClick={() => act('select_site', { site_ref: null })}>Back</Button>
           }
         >
           <LabeledList>
@@ -84,9 +82,9 @@ const ScanSelectionSection = (props) => {
             <LabeledList.Item label="Distance">
               {site.distance}
             </LabeledList.Item>
-            <LabeledList.Divider />
+            <Divider />
             <LabeledList.Item label="Spectrography Data" />
-            <LabeledList.Divider />
+            <Divider />
             {Object.keys(site.band_info).map((band) => (
               <LabeledList.Item key={band} label={band}>
                 {site.band_info[band]}
@@ -105,11 +103,7 @@ const ScanSelectionSection = (props) => {
                   its general characteristics.
                 </BlockQuote>
                 <Box>
-                  <Button
-                    content="Scan"
-                    disabled={scan_power <= 0}
-                    onClick={() => act('start_point_scan')}
-                  />
+                  <Button disabled={scan_power <= 0} onClick={() => act('start_point_scan')}>Scan</Button>
                   <Box inline pl={3}>
                     Estimated Time: {point_cost}.
                   </Box>
@@ -123,11 +117,7 @@ const ScanSelectionSection = (props) => {
                   details.
                 </BlockQuote>
                 <Box>
-                  <Button
-                    content="Scan"
-                    disabled={scan_power <= 0}
-                    onClick={() => act('start_deep_scan')}
-                  />
+                  <Button disabled={scan_power <= 0} onClick={() => act('start_deep_scan')}>Scan</Button>
                   <Box inline pl={3}>
                     Estimated Time: {deep_cost}.
                   </Box>
@@ -166,12 +156,7 @@ const ScanInProgressModal = (props) => {
           {scan_power}
         </LabeledList.Item>
         <LabeledList.Item label="Emergency Stop">
-          <Button.Confirm
-            content="STOP SCAN"
-            color="red"
-            icon="times"
-            onClick={() => act('stop_scan')}
-          />
+          <Button.Confirm color="red" startIcon="times" onClick={() => act('stop_scan')}>STOP SCAN</Button.Confirm>
         </LabeledList.Item>
       </LabeledList>
     </Modal>
@@ -241,7 +226,7 @@ export const ExoscannerConsole = (props) => {
                 <Section
                   buttons={
                     <Button
-                      icon="search"
+                      startIcon="search"
                       disabled={!can_start_wide_scan}
                       onClick={() => act('start_wide_scan')}
                     >
@@ -273,22 +258,16 @@ export const ExoscannerConsole = (props) => {
                   title="Configure Targeted Scans"
                   scrollable
                   buttons={
-                    <Button
-                      content="View Experiments"
-                      onClick={() => act('open_experiments')}
-                      icon="tasks"
-                    />
+                    <Button onClick={() => act('open_experiments')} startIcon="tasks">View Experiments</Button>
                   }
                 >
                   <Stack vertical>
                     {possible_sites.map((site) => (
                       <Stack.Item key={site.ref}>
                         <Button
-                          content={site.name}
                           onClick={() =>
                             act('select_site', { site_ref: site.ref })
-                          }
-                        />
+                          }>{site.name}</Button>
                       </Stack.Item>
                     ))}
                   </Stack>

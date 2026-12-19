@@ -4,8 +4,8 @@ import {
   NoticeBox,
   Section,
   Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
@@ -41,7 +41,9 @@ export const AbductorConsole = (props) => {
       <Window.Content scrollable>
         <Tabs>
           <Tabs.Tab
-            icon="list"
+            icon={{
+              name: 'list'
+            }}
             lineHeight="23px"
             selected={tab === 1}
             onClick={() => setTab(1)}
@@ -49,7 +51,9 @@ export const AbductorConsole = (props) => {
             Abductsoft 3000
           </Tabs.Tab>
           <Tabs.Tab
-            icon="list"
+            icon={{
+              name: 'list'
+            }}
             lineHeight="23px"
             selected={tab === 2}
             onClick={() => setTab(2)}
@@ -131,17 +135,15 @@ const EmergencyTeleporter = (props) => {
       title="Emergency Teleport"
       buttons={
         <Button
-          icon="exclamation-circle"
-          content="Activate"
+          startIcon="exclamation-circle"
           color="bad"
-          onClick={() => act('teleporter_send')}
-        />
+          onClick={() => act('teleporter_send')}>Activate</Button>
       }
     >
       <LabeledList>
         <LabeledList.Item label="Mark Retrieval">
           <Button
-            icon={gizmo ? 'user-plus' : 'user-slash'}
+            startIcon={gizmo ? 'user-plus' : 'user-slash'}
             disabled={!gizmo}
             onClick={() => act('teleporter_retrieve')}
           >
@@ -166,7 +168,7 @@ const VestSettings = (props) => {
       title="Agent Vest Settings"
       buttons={
         <Button
-          icon={vest_lock ? 'lock' : 'unlock'}
+          startIcon={vest_lock ? 'lock' : 'unlock'}
           onClick={() => act('toggle_vest')}
         >
           {vest_lock ? 'Locked' : 'Unlocked'}
@@ -176,14 +178,14 @@ const VestSettings = (props) => {
       <LabeledList>
         <LabeledList.Item label="Mode">
           <Button
-            icon={vest_mode === 1 ? 'eye-slash' : 'fist-raised'}
+            startIcon={vest_mode === 1 ? 'eye-slash' : 'fist-raised'}
             onClick={() => act('flip_vest')}
           >
             {vest_mode === 1 ? 'Stealth' : 'Combat'}
           </Button>
         </LabeledList.Item>
         <LabeledList.Item label="Disguise">
-          <Button icon="user-secret" onClick={() => act('select_disguise')}>
+          <Button startIcon="user-secret" onClick={() => act('select_disguise')}>
             Select
           </Button>
         </LabeledList.Item>

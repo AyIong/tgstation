@@ -7,7 +7,7 @@ import {
   Section,
   Table,
   Tooltip,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { SOFTWARE_DESC } from './constants';
 import type { PaiData } from './types';
@@ -104,7 +104,7 @@ function ListItem(props: ListItemProps) {
         </Table.Cell>
         <Table.Cell collapsing>
           <Button
-            icon="download"
+            startIcon="download"
             mb={0.5}
             disabled={tooExpensive || purchased}
             onClick={() => act('buy', { selection: name })}

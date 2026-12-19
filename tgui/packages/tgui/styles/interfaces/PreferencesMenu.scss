@@ -1,4 +1,5 @@
-@use '../base.scss';
+// TODO(tgui-modern): check by hand: no equivalent for classes .Modal__dimmer, .Dropdown__selected-text, .Dropdown__control--icon-only, .Dropdown__control; no equivalent for variables --color-hover; tgui-core component variables left as is, they do not exist in tgui-modern: --section-separator-thickness, --dropdown-menu-blur, --dropdown-menu-background, --dropdown-menu-border, --dropdown-menu-border-radius, --tabs-container-background, --tab-background, --tab-background-hover, --tab-background-selected, --button-background-default, --tab-color, --tab-color-selected, ... (+3)
+@use '~tgui-modern/styles/functions' as fn;
 @use '../colors.scss' as colors;
 
 // BANDASTATION ADDITION START - Compact character background and choice browser
@@ -111,21 +112,21 @@
   &__Color {
     height: 1lh;
     aspect-ratio: 1 / 1;
-    border-radius: var(--border-radius-small);
-    border: 2px solid hsl(from var(--color-primary) h s calc(l + 5));
+    border-radius: var(--border-radius-2);
+    border: 2px solid hsl(from var(--primary-color) h s calc(l + 5));
     transform: scale(0.75);
   }
 }
 
 .ChoicedSelection {
   padding: var(--space-m);
-  background-color: var(--color-base);
+  background-color: var(--background-color);
   box-shadow: 0 0.5em 1em hsla(0, 0%, 0%, 0.5);
 }
 
 // MARK: PreferencesPage
 .PreferencesMenu {
-  .Dropdown {
+  .dropdown {
     justify-content: end;
 
     // TODO: Remove after tgui-core release
@@ -141,30 +142,30 @@
 
   &__Section {
     --section-separator-thickness: 0;
-    background-color: var(--color-section);
+    background-color: var(--section-background);
 
-    .Section__title {
+    .section-title {
       text-align: right;
       padding: 0.5rem 1rem;
       padding-left: 0.75rem;
 
       &Text {
         font-size: 2rem;
-        color: hsl(from var(--color-primary) h s calc(l + var(--adjust-color)));
+        color: hsl(from var(--primary-color) h s calc(l + var(--adjust-color)));
       }
     }
 
-    &.Sidebar .Tabs {
+    &.Sidebar .tabs {
       gap: var(--space-s);
       padding-top: var(--space-ml);
-      margin-right: calc(-1 * var(--space-m) - var(--border-thickness-small));
+      margin-right: calc(-1 * var(--space-m) - var(--border-width-2));
     }
 
     &Search {
       font-size: 0.66em;
       align-self: center;
 
-      .Input {
+      .input {
         font-size: 0.95em;
         height: 1.667em;
       }
@@ -172,10 +173,10 @@
   }
 
   &__Content {
-    border: var(--border-thickness-small) solid var(--color-primary);
+    border: var(--border-width-2) solid var(--primary-color);
     border-bottom: none;
     border-right: none;
-    box-shadow: inset 0.25rem 0.25rem 0.5rem -0.25rem var(--color-primary);
+    box-shadow: inset 0.25rem 0.25rem 0.5rem -0.25rem var(--primary-color);
   }
 
   /* BANDASTATION: Character Preferences
@@ -214,7 +215,7 @@
       }
 
       background: colors.fg(var(--department-color));
-      border: var(--border-thickness-small) outset
+      border: var(--border-width-2) outset
         colors.fg(var(--department-color));
       color: black;
 
@@ -230,10 +231,10 @@
       }
 
       &--Captain {
-        border: var(--border-thickness-medium) outset hsla(60, 100%, 39.2%, 1);
+        border: var(--border-width-3) outset hsla(60, 100%, 39.2%, 1);
 
         &:first-child {
-          border-top: var(--border-thickness-medium) outset
+          border-top: var(--border-width-3) outset
             hsla(60, 100%, 39.2%, 1);
         }
 
@@ -246,7 +247,7 @@
       }
 
       &__priority {
-        border: var(--border-thickness-tiny) solid hsla(0, 0%, 0%, 0.3);
+        border: var(--border-width-1) solid hsla(0, 0%, 0%, 0.3);
 
         &--off::after {
           content: '';
@@ -276,17 +277,17 @@
     align-items: center;
     padding: 0.4em;
     background-color: var(--pref-background);
-    border-radius: var(--border-radius-medium);
-    outline: var(--border-thickness-tiny) outset var(--color-border);
+    border-radius: var(--border-radius-2);
+    outline: var(--border-width-1) outset var(--border-color);
 
     &--controls {
       position: relative;
 
-      &:has(.TextArea) {
+      &:has(.input-textarea) {
         height: 2.25lh;
       }
 
-      .TextArea {
+      .input-textarea {
         position: absolute;
         bottom: 0;
         height: 100%;
@@ -317,11 +318,11 @@
     &--Keybindings {
       width: 50%;
 
-      .Button {
+      .button {
         height: 1lh;
         background-color: var(--comp-background) !important;
-        color: var(--color-text-translucent);
-        outline: var(--border-thickness-tiny) solid var(--comp-border);
+        color: var(--text-color-translucent);
+        outline: var(--border-width-1) solid var(--comp-border);
         transition: outline-color var(--transition-time-medium);
 
         &:hover {
@@ -330,13 +331,13 @@
           );
         }
 
-        &__content {
+        &-content {
           font-size: 0.8em;
         }
 
-        &--selected {
+        &.selected {
           --comp-border: var(--color-good);
-          color: var(--color-text);
+          color: var(--text-color);
         }
       }
     }
@@ -349,7 +350,7 @@
     width: 18.5rem;
     height: 23em;
     padding: var(--space-m);
-    background-color: var(--color-base);
+    background-color: var(--background-color);
     box-shadow: 0 0.5em 1em hsla(0, 0%, 0%, 0.5);
 
     &.Characters {
@@ -357,7 +358,7 @@
       height: 26rem;
     }
 
-    .Section__title {
+    .section-title {
       font-size: 0.9em;
     }
   }
@@ -367,14 +368,14 @@
 
     &.Gender {
       padding: var(--space-s);
-      background-color: var(--color-base);
+      background-color: var(--background-color);
       box-shadow: 0 0.5em 1em hsla(0, 0%, 0%, 0.5);
     }
 
-    .Button {
+    .button {
       margin: 0;
 
-      &__content {
+      &-content {
         aspect-ratio: 1 / 1;
         display: flex;
         align-items: center;
@@ -397,10 +398,10 @@
       vertical-align: middle;
     }
 
-    .Button {
+    .button {
       position: relative;
 
-      .Input {
+      .input {
         position: absolute;
         inset: 2px;
         width: auto;
@@ -418,8 +419,8 @@
     gap: var(--space-s);
     padding: var(--space-sm);
     background-color: var(--pref-background);
-    border: var(--border-thickness-tiny) outset var(--color-border);
-    border-radius: var(--border-radius-small);
+    border: var(--border-width-1) outset var(--border-color);
+    border-radius: var(--border-radius-2);
 
     &--explanation {
       color: var(--color-label);
@@ -427,7 +428,7 @@
   }
 
   &__MainFeature {
-    .ImageButton__image {
+    .imagebutton-inner--image {
       padding: var(--space-s) 0;
     }
   }
@@ -435,25 +436,25 @@
 
 // MARK: JobPage
 .PreferencesMenu {
-  &__JobTabs.Tabs {
+  &__JobTabs.tabs {
     --tabs-container-background: var(--comp-background);
     --tab-background: transparent;
     --tab-background-hover: var(--comp-border);
     --tab-background-selected: var(--button-background-default);
-    --tab-color: var(--color-text-translucent-light);
-    --tab-color-selected: var(--color-white);
+    --tab-color: var(--text-color-translucent-light);
+    --tab-color-selected: white;
 
     display: inline-flex;
     max-width: 100%;
     gap: var(--space-xs);
     padding: var(--space-xs);
-    border: var(--border-thickness-tiny) solid var(--comp-border);
-    border-radius: var(--border-radius-medium);
+    border: var(--border-width-1) solid var(--comp-border);
+    border-radius: var(--border-radius-2);
 
-    .Tab {
+    .tab {
       min-height: 2.25em;
       padding: 0 var(--space-s);
-      border-radius: var(--border-radius-small);
+      border-radius: var(--border-radius-2);
       font-weight: 600;
 
       &::before {
@@ -462,8 +463,8 @@
     }
   }
 
-  & &__JobTabs .Tab:focus-visible {
-    outline: 2px solid var(--color-white);
+  & &__JobTabs .tab:focus-visible {
+    outline: 2px solid white;
     outline-offset: -2px;
   }
 
@@ -478,7 +479,7 @@
     user-select: none;
     overflow: hidden;
     background-color: var(--department-color);
-    border: var(--border-thickness-tiny) solid;
+    border: var(--border-width-1) solid;
     border-color: var(--border-color) var(--border-color-darker)
       var(--border-color-darker) var(--border-color);
 
@@ -507,7 +508,7 @@
       text-align: right;
       z-index: 1;
 
-      .Button--color--default {
+      .button.pal-primary {
         overflow: visible;
         position: relative;
         display: inline-flex;
@@ -532,7 +533,7 @@
           inset: 0;
           background-color: var(--head-color);
           outline: 1px inset var(--border-color);
-          border-radius: var(--border-radius-small);
+          border-radius: var(--border-radius-2);
           z-index: -1;
         }
 
@@ -562,7 +563,7 @@
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
-        line-height: var(--button-height);
+        line-height: var(--base-height);
         text-shadow: var(--text-shadow);
 
         &.ban {
@@ -574,15 +575,15 @@
     }
 
     &:first-child {
-      border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
+      border-radius: var(--border-radius-2) var(--border-radius-2) 0 0;
     }
 
     &:last-child {
-      border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
+      border-radius: 0 0 var(--border-radius-2) var(--border-radius-2);
     }
 
     &:only-child {
-      border-radius: var(--border-radius-medium);
+      border-radius: var(--border-radius-2);
     }
 
     &--Captain {
@@ -625,7 +626,7 @@
   }
 
   &__PremiumJobs {
-    .PreferencesMenu__Department > .Stack {
+    .PreferencesMenu__Department > .stack {
       flex-wrap: wrap;
       justify-content: flex-end;
       gap: 0;
@@ -650,7 +651,7 @@
     }
   }
 
-  &__AwayMission.Section {
+  &__AwayMission.section {
     --department-color: color-mix(
       in srgb,
       var(--comp-background),
@@ -658,10 +659,10 @@
     );
 
     background-color: var(--department-color);
-    border: var(--border-thickness-tiny) solid var(--comp-border);
-    border-radius: var(--border-radius-medium);
+    border: var(--border-width-1) solid var(--comp-border);
+    border-radius: var(--border-radius-2);
 
-    .Section__title {
+    .section-title {
       padding: var(--space-m) var(--space-ml);
       background-color: color-mix(
         in srgb,
@@ -673,7 +674,7 @@
         var(--comp-border),
         var(--mission-color) 55%
       );
-      border-radius: var(--border-radius-medium) var(--border-radius-medium) 0 0;
+      border-radius: var(--border-radius-2) var(--border-radius-2) 0 0;
     }
   }
 
@@ -693,11 +694,11 @@
     border-radius: 0;
 
     & + & {
-      border-top: var(--border-thickness-tiny) solid var(--comp-border);
+      border-top: var(--border-width-1) solid var(--comp-border);
     }
 
     &:last-child {
-      border-radius: 0 0 var(--border-radius-medium) var(--border-radius-medium);
+      border-radius: 0 0 var(--border-radius-2) var(--border-radius-2);
     }
 
     .options {
@@ -713,7 +714,7 @@
       gap: var(--button-gap);
     }
 
-    .options .Button--color--default {
+    .options .button.pal-primary {
       &::after {
         background-color: color-mix(
           in srgb,
@@ -750,14 +751,14 @@
 
     p {
       margin: var(--space-xs) 0 0;
-      color: var(--color-text-translucent-light);
+      color: var(--text-color-translucent-light);
     }
   }
 
   &__AwayRoleSlots,
   &__AwayRoleRestricted,
   &__AwayHint {
-    color: var(--color-text-translucent-light);
+    color: var(--text-color-translucent-light);
   }
 
   &__AwayRoleSlots {
@@ -780,7 +781,7 @@
 
   &__AwayMissions .options &__PriorityButton {
     &:focus-visible::after {
-      outline: 2px solid var(--color-white);
+      outline: 2px solid white;
       outline-offset: -2px;
     }
 
@@ -789,7 +790,7 @@
 
       &.mid,
       &.high {
-        color: var(--color-black);
+        color: black;
       }
     }
   }
@@ -841,10 +842,10 @@
 }
 
 :root:has(.PreferencesMenu__PremiumJobs, .PreferencesMenu__AwayMissions)
-  .Dropdown__menu--wrapper {
+  .dropdown-menu-wrapper {
   max-width: calc(100vw - 1rem);
 
-  .Dropdown__menu--entry {
+  .dropdown-menu-entry {
     white-space: normal;
     overflow-wrap: anywhere;
   }
@@ -858,7 +859,7 @@
   grid-template-columns: repeat(auto-fill, minmax(var(--cell-size), 1fr));
   grid-template-rows: repeat(
     auto-fill,
-    calc(var(--cell-size) + var(--border-thickness-small) * 10)
+    calc(var(--cell-size) + var(--border-width-2) * 10)
   );
 
   &__Antag {
@@ -888,9 +889,9 @@
       &--wrapper {
         overflow: hidden;
         position: relative;
-        border: var(--border-thickness-small) solid var(--antag-border);
-        border-radius: var(--border-radius-circular);
-        box-shadow: var(--shadow-glow-medium) -1px var(--antag-border);
+        border: var(--border-width-2) solid var(--antag-border);
+        border-radius: var(--border-radius-c);
+        box-shadow: var(--shadow-medium) -1px var(--antag-border);
         transition-property: border-color, box-shadow, transform;
         transition-duration: var(--transition-time-medium);
       }
@@ -918,9 +919,9 @@
         content: '';
         position: absolute;
         width: 100%;
-        height: var(--border-thickness-medium);
+        height: var(--border-width-3);
         background-color: var(--antag-border);
-        box-shadow: var(--shadow-glow-small) var(--color-black);
+        box-shadow: var(--shadow-small) black;
       }
 
       &:before {
@@ -941,7 +942,7 @@
       justify-content: center;
       text-align: center;
       background-color: hsl(from var(--antag-border) h s calc(l - 25));
-      box-shadow: var(--shadow-glow-medium) var(--antag-border);
+      box-shadow: var(--shadow-medium) var(--antag-border);
       z-index: 2;
 
       div:last-child {
@@ -972,15 +973,15 @@
 
     &.neutral {
       --quirk-background: hsl(
-        from var(--color-base) h s calc(l + 5 + var(--lightness-multiplier))
+        from var(--background-color) h s calc(l + 5 + var(--lightness-multiplier))
       );
       --quirk-border: hsl(from var(--quirk-background) h s calc(l + 5) / 0.1);
     }
 
     overflow: hidden;
     background-color: var(--quirk-background);
-    border: var(--border-thickness-tiny) solid var(--quirk-border);
-    border-radius: var(--border-radius-medium);
+    border: var(--border-width-1) solid var(--quirk-border);
+    border-radius: var(--border-radius-2);
     transition-property: background-color, border-color;
     transition-duration: var(--transition-time-medium);
 
@@ -1007,7 +1008,7 @@
       border-width: 1px 0 0 1px;
       border-style: solid;
       border-color: hsl(from var(--quirk-border) h s calc(l + 7.5) / 1);
-      border-top-left-radius: var(--border-radius-medium);
+      border-top-left-radius: var(--border-radius-2);
       box-shadow: inset 3px 3px 2px -1px hsla(0, 0%, 0%, 0.25);
       transition-property: background-color, border-color;
       transition-duration: var(--transition-time-medium);
@@ -1016,8 +1017,8 @@
     &--Customization {
       width: 50vw;
       padding: var(--space-m);
-      background-color: var(--color-base);
-      border-radius: var(--border-radius-large);
+      background-color: var(--background-color);
+      border-radius: var(--border-radius-3);
       box-shadow: 0 0.5rem 1rem hsl(0, 0%, 0%, 0.5);
     }
 
@@ -1033,7 +1034,7 @@
   display: flex;
   gap: 0.5rem;
 
-  .ImageButton__image {
+  .imagebutton-inner--image {
     padding: var(--space-s) var(--space-s) 0;
   }
 
@@ -1045,7 +1046,7 @@
     align-items: center;
     justify-content: center;
     width: 4rem;
-    background-color: hsl(from var(--color-base) h s 7.5 / 0.66);
+    background-color: hsl(from var(--background-color) h s 7.5 / 0.66);
     box-shadow: var(--shadow-direction) 0 0.66rem hsla(0, 0%, 0%, 0.5);
     backdrop-filter: var(--blur-medium);
     z-index: 3;
@@ -1078,14 +1079,14 @@
       from var(--perk-background) h s calc(l - var(--adjust-color))
     );
     border: 1px outset var(--perk-background);
-    border-radius: var(--border-radius-small);
+    border-radius: var(--border-radius-2);
 
     &.green {
       --perk-background: var(--color-good);
     }
 
     &.grey {
-      --perk-background: var(--color-grey);
+      --perk-background: var(--color-neutral);
     }
 
     &.red {
@@ -1095,7 +1096,7 @@
     &s {
       width: 3.6rem;
 
-      .Section__content {
+      .section-content {
         scrollbar-gutter: auto !important;
       }
     }
@@ -1183,7 +1184,7 @@
     }
   }
 
-  .Dropdown {
+  .dropdown {
     margin: 0;
   }
 }

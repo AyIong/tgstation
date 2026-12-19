@@ -1,4 +1,4 @@
-import { Box, Button, DmIcon, Stack } from 'tgui-core/components';
+import { Box, Button, DmIcon, Stack } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import { type Data, SCREENS } from './types';
 
@@ -39,7 +39,7 @@ export const FakeWindow = (
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="times"
+              startIcon="times"
               mr={0.75}
               mt={0.75}
               onClick={() => {

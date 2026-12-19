@@ -1,4 +1,4 @@
-import { Icon } from 'tgui-core/components';
+import { Icon } from 'tgui-modern/components';
 
 import { type FuelGauge, fuelLow, fuelShare } from './types';
 

@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Icon, Input, Section, Stack } from 'tgui-core/components';
-import type { BooleanStyleMap, StringStyleMap } from 'tgui-core/ui';
+import { Box, Button, Icon, Input, Section, Stack } from 'tgui-modern/components';
+import type { BooleanStyleMap, StringStyleMap } from 'tgui-modern/ui';
 import { Dir, type InlineStyle, type SpriteData } from '../Types/types';
 import { AdvancedCanvas } from './AdvancedCanvas';
 
@@ -47,7 +47,7 @@ export const LayerManager = (props: LayerManagerProps) => {
         title="Layers"
         buttons={
           <Button
-            icon="plus"
+            startIcon="plus"
             tooltip="Add Layer"
             onClick={() =>
               act('spriteEditorCommand', {
@@ -113,7 +113,7 @@ export const LayerManager = (props: LayerManagerProps) => {
                   />
                   <Button
                     inline
-                    icon={visible ? 'eye' : 'eye-slash'}
+                    startIcon={visible ? 'eye' : 'eye-slash'}
                     onClick={() =>
                       act('spriteEditorCommand', {
                         command: 'toggleVisible',
@@ -148,7 +148,7 @@ export const LayerManager = (props: LayerManagerProps) => {
                   <Stack>
                     <Stack.Item>
                       <Button
-                        icon="arrow-up"
+                        startIcon="arrow-up"
                         tooltip="Move Up"
                         disabled={i === layerCount - 1}
                         onClick={() =>
@@ -165,7 +165,7 @@ export const LayerManager = (props: LayerManagerProps) => {
                     </Stack.Item>
                     <Stack.Item>
                       <Button
-                        icon="arrow-down"
+                        startIcon="arrow-down"
                         tooltip="Move Down"
                         disabled={i === 0}
                         onClick={() =>
@@ -182,7 +182,7 @@ export const LayerManager = (props: LayerManagerProps) => {
                     </Stack.Item>
                     <Stack.Item>
                       <Button
-                        icon="layer-group"
+                        startIcon="layer-group"
                         tooltip="Flatten"
                         disabled={i === 0}
                         onClick={() =>
@@ -199,9 +199,9 @@ export const LayerManager = (props: LayerManagerProps) => {
                     </Stack.Item>
                     <Stack.Item>
                       <Button.Confirm
-                        icon="xmark"
+                        startIcon="xmark"
                         tooltip="Delete"
-                        confirmIcon="xmark"
+                        confirmedIcon="xmark"
                         disabled={layerCount === 1}
                         onClick={() =>
                           act('spriteEditorCommand', {

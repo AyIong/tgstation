@@ -7,7 +7,7 @@ import {
   Input,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import {
   type CommandData,
@@ -171,7 +171,7 @@ export function Orders(props: {
         canCreate && (
           <Button
             className="CommandTablet__primary"
-            icon="plus"
+            startIcon="plus"
             id="tablet-create-order"
             onClick={(event) => {
               savePosition(event.currentTarget);
@@ -192,11 +192,9 @@ export function Orders(props: {
           {availableQueues.map((key) => (
             <Button
               key={key}
-              icon={
-                key === 'pending' && queues.pending.length > 0
-                  ? 'clock'
-                  : undefined
-              }
+              startIcon={key === 'pending' && queues.pending.length > 0
+                ? 'clock'
+                : undefined}
               selected={queue === key}
               {...buttonState()}
               aria-pressed={queue === key}
@@ -405,13 +403,13 @@ function OrderDetail(props: {
             <>
               {openHistory && (
                 <Button
-                  icon="clock-rotate-left"
+                  startIcon="clock-rotate-left"
                   onClick={() => openHistory(group.id)}
                 >
                   История заявки
                 </Button>
               )}
-              <Button icon="arrow-left" onClick={close}>
+              <Button startIcon="arrow-left" onClick={close}>
                 К заявкам
               </Button>
             </>
@@ -678,7 +676,7 @@ function ReviewOrder({
           <Button
             {...buttonState()}
             className="CommandTablet__primary"
-            icon="check"
+            startIcon="check"
             onClick={() =>
               act('review_order', {
                 id,
@@ -699,9 +697,9 @@ function ReviewOrder({
         >
           <Button.Confirm
             color="bad"
-            icon="xmark"
+            startIcon="xmark"
             {...buttonState(!comment.trim())}
-            confirmContent="Подтвердить отказ"
+            confirmedContent="Подтвердить отказ"
             onClick={() =>
               act('review_order', {
                 id,

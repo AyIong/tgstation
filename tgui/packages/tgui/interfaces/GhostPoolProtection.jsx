@@ -1,4 +1,4 @@
-import { Button, Flex, NoticeBox, Section } from 'tgui-core/components';
+import { Button, Stack, NoticeBox, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -20,23 +20,13 @@ export const GhostPoolProtection = (props) => {
       theme="admin"
     >
       <Window.Content>
-        <Flex grow={1} height="100%">
+        <Stack grow={1} height="100%">
           <Section
             title="Options"
             buttons={
               <>
-                <Button
-                  color="good"
-                  icon="plus-circle"
-                  content="Enable Everything"
-                  onClick={() => act('all_roles')}
-                />
-                <Button
-                  color="bad"
-                  icon="minus-circle"
-                  content="Disable Everything"
-                  onClick={() => act('no_roles')}
-                />
+                <Button color="good" startIcon="plus-circle" onClick={() => act('all_roles')}>Enable Everything</Button>
+                <Button color="bad" startIcon="minus-circle" onClick={() => act('no_roles')}>Disable Everything</Button>
               </>
             }
           >
@@ -45,68 +35,56 @@ export const GhostPoolProtection = (props) => {
               Sentience, people may catch on that admins have disabled roles for
               your event...
             </NoticeBox>
-            <Flex.Item>
+            <Stack.Item>
               <Button
                 fluid
                 textAlign="center"
                 color={events_or_midrounds ? 'good' : 'bad'}
-                icon="meteor"
-                content="Events and Midround Rulesets"
-                onClick={() => act('toggle_events_or_midrounds')}
-              />
-            </Flex.Item>
-            <Flex.Item>
+                startIcon="meteor"
+                onClick={() => act('toggle_events_or_midrounds')}>Events and Midround Rulesets</Button>
+            </Stack.Item>
+            <Stack.Item>
               <Button
                 fluid
                 textAlign="center"
                 color={spawners ? 'good' : 'bad'}
-                icon="pastafarianism"
-                content="Ghost Role Spawners"
-                onClick={() => act('toggle_spawners')}
-              />
-            </Flex.Item>
-            <Flex.Item>
+                startIcon="pastafarianism"
+                onClick={() => act('toggle_spawners')}>Ghost Role Spawners</Button>
+            </Stack.Item>
+            <Stack.Item>
               <Button
                 fluid
                 textAlign="center"
                 color={station_sentience ? 'good' : 'bad'}
-                icon="user-astronaut"
-                content="Station Created Sentience"
-                onClick={() => act('toggle_station_sentience')}
-              />
-            </Flex.Item>
-            <Flex.Item>
+                startIcon="user-astronaut"
+                onClick={() => act('toggle_station_sentience')}>Station Created Sentience</Button>
+            </Stack.Item>
+            <Stack.Item>
               <Button
                 fluid
                 textAlign="center"
                 color={silicons ? 'good' : 'bad'}
-                icon="robot"
-                content="Silicons"
-                onClick={() => act('toggle_silicons')}
-              />
-            </Flex.Item>
-            <Flex.Item>
+                startIcon="robot"
+                onClick={() => act('toggle_silicons')}>Silicons</Button>
+            </Stack.Item>
+            <Stack.Item>
               <Button
                 fluid
                 textAlign="center"
                 color={minigames ? 'good' : 'bad'}
-                icon="gamepad"
-                content="Minigames"
-                onClick={() => act('toggle_minigames')}
-              />
-            </Flex.Item>
-            <Flex.Item>
+                startIcon="gamepad"
+                onClick={() => act('toggle_minigames')}>Minigames</Button>
+            </Stack.Item>
+            <Stack.Item>
               <Button
                 fluid
                 textAlign="center"
                 color="orange"
-                icon="check"
-                content="Apply Changes"
-                onClick={() => act('apply_settings')}
-              />
-            </Flex.Item>
+                startIcon="check"
+                onClick={() => act('apply_settings')}>Apply Changes</Button>
+            </Stack.Item>
           </Section>
-        </Flex>
+        </Stack>
       </Window.Content>
     </Window>
   );

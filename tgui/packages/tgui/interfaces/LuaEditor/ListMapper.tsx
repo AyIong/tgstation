@@ -3,15 +3,8 @@ import React, {
   type Dispatch,
   type SetStateAction,
 } from 'react';
-import {
-  Box,
-  Button,
-  Collapsible,
-  LabeledList,
-  Section,
-  Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Collapsible, LabeledList, Section, Tooltip, Divider } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import { logger } from '../../logging';
@@ -227,7 +220,7 @@ export const ListMapper = (props: ListMapperProps) => {
     return (
       <>
         {i > 0 && (key === null || key === undefined) && (
-          <LabeledList.Divider />
+          <Divider />
         )}
         <LabeledList.Item
           label={keyNode}
@@ -235,19 +228,19 @@ export const ListMapper = (props: ListMapperProps) => {
             editable && (
               <>
                 <Button
-                  icon="arrow-up"
+                  startIcon="arrow-up"
                   disabled={i === 0}
                   tooltip="Move Up"
                   onClick={() => act('moveArgUp', { path: entryPath })}
                 />
                 <Button
-                  icon="arrow-down"
+                  startIcon="arrow-down"
                   disabled={i === list.length - 1}
                   tooltip="Move Down"
                   onClick={() => act('moveArgDown', { path: entryPath })}
                 />
                 <Button
-                  icon="window-close"
+                  startIcon="window-close"
                   color="red"
                   tooltip="Remove"
                   onClick={() => act('removeArg', { path: entryPath })}
@@ -267,7 +260,7 @@ export const ListMapper = (props: ListMapperProps) => {
       {list?.map(ListMapperInner)}
       {editable && (
         <Button
-          icon="plus"
+          startIcon="plus"
           tooltip="Add"
           onClick={() => act('addArg', { path: path })}
         />
@@ -276,7 +269,7 @@ export const ListMapper = (props: ListMapperProps) => {
   );
 
   const buttons = vvAct && list?.length > 0 && (
-    <Button icon="search" tooltip="VV List" onClick={() => vvAct(path ?? [])} />
+    <Button startIcon="search" tooltip="VV List" onClick={() => vvAct(path ?? [])} />
   );
 
   return collapsible ? (

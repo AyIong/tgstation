@@ -1,5 +1,5 @@
-import { ImageButton, LabeledList, Section, Stack } from 'tgui-core/components';
-import { capitalizeAll } from 'tgui-core/string';
+import { ImageButton, LabeledList, Section, Stack } from 'tgui-modern/components';
+import { capitalizeAll } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

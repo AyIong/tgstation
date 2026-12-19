@@ -4,7 +4,7 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import { BUYWORD2ICON } from './constants';
 import {
@@ -61,7 +61,7 @@ export function SpellTabDisplay(props: Props) {
                 <Stack.Item>
                   <Button
                     mt={-0.8}
-                    icon="tshirt"
+                    startIcon="tshirt"
                     color={entry.requires_wizard_garb ? 'bad' : 'green'}
                     tooltipPosition="bottom-start"
                     tooltip={
@@ -86,7 +86,7 @@ export function SpellTabDisplay(props: Props) {
                     color={points >= entry.cost ? 'green' : 'bad'}
                     disabled={points < entry.cost}
                     width={7}
-                    icon={BUYWORD2ICON[entry.buyword]}
+                    startIcon={BUYWORD2ICON[entry.buyword]}
                     onClick={() =>
                       act('purchase', {
                         spellref: entry.ref,
@@ -102,7 +102,7 @@ export function SpellTabDisplay(props: Props) {
                     <Button
                       textAlign="center"
                       width={7}
-                      icon="arrow-left"
+                      startIcon="arrow-left"
                       onClick={() =>
                         act('refund', {
                           spellref: entry.ref,

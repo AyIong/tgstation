@@ -8,9 +8,9 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { toTitleCase } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -46,7 +46,7 @@ export const Flatpacker = (props: any) => {
               textAlign: 'center',
             }}
           >
-            <Icon name="cog" spin />
+            <Icon name="cog" animation="spin" />
             {' Flatpacking...'}
           </Dimmer>
         )}
@@ -141,7 +141,7 @@ const BoardPreview = (props: BoardPreviewProps) => {
             bold
             fluid
             p={1}
-            icon="cog"
+            startIcon="cog"
             fontSize={1.2}
             textAlign="center"
             disabled={design?.disableReason !== ''}

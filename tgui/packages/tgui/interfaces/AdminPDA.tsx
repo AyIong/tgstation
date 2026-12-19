@@ -6,8 +6,8 @@ import {
   Input,
   Section,
   TextArea,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -192,7 +192,7 @@ function MessageInput(props: MessageInputProps) {
           }
           fluid
           disabled={blocked}
-          icon="envelope-open-text"
+          startIcon="envelope-open-text"
           onClick={() =>
             act('sendMessage', {
               force: force,

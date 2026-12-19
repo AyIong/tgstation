@@ -4,7 +4,7 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -19,33 +19,28 @@ export const MassDriverControl = (props) => {
           <Section
             title="Auto Launch"
             buttons={
-              <Button
-                icon={'clock-o'}
-                content={timing ? 'Stop' : 'Start'}
-                selected={timing}
-                onClick={() => act('time')}
-              />
+              <Button startIcon="clock-o" selected={timing} onClick={() => act('time')}>{timing ? 'Stop' : 'Start'}</Button>
             }
           >
             <Button
-              icon="fast-backward"
+              startIcon="fast-backward"
               disabled={timing}
               onClick={() => act('input', { adjust: -30 })}
             />
             <Button
-              icon="backward"
+              startIcon="backward"
               disabled={timing}
               onClick={() => act('input', { adjust: -1 })}
             />{' '}
             {String(minutes).padStart(2, '0')}:
             {String(seconds).padStart(2, '0')}{' '}
             <Button
-              icon="forward"
+              startIcon="forward"
               disabled={timing}
               onClick={() => act('input', { adjust: 1 })}
             />
             <Button
-              icon="fast-forward"
+              startIcon="fast-forward"
               disabled={timing}
               onClick={() => act('input', { adjust: 30 })}
             />
@@ -55,11 +50,9 @@ export const MassDriverControl = (props) => {
           title="Controls"
           buttons={
             <Button
-              icon={'toggle-on'}
-              content="Toggle Outer Door"
+              startIcon="toggle-on"
               disabled={timing || !poddoor}
-              onClick={() => act('door')}
-            />
+              onClick={() => act('door')}>Toggle Outer Door</Button>
           }
         >
           {(!!connected && (
@@ -68,12 +61,7 @@ export const MassDriverControl = (props) => {
                 <LabeledList.Item
                   label="Power Level"
                   buttons={
-                    <Button
-                      icon={'bomb'}
-                      content="Test Fire"
-                      disabled={timing}
-                      onClick={() => act('driver_test')}
-                    />
+                    <Button startIcon="bomb" disabled={timing} onClick={() => act('driver_test')}>Test Fire</Button>
                   }
                 >
                   <NumberInput
@@ -92,13 +80,11 @@ export const MassDriverControl = (props) => {
               </LabeledList>
               <Button
                 fluid
-                content="Launch"
                 disabled={timing}
                 mt={1.5}
-                icon="arrow-up"
+                startIcon="arrow-up"
                 textAlign="center"
-                onClick={() => act('launch')}
-              />
+                onClick={() => act('launch')}>Launch</Button>
             </>
           )) || <Box color="bad">No connected mass driver</Box>}
         </Section>

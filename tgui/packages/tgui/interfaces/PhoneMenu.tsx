@@ -7,8 +7,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -99,7 +99,7 @@ export const PhoneMenu = () => {
                 {data.current_call && (
                   <Stack.Item>
                     <Button
-                      icon="phone-slash"
+                      startIcon="phone-slash"
                       color="bad"
                       onClick={() => act('hangup')}
                     >
@@ -167,7 +167,7 @@ export const PhoneMenu = () => {
                             key={phone.phone_id}
                             fluid
                             textAlign="left"
-                            icon={phone.phone_icon || 'phone'}
+                            startIcon={phone.phone_icon || 'phone'}
                             disabled={!canCall}
                             onClick={() =>
                               act('call_phone', { phone_id: phone.phone_id })
@@ -189,7 +189,7 @@ export const PhoneMenu = () => {
                     scrollable
                     buttons={
                       <Button.Confirm
-                        icon="trash"
+                        startIcon="trash"
                         tooltip="Очистить историю"
                         onClick={() => act('clear_history')}
                       />

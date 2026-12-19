@@ -1,18 +1,8 @@
 import { useState } from 'react';
-import {
-  Box,
-  Button,
-  Collapsible,
-  Flex,
-  NoticeBox,
-  Section,
-  Stack,
-  Tabs,
-  TextArea,
-} from 'tgui-core/components';
-import { formatTime } from 'tgui-core/format';
-import { type BooleanLike, classes } from 'tgui-core/react';
-import { decodeHtmlEntities } from 'tgui-core/string';
+import { Box, Button, Collapsible, NoticeBox, Section, Stack, Tabs, TextArea } from 'tgui-modern/components';
+import { formatTime } from 'tgui-modern/format';
+import { type BooleanLike, classes } from 'tgui-modern/react';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -120,8 +110,8 @@ export const MafiaPanelData = (props) => {
                       >
                         Role list
                         <Button
-                          color="transparent"
-                          icon="address-book"
+                          variant="transparent"
+                          startIcon="address-book"
                           tooltipPosition="bottom-start"
                           tooltip={`
                             Это список ролей в игре.
@@ -136,8 +126,8 @@ export const MafiaPanelData = (props) => {
                       >
                         Notes
                         <Button
-                          color="transparent"
-                          icon="pencil"
+                          variant="transparent"
+                          startIcon="pencil"
                           tooltipPosition="bottom-start"
                           tooltip={`
                             Это ваши заметки, все, что вы хотите написать
@@ -225,27 +215,23 @@ const MafiaLobby = (props) => {
       buttons={
         <>
           <Button
-            icon="clipboard-check"
+            startIcon="clipboard-check"
             tooltipPosition="bottom-start"
             tooltip={`
             Записывает вас на следующую игру. Если
             игра продолжается, вы будете записаны
             на следующую.
             `}
-            content="Присоеденится"
-            onClick={() => act('mf_signup')}
-          />
+            onClick={() => act('mf_signup')}>Присоеденится</Button>
           <Button
-            icon="arrow-right"
+            startIcon="arrow-right"
             tooltipPosition="bottom-start"
             tooltip={`
             Отправьте голос, чтобы начать игру раньше.
             Начинается, когда за начало проголосует половина из текущего списка участников.
             Требуется минимум шесть игроков.
             `}
-            content="Начать сейчас!"
-            onClick={() => act('vote_to_start')}
-          />
+            onClick={() => act('vote_to_start')}>Начать сейчас!</Button>
         </>
       }
     >
@@ -337,26 +323,26 @@ const MafiaListOfRoles = (props) => {
   const { all_roles } = data;
   return (
     <Section fill>
-      <Flex direction="column">
+      <Stack direction="column">
         {all_roles?.map((r) => (
-          <Flex.Item key={r} className="Section__title candystripe">
-            <Flex align="center" justify="space-between">
-              <Flex.Item>{r}</Flex.Item>
-              <Flex.Item textAlign="right">
+          <Stack.Item key={r} className="Section__title candystripe">
+            <Stack align="center" justify="space-between">
+              <Stack.Item>{r}</Stack.Item>
+              <Stack.Item textAlign="right">
                 <Button
-                  color="transparent"
-                  icon="question"
+                  variant="transparent"
+                  startIcon="question"
                   onClick={() =>
                     act('mf_lookup', {
                       role_name: r.slice(0, -3),
                     })
                   }
                 />
-              </Flex.Item>
-            </Flex>
-          </Flex.Item>
+              </Stack.Item>
+            </Stack>
+          </Stack.Item>
         ))}
-      </Flex>
+      </Stack>
     </Section>
   );
 };
@@ -388,10 +374,8 @@ const MafiaNotesTab = (props) => {
       <Button.Confirm
         color="bad"
         fluid
-        content="Отправить в чат"
         textAlign="center"
-        onClick={() => act('send_notes_to_chat')}
-      />
+        onClick={() => act('send_notes_to_chat')}>Отправить в чат</Button.Confirm>
     </Section>
   );
 };
@@ -400,9 +384,9 @@ const MafiaJudgement = (props) => {
   const { act, data } = useBackend();
   return (
     <Section title="Приговор">
-      <Flex>
+      <Stack>
         <Button
-          icon="smile-beam"
+          startIcon="smile-beam"
           color="good"
           onClick={() => act('vote_innocent')}
         >
@@ -412,15 +396,15 @@ const MafiaJudgement = (props) => {
           Настало время проголосовать, голосуйте за невиновность или виновность
           обвиняемого!
         </Box>
-        <Button icon="angry" color="bad" onClick={() => act('vote_guilty')}>
+        <Button startIcon="angry" color="bad" onClick={() => act('vote_guilty')}>
           Виновен
         </Button>
-      </Flex>
-      <Flex justify="center">
-        <Button icon="meh" color="white" onClick={() => act('vote_abstain')}>
+      </Stack>
+      <Stack justify="center">
+        <Button startIcon="meh" color="white" onClick={() => act('vote_abstain')}>
           Воздержался
         </Button>
-      </Flex>
+      </Stack>
     </Section>
   );
 };
@@ -430,9 +414,9 @@ const MafiaPlayers = (props) => {
   const { players = [], person_voted_up_ref } = data;
   return (
     <Section fill scrollable title="Players">
-      <Flex direction="column" fill justify="space-around">
+      <Stack direction="column" fill justify="space-around">
         {players?.map((player) => (
-          <Flex.Item className="Section__title candystripe" key={player.ref}>
+          <Stack.Item className="Section__title candystripe" key={player.ref}>
             <Stack align="center">
               <Stack.Item
                 grow
@@ -466,9 +450,9 @@ const MafiaPlayers = (props) => {
                 ))}
               </Stack.Item>
             </Stack>
-          </Flex.Item>
+          </Stack.Item>
         ))}
-      </Flex>
+      </Stack>
     </Section>
   );
 };
@@ -485,26 +469,26 @@ const MafiaAdmin = (props) => {
           нажимаете на кнопку. Также, поскольку это сделал администратор: не
           удаляйте никого! Это запустит игру до смерти.
         </Collapsible>
-        <Button icon="arrow-right" onClick={() => act('next_phase')}>
+        <Button startIcon="arrow-right" onClick={() => act('next_phase')}>
           Следующая фаза
         </Button>
-        <Button icon="home" onClick={() => act('players_home')}>
+        <Button startIcon="home" onClick={() => act('players_home')}>
           Отправить всех игроков по домам
         </Button>
-        <Button icon="sync-alt" onClick={() => act('new_game')}>
+        <Button startIcon="sync-alt" onClick={() => act('new_game')}>
           Новая игра
         </Button>
-        <Button icon="skull" onClick={() => act('nuke')}>
+        <Button startIcon="skull" onClick={() => act('nuke')}>
           Нюка
         </Button>
         <br />
-        <Button icon="paint-brush" onClick={() => act('debug_setup')}>
+        <Button startIcon="paint-brush" onClick={() => act('debug_setup')}>
           Создать пользовательскую настройку
         </Button>
-        <Button icon="paint-roller" onClick={() => act('cancel_setup')}>
+        <Button startIcon="paint-roller" onClick={() => act('cancel_setup')}>
           Сброс пользовательских настроек
         </Button>
-        <Button icon="magic" onClick={() => act('start_now')}>
+        <Button startIcon="magic" onClick={() => act('start_now')}>
           Начать сейчас!
         </Button>
       </Section>

@@ -8,8 +8,8 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { capitalizeAll, capitalizeFirst } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalizeAll, capitalizeFirst } from 'tgui-modern/string';
 import { useBackend, useSharedState } from '../../backend';
 import { type BodyZone, BodyZoneSelector } from '../common/BodyZoneSelector';
 import { extractSurgeryName } from './helpers';
@@ -227,19 +227,17 @@ const PatientStateNextOperationsView = (
       fill
       buttons={
         <Button
-          icon="filter"
+          startIcon="filter"
           tooltip="Фильтр по рекомендуемому инструменту. Правый клик - сброс."
           tooltipPosition="top"
           width="100px"
-          ellipsis
           selected={filterByTool !== allTools[0]}
           onClick={() =>
             setFilterByTool(
               allTools[(allTools.indexOf(filterByTool) + 1) % allTools.length],
             )
           }
-          onContextMenu={() => setFilterByTool(allTools[0])}
-        >
+          onContextMenu={() => setFilterByTool(allTools[0])}>
           {capitalizeFirst(filterByTool)}
         </Button>
       }

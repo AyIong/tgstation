@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Button, Input, Section, Stack } from 'tgui-core/components';
-import { isEscape } from 'tgui-core/keys';
-import { clamp } from 'tgui-core/math';
+import { Button, Input, Section, Stack } from 'tgui-modern/components';
+import { isEscape } from 'tgui-modern/keys';
+import { clamp } from 'tgui-modern/math';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -63,7 +63,7 @@ export function LootPanel(props) {
           />
           <Button
             m={0}
-            icon={grouping ? 'layer-group' : 'object-ungroup'}
+            startIcon={grouping ? 'layer-group' : 'object-ungroup'}
             selected={grouping}
             onClick={() => setGrouping(!grouping)}
             tooltip="Toggle Grouping"

@@ -7,8 +7,8 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { createUuid } from 'tgui-core/uuid';
+} from 'tgui-modern/components';
+import { createUuid } from 'tgui-modern/uuid';
 
 import { useBackend } from '../../backend';
 import { POD_GREY } from './constants';
@@ -99,7 +99,7 @@ export function PresetsPage(props) {
           <Stack.Item>
             <Input autoFocus onChange={setName} placeholder="Preset Name" />
             <Button
-              icon="check"
+              startIcon="check"
               inline
               onClick={() => {
                 newPreset(name, hue, data);
@@ -109,7 +109,7 @@ export function PresetsPage(props) {
               tooltipPosition="right"
             />
             <Button
-              icon="window-close"
+              startIcon="window-close"
               inline
               onClick={() => {
                 setName('');
@@ -121,15 +121,12 @@ export function PresetsPage(props) {
           <Stack.Item>
             <span color="label"> Hue: </span>
             <NumberInput
-              animated
               maxValue={360}
               minValue={0}
               onChange={(value) => setHue(value)}
               step={5}
-              stepPixelSize={5}
               value={hue}
-              width="40px"
-            />
+              width="40px" />
             <Stack.Item
               inline
               backgroundColor={`hsl(${hue}, 50%, 50%)`}
@@ -194,23 +191,23 @@ function PresetButtons(props: PresetButtonsProps) {
     <>
       {!editing && (
         <Button
-          color="transparent"
-          icon="plus"
+          variant="transparent"
+          startIcon="plus"
           onClick={() => setEditing(!editing)}
           tooltip="New Preset"
         />
       )}
       <Button
-        color="transparent"
-        icon="download"
+        variant="transparent"
+        startIcon="download"
         inline
         onClick={() => saveDataToPreset(presetId, data)}
         tooltip="Saves preset"
         tooltipPosition="bottom"
       />
       <Button
-        color="transparent"
-        icon="upload"
+        variant="transparent"
+        startIcon="upload"
         inline
         onClick={() => {
           loadPreset(presetId);
@@ -218,8 +215,8 @@ function PresetButtons(props: PresetButtonsProps) {
         tooltip="Loads preset"
       />
       <Button
-        color="transparent"
-        icon="trash"
+        variant="transparent"
+        startIcon="trash"
         inline
         onClick={() => deletePreset(presetId)}
         tooltip="Deletes the selected preset"
