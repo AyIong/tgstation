@@ -18,8 +18,7 @@
 				<title>Title Screen</title>
 				<script>globalThis.playerRef = '[REF(player)]';</script>
 				<script defer src='[SSassets.transport.get_asset_url("title_screen.js")]'></script>
-				<link rel='stylesheet' href='[SSassets.transport.get_asset_url("font-awesome.css")]'>
-				<link rel='stylesheet' href='[SSassets.transport.get_asset_url("brands.min.css")]'>
+				<link rel='stylesheet' href='[SSassets.transport.get_asset_url("FontAwesome.css")]'>
 				[sheet.css_tag() /* Emoji support */]
 				<style>
 					[file2text('modular_bandastation/title_screen/html/title_screen_default.css')]

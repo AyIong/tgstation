@@ -3,6 +3,9 @@ import path from 'node:path';
 import { defineConfig } from '@rspack/cli';
 import rspack, { type StatsOptions } from '@rspack/core';
 
+const dirname = path.resolve();
+const isFontChunk = (name?: string) => Boolean(name?.startsWith('Font'));
+
 export function createStats(verbose: boolean): StatsOptions {
   return {
     assets: verbose,
@@ -20,57 +23,41 @@ export function createStats(verbose: boolean): StatsOptions {
   };
 }
 
-const dirname = path.resolve();
-
 export default defineConfig({
   context: dirname,
+  mode: 'production',
   devtool: false,
+  target: ['web'],
   entry: {
     tgui: './packages/tgui',
     'tgui-panel': './packages/tgui-panel',
     'tgui-say': './packages/tgui-say',
     'tgui-chat-dark': './packages/tgui-chat-dark',
     'tgui-escape-menu': './packages/tgui-escape-menu',
+    Fonts: 'tgui-modern/fonts',
+    FontAwesome: 'tgui-modern/fonts/fontawesome',
   },
-  mode: 'production',
+  output: {
+    path: path.resolve(dirname, 'public'),
+    filename: '[name].bundle.js',
+    chunkFilename: '[name].bundle.js',
+    chunkLoadTimeout: 15000,
+    publicPath: '/',
+    assetModuleFilename: '[name][ext]',
+  },
   module: {
     rules: [
       {
-        test: /\.([tj]s(x)?|cjs)$/,
-        type: 'javascript/auto',
-        use: [
-          {
-            loader: 'builtin:swc-loader',
-            options: {
-              jsc: {
-                parser: {
-                  syntax: 'typescript',
-                  tsx: true,
-                },
-                transform: {
-                  react: {
-                    runtime: 'automatic',
-                  },
-                },
-              },
+        test: /\.(?:[tj]sx?|cjs)$/,
+        use: {
+          loader: 'builtin:swc-loader',
+          options: {
+            jsc: {
+              parser: { syntax: 'typescript', tsx: true },
+              transform: { react: { runtime: 'automatic' } },
             },
           },
-        ],
-      },
-      {
-        test: /\.(s)?css$/,
-        type: 'javascript/auto',
-        use: [
-          rspack.CssExtractRspackPlugin.loader,
-          'css-loader',
-          {
-            loader: 'sass-loader',
-            options: {
-              api: 'modern-compiler',
-              implementation: 'sass-embedded',
-            },
-          },
-        ],
+        },
       },
       {
         test: /\.(png|jpg)$/,
@@ -95,29 +82,35 @@ export default defineConfig({
           filename: '[name][ext]',
         },
       },
+      {
+        test: /\.s?css$/,
+        use: [
+          rspack.CssExtractRspackPlugin.loader,
+          'css-loader',
+          {
+            loader: 'sass-loader',
+            options: {
+              api: 'modern-compiler',
+              implementation: 'sass-embedded',
+            },
+          },
+        ],
+      },
+      {
+        test: /\.(woff2?|ttf|eot)$/,
+        type: 'asset/resource',
+        generator: {
+          filename: '[name][ext]',
+          outputPath: 'fonts/',
+        },
+      },
     ],
-  },
-  optimization: {
-    emitOnErrors: false,
-  },
-  output: {
-    path: path.resolve(dirname, 'public'),
-    filename: '[name].bundle.js',
-    chunkFilename: '[name].bundle.js',
-    chunkLoadTimeout: 15000,
-    publicPath: '/',
-    assetModuleFilename: '[name][ext]',
-  },
-  performance: {
-    hints: false,
   },
   plugins: [
     new rspack.CssExtractRspackPlugin({
+      filename: ({ chunk }) =>
+        isFontChunk(chunk?.name) ? 'fonts/[name].css' : '[name].bundle.css',
       chunkFilename: '[name].bundle.css',
-      filename: '[name].bundle.css',
-    }),
-    new rspack.EnvironmentPlugin({
-      NODE_ENV: 'production',
     }),
     new rspack.CircularDependencyRspackPlugin({
       failOnError: true,
@@ -138,6 +131,11 @@ export default defineConfig({
       'tgui-dev-server': path.resolve(dirname, './packages/tgui-dev-server'),
     },
   },
+  optimization: {
+    emitOnErrors: false,
+  },
+  performance: {
+    hints: false,
+  },
   stats: createStats(true),
-  target: ['web', 'browserslist:edge >= 123'],
 });

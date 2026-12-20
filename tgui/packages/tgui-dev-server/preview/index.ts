@@ -7,25 +7,10 @@ import { normalizeFixture } from './fixture';
 const publicDir = path.resolve(import.meta.dirname, '../../../public');
 const bundleDir = path.join(publicDir, '.tmp/preview');
 
-const fontAwesomeDir = path.resolve(publicDir, '../../html/font-awesome');
-const tgfontDir = path.resolve(import.meta.dirname, '../../tgfont/dist');
 const fontAssets: Record<string, string> = {
-  '/fonts/font-awesome.css': path.join(fontAwesomeDir, 'css/all.min.css'),
-  '/fonts/brands.min.css': path.join(fontAwesomeDir, 'css/brands.min.css'),
-  '/fonts/tgfont.css': path.join(tgfontDir, 'tgfont.css'),
-  '/fonts/tgfont.woff2': path.join(tgfontDir, 'tgfont.woff2'),
+  '/fonts/FontAwesome.css': path.join(publicDir, 'FontAwesome.css'),
+  '/fonts/FontAWesome.woff2': path.join(publicDir, 'FontAwesome.woff2'),
 };
-for (const name of [
-  'fa-solid-900',
-  'fa-regular-400',
-  'fa-brands-400',
-  'fa-v4compatibility',
-]) {
-  fontAssets[`/fonts/${name}.woff2`] = path.join(
-    fontAwesomeDir,
-    `webfonts/${name}.woff2`,
-  );
-}
 
 const fixtureDir = path.join(import.meta.dirname, 'fixtures');
 const interfacesDir = path.resolve(
@@ -151,7 +136,7 @@ const server = Bun.serve({
       }
       if (url.pathname === '/ui') {
         return new Response(
-          '<!doctype html><html lang="en"><meta charset="utf-8"><link rel="stylesheet" href="/tgui.bundle.css"><link rel="stylesheet" href="/fonts/font-awesome.css"><link rel="stylesheet" href="/fonts/brands.min.css"><link rel="stylesheet" href="/fonts/tgfont.css"><body><div id="react-root"></div><script type="module" src="/client.js"></script></body></html>',
+          '<!doctype html><html lang="en"><meta charset="utf-8"><link rel="stylesheet" href="/tgui.bundle.css"><link rel="stylesheet" href="/fonts/FontAwesome.css"><body><div id="react-root"></div><script type="module" src="/client.js"></script></body></html>',
           {
             headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' },
           },
