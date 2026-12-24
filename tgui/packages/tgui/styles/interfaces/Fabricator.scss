@@ -1,5 +1,4 @@
 // TODO(tgui-modern): check by hand: tgui-core component variables left as is, they do not exist in tgui-modern: --tab-background, --tab-color, --tab-indicator-size, --tab-border-radius, --tab-background-hover, --tab-color-selected; /styles/components/Button
-@use '~tgui-core/styles/components/Button' as button;
 
 .Fabricator__Recipe {
   padding: var(--space-s) 0;
@@ -110,9 +109,6 @@
     margin: 0;
     padding: var(--space-s) var(--space-m);
     border-radius: 0;
-
-    @include button.button-color();
-    @include button.button-color-transparent();
 
     &:first-child {
       border-radius: var(--border-radius-2) 0 0 var(--border-radius-2);

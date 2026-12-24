@@ -32,7 +32,6 @@
 	"dependencies": {
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
-		"tgui-core": "^6.1.5",
 		"tgui-modern": "./tgui-modern-1.0.50.tgz"
 	}
 }

@@ -1,11 +1,9 @@
-// TODO(tgui-modern): check by hand: /styles/components/Tooltip.scss
 @use 'sass:meta';
 
-@include meta.load-css('~tgui/styles/reset');
-@include meta.load-css('~tgui-modern/styles/base.scss');
-@include meta.load-css('~tgui-modern/styles/colors.scss');
-@include meta.load-css('~tgui-modern/styles/components.scss');
-@include meta.load-css('~tgui-core/styles/components/Tooltip.scss');
+@use '~tgui-modern/styles/reset';
+@use '~tgui-modern/styles/base';
+@use '~tgui-modern/styles/colors';
+@use '~tgui-modern/styles/components';
 
 html,
 body,
