@@ -467,6 +467,7 @@ export const DmTarget = new Juke.Target({
     SkipIconCutter,
   ],
   dependsOn: ({ get }) => [
+    TguiTarget,
     RuNamesMergeTarget, // BANDASTATION EDIT: Merge ru_names
     get(DefineParameter).includes('ALL_TEMPLATES') && DmMapsIncludeTarget,
     !get(SkipIconCutter) && IconCutterTarget,
@@ -659,19 +660,6 @@ export const BiomeInstallTarget = new Juke.Target({
   },
 });
 
-export const TgFontTarget = new Juke.Target({
-  dependsOn: [BunTarget],
-  inputs: [
-    'tgui/packages/tgfont/**/*.+(js|ts|svg)',
-    'tgui/packages/tgfont/package.json',
-  ],
-  outputs: [
-    'tgui/packages/tgfont/dist/tgfont.css',
-    'tgui/packages/tgfont/dist/tgfont.woff2',
-  ],
-  executes: () => bun('./tgui/packages/tgfont', 'tgfont:build'),
-});
-
 export const TguiTarget = new Juke.Target({
   dependsOn: [BunTarget, BiomeInstallTarget],
   inputs: [
@@ -692,6 +680,8 @@ export const TguiTarget = new Juke.Target({
     'tgui/public/tgui-chat-dark.bundle.js',
     'tgui/public/tgui-escape-menu.bundle.css',
     'tgui/public/tgui-escape-menu.bundle.js',
+    'tgui/public/fonts/FontAwesome.woff2',
+    'tgui/public/fonts/FontAwesome.css',
   ],
   executes: () => bun('./tgui', 'tgui:build'),
 });
@@ -722,7 +712,7 @@ export const TguiDevTarget = new Juke.Target({
 });
 
 export const TguiPreviewTarget = new Juke.Target({
-  dependsOn: [BunTarget, TgFontTarget],
+  dependsOn: [BunTarget],
   executes: ({ args }) => bun('./tgui', 'tgui:preview', ...args),
 });
 
@@ -740,7 +730,7 @@ export const LintTarget = new Juke.Target({
 });
 
 export const BuildTarget = new Juke.Target({
-  dependsOn: [TguiTarget, TgFontTarget, DmTarget],
+  dependsOn: [DmTarget],
 });
 
 export const ServerTarget = new Juke.Target({
@@ -766,7 +756,6 @@ export const TguiCleanTarget = new Juke.Target({
     Juke.rm('tgui/public/.tmp', { recursive: true });
     Juke.rm('tgui/public/*.map');
     Juke.rm('tgui/public/*.{chunk,bundle,hot-update}.*');
-    Juke.rm('tgui/packages/tgfont/dist', { recursive: true });
     Juke.rm('tgui/node_modules', { recursive: true });
     Juke.rm('tgui/packages/*/node_modules', { recursive: true });
   },
@@ -792,7 +781,7 @@ export const CleanAllTarget = new Juke.Target({
 });
 
 export const TgsTarget = new Juke.Target({
-  dependsOn: [RuNamesMergeTarget, TguiTarget, TgFontTarget], // BANDASTATION EDIT: Merge ru_names
+  dependsOn: [RuNamesMergeTarget, TguiTarget], // BANDASTATION EDIT: Merge ru_names
   executes: async () => {
     Juke.logger.info('Prepending TGS define');
     prependDefines('TGS');

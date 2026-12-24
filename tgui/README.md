@@ -58,16 +58,13 @@ keep the window open on errors.
 | `tgui-lint` | Run Biome lint and the TypeScript compiler without applying fixes. |
 | `tgui-tsc` | Run TypeScript checks alone. |
 | `tgui-test` | Run the [Bun tests](docs/writing-tests.md). |
-| `tgui-preview` | Build tgfont and serve [browser previews](docs/preview.md) with fixture data. |
+| `tgui-preview` | Serve [browser previews](docs/preview.md) with fixture data. |
 | `tgui-dev` | Watch for changes and update the BYOND cache. Use `--reload` for one refresh or `--debug` for logging. |
 | `tgui-analyze` | Run the bundle analyzer. |
 | `tgui-clean` | Remove bundles, temporary files, generated fonts and installed dependencies in both workspaces. |
 
 With dependencies installed, run `bun tgui:build`, `bun tgui:tsc`, `bun tgui:test`,
 `bun tgui:preview`, `bun tgui:dev` and `bun tgui:analyze` from [tgui/](package.json).
-Direct preview requires a built tgfont. Run `bun tgfont:build` from
-[tgui/packages/tgfont/](packages/tgfont/package.json) and `bun tgui:lint` from
-the [repository root](../package.json). The latter runs only Biome.
 
 ## Important Memo
 

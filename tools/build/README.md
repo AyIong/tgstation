@@ -1,6 +1,6 @@
 # BandaStation build script
 
-Run the entry point from the repository root. The default `build` target compiles DM, TGUI and tgfont. See [build.ts](build.ts) for the dependencies of each target and the [verification guide](../../.AGENTS/VERIFICATION.md) for agent checks.
+Run the entry point from the repository root. The default `build` target compiles DM and TGUI. See [build.ts](build.ts) for the dependencies of each target and the [verification guide](../../.AGENTS/VERIFICATION.md) for agent checks.
 
 | Task | Windows | Linux |
 | --- | --- | --- |
