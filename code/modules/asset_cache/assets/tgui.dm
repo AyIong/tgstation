@@ -10,6 +10,12 @@
 		"tgui.bundle.css" = "tgui/public/tgui.bundle.css",
 	)
 
+/datum/asset/simple/tgui_dependencies
+	keep_local_name = FALSE
+	assets = list(
+		"dependencies.bundle.js" = "tgui/public/dependencies.bundle.js"
+	)
+
 /datum/asset/simple/tgui_panel
 	keep_local_name = FALSE
 	assets = list(
@@ -23,6 +29,12 @@
 	assets = list(
 		"tgui.bundle.js" = file("tgui/public/tgui.bundle.js"),
 		"tgui.bundle.css" = file("tgui/public/tgui.bundle.css"),
+	)
+
+/datum/asset/simple/tgui_dependencies
+	keep_local_name = TRUE
+	assets = list(
+		"dependencies.bundle.js" = file("tgui/public/dependencies.bundle.js")
 	)
 
 /datum/asset/simple/tgui_panel
