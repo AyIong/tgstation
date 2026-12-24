@@ -1,16 +1,12 @@
-import {
-  createContext,
-  type Dispatch,
-  type SetStateAction,
-  useContext,
-} from 'react';
+import { createContext, type Dispatch, type SetStateAction, useContext } from 'react';
 
-export const RandomToggleState = createContext<
-  [boolean, Dispatch<SetStateAction<boolean>>]
->([false, () => {}]);
+export const RandomToggleState = createContext<[boolean, Dispatch<SetStateAction<boolean>>]>([
+	false,
+	() => {},
+]);
 
 export function useRandomToggleState() {
-  const context = useContext(RandomToggleState);
+	const context = useContext(RandomToggleState);
 
-  return context;
+	return context;
 }

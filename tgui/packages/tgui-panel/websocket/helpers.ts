@@ -19,172 +19,166 @@ let retryCount = 0;
 let manuallyClosed = false;
 
 function sendWSNotice(message, small = false) {
-  chatRenderer.processBatch([
-    {
-      html: small
-        ? `<span class='adminsay'>${message}</span>`
-        : `<div class="boxed_message"><center><span class='alertwarning'>${message}</span></center></div>`,
-    },
-  ]);
+	chatRenderer.processBatch([
+		{
+			html: small
+				? `<span class='adminsay'>${message}</span>`
+				: `<div class="boxed_message"><center><span class='alertwarning'>${message}</span></center></div>`,
+		},
+	]);
 }
 
 function clearReconnectTimer() {
-  if (reconnectTimer !== null) {
-    clearInterval(reconnectTimer);
-    reconnectTimer = null;
-  }
+	if (reconnectTimer !== null) {
+		clearInterval(reconnectTimer);
+		reconnectTimer = null;
+	}
 }
 
 function safeClose(code = SAFE_CLOSE_CODE, reason?: string) {
-  if (!websocket) return;
-  if (
-    websocket.readyState === WebSocket.CLOSED ||
-    websocket.readyState === WebSocket.CLOSING
-  ) {
-    return;
-  }
+	if (!websocket) return;
+	if (websocket.readyState === WebSocket.CLOSED || websocket.readyState === WebSocket.CLOSING) {
+		return;
+	}
 
-  websocket.close(code, reason);
+	websocket.close(code, reason);
 }
 
 function startReconnectLoop() {
-  if (reconnectTimer !== null) return;
+	if (reconnectTimer !== null) return;
 
-  reconnectTimer = window.setInterval(() => {
-    const { websocketEnabled } = store.get(settingsAtom);
+	reconnectTimer = window.setInterval(() => {
+		const { websocketEnabled } = store.get(settingsAtom);
 
-    if (!websocketEnabled) {
-      clearReconnectTimer();
-      return;
-    }
+		if (!websocketEnabled) {
+			clearReconnectTimer();
+			return;
+		}
 
-    if (retryCount >= MAX_RETRIES) {
-      clearReconnectTimer();
-      sendWSNotice(
-        `Websocket failed to reconnect after ${MAX_RETRIES} attempts.`,
-        true,
-      );
-      return;
-    }
+		if (retryCount >= MAX_RETRIES) {
+			clearReconnectTimer();
+			sendWSNotice(`Websocket failed to reconnect after ${MAX_RETRIES} attempts.`, true);
+			return;
+		}
 
-    if (
-      !websocket ||
-      websocket.readyState === WebSocket.CLOSED ||
-      websocket.readyState === WebSocket.CLOSING
-    ) {
-      retryCount++;
-      setupWebsocket();
-    }
-  }, RETRY_INTERVAL);
+		if (
+			!websocket ||
+			websocket.readyState === WebSocket.CLOSED ||
+			websocket.readyState === WebSocket.CLOSING
+		) {
+			retryCount++;
+			setupWebsocket();
+		}
+	}, RETRY_INTERVAL);
 }
 
 function setupWebsocket(force = false) {
-  const { websocketEnabled, websocketServer } = store.get(settingsAtom);
+	const { websocketEnabled, websocketServer } = store.get(settingsAtom);
 
-  if (!websocketEnabled) {
-    clearReconnectTimer();
-    safeClose(WEBSOCKET_DISABLED);
-    websocket = null;
-    return;
-  }
+	if (!websocketEnabled) {
+		clearReconnectTimer();
+		safeClose(WEBSOCKET_DISABLED);
+		websocket = null;
+		return;
+	}
 
-  if (!force && websocket && websocket.readyState === WebSocket.OPEN) {
-    return;
-  }
+	if (!force && websocket && websocket.readyState === WebSocket.OPEN) {
+		return;
+	}
 
-  if (force) {
-    clearReconnectTimer();
+	if (force) {
+		clearReconnectTimer();
 
-    if (websocket) {
-      manuallyClosed = true;
-      try {
-        websocket.close(WEBSOCKET_REATTEMPT, 'forced reconnect');
-      } catch {
-        /* ignore */
-      }
-      websocket = null;
-    }
-  }
+		if (websocket) {
+			manuallyClosed = true;
+			try {
+				websocket.close(WEBSOCKET_REATTEMPT, 'forced reconnect');
+			} catch {
+				/* ignore */
+			}
+			websocket = null;
+		}
+	}
 
-  try {
-    manuallyClosed = false;
-    websocket = new WebSocket(`ws://${websocketServer}`);
-  } catch (e: any) {
-    if (e.name === 'SyntaxError') {
-      sendWSNotice(
-        `Error creating websocket: Invalid address! Make sure you're following the placeholder. Example: <code>localhost:1234</code>`,
-        true,
-      );
-      return;
-    }
-    sendWSNotice(`Error creating websocket: ${e.name} - ${e.message}`);
-    startReconnectLoop();
-    return;
-  }
+	try {
+		manuallyClosed = false;
+		websocket = new WebSocket(`ws://${websocketServer}`);
+	} catch (e: any) {
+		if (e.name === 'SyntaxError') {
+			sendWSNotice(
+				`Error creating websocket: Invalid address! Make sure you're following the placeholder. Example: <code>localhost:1234</code>`,
+				true,
+			);
+			return;
+		}
+		sendWSNotice(`Error creating websocket: ${e.name} - ${e.message}`);
+		startReconnectLoop();
+		return;
+	}
 
-  websocket.addEventListener('open', () => {
-    clearReconnectTimer();
-    sendWSNotice('Websocket connected!', true);
-    Byond.sendMessage('requestMetadata'); // let's be nice and request metadata
-    retryCount = 0;
-  });
+	websocket.addEventListener('open', () => {
+		clearReconnectTimer();
+		sendWSNotice('Websocket connected!', true);
+		Byond.sendMessage('requestMetadata'); // let's be nice and request metadata
+		retryCount = 0;
+	});
 
-  websocket.addEventListener('message', (event) => {
-    if (event.data === 'requestMetadata') {
-      Byond.sendMessage('requestMetadata');
-    }
-  });
+	websocket.addEventListener('message', (event) => {
+		if (event.data === 'requestMetadata') {
+			Byond.sendMessage('requestMetadata');
+		}
+	});
 
-  websocket.addEventListener('close', (ev) => {
-    websocket = null;
+	websocket.addEventListener('close', (ev) => {
+		websocket = null;
 
-    if (manuallyClosed || ev.code === WEBSOCKET_DISABLED) return;
+		if (manuallyClosed || ev.code === WEBSOCKET_DISABLED) return;
 
-    sendWSNotice(
-      `Websocket disconnected! Code: ${ev.code} Reason: ${ev.reason || 'None provided'}`,
-      true,
-    );
+		sendWSNotice(
+			`Websocket disconnected! Code: ${ev.code} Reason: ${ev.reason || 'None provided'}`,
+			true,
+		);
 
-    startReconnectLoop();
-  });
+		startReconnectLoop();
+	});
 
-  websocket.addEventListener('error', (ev) => {
-    logger.error('got websocket error', ev);
-    safeClose(WEBSOCKET_REATTEMPT, 'got error from server');
-  });
+	websocket.addEventListener('error', (ev) => {
+		logger.error('got websocket error', ev);
+		safeClose(WEBSOCKET_REATTEMPT, 'got error from server');
+	});
 }
 
 // Initial connect
 setupWebsocket();
 
 export function wsUpdate(enabled: boolean): void {
-  if (enabled) {
-    setupWebsocket();
-    return;
-  }
+	if (enabled) {
+		setupWebsocket();
+		return;
+	}
 
-  manuallyClosed = true;
-  clearReconnectTimer();
-  safeClose(WEBSOCKET_DISABLED);
-  websocket = null;
+	manuallyClosed = true;
+	clearReconnectTimer();
+	safeClose(WEBSOCKET_DISABLED);
+	websocket = null;
 }
 
 export function wsReconnect(): void {
-  setupWebsocket(true);
-  sendWSNotice('Attempting to connect to websocket...', true);
+	setupWebsocket(true);
+	sendWSNotice('Attempting to connect to websocket...', true);
 }
 
 export function wsDisconnect(): void {
-  manuallyClosed = true;
-  clearReconnectTimer();
-  safeClose(WEBSOCKET_DISABLED);
-  websocket = null;
-  retryCount = 0;
-  sendWSNotice('Websocket forcefully disconnected. (Retry count reset)', true);
+	manuallyClosed = true;
+	clearReconnectTimer();
+	safeClose(WEBSOCKET_DISABLED);
+	websocket = null;
+	retryCount = 0;
+	sendWSNotice('Websocket forcefully disconnected. (Retry count reset)', true);
 }
 
 export function wsSend(msg: Record<string, any>): void {
-  if (websocket?.readyState === WebSocket.OPEN) {
-    websocket.send(JSON.stringify(msg));
-  }
+	if (websocket?.readyState === WebSocket.OPEN) {
+		websocket.send(JSON.stringify(msg));
+	}
 }

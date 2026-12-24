@@ -22,12 +22,12 @@ const lpMarkersByName: Record<string, number> = {};
  * Marks a certain spot in the code for later measurements.
  */
 function mark(name: string, timestamp?: number): void {
-  if (process.env.NODE_ENV !== 'production') {
-    if (supportsPerf && !timestamp) {
-      hpMarkersByName[name] = performance.now();
-    }
-    lpMarkersByName[name] = timestamp || Date.now();
-  }
+	if (process.env.NODE_ENV !== 'production') {
+		if (supportsPerf && !timestamp) {
+			hpMarkersByName[name] = performance.now();
+		}
+		lpMarkersByName[name] = timestamp || Date.now();
+	}
 }
 
 /**
@@ -36,37 +36,33 @@ function mark(name: string, timestamp?: number): void {
  * Use logger.log() to print the measurement.
  */
 function measure(markerNameA: string, markerNameB: string): string | undefined {
-  if (process.env.NODE_ENV === 'production') return;
+	if (process.env.NODE_ENV === 'production') return;
 
-  let markerA = hpMarkersByName[markerNameA];
-  let markerB = hpMarkersByName[markerNameB];
+	let markerA = hpMarkersByName[markerNameA];
+	let markerB = hpMarkersByName[markerNameB];
 
-  if (!markerA || !markerB) {
-    markerA = lpMarkersByName[markerNameA];
-    markerB = lpMarkersByName[markerNameB];
-  }
+	if (!markerA || !markerB) {
+		markerA = lpMarkersByName[markerNameA];
+		markerB = lpMarkersByName[markerNameB];
+	}
 
-  const duration = Math.abs(markerB - markerA);
+	const duration = Math.abs(markerB - markerA);
 
-  return formatDuration(duration);
+	return formatDuration(duration);
 }
 
 /**
  * Formats a duration in milliseconds and frames.
  */
 function formatDuration(duration: number): string {
-  const durationInFrames = duration / FRAME_DURATION;
+	const durationInFrames = duration / FRAME_DURATION;
 
-  return (
-    duration.toFixed(duration < 10 ? 1 : 0) +
-    'ms ' +
-    '(' +
-    durationInFrames.toFixed(2) +
-    ' frames)'
-  );
+	return (
+		duration.toFixed(duration < 10 ? 1 : 0) + 'ms ' + '(' + durationInFrames.toFixed(2) + ' frames)'
+	);
 }
 
 export const perf = {
-  mark,
-  measure,
+	mark,
+	measure,
 };

@@ -8,10 +8,10 @@ export const BLOB_MECHANICAL_DESCRIPTION = `
 `;
 
 const Blob: Antagonist = {
-  key: 'blob',
-  name: 'Блоб',
-  description: [BLOB_MECHANICAL_DESCRIPTION],
-  category: Category.Midround,
+	key: 'blob',
+	name: 'Блоб',
+	description: [BLOB_MECHANICAL_DESCRIPTION],
+	category: Category.Midround,
 };
 
 export default Blob;

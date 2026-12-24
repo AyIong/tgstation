@@ -6,43 +6,43 @@ import { RequestsConsoleHeader } from './RequestsConsoleHeader';
 import { RequestMainScreen } from './RequestsConsoleMainScreen';
 import type { RequestsData } from './types';
 
-export const RequestsConsole = (props) => {
-  const { act, data } = useBackend<RequestsData>();
-  const { department } = data;
-  return (
-    <Window title={`${department} Requests Console`} width={500} height={600}>
-      <Window.Content>
-        <RequestsConsoleContent />
-      </Window.Content>
-    </Window>
-  );
+export const RequestsConsole = (_props) => {
+	const { act, data } = useBackend<RequestsData>();
+	const { department } = data;
+	return (
+		<Window title={`${department} Requests Console`} width={500} height={600}>
+			<Window.Content>
+				<RequestsConsoleContent />
+			</Window.Content>
+		</Window>
+	);
 };
 
-const RequestsConsoleContent = (props) => {
-  const { act, data } = useBackend<RequestsData>();
-  return (
-    <Stack vertical fill>
-      <RequestsConsoleHeader />
-      <RequestMainScreen />
-      <RequestsConsoleFooter />
-    </Stack>
-  );
+const RequestsConsoleContent = (_props) => {
+	const { act, data } = useBackend<RequestsData>();
+	return (
+		<Stack vertical fill>
+			<RequestsConsoleHeader />
+			<RequestMainScreen />
+			<RequestsConsoleFooter />
+		</Stack>
+	);
 };
 
-const RequestsConsoleFooter = (props) => {
-  const { act, data } = useBackend<RequestsData>();
-  const { silent } = data;
-  return (
-    <Stack.Item>
-      <Button.Checkbox
-        fluid
-        checked={!silent}
-        onClick={() => {
-          act('toggle_silent');
-        }}
-      >
-        Speaker
-      </Button.Checkbox>
-    </Stack.Item>
-  );
+const RequestsConsoleFooter = (_props) => {
+	const { act, data } = useBackend<RequestsData>();
+	const { silent } = data;
+	return (
+		<Stack.Item>
+			<Button.Checkbox
+				fluid
+				checked={!silent}
+				onClick={() => {
+					act('toggle_silent');
+				}}
+			>
+				Speaker
+			</Button.Checkbox>
+		</Stack.Item>
+	);
 };

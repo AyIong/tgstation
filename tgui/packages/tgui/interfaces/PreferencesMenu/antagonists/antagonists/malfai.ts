@@ -7,10 +7,10 @@ export const MALF_AI_MECHANICAL_DESCRIPTION = `
   `;
 
 const MalfAI: Antagonist = {
-  key: 'malfai',
-  name: 'Сбойный ИИ',
-  description: [MALF_AI_MECHANICAL_DESCRIPTION],
-  category: Category.Roundstart,
+	key: 'malfai',
+	name: 'Сбойный ИИ',
+	description: [MALF_AI_MECHANICAL_DESCRIPTION],
+	category: Category.Roundstart,
 };
 
 export default MalfAI;

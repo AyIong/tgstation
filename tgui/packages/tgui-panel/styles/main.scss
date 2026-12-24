@@ -4,27 +4,27 @@
  * SPDX-License-Identifier: MIT
  */
 
-@use 'sass:meta';
-@use 'sass:color';
+@use "sass:meta";
+@use "sass:color";
 
 // Core styles
-@use '~tgui-modern/styles';
-@use '~tgui-modern/styles/components';
+@use "~tgui-modern/styles";
+@use "~tgui-modern/styles/components";
 
 // Components specific to tgui-panel
-@include meta.load-css('./components/Chat.scss');
-@include meta.load-css('./components/Ping.scss');
-@include meta.load-css('./components/Notifications.scss');
-@include meta.load-css('./components/UnreadCount.scss');
-@include meta.load-css('./components/CommandBar.scss');
+@include meta.load-css("./components/Chat.scss");
+@include meta.load-css("./components/Ping.scss");
+@include meta.load-css("./components/Notifications.scss");
+@include meta.load-css("./components/UnreadCount.scss");
+@include meta.load-css("./components/CommandBar.scss");
 
 // tgchat styles
-@include meta.load-css('./tgchat/chat-dark.scss');
+@include meta.load-css("./tgchat/chat-dark.scss");
 
 :root {
-  --chat-text-color: hsl(210, 50%, 80%);
+	--chat-text-color: hsl(210, 50%, 80%);
 
-  --background-color: hsl(0, 0%, 12.5%);
-  --section-background: hsl(from var(--background-color) h s calc(l - 4.2));
-  --base-gradient-spread: 0;
+	--background-color: hsl(0, 0%, 12.5%);
+	--section-background: hsl(from var(--background-color) h s calc(l - 4.2));
+	--base-gradient-spread: 0;
 }

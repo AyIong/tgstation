@@ -1,33 +1,29 @@
 import { Box, LabeledList, Section } from 'tgui-modern/components';
 
 export const AppearanceSequences = ({ makeup }) => (
-  <>
-    <LabeledList.Item label="Базовая ДНК">
-      <Box style={{ wordBreak: 'break-all' }}>{makeup.UI || 'Нет данных'}</Box>
-    </LabeledList.Item>
-    <LabeledList.Item label="Видовая ДНК">
-      <Box style={{ wordBreak: 'break-all' }}>{makeup.UF || 'Нет данных'}</Box>
-    </LabeledList.Item>
-  </>
+	<>
+		<LabeledList.Item label="Базовая ДНК">
+			<Box style={{ wordBreak: 'break-all' }}>{makeup.UI || 'Нет данных'}</Box>
+		</LabeledList.Item>
+		<LabeledList.Item label="Видовая ДНК">
+			<Box style={{ wordBreak: 'break-all' }}>{makeup.UF || 'Нет данных'}</Box>
+		</LabeledList.Item>
+	</>
 );
 
 export const GeneticMakeupInfo = (props) => {
-  const { makeup } = props;
+	const { makeup } = props;
 
-  return (
-    <Section title="Данные образца">
-      <LabeledList>
-        <LabeledList.Item label="Имя">
-          {makeup.name || 'Нет данных'}
-        </LabeledList.Item>
-        <LabeledList.Item label="Группа крови">
-          {makeup.blood_type || 'Нет данных'}
-        </LabeledList.Item>
-        <LabeledList.Item label="Отпечаток ДНК">
-          {makeup.UE || 'Нет данных'}
-        </LabeledList.Item>
-        <AppearanceSequences makeup={makeup} />
-      </LabeledList>
-    </Section>
-  );
+	return (
+		<Section title="Данные образца">
+			<LabeledList>
+				<LabeledList.Item label="Имя">{makeup.name || 'Нет данных'}</LabeledList.Item>
+				<LabeledList.Item label="Группа крови">
+					{makeup.blood_type || 'Нет данных'}
+				</LabeledList.Item>
+				<LabeledList.Item label="Отпечаток ДНК">{makeup.UE || 'Нет данных'}</LabeledList.Item>
+				<AppearanceSequences makeup={makeup} />
+			</LabeledList>
+		</Section>
+	);
 };

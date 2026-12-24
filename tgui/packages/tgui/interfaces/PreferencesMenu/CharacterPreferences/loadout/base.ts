@@ -18,41 +18,41 @@ export type LoadoutList = Record<typePath, LoadoutListInfo>;
 
 // Used for holding reskin information
 export type ReskinOption = {
-  name: string;
-  tooltip: string;
-  skin_icon: DmIconFile | null;
-  skin_icon_state: DmIconState;
+	name: string;
+	tooltip: string;
+	skin_icon: DmIconFile | null;
+	skin_icon_state: DmIconState;
 };
 
 export type LoadoutTooltip = {
-  icon: string;
-  tooltip: string;
+	icon: string;
+	tooltip: string;
 };
 
 // Actual item passed in from the loadout
 export type LoadoutItem = {
-  name: string;
-  group: string;
-  path: typePath;
-  icon: DmIconFile | null;
-  icon_state: DmIconState | null;
-  buttons: LoadoutButton[];
-  reskins: ReskinOption[] | null;
-  information: LoadoutTooltip[];
-  cost: number;
-  tier: number;
+	name: string;
+	group: string;
+	path: typePath;
+	icon: DmIconFile | null;
+	icon_state: DmIconState | null;
+	buttons: LoadoutButton[];
+	reskins: ReskinOption[] | null;
+	information: LoadoutTooltip[];
+	cost: number;
+	tier: number;
 };
 
 // Category of items in the loadout
 export type LoadoutCategory = {
-  name: string;
-  category_icon: FAIcon | null;
-  category_info: string | null;
-  contents: LoadoutItem[];
+	name: string;
+	category_icon: FAIcon | null;
+	category_info: string | null;
+	contents: LoadoutItem[];
 };
 
 export type LoadoutManagerData = PreferencesMenuData & {
-  job_clothes: BooleanLike;
-  loadout_leftpoints: number;
-  loadout_maxpoints: number;
+	job_clothes: BooleanLike;
+	loadout_leftpoints: number;
+	loadout_maxpoints: number;
 };

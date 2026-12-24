@@ -1,11 +1,5 @@
 import { useMemo } from 'react';
-import {
-  NoticeBox,
-  Section,
-  Stack,
-  Table,
-  Tooltip,
-} from 'tgui-modern/components';
+import { NoticeBox, Section, Stack, Table, Tooltip } from 'tgui-modern/components';
 import { toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
@@ -15,9 +9,9 @@ import { OrbitCollapsible } from './OrbitCollapsible';
 import type { AntagGroup, Observable, OrbitData } from './types';
 
 type ContentSection = {
-  content: Observable[];
-  title: string;
-  color?: string;
+	content: Observable[];
+	title: string;
+	color?: string;
 };
 
 /**
@@ -25,103 +19,99 @@ type ContentSection = {
  * Renders a scrollable section replete with collapsibles for each
  * observable group.
  */
-export function OrbitContent(props) {
-  const { act, data } = useBackend<OrbitData>();
-  const { antagonists = [], away_crews, critical = [] } = data;
-  const awayGroups = useMemo(
-    () =>
-      Object.entries(away_crews ?? {}).sort(([first], [second]) =>
-        first.localeCompare(second, 'ru'),
-      ),
-    [away_crews],
-  );
+export function OrbitContent(_props) {
+	const { act, data } = useBackend<OrbitData>();
+	const { antagonists = [], away_crews, critical = [] } = data;
+	const awayGroups = useMemo(
+		() =>
+			Object.entries(away_crews ?? {}).sort(([first], [second]) =>
+				first.localeCompare(second, 'ru'),
+			),
+		[away_crews],
+	);
 
-  let antagGroups: AntagGroup[] = [];
-  if (antagonists.length) {
-    antagGroups = getAntagCategories(antagonists);
-  }
+	let antagGroups: AntagGroup[] = [];
+	if (antagonists.length) {
+		antagGroups = getAntagCategories(antagonists);
+	}
 
-  const sections: readonly ContentSection[] = [
-    {
-      color: 'purple',
-      content: data.deadchat_controlled,
-      title: 'Deadchat Controlled',
-    },
-    {
-      color: 'blue',
-      content: data.alive,
-      title: 'Alive',
-    },
-    {
-      content: data.dead,
-      title: 'Dead',
-    },
-    {
-      content: data.ghosts,
-      title: 'Ghosts',
-    },
-    {
-      content: data.misc,
-      title: 'Misc',
-    },
-    {
-      content: data.npcs,
-      title: 'NPCs',
-    },
-    {
-      content: data.delta_droids || [],
-      title: 'Delta-817',
-    },
-    // BANDASTATION ADD START - SSD INDICATOR
-    {
-      content: data.ssds,
-      title: 'SSD',
-    },
-    // BANDASTATION ADD END - SSD INDICATOR
-  ];
+	const sections: readonly ContentSection[] = [
+		{
+			color: 'purple',
+			content: data.deadchat_controlled,
+			title: 'Deadchat Controlled',
+		},
+		{
+			color: 'blue',
+			content: data.alive,
+			title: 'Alive',
+		},
+		{
+			content: data.dead,
+			title: 'Dead',
+		},
+		{
+			content: data.ghosts,
+			title: 'Ghosts',
+		},
+		{
+			content: data.misc,
+			title: 'Misc',
+		},
+		{
+			content: data.npcs,
+			title: 'NPCs',
+		},
+		{
+			content: data.delta_droids || [],
+			title: 'Delta-817',
+		},
+		// BANDASTATION ADD START - SSD INDICATOR
+		{
+			content: data.ssds,
+			title: 'SSD',
+		},
+		// BANDASTATION ADD END - SSD INDICATOR
+	];
 
-  return (
-    <Section fill scrollable>
-      <Stack vertical>
-        {critical.map((crit) => (
-          <Tooltip content="Click to orbit" key={crit.ref}>
-            <NoticeBox
-              verticalAlign
-              color="purple"
-              onClick={() => act('orbit', { ref: crit.ref })}
-            >
-              <Table>
-                <Table.Row>
-                  <Table.Cell>{toTitleCase(crit.full_name)}</Table.Cell>
-                  <Table.Cell collapsing>{crit.extra}</Table.Cell>
-                </Table.Row>
-              </Table>
-            </NoticeBox>
-          </Tooltip>
-        ))}
+	return (
+		<Section fill scrollable>
+			<Stack vertical>
+				{critical.map((crit) => (
+					<Tooltip content="Click to orbit" key={crit.ref}>
+						<NoticeBox verticalAlign color="purple" onClick={() => act('orbit', { ref: crit.ref })}>
+							<Table>
+								<Table.Row>
+									<Table.Cell>{toTitleCase(crit.full_name)}</Table.Cell>
+									<Table.Cell collapsing>{crit.extra}</Table.Cell>
+								</Table.Row>
+							</Table>
+						</NoticeBox>
+					</Tooltip>
+				))}
 
-        {antagGroups.map(([title, members]) => (
-          <OrbitCollapsible
-            color={ANTAG2COLOR[title] || 'bad'}
-            key={title}
-            section={members}
-            title={title}
-          />
-        ))}
+				{antagGroups.map(([title, members]) => (
+					<OrbitCollapsible
+						color={ANTAG2COLOR[title] || 'bad'}
+						key={title}
+						section={members}
+						title={title}
+					/>
+				))}
 
-        {awayGroups.map(([title, members]) => (
-          <OrbitCollapsible key={title} section={members} title={title} />
-        ))}
+				{awayGroups.map(([title, members]) => (
+					<OrbitCollapsible key={title} section={members} title={title} />
+				))}
 
-        {sections.map((section) => (
-          <OrbitCollapsible
-            color={section.color}
-            key={section.title}
-            section={section.content}
-            title={section.title}
-          />
-        ))}
-      </Stack>
-    </Section>
-  );
+				{sections.map((section) => (
+					<OrbitCollapsible
+						color={section.color}
+						key={section.title}
+						section={section.content}
+						title={section.title}
+					/>
+				))}
+			</Stack>
+		</Section>
+	);
 }

@@ -1,111 +1,113 @@
 // TODO(tgui-modern): check by hand: no equivalent for classes .Section__rest, .Section__buttons
 .DnaConsoleMakeup {
-  position: relative;
-  display: grid;
-  grid-template-columns: 286px minmax(0, 1fr);
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
+	position: relative;
+	display: grid;
+	grid-template-columns: 286px minmax(0, 1fr);
+	gap: 0.5rem;
+	margin-bottom: 0.5rem;
 
-  > .section {
-    min-width: 0;
-    margin: 0;
-  }
+	> .section {
+		min-width: 0;
+		margin: 0;
+	}
 
-  // Anchor the catalog to the shared row so it covers the Unique panel.
-  > .DnaAppearancePanel,
-  > .DnaAppearancePanel > .Section__rest {
-    position: static;
-  }
+	// Anchor the catalog to the shared row so it covers the Unique panel.
+	> .DnaAppearancePanel,
+	> .DnaAppearancePanel > .Section__rest {
+		position: static;
+	}
 }
 
 .DnaAppearance {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 68px;
-  gap: 0.5rem;
-  height: 340px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 68px;
+	gap: 0.5rem;
+	height: 340px;
 
-  .section {
-    margin: 0;
+	.section {
+		margin: 0;
 
-    &:first-child {
-      margin-top: 0;
-    }
-  }
+		&:first-child {
+			margin-top: 0;
+		}
+	}
 
-  &__subject,
-  &__catalog,
-  &__features {
-    min-width: 0;
-    min-height: 0;
-  }
+	&__subject,
+	&__catalog,
+	&__features {
+		min-width: 0;
+		min-height: 0;
+	}
 
-  &__portrait {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 160px;
+	&__portrait {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 160px;
 
-    img {
-      object-fit: contain;
-      image-rendering: pixelated;
-    }
-  }
+		img {
+			object-fit: contain;
+			image-rendering: pixelated;
+		}
+	}
 
-  &__catalog {
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    width: calc(100% - 286px - 0.5rem);
-    height: 100%;
-    box-sizing: border-box;
-    padding: 0.5rem;
-    background-color: var(--background-color);
-    box-shadow: 0 0.5em 1em hsla(0, 0%, 0%, 0.5);
+	&__catalog {
+		position: absolute;
+		top: 0;
+		right: 0;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		width: calc(100% - 286px - 0.5rem);
+		height: 100%;
+		box-sizing: border-box;
+		padding: 0.5rem;
+		background-color: var(--background-color);
+		box-shadow: 0 0.5em 1em hsla(0, 0%, 0%, 0.5);
 
-    > .section,
-    > .PreferencesMenu__ChoicedSelection {
-      flex: 1;
-      min-height: 0;
-    }
+		> .section,
+		> .PreferencesMenu__ChoicedSelection {
+			flex: 1;
+			min-height: 0;
+		}
 
-    > .section:last-child:not(:first-child) {
-      flex: none;
-    }
+		> .section:last-child:not(:first-child) {
+			flex: none;
+		}
 
-    .PreferencesMenu__ChoicedSelection {
-      width: 100%;
-      height: auto;
-      padding: 0;
-      box-shadow: none;
+		.PreferencesMenu__ChoicedSelection {
+			width: 100%;
+			height: auto;
+			padding: 0;
+			box-shadow: none;
 
-      .section-title .left-side {
-        display: block;
-        padding-right: 2rem;
-      }
+			.section-title .left-side {
+				display: block;
+				padding-right: 2rem;
+			}
 
-      .Section__buttons {
-        top: var(--space-m);
-      }
-    }
+			.Section__buttons {
+				top: var(--space-m);
+			}
+		}
 
-    .section-title .left-side {
-      white-space: normal;
-      overflow-wrap: anywhere;
-    }
-  }
+		.section-title .left-side {
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
+	}
 
-  &__color {
-    min-width: 0;
-  }
+	&__color {
+		min-width: 0;
+	}
 
-  &__colorPicker {
-    width: 220px;
-    margin: 0;
-    padding: 0.5rem;
-    background-color: var(--background-color);
-    box-shadow: 0 0 0 1px var(--primary-color), 0 0.25rem 1rem #000;
-  }
+	&__colorPicker {
+		width: 220px;
+		margin: 0;
+		padding: 0.5rem;
+		background-color: var(--background-color);
+		box-shadow:
+			0 0 0 1px var(--primary-color),
+			0 0.25rem 1rem #000;
+	}
 }

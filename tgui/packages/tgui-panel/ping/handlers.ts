@@ -3,7 +3,7 @@ import { lastPingedAtAtom } from './atoms';
 import { pingSuccess, pings, sendPing } from './helpers';
 
 type SoftPingPayload = {
-  afk: boolean;
+	afk: boolean;
 };
 
 /**
@@ -12,27 +12,27 @@ type SoftPingPayload = {
  * e.g. its AFK status.
  */
 export function pingSoft(payload: SoftPingPayload): void {
-  const { afk } = payload;
-  store.set(lastPingedAtAtom, Date.now());
-  // On each soft ping where client is not flagged as afk,
-  // initiate a new ping.
-  if (!afk) {
-    sendPing();
-  }
+	const { afk } = payload;
+	store.set(lastPingedAtAtom, Date.now());
+	// On each soft ping where client is not flagged as afk,
+	// initiate a new ping.
+	if (!afk) {
+		sendPing();
+	}
 }
 
 type ReplyPingPayload = {
-  index: number;
+	index: number;
 };
 
 export function pingReply(payload: ReplyPingPayload) {
-  const { index } = payload;
+	const { index } = payload;
 
-  const ping = pings[index];
-  if (!ping) return; // This ping was already marked as failed due to timeout.
+	const ping = pings[index];
+	if (!ping) return; // This ping was already marked as failed due to timeout.
 
-  pings[index] = null;
-  const roundtrip = (Date.now() - ping.sentAt) * 0.5;
+	pings[index] = null;
+	const roundtrip = (Date.now() - ping.sentAt) * 0.5;
 
-  pingSuccess(roundtrip);
+	pingSuccess(roundtrip);
 }

@@ -22,35 +22,33 @@ import { render } from './renderer';
 import { createStackAugmentor } from './stack';
 
 function setupApp() {
-  // Delay setup
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupApp);
-    return;
-  }
-  window.__augmentStack__ = createStackAugmentor();
+	// Delay setup
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', setupApp);
+		return;
+	}
+	window.__augmentStack__ = createStackAugmentor();
 
-  setupGlobalEvents();
-  setupHotKeys({
-    keyUpVerb: 'KeyUp',
-    keyDownVerb: 'KeyDown',
-    // In the future you could send a winget here to get mousepos/size from the map here if it's necessary
-    verbParamsFn: (verb, key) => `${verb} "${key}" 0 0 0 0`,
-  });
-  setupMouseButtonPassthrough();
-  captureExternalLinks();
+	setupGlobalEvents();
+	setupHotKeys({
+		keyUpVerb: 'KeyUp',
+		keyDownVerb: 'KeyDown',
+		// In the future you could send a winget here to get mousepos/size from the map here if it's necessary
+		verbParamsFn: (verb, key) => `${verb} "${key}" 0 0 0 0`,
+	});
+	setupMouseButtonPassthrough();
+	captureExternalLinks();
 
-  Byond.subscribe((type, payload) => bus.dispatch({ type, payload }));
+	Byond.subscribe((type, payload) => bus.dispatch({ type, payload }));
 
-  render(<App />);
+	render(<App />);
 
-  // Enable hot module reloading
-  if (import.meta.webpackHot) {
-    setDebugHotKeys();
-    setupHotReloading();
-    import.meta.webpackHot.accept(['./layouts', './routes', './App'], () =>
-      render(<App />),
-    );
-  }
+	// Enable hot module reloading
+	if (import.meta.webpackHot) {
+		setDebugHotKeys();
+		setupHotReloading();
+		import.meta.webpackHot.accept(['./layouts', './routes', './App'], () => render(<App />));
+	}
 }
 
 setupApp();

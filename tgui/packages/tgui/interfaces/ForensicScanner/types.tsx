@@ -1,21 +1,21 @@
 export type ForensicScannerData = {
-  logs: LogEntry[];
-  categories: Record<string, ForensicScannerCategory>;
+	logs: LogEntry[];
+	categories: Record<string, ForensicScannerCategory>;
 };
 
 export type LogEntry = {
-  scanTarget: string;
-  scanTime: string;
-  dataEntries: DataEntry[];
+	scanTarget: string;
+	scanTime: string;
+	dataEntries: DataEntry[];
 };
 
 export type DataEntry = {
-  category: string;
-  data: Record<string, string>;
+	category: string;
+	data: Record<string, string>;
 };
 
 export type ForensicScannerCategory = {
-  name: string;
-  uiIcon: string;
-  uiIconColor: string;
+	name: string;
+	uiIcon: string;
+	uiIconColor: string;
 };

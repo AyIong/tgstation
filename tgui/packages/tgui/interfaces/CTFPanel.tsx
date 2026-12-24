@@ -5,107 +5,107 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 type CTFPanelData =
-  | {
-      teams: {
-        name: string;
-        color: string;
-        score: number;
-        team_size: number;
-        refs: string[];
-      }[];
-    }
-  | {
-      voters: number;
-      voters_required: number;
-      voted: BooleanLike;
-    };
+	| {
+			teams: {
+				name: string;
+				color: string;
+				score: number;
+				team_size: number;
+				refs: string[];
+			}[];
+	  }
+	| {
+			voters: number;
+			voters_required: number;
+			voted: BooleanLike;
+	  };
 
-export const CTFPanel = (props) => {
-  const { act, data } = useBackend<CTFPanelData>();
+export const CTFPanel = (_props) => {
+	const { act, data } = useBackend<CTFPanelData>();
 
-  return (
-    <Window title="CTF Panel" width={700} height={600}>
-      <Window.Content scrollable>
-        {'teams' in data ? (
-          <Stack align="center" wrap="wrap" textAlign="center" m={-0.5}>
-            {data.teams.map((team) => (
-              <Stack.Item key={team.name} width="49%" m={0.5} mb={8}>
-                <Section key={team.name} title={`${team.color} Team`}>
-                  <Stack fill mb={1}>
-                    <Stack.Item grow>
-                      <Box>
-                        <b>{team.team_size}</b> member
-                        {team.team_size === 1 ? '' : 's'}
-                      </Box>
-                    </Stack.Item>
+	return (
+		<Window title="CTF Panel" width={700} height={600}>
+			<Window.Content scrollable>
+				{'teams' in data ? (
+					<Stack align="center" wrap="wrap" textAlign="center" m={-0.5}>
+						{data.teams.map((team) => (
+							<Stack.Item key={team.name} width="49%" m={0.5} mb={8}>
+								<Section key={team.name} title={`${team.color} Team`}>
+									<Stack fill mb={1}>
+										<Stack.Item grow>
+											<Box>
+												<b>{team.team_size}</b> member
+												{team.team_size === 1 ? '' : 's'}
+											</Box>
+										</Stack.Item>
 
-                    <Stack.Item grow>
-                      <Box>
-                        <b>{team.score}</b> point
-                        {team.score === 1 ? '' : 's'}
-                      </Box>
-                    </Stack.Item>
-                  </Stack>
+										<Stack.Item grow>
+											<Box>
+												<b>{team.score}</b> point
+												{team.score === 1 ? '' : 's'}
+											</Box>
+										</Stack.Item>
+									</Stack>
 
-                  <Button
-                    fontSize="18px"
-                    fluid
-                    color={team.color.toLowerCase()}
-                    onClick={() =>
-                      act('jump', {
-                        refs: team.refs,
-                      })
-                    }
-                  >
-                    Jump
-                  </Button>
+									<Button
+										fontSize="18px"
+										fluid
+										color={team.color.toLowerCase()}
+										onClick={() =>
+											act('jump', {
+												refs: team.refs,
+											})
+										}
+									>
+										Jump
+									</Button>
 
-                  <Button
-                    fontSize="18px"
-                    fluid
-                    color={team.color.toLowerCase()}
-                    onClick={() =>
-                      act('join', {
-                        refs: team.refs,
-                      })
-                    }
-                  >
-                    Join
-                  </Button>
-                </Section>
-              </Stack.Item>
-            ))}
-          </Stack>
-        ) : (
-          <Stack fill align="center" justify="center" vertical>
-            <Stack.Item mb={5}>
-              <Box fontSize="90px" textAlign="center">
-                {data.voters}/{data.voters_required}
-              </Box>
-              <br />
-              <Box fontSize="30px" textAlign="center">
-                CTF voters
-              </Box>
-            </Stack.Item>
+									<Button
+										fontSize="18px"
+										fluid
+										color={team.color.toLowerCase()}
+										onClick={() =>
+											act('join', {
+												refs: team.refs,
+											})
+										}
+									>
+										Join
+									</Button>
+								</Section>
+							</Stack.Item>
+						))}
+					</Stack>
+				) : (
+					<Stack fill align="center" justify="center" vertical>
+						<Stack.Item mb={5}>
+							<Box fontSize="90px" textAlign="center">
+								{data.voters}/{data.voters_required}
+							</Box>
+							<br />
+							<Box fontSize="30px" textAlign="center">
+								CTF voters
+							</Box>
+						</Stack.Item>
 
-            <Stack.Item>
-              <Button
-                fontSize="24px"
-                color={data.voted ? 'bad' : 'good'}
-                onClick={() => {
-                  if (data.voted) {
-                    act('unvote');
-                  } else {
-                    act('vote');
-                  }
-                }}
-              >
-                {data.voted ? 'Unvote for CTF' : 'Vote for CTF'}
-              </Button>
-            </Stack.Item>
-          </Stack>
-        )}
-      </Window.Content>
-    </Window>
-  );
+						<Stack.Item>
+							<Button
+								fontSize="24px"
+								color={data.voted ? 'bad' : 'good'}
+								onClick={() => {
+									if (data.voted) {
+										act('unvote');
+									} else {
+										act('vote');
+									}
+								}}
+							>
+								{data.voted ? 'Unvote for CTF' : 'Vote for CTF'}
+							</Button>
+						</Stack.Item>
+					</Stack>
+				)}
+			</Window.Content>
+		</Window>
+	);
 };

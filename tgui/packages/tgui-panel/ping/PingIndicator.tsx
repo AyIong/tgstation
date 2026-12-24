@@ -10,21 +10,21 @@ import { Box } from 'tgui-modern/components';
 import { toFixed } from 'tgui-modern/math';
 import { pingAtom } from './atoms';
 
-export function PingIndicator(props) {
-  const ping = useAtomValue(pingAtom);
+export function PingIndicator(_props) {
+	const ping = useAtomValue(pingAtom);
 
-  const color = Color.lookup(ping.networkQuality, [
-    new Color(220, 40, 40),
-    new Color(220, 200, 40),
-    new Color(60, 220, 40),
-  ]).toString();
+	const color = Color.lookup(ping.networkQuality, [
+		new Color(220, 40, 40),
+		new Color(220, 200, 40),
+		new Color(60, 220, 40),
+	]).toString();
 
-  const roundtrip = ping.roundtrip ? toFixed(ping.roundtrip) : '--';
+	const roundtrip = ping.roundtrip ? toFixed(ping.roundtrip) : '--';
 
-  return (
-    <div className="Ping">
-      <Box className="Ping__indicator" backgroundColor={color} />
-      {roundtrip}
-    </div>
-  );
+	return (
+		<div className="Ping">
+			<Box className="Ping__indicator" backgroundColor={color} />
+			{roundtrip}
+		</div>
+	);
 }

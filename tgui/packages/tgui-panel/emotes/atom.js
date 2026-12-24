@@ -1,6 +1,6 @@
 import { atom } from 'jotai';
 
 export const emotesAtom = atom({
-  visible: false,
-  list: {},
+	visible: false,
+	list: {},
 });

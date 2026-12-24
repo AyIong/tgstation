@@ -1,204 +1,204 @@
 // TODO(tgui-modern): check by hand: tgui-core component variables left as is, they do not exist in tgui-modern: --tab-background, --tab-color, --tab-indicator-size, --tab-border-radius, --tab-background-hover, --tab-color-selected; /styles/components/Button
 
 .Fabricator__Recipe {
-  padding: var(--space-s) 0;
-  border-bottom: var(--border-radius-1) solid black;
-  position: relative;
+	padding: var(--space-s) 0;
+	border-bottom: var(--border-radius-1) solid black;
+	position: relative;
 
-  &:last-child {
-    border-bottom: 0;
-  }
+	&:last-child {
+		border-bottom: 0;
+	}
 }
 
 .Fabricator__PrintAmount {
-  min-height: 100%;
+	min-height: 100%;
 }
 
 .Fabricator__PrintAmount {
-  transition: opacity var(--transition-time-slow) ease-out;
+	transition: opacity var(--transition-time-slow) ease-out;
 }
 
 .Fabricator__PrintAmount--disabled {
-  opacity: 0.5;
-  background-color: transparent;
+	opacity: 0.5;
+	background-color: transparent;
 }
 
 .Fabricator__PrintAmount--disabled {
-  text-decoration: line-through;
+	text-decoration: line-through;
 }
 
 .MaterialDock {
-  position: relative;
-  padding: var(--space-m);
-  border-radius: 0 0 var(--border-radius-2) var(--border-radius-2);
-  transition: opacity var(--transition-time-slow) ease-in-out;
+	position: relative;
+	padding: var(--space-m);
+	border-radius: 0 0 var(--border-radius-2) var(--border-radius-2);
+	transition: opacity var(--transition-time-slow) ease-in-out;
 }
 
 .MaterialDock--active {
-  background-color: hsl(0, 0%, 6.7%);
-  transition: background-color var(--transition-time-fas) ease-out;
+	background-color: hsl(0, 0%, 6.7%);
+	transition: background-color var(--transition-time-fas) ease-out;
 }
 
 .MaterialDock__Label {
-  transition: opacity var(--transition-time-slow) ease-out;
+	transition: opacity var(--transition-time-slow) ease-out;
 }
 
 .MaterialDock--disabled .MaterialDock__Label {
-  opacity: 0.5;
+	opacity: 0.5;
 }
 
 .MaterialDock__Dock {
-  position: absolute;
-  background-color: hsl(0, 0%, 6.7%);
-  bottom: 100%;
-  left: 0;
-  width: 100%;
-  padding: var(--space-xl);
-  border-radius: var(--border-radius-2) var(--border-radius-2) 0 0;
-  text-align: center;
-  box-shadow: 0 0 3px black;
+	position: absolute;
+	background-color: hsl(0, 0%, 6.7%);
+	bottom: 100%;
+	left: 0;
+	width: 100%;
+	padding: var(--space-xl);
+	border-radius: var(--border-radius-2) var(--border-radius-2) 0 0;
+	text-align: center;
+	box-shadow: 0 0 3px black;
 }
 
 .MaterialDock--active .MaterialDock__Dock {
-  animation: materialdock-open var(--transition-time-medium) ease-out;
-  @keyframes materialdock-open {
-    0% {
-      opacity: 0;
-    }
+	animation: materialdock-open var(--transition-time-medium) ease-out;
+	@keyframes materialdock-open {
+		0% {
+			opacity: 0;
+		}
 
-    100% {
-      opacity: 1;
-    }
-  }
+		100% {
+			opacity: 1;
+		}
+	}
 }
 
 .MaterialDock__Button {
-  width: 100%;
-  height: 0;
-  padding-bottom: 100%;
-  position: relative;
-  box-shadow: 0 0 3px black;
+	width: 100%;
+	height: 0;
+	padding-bottom: 100%;
+	position: relative;
+	box-shadow: 0 0 3px black;
 }
 
 .FabricatorRecipe {
-  display: flex;
-  width: auto;
-  border-bottom: var(--border-width-1) solid hsla(0, 0%, 0%, 0.5);
-  position: relative;
+	display: flex;
+	width: auto;
+	border-bottom: var(--border-width-1) solid hsla(0, 0%, 0%, 0.5);
+	position: relative;
 
-  &:last-child {
-    border-bottom: 0;
-  }
+	&:last-child {
+		border-bottom: 0;
+	}
 
-  &__Progress {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 4px;
-    background-color: hsla(0, 0%, 100%, 0.25);
-    border-radius: var(--border-radius-2);
-    transition: width var(--transition-time-slowest) linear;
-  }
+	&__Progress {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		height: 4px;
+		background-color: hsla(0, 0%, 100%, 0.25);
+		border-radius: var(--border-radius-2);
+		transition: width var(--transition-time-slowest) linear;
+	}
 
-  &__Title,
-  &__Button {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin: 0;
-    padding: var(--space-s) var(--space-m);
-    border-radius: 0;
+	&__Title,
+	&__Button {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		margin: 0;
+		padding: var(--space-s) var(--space-m);
+		border-radius: 0;
 
-    &:first-child {
-      border-radius: var(--border-radius-2) 0 0 var(--border-radius-2);
-    }
+		&:first-child {
+			border-radius: var(--border-radius-2) 0 0 var(--border-radius-2);
+		}
 
-    &:last-child {
-      border-radius: 0 var(--border-radius-2) var(--border-radius-2) 0;
-    }
+		&:last-child {
+			border-radius: 0 var(--border-radius-2) var(--border-radius-2) 0;
+		}
 
-    &--disabled {
-      opacity: 0.5;
-    }
-  }
+		&--disabled {
+			opacity: 0.5;
+		}
+	}
 
-  &__Title {
-    flex-grow: 1;
-  }
+	&__Title {
+		flex-grow: 1;
+	}
 
-  &__Icon {
-    width: 32px;
-    height: 32px;
-    margin-right: var(--space-xl);
-  }
+	&__Icon {
+		width: 32px;
+		height: 32px;
+		margin-right: var(--space-xl);
+	}
 
-  &__Button {
-    justify-self: flex-end;
+	&__Button {
+		justify-self: flex-end;
 
-    &--icon {
-      padding: 0 var(--space-xl);
-    }
+		&--icon {
+			padding: 0 var(--space-xl);
+		}
 
-    &--disabled {
-      text-decoration: line-through;
-    }
-  }
+		&--disabled {
+			text-decoration: line-through;
+		}
+	}
 }
 
 .FabricatorMaterialIcon {
-  display: inline-block;
-  position: relative;
-  width: 32px;
-  height: 32px;
+	display: inline-block;
+	position: relative;
+	width: 32px;
+	height: 32px;
 
-  &__Icon {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity var(--transition-time-slow) ease-out;
+	&__Icon {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		transition: opacity var(--transition-time-slow) ease-out;
 
-    &--active {
-      opacity: 1;
-    }
-  }
+		&--active {
+			opacity: 1;
+		}
+	}
 }
 
 .FabricatorTabs {
-  .FabricatorTabs {
-    margin-top: var(--space-m);
-    padding-left: var(--space-s);
-  }
+	.FabricatorTabs {
+		margin-top: var(--space-m);
+		padding-left: var(--space-s);
+	}
 
-  &__Tab {
-    cursor: var(--cursor-pointer);
-    padding: var(--space-m);
-    background-color: var(--tab-background);
-    color: var(--tab-color);
-    border-right: var(--tab-indicator-size) solid transparent;
-    border-radius: var(--tab-border-radius) 0 0 var(--tab-border-radius);
-    transition-property: border-color, background-color;
-    transition-duration: var(--transition-time-fast);
-    transition-timing-function: ease-out;
+	&__Tab {
+		cursor: var(--cursor-pointer);
+		padding: var(--space-m);
+		background-color: var(--tab-background);
+		color: var(--tab-color);
+		border-right: var(--tab-indicator-size) solid transparent;
+		border-radius: var(--tab-border-radius) 0 0 var(--tab-border-radius);
+		transition-property: border-color, background-color;
+		transition-duration: var(--transition-time-fast);
+		transition-timing-function: ease-out;
 
-    &:hover,
-    &--active {
-      background-color: var(--tab-background-hover);
-    }
+		&:hover,
+		&--active {
+			background-color: var(--tab-background-hover);
+		}
 
-    &--active {
-      cursor: var(--cursor-default);
-      color: var(--tab-color-selected);
-      border-color: var(--primary-color);
-    }
-  }
+		&--active {
+			cursor: var(--cursor-default);
+			color: var(--tab-color-selected);
+			border-color: var(--primary-color);
+		}
+	}
 
-  &__Label {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-  }
+	&__Label {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+	}
 }

@@ -6,19 +6,19 @@ export const OPERATIVE_MECHANICAL_DESCRIPTION = `
 `;
 
 const Operative: Antagonist = {
-  key: 'operative',
-  name: 'Ядерный оперативник',
-  description: [
-    `
+	key: 'operative',
+	name: 'Ядерный оперативник',
+	description: [
+		`
       Поздравляю, агент. Вы были выбраны в Синдикатовскую ударную группу
       ядерных оперативников. Ваша миссия, вне зависимости от вашего решения,
       заключается в уничтожении самого передового исследовательского центра Нанотрейзен!
       Правильно, вы отправитесь на космическую станцию 13.
     `,
 
-    OPERATIVE_MECHANICAL_DESCRIPTION,
-  ],
-  category: Category.Roundstart,
+		OPERATIVE_MECHANICAL_DESCRIPTION,
+	],
+	category: Category.Roundstart,
 };
 
 export default Operative;

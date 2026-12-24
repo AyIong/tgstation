@@ -4,31 +4,31 @@
  * SPDX-License-Identifier: MIT
  */
 
-@use 'sass:color';
-@use 'sass:meta';
+@use "sass:color";
+@use "sass:meta";
 
 .theme-light:root {
-  --chat-text-color: black;
+	--chat-text-color: black;
 
-  // Base
-  --background-color: hsl(0, 0%, 93%);
-  --section-background: white;
-  --text-color: black;
-  --color-label: hsl(0, 0%, 33%);
-  --color-action: hsl(0, 0%, 90%);
-  --scrollbar-thumb: var(--color-neutral-lighter);
-  --primary-lightness: 60%;
-  --primary-saturation: 60%;
-  --border-primary-alpha: 0.66;
+	// Base
+	--background-color: hsl(0, 0%, 93%);
+	--section-background: white;
+	--text-color: black;
+	--color-label: hsl(0, 0%, 33%);
+	--color-action: hsl(0, 0%, 90%);
+	--scrollbar-thumb: var(--color-neutral-lighter);
+	--primary-lightness: 60%;
+	--primary-saturation: 60%;
+	--border-primary-alpha: 0.66;
 
-  // Components
-  --button-background-selected: hsl(from var(--primary-color) h 100 l);
-  --button-background-caution: hsl(27.5, 90%, 38%);
-  --button-background-danger: hsl(60, 100%, 30%);
-  --tab-color-selected: black;
-  --input-background: var(--background-color);
-  --tooltip-background-lightness: 90;
+	// Components
+	--button-background-selected: hsl(from var(--primary-color) h 100 l);
+	--button-background-caution: hsl(27.5, 90%, 38%);
+	--button-background-danger: hsl(60, 100%, 30%);
+	--tab-color-selected: black;
+	--input-background: var(--background-color);
+	--tooltip-background-lightness: 90;
 
-  // Chat styles
-  @include meta.load-css('../tgchat/chat-light.scss');
+	// Chat styles
+	@include meta.load-css("../tgchat/chat-light.scss");
 }

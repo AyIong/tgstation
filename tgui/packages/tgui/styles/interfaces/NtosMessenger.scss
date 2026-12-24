@@ -1,101 +1,101 @@
 /* Some themes have bad contrast on primary color */
 .NtosChatMessage {
-  .theme-ntOS95 & {
-    --primary-color: var(--section-background);
-    border: var(--border-width-2) outset var(--95-outline);
-  }
+	.theme-ntOS95 & {
+		--primary-color: var(--section-background);
+		border: var(--border-width-2) outset var(--95-outline);
+	}
 
-  .theme-ntos_terminal & {
-    --primary-color: hsl(from var(--terminal-color) h s calc(l - 40));
-  }
+	.theme-ntos_terminal & {
+		--primary-color: hsl(from var(--terminal-color) h s calc(l - 40));
+	}
 }
 
 .NtosChatMessage {
-  display: inline-flex;
-  flex-direction: column;
-  max-width: 25rem;
-  margin: 0;
-  padding: var(--space-sm) var(--space-ml);
-  border-radius: var(--border-radius-2);
-  background-color: hsl(from var(--primary-color) h s calc(l - 12.5));
+	display: inline-flex;
+	flex-direction: column;
+	max-width: 25rem;
+	margin: 0;
+	padding: var(--space-sm) var(--space-ml);
+	border-radius: var(--border-radius-2);
+	background-color: hsl(from var(--primary-color) h s calc(l - 12.5));
 
-  &_outgoing {
-    @extend .NtosChatMessage;
-    background-color: hsl(from var(--primary-color) h s calc(l + 7.5));
-    text-align: right;
-    float: right;
-  }
+	&_outgoing {
+		@extend .NtosChatMessage;
+		background-color: hsl(from var(--primary-color) h s calc(l + 7.5));
+		text-align: right;
+		float: right;
+	}
 
-  &__timestamp {
-    height: 0.9rem;
-    margin-top: var(--space-sm);
-    margin-left: var(--space-m);
-  }
+	&__timestamp {
+		height: 0.9rem;
+		margin-top: var(--space-sm);
+		margin-left: var(--space-m);
+	}
 
-  &__content {
-    display: flex;
-    justify-content: space-between;
-    min-width: 9rem;
-    overflow-wrap: break-word;
-    text-align: left;
-    word-break: break-word;
-  }
+	&__content {
+		display: flex;
+		justify-content: space-between;
+		min-width: 9rem;
+		overflow-wrap: break-word;
+		text-align: left;
+		word-break: break-word;
+	}
 
-  &__everyone {
-    margin-top: var(--space-m);
-    font-size: 0.8rem;
-    color: lightgrey;
-  }
+	&__everyone {
+		margin-top: var(--space-m);
+		font-size: 0.8rem;
+		color: lightgrey;
+	}
 
-  &__image {
-    image-rendering: pixelated;
-    align-self: flex-start;
-    margin-top: var(--space-m);
-    max-width: 25rem;
-  }
+	&__image {
+		image-rendering: pixelated;
+		align-self: flex-start;
+		margin-top: var(--space-m);
+		max-width: 25rem;
+	}
 }
 
 .NtosChatLog {
-  padding: var(--space-l);
-  min-height: 99.5%;
-  margin: 0;
+	padding: var(--space-l);
+	min-height: 99.5%;
+	margin: 0;
 }
 
 .NtosChatLog__ImagePreview {
-  width: fit-content;
-  height: fit-content;
+	width: fit-content;
+	height: fit-content;
 
-  & img {
-    image-rendering: pixelated;
-    height: auto;
-    width: 30rem;
-    justify-self: center;
-    align-self: center;
-  }
+	& img {
+		image-rendering: pixelated;
+		height: auto;
+		width: 30rem;
+		justify-self: center;
+		align-self: center;
+	}
 }
 
 .UnreadDivider {
-  position: relative;
-  display: flex;
-  font-size: 1rem;
-  text-align: center;
+	position: relative;
+	display: flex;
+	font-size: 1rem;
+	text-align: center;
 
-  & > span {
-    color: var(--color-red);
-  }
+	& > span {
+		color: var(--color-red);
+	}
 
-  & > div {
-    display: inline-flex;
-    flex: 1;
-    border-bottom: var(--border-width-2) solid var(--color-red);
-    height: 50%;
+	& > div {
+		display: inline-flex;
+		flex: 1;
+		border-bottom: var(--border-width-2) solid var(--color-red);
+		height: 50%;
 
-    &:last-child {
-      margin-left: 1%;
-    }
+		&:last-child {
+			margin-left: 1%;
+		}
 
-    &:first-child {
-      margin-right: 1%;
-    }
-  }
+		&:first-child {
+			margin-right: 1%;
+		}
+	}
 }

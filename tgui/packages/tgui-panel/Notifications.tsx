@@ -7,24 +7,22 @@
 import { Stack } from 'tgui-modern/components';
 
 export function Notifications(props) {
-  const { children } = props;
+	const { children } = props;
 
-  return <div className="Notifications">{children}</div>;
+	return <div className="Notifications">{children}</div>;
 }
 
 function NotificationsItem(props) {
-  const { rightSlot, children } = props;
+	const { rightSlot, children } = props;
 
-  return (
-    <Stack align="center" className="Notification">
-      <Stack.Item className="Notification__content" grow={1}>
-        {children}
-      </Stack.Item>
-      {rightSlot && (
-        <Stack.Item className="Notification__rightSlot">{rightSlot}</Stack.Item>
-      )}
-    </Stack>
-  );
+	return (
+		<Stack align="center" className="Notification">
+			<Stack.Item className="Notification__content" grow={1}>
+				{children}
+			</Stack.Item>
+			{rightSlot && <Stack.Item className="Notification__rightSlot">{rightSlot}</Stack.Item>}
+		</Stack>
+	);
 }
 
 Notifications.Item = NotificationsItem;

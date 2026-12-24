@@ -1,22 +1,22 @@
 import { type Antagonist, Category } from '../base';
 
 const SpaceNinja: Antagonist = {
-  key: 'spaceninja',
-  name: 'Космический ниндзя',
-  description: [
-    `
+	key: 'spaceninja',
+	name: 'Космический ниндзя',
+	description: [
+		`
       Клан Паука практикует своего рода аугментацию человеческой плоти,
       чтобы достичь более совершенного состояния бытия
       и следовать постмодернистскому космическому бусидо.
     `,
 
-    `
+		`
       Примите контракт клана Паука. Фазовый переход доставит вас прямо на станцию.
       Снарядите костюм под задачу в SpiderOS. Вы можете прикрыть клиента,
       добыть секреты или выйти на охоту с энергетической катаной.
     `,
-  ],
-  category: Category.Midround,
+	],
+	category: Category.Midround,
 };
 
 export default SpaceNinja;

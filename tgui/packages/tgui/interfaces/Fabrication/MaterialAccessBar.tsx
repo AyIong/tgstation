@@ -10,34 +10,34 @@ import type { Material } from './Types';
 // by popular demand of discord people (who are always right and never wrong)
 // this is completely made up
 const MATERIAL_RARITY: Record<string, number> = {
-  glass: 0,
-  iron: 1,
-  plastic: 2,
-  titanium: 3,
-  plasma: 4,
-  silver: 5,
-  gold: 6,
-  uranium: 7,
-  diamond: 8,
-  'bluespace crystal': 9,
-  bananium: 10,
+	glass: 0,
+	iron: 1,
+	plastic: 2,
+	titanium: 3,
+	plasma: 4,
+	silver: 5,
+	gold: 6,
+	uranium: 7,
+	diamond: 8,
+	'bluespace crystal': 9,
+	bananium: 10,
 };
 
 export type MaterialAccessBarProps = {
-  /**
-   * All materials currently available to the user.
-   */
-  availableMaterials: Material[];
+	/**
+	 * All materials currently available to the user.
+	 */
+	availableMaterials: Material[];
 
-  /**
-   * Definition of how much units 1 sheet has.
-   */
-  SHEET_MATERIAL_AMOUNT: number;
+	/**
+	 * Definition of how much units 1 sheet has.
+	 */
+	SHEET_MATERIAL_AMOUNT: number;
 
-  /**
-   * Invoked when the user requests that a material be ejected.
-   */
-  onEjectRequested?: (material: Material, quantity: number) => void;
+	/**
+	 * Invoked when the user requests that a material be ejected.
+	 */
+	onEjectRequested?: (material: Material, quantity: number) => void;
 };
 
 /**
@@ -51,115 +51,95 @@ const LABEL_FORMAT = (value: number) => formatSiUnit(value, 0);
  * fifty sheets.
  */
 export const MaterialAccessBar = (props: MaterialAccessBarProps) => {
-  const { availableMaterials, SHEET_MATERIAL_AMOUNT, onEjectRequested } = props;
+	const { availableMaterials, SHEET_MATERIAL_AMOUNT, onEjectRequested } = props;
 
-  return (
-    <Stack wrap>
-      {sortBy(availableMaterials, [
-        (m: Material) => MATERIAL_RARITY[m.name],
-      ]).map((material) => (
-        <Stack.Item grow basis={4.5} key={material.name}>
-          <MaterialCounter
-            material={material}
-            SHEET_MATERIAL_AMOUNT={SHEET_MATERIAL_AMOUNT}
-            onEjectRequested={(quantity) =>
-              onEjectRequested?.(material, quantity)
-            }
-          />
-        </Stack.Item>
-      ))}
-    </Stack>
-  );
+	return (
+		<Stack wrap>
+			{sortBy(availableMaterials, [(m: Material) => MATERIAL_RARITY[m.name]]).map((material) => (
+				<Stack.Item grow basis={4.5} key={material.name}>
+					<MaterialCounter
+						material={material}
+						SHEET_MATERIAL_AMOUNT={SHEET_MATERIAL_AMOUNT}
+						onEjectRequested={(quantity) => onEjectRequested?.(material, quantity)}
+					/>
+				</Stack.Item>
+			))}
+		</Stack>
+	);
 };
 
 type MaterialCounterProps = {
-  material: Material;
-  SHEET_MATERIAL_AMOUNT: number;
-  onEjectRequested: (quantity: number) => void;
+	material: Material;
+	SHEET_MATERIAL_AMOUNT: number;
+	onEjectRequested: (quantity: number) => void;
 };
 
 const MaterialCounter = (props: MaterialCounterProps) => {
-  const { material, onEjectRequested, SHEET_MATERIAL_AMOUNT } = props;
+	const { material, onEjectRequested, SHEET_MATERIAL_AMOUNT } = props;
 
-  const [hovering, setHovering] = useState(false);
+	const [hovering, setHovering] = useState(false);
 
-  const sheets = material.amount / SHEET_MATERIAL_AMOUNT;
+	const sheets = material.amount / SHEET_MATERIAL_AMOUNT;
 
-  return (
-    <div
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
-      className={classes([
-        'MaterialDock',
-        hovering && 'MaterialDock--active',
-        sheets < 1 && 'MaterialDock--disabled',
-      ])}
-    >
-      <Stack direction="column-reverse">
-        <Stack
-          direction="column"
-          textAlign="center"
-          onClick={() => onEjectRequested(1)}
-          className="MaterialDock__Label"
-        >
-          <Stack.Item>
-            <MaterialIcon materialName={material.name} sheets={sheets} />
-          </Stack.Item>
-          <Stack.Item>
-            <AnimatedNumber value={sheets} format={LABEL_FORMAT} />
-          </Stack.Item>
-        </Stack>
-        {hovering && (
-          <div className={'MaterialDock__Dock'}>
-            <Stack vertical direction={'column-reverse'}>
-              <EjectButton
-                sheets={sheets}
-                amount={5}
-                onEject={onEjectRequested}
-              />
-              <EjectButton
-                sheets={sheets}
-                amount={10}
-                onEject={onEjectRequested}
-              />
-              <EjectButton
-                sheets={sheets}
-                amount={25}
-                onEject={onEjectRequested}
-              />
-              <EjectButton
-                sheets={sheets}
-                amount={50}
-                onEject={onEjectRequested}
-              />
-            </Stack>
-          </div>
-        )}
-      </Stack>
-    </div>
-  );
+	return (
+		<div
+			onMouseEnter={() => setHovering(true)}
+			onMouseLeave={() => setHovering(false)}
+			className={classes([
+				'MaterialDock',
+				hovering && 'MaterialDock--active',
+				sheets < 1 && 'MaterialDock--disabled',
+			])}
+		>
+			<Stack direction="column-reverse">
+				<Stack
+					direction="column"
+					textAlign="center"
+					onClick={() => onEjectRequested(1)}
+					className="MaterialDock__Label"
+				>
+					<Stack.Item>
+						<MaterialIcon materialName={material.name} sheets={sheets} />
+					</Stack.Item>
+					<Stack.Item>
+						<AnimatedNumber value={sheets} format={LABEL_FORMAT} />
+					</Stack.Item>
+				</Stack>
+				{hovering && (
+					<div className={'MaterialDock__Dock'}>
+						<Stack vertical direction={'column-reverse'}>
+							<EjectButton sheets={sheets} amount={5} onEject={onEjectRequested} />
+							<EjectButton sheets={sheets} amount={10} onEject={onEjectRequested} />
+							<EjectButton sheets={sheets} amount={25} onEject={onEjectRequested} />
+							<EjectButton sheets={sheets} amount={50} onEject={onEjectRequested} />
+						</Stack>
+					</div>
+				)}
+			</Stack>
+		</div>
+	);
 };
 
 type EjectButtonProps = {
-  amount: number;
-  sheets: number;
-  onEject: (quantity: number) => void;
+	amount: number;
+	sheets: number;
+	onEject: (quantity: number) => void;
 };
 
 const EjectButton = (props: EjectButtonProps) => {
-  const { amount, sheets, onEject } = props;
+	const { amount, sheets, onEject } = props;
 
-  return (
-    <Button
-      fluid
-      variant="transparent"
-      className={classes([
-        'Fabricator__PrintAmount',
-        amount > sheets && 'Fabricator__PrintAmount--disabled',
-      ])}
-      onClick={() => onEject(amount)}
-    >
-      ×{amount}
-    </Button>
-  );
+	return (
+		<Button
+			fluid
+			variant="transparent"
+			className={classes([
+				'Fabricator__PrintAmount',
+				amount > sheets && 'Fabricator__PrintAmount--disabled',
+			])}
+			onClick={() => onEject(amount)}
+		>
+			×{amount}
+		</Button>
+	);
 };

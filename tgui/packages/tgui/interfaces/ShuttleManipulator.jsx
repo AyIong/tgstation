@@ -1,289 +1,271 @@
 import { map } from 'es-toolkit/compat';
 import { useState } from 'react';
-import {
-  Button,
-  LabeledList,
-  Section,
-  Stack,
-  Table,
-  Tabs,
-} from 'tgui-modern/components';
+import { Button, LabeledList, Section, Stack, Table, Tabs } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
-export const ShuttleManipulator = (props) => {
-  const [tab, setTab] = useState(1);
+export const ShuttleManipulator = (_props) => {
+	const [tab, setTab] = useState(1);
 
-  return (
-    <Window title="Shuttle Manipulator" width={800} height={600} theme="admin">
-      <Window.Content scrollable>
-        <Tabs>
-          <Tabs.Tab selected={tab === 1} onClick={() => setTab(1)}>
-            Status
-          </Tabs.Tab>
-          <Tabs.Tab selected={tab === 2} onClick={() => setTab(2)}>
-            Templates
-          </Tabs.Tab>
-          <Tabs.Tab selected={tab === 3} onClick={() => setTab(3)}>
-            Modification
-          </Tabs.Tab>
-        </Tabs>
-        {tab === 1 && <ShuttleManipulatorStatus />}
-        {tab === 2 && <ShuttleManipulatorTemplates />}
-        {tab === 3 && <ShuttleManipulatorModification />}
-      </Window.Content>
-    </Window>
-  );
+	return (
+		<Window title="Shuttle Manipulator" width={800} height={600} theme="admin">
+			<Window.Content scrollable>
+				<Tabs>
+					<Tabs.Tab selected={tab === 1} onClick={() => setTab(1)}>
+						Status
+					</Tabs.Tab>
+					<Tabs.Tab selected={tab === 2} onClick={() => setTab(2)}>
+						Templates
+					</Tabs.Tab>
+					<Tabs.Tab selected={tab === 3} onClick={() => setTab(3)}>
+						Modification
+					</Tabs.Tab>
+				</Tabs>
+				{tab === 1 && <ShuttleManipulatorStatus />}
+				{tab === 2 && <ShuttleManipulatorTemplates />}
+				{tab === 3 && <ShuttleManipulatorModification />}
+			</Window.Content>
+		</Window>
+	);
 };
 
-export const ShuttleManipulatorStatus = (props) => {
-  const { act, data } = useBackend();
-  const shuttles = data.shuttles || [];
-  return (
-    <Section>
-      <Table>
-        {shuttles.map((shuttle) => (
-          <Table.Row key={shuttle.id}>
-            <Table.Cell>
-              <Button
-                key={shuttle.id}
-                onClick={() =>
-                  act('jump_to', {
-                    type: 'mobile',
-                    id: shuttle.id,
-                  })
-                }
-              >
-                JMP
-              </Button>
-            </Table.Cell>
-            <Table.Cell>
-              <Button
-                key={shuttle.id}
-                disabled={!shuttle.can_fly}
-                onClick={() =>
-                  act('fly', {
-                    id: shuttle.id,
-                  })
-                }
-              >
-                Fly
-              </Button>
-            </Table.Cell>
-            <Table.Cell>{shuttle.name}</Table.Cell>
-            <Table.Cell>{shuttle.id}</Table.Cell>
-            <Table.Cell>{shuttle.status}</Table.Cell>
-            <Table.Cell>
-              {shuttle.mode}
-              {!!shuttle.timer && (
-                <>
-                  ({shuttle.timeleft})
-                  <Button
-                    key={shuttle.id}
-                    disabled={!shuttle.can_fast_travel}
-                    onClick={() =>
-                      act('fast_travel', {
-                        id: shuttle.id,
-                      })
-                    }
-                  >
-                    Fast Travel
-                  </Button>
-                </>
-              )}
-            </Table.Cell>
-          </Table.Row>
-        ))}
-      </Table>
-    </Section>
-  );
+export const ShuttleManipulatorStatus = (_props) => {
+	const { act, data } = useBackend();
+	const shuttles = data.shuttles || [];
+	return (
+		<Section>
+			<Table>
+				{shuttles.map((shuttle) => (
+					<Table.Row key={shuttle.id}>
+						<Table.Cell>
+							<Button
+								key={shuttle.id}
+								onClick={() =>
+									act('jump_to', {
+										type: 'mobile',
+										id: shuttle.id,
+									})
+								}
+							>
+								JMP
+							</Button>
+						</Table.Cell>
+						<Table.Cell>
+							<Button
+								key={shuttle.id}
+								disabled={!shuttle.can_fly}
+								onClick={() =>
+									act('fly', {
+										id: shuttle.id,
+									})
+								}
+							>
+								Fly
+							</Button>
+						</Table.Cell>
+						<Table.Cell>{shuttle.name}</Table.Cell>
+						<Table.Cell>{shuttle.id}</Table.Cell>
+						<Table.Cell>{shuttle.status}</Table.Cell>
+						<Table.Cell>
+							{shuttle.mode}
+							{!!shuttle.timer && (
+								<>
+									({shuttle.timeleft})
+									<Button
+										key={shuttle.id}
+										disabled={!shuttle.can_fast_travel}
+										onClick={() =>
+											act('fast_travel', {
+												id: shuttle.id,
+											})
+										}
+									>
+										Fast Travel
+									</Button>
+								</>
+							)}
+						</Table.Cell>
+					</Table.Row>
+				))}
+			</Table>
+		</Section>
+	);
 };
 
-export const ShuttleManipulatorTemplates = (props) => {
-  const { act, data } = useBackend();
-  const templateObject = data.templates || {};
-  const selected = data.selected || {};
-  const [selectedTemplateId, setSelectedTemplateId] = useState(
-    Object.keys(templateObject)[0],
-  );
-  const actualTemplates = templateObject[selectedTemplateId]?.templates || [];
+export const ShuttleManipulatorTemplates = (_props) => {
+	const { act, data } = useBackend();
+	const templateObject = data.templates || {};
+	const selected = data.selected || {};
+	const [selectedTemplateId, setSelectedTemplateId] = useState(Object.keys(templateObject)[0]);
+	const actualTemplates = templateObject[selectedTemplateId]?.templates || [];
 
-  return (
-    <Section>
-      <Stack>
-        <Stack.Item>
-          <Tabs vertical>
-            {map(templateObject, (template, templateId) => (
-              <Tabs.Tab
-                key={templateId}
-                selected={selectedTemplateId === templateId}
-                onClick={() => setSelectedTemplateId(templateId)}
-              >
-                {template.port_id}
-              </Tabs.Tab>
-            ))}
-            {!!data.overmap_ships?.length && (
-              <Tabs.Tab
-                selected={selectedTemplateId === 'overmap'}
-                onClick={() => setSelectedTemplateId('overmap')}
-              >
-                Overmap ships
-              </Tabs.Tab>
-            )}
-          </Tabs>
-        </Stack.Item>
-        <Stack.Item grow={1} basis={0}>
-          {selectedTemplateId === 'overmap' &&
-            data.overmap_ships?.map((template) => (
-              <Section
-                key={template}
-                title={template.replace(/^Overmap . /, '')}
-                level={2}
-                buttons={
-                  <Button
-                    tooltip="Load into the overmap or reuse a ship already in the round"
-                    onClick={() => act('load_overmap_ship', { template })}
-                  >
-                    Load
-                  </Button>
-                }
-              />
-            ))}
-          {actualTemplates.map((actualTemplate) => {
-            const isSelected =
-              actualTemplate.shuttle_id === selected.shuttle_id;
-            // Whoever made the structure being sent is an asshole
-            return (
-              <Section
-                title={actualTemplate.name}
-                level={2}
-                key={actualTemplate.shuttle_id}
-                buttons={
-                  <Button
-                    selected={isSelected}
-                    onClick={() =>
-                      act('select_template', {
-                        shuttle_id: actualTemplate.shuttle_id,
-                      })
-                    }
-                  >
-                    {isSelected ? 'Selected' : 'Select'}
-                  </Button>
-                }
-              >
-                {(!!actualTemplate.description ||
-                  !!actualTemplate.admin_notes) && (
-                  <LabeledList>
-                    {!!actualTemplate.description && (
-                      <LabeledList.Item label="Description">
-                        {actualTemplate.description}
-                      </LabeledList.Item>
-                    )}
-                    {!!actualTemplate.admin_notes && (
-                      <LabeledList.Item label="Admin Notes">
-                        {actualTemplate.admin_notes}
-                      </LabeledList.Item>
-                    )}
-                  </LabeledList>
-                )}
-              </Section>
-            );
-          })}
-        </Stack.Item>
-      </Stack>
-    </Section>
-  );
+	return (
+		<Section>
+			<Stack>
+				<Stack.Item>
+					<Tabs vertical>
+						{map(templateObject, (template, templateId) => (
+							<Tabs.Tab
+								key={templateId}
+								selected={selectedTemplateId === templateId}
+								onClick={() => setSelectedTemplateId(templateId)}
+							>
+								{template.port_id}
+							</Tabs.Tab>
+						))}
+						{!!data.overmap_ships?.length && (
+							<Tabs.Tab
+								selected={selectedTemplateId === 'overmap'}
+								onClick={() => setSelectedTemplateId('overmap')}
+							>
+								Overmap ships
+							</Tabs.Tab>
+						)}
+					</Tabs>
+				</Stack.Item>
+				<Stack.Item grow={1} basis={0}>
+					{selectedTemplateId === 'overmap' &&
+						data.overmap_ships?.map((template) => (
+							<Section
+								key={template}
+								title={template.replace(/^Overmap . /, '')}
+								level={2}
+								buttons={
+									<Button
+										tooltip="Load into the overmap or reuse a ship already in the round"
+										onClick={() => act('load_overmap_ship', { template })}
+									>
+										Load
+									</Button>
+								}
+							/>
+						))}
+					{actualTemplates.map((actualTemplate) => {
+						const isSelected = actualTemplate.shuttle_id === selected.shuttle_id;
+						// Whoever made the structure being sent is an asshole
+						return (
+							<Section
+								title={actualTemplate.name}
+								level={2}
+								key={actualTemplate.shuttle_id}
+								buttons={
+									<Button
+										selected={isSelected}
+										onClick={() =>
+											act('select_template', {
+												shuttle_id: actualTemplate.shuttle_id,
+											})
+										}
+									>
+										{isSelected ? 'Selected' : 'Select'}
+									</Button>
+								}
+							>
+								{(!!actualTemplate.description || !!actualTemplate.admin_notes) && (
+									<LabeledList>
+										{!!actualTemplate.description && (
+											<LabeledList.Item label="Description">
+												{actualTemplate.description}
+											</LabeledList.Item>
+										)}
+										{!!actualTemplate.admin_notes && (
+											<LabeledList.Item label="Admin Notes">
+												{actualTemplate.admin_notes}
+											</LabeledList.Item>
+										)}
+									</LabeledList>
+								)}
+							</Section>
+						);
+					})}
+				</Stack.Item>
+			</Stack>
+		</Section>
+	);
 };
 
-export const ShuttleManipulatorModification = (props) => {
-  const { act, data } = useBackend();
-  const selected = data.selected || {};
-  const existingShuttle = data.existing_shuttle || {};
-  return (
-    <Section>
-      {selected ? (
-        <>
-          <Section level={2} title={selected.name}>
-            {(!!selected.description || !!selected.admin_notes) && (
-              <LabeledList>
-                {!!selected.description && (
-                  <LabeledList.Item label="Description">
-                    {selected.description}
-                  </LabeledList.Item>
-                )}
-                {!!selected.admin_notes && (
-                  <LabeledList.Item label="Admin Notes">
-                    {selected.admin_notes}
-                  </LabeledList.Item>
-                )}
-              </LabeledList>
-            )}
-          </Section>
-          {existingShuttle ? (
-            <Section
-              level={2}
-              title={`Existing Shuttle: ${existingShuttle.name}`}
-            >
-              <LabeledList>
-                <LabeledList.Item
-                  label="Status"
-                  buttons={
-                    <Button
-                      onClick={() =>
-                        act('jump_to', {
-                          type: 'mobile',
-                          id: existingShuttle.id,
-                        })
-                      }
-                    >
-                      Jump To
-                    </Button>
-                  }
-                >
-                  {existingShuttle.status}
-                  {!!existingShuttle.timer && <>({existingShuttle.timeleft})</>}
-                </LabeledList.Item>
-              </LabeledList>
-            </Section>
-          ) : (
-            <Section level={2} title="Existing Shuttle: None" />
-          )}
-          <Section level={2} title="Status">
-            <Button
-              color="good"
-              onClick={() =>
-                act('load', {
-                  shuttle_id: selected.shuttle_id,
-                })
-              }
-            >
-              Load
-            </Button>
-            <Button
-              onClick={() =>
-                act('preview', {
-                  shuttle_id: selected.shuttle_id,
-                })
-              }
-            >
-              Preview
-            </Button>
-            <Button
-              color="bad"
-              onClick={() =>
-                act('replace', {
-                  shuttle_id: selected.shuttle_id,
-                })
-              }
-            >
-              Replace
-            </Button>
-          </Section>
-        </>
-      ) : (
-        'No shuttle selected'
-      )}
-    </Section>
-  );
+export const ShuttleManipulatorModification = (_props) => {
+	const { act, data } = useBackend();
+	const selected = data.selected || {};
+	const existingShuttle = data.existing_shuttle || {};
+	return (
+		<Section>
+			{selected ? (
+				<>
+					<Section level={2} title={selected.name}>
+						{(!!selected.description || !!selected.admin_notes) && (
+							<LabeledList>
+								{!!selected.description && (
+									<LabeledList.Item label="Description">{selected.description}</LabeledList.Item>
+								)}
+								{!!selected.admin_notes && (
+									<LabeledList.Item label="Admin Notes">{selected.admin_notes}</LabeledList.Item>
+								)}
+							</LabeledList>
+						)}
+					</Section>
+					{existingShuttle ? (
+						<Section level={2} title={`Existing Shuttle: ${existingShuttle.name}`}>
+							<LabeledList>
+								<LabeledList.Item
+									label="Status"
+									buttons={
+										<Button
+											onClick={() =>
+												act('jump_to', {
+													type: 'mobile',
+													id: existingShuttle.id,
+												})
+											}
+										>
+											Jump To
+										</Button>
+									}
+								>
+									{existingShuttle.status}
+									{!!existingShuttle.timer && <>({existingShuttle.timeleft})</>}
+								</LabeledList.Item>
+							</LabeledList>
+						</Section>
+					) : (
+						<Section level={2} title="Existing Shuttle: None" />
+					)}
+					<Section level={2} title="Status">
+						<Button
+							color="good"
+							onClick={() =>
+								act('load', {
+									shuttle_id: selected.shuttle_id,
+								})
+							}
+						>
+							Load
+						</Button>
+						<Button
+							onClick={() =>
+								act('preview', {
+									shuttle_id: selected.shuttle_id,
+								})
+							}
+						>
+							Preview
+						</Button>
+						<Button
+							color="bad"
+							onClick={() =>
+								act('replace', {
+									shuttle_id: selected.shuttle_id,
+								})
+							}
+						>
+							Replace
+						</Button>
+					</Section>
+				</>
+			) : (
+				'No shuttle selected'
+			)}
+		</Section>
+	);
 };

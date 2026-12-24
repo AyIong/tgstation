@@ -16,16 +16,14 @@ import type { BackendState } from './events/types';
  * console.log(data.username); // You'll get type safety here
  * ```
  */
-export function useBackend<
-  TData extends Record<string, any>,
->(): BackendState<TData> {
-  const state = store.get(backendStateAtom);
+export function useBackend<TData extends Record<string, any>>(): BackendState<TData> {
+	const state = store.get(backendStateAtom);
 
-  return {
-    act: sendAct,
-    ...state,
-    data: state.data as TData,
-  };
+	return {
+		act: sendAct,
+		...state,
+		data: state.data as TData,
+	};
 }
 
 /**
@@ -47,21 +45,21 @@ type StateWithSetter<T> = [T, (nextState: T) => void];
  * @deprecated Use useState and useEffect when you can. Pass the state as a prop.
  */
 export const useLocalState = <TState>(
-  key: string,
-  initialState: TState,
+	key: string,
+	initialState: TState,
 ): StateWithSetter<TState> => {
-  const sharedStates = store.get(sharedAtom);
-  const sharedState = key in sharedStates ? sharedStates[key] : initialState;
+	const sharedStates = store.get(sharedAtom);
+	const sharedState = key in sharedStates ? sharedStates[key] : initialState;
 
-  return [
-    sharedState,
-    (nextState) => {
-      store.set(sharedAtom, (prev) => ({
-        ...prev,
-        [key]: nextState,
-      }));
-    },
-  ];
+	return [
+		sharedState,
+		(nextState) => {
+			store.set(sharedAtom, (prev) => ({
+				...prev,
+				[key]: nextState,
+			}));
+		},
+	];
 };
 
 /**
@@ -78,25 +76,22 @@ export const useLocalState = <TState>(
  * @param initialState Initializes your global variable with this value.
  */
 export const useSharedState = <TState>(
-  key: string,
-  initialState: TState,
+	key: string,
+	initialState: TState,
 ): StateWithSetter<TState> => {
-  const sharedStates = store.get(sharedAtom);
-  const sharedState = key in sharedStates ? sharedStates[key] : initialState;
+	const sharedStates = store.get(sharedAtom);
+	const sharedState = key in sharedStates ? sharedStates[key] : initialState;
 
-  return [
-    sharedState,
-    (nextState) => {
-      Byond.sendMessage({
-        type: 'setSharedState',
-        key,
-        value:
-          JSON.stringify(
-            typeof nextState === 'function'
-              ? nextState(sharedState)
-              : nextState,
-          ) || '',
-      });
-    },
-  ];
+	return [
+		sharedState,
+		(nextState) => {
+			Byond.sendMessage({
+				type: 'setSharedState',
+				key,
+				value:
+					JSON.stringify(typeof nextState === 'function' ? nextState(sharedState) : nextState) ||
+					'',
+			});
+		},
+	];
 };

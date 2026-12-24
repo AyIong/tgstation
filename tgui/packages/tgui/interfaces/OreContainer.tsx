@@ -1,106 +1,96 @@
 import { useState } from 'react';
-import {
-  Button,
-  DmIcon,
-  Icon,
-  Input,
-  Section,
-  Stack,
-} from 'tgui-modern/components';
+import { Button, DmIcon, Icon, Input, Section, Stack } from 'tgui-modern/components';
 import { createSearch, toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 type Ores = {
-  id: string;
-  name: string;
-  amount: number;
-  icon: string;
-  icon_state: string;
+	id: string;
+	name: string;
+	amount: number;
+	icon: string;
+	icon_state: string;
 };
 
 type Data = {
-  ores: Ores[];
+	ores: Ores[];
 };
 
-export const OreContainer = (props) => {
-  const { act, data } = useBackend<Data>();
-  const { ores = [] } = data;
-  const [searchItem, setSearchItem] = useState('');
-  const search = createSearch(searchItem, (ore: Ores) => ore.name);
-  const ores_filtered =
-    searchItem.length > 0 ? ores.filter((ore) => search(ore)) : ores;
+export const OreContainer = (_props) => {
+	const { act, data } = useBackend<Data>();
+	const { ores = [] } = data;
+	const [searchItem, setSearchItem] = useState('');
+	const search = createSearch(searchItem, (ore: Ores) => ore.name);
+	const ores_filtered = searchItem.length > 0 ? ores.filter((ore) => search(ore)) : ores;
 
-  return (
-    <Window title="Ore Container" width={550} height={400}>
-      <Window.Content>
-        <Stack fill vertical>
-          <Stack.Item>
-            <Section>
-              <Input
-                autoFocus
-                position="relative"
-                mt={0.5}
-                bottom="5%"
-                height="20px"
-                placeholder="Search Ore..."
-                value={searchItem}
-                onChange={setSearchItem}
-                fluid
-              />
-            </Section>
-          </Stack.Item>
-          <Stack.Item grow>
-            <Section title="Stock" fill scrollable>
-              <Stack wrap>
-                {ores_filtered.map((ore) => (
-                  <Stack.Item key={ore.id}>
-                    <Stack direction="column" m={0.5} textAlign="center">
-                      <Stack.Item>
-                        <DmIcon
-                          height="64px"
-                          width="64px"
-                          icon={ore.icon}
-                          icon_state={ore.icon_state}
-                          fallback={
-                            <Icon name="spinner" size={2} animation="spin" />
-                          }
-                        />
-                      </Stack.Item>
-                      <Stack.Item>
-                        <Orename ore_name={toTitleCase(ore.name)} />
-                      </Stack.Item>
-                      <Stack.Item>Amount: {ore.amount}</Stack.Item>
-                      <Stack.Item>
-                        <Button
-                          variant="transparent"
-                          onClick={() =>
-                            act('withdraw', {
-                              reference: ore.id,
-                            })
-                          }
-                        >
-                          Withdraw
-                        </Button>
-                      </Stack.Item>
-                    </Stack>
-                  </Stack.Item>
-                ))}
-              </Stack>
-            </Section>
-          </Stack.Item>
-        </Stack>
-      </Window.Content>
-    </Window>
-  );
+	return (
+		<Window title="Ore Container" width={550} height={400}>
+			<Window.Content>
+				<Stack fill vertical>
+					<Stack.Item>
+						<Section>
+							<Input
+								autoFocus
+								position="relative"
+								mt={0.5}
+								bottom="5%"
+								height="20px"
+								placeholder="Search Ore..."
+								value={searchItem}
+								onChange={setSearchItem}
+								fluid
+							/>
+						</Section>
+					</Stack.Item>
+					<Stack.Item grow>
+						<Section title="Stock" fill scrollable>
+							<Stack wrap>
+								{ores_filtered.map((ore) => (
+									<Stack.Item key={ore.id}>
+										<Stack direction="column" m={0.5} textAlign="center">
+											<Stack.Item>
+												<DmIcon
+													height="64px"
+													width="64px"
+													icon={ore.icon}
+													icon_state={ore.icon_state}
+													fallback={<Icon name="spinner" size={2} animation="spin" />}
+												/>
+											</Stack.Item>
+											<Stack.Item>
+												<Orename ore_name={toTitleCase(ore.name)} />
+											</Stack.Item>
+											<Stack.Item>Amount: {ore.amount}</Stack.Item>
+											<Stack.Item>
+												<Button
+													variant="transparent"
+													onClick={() =>
+														act('withdraw', {
+															reference: ore.id,
+														})
+													}
+												>
+													Withdraw
+												</Button>
+											</Stack.Item>
+										</Stack>
+									</Stack.Item>
+								))}
+							</Stack>
+						</Section>
+					</Stack.Item>
+				</Stack>
+			</Window.Content>
+		</Window>
+	);
 };
 
 const Orename = (props) => {
-  const { ore_name } = props;
-  const return_name = ore_name.split(' ');
-  if (return_name.length === 0) {
-    return null;
-  }
-  return return_name[0];
+	const { ore_name } = props;
+	const return_name = ore_name.split(' ');
+	if (return_name.length === 0) {
+		return null;
+	}
+	return return_name[0];
 };

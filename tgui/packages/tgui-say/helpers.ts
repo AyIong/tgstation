@@ -6,8 +6,8 @@ import { RADIO_PREFIXES, WindowSize } from './constants';
  * ensures window size, visibility, and focus.
  */
 export function windowOpen(channel: Channel, scale: boolean): void {
-  setWindowVisibility(true, scale);
-  Byond.sendMessage('open', { channel });
+	setWindowVisibility(true, scale);
+	Byond.sendMessage('open', { channel });
 }
 
 /**
@@ -15,58 +15,56 @@ export function windowOpen(channel: Channel, scale: boolean): void {
  * Sending "close" logs it server side.
  */
 export function windowClose(scale: boolean): void {
-  setWindowVisibility(false, scale);
-  Byond.winset('map', {
-    focus: true,
-  });
-  Byond.sendMessage('close');
+	setWindowVisibility(false, scale);
+	Byond.winset('map', {
+		focus: true,
+	});
+	Byond.sendMessage('close');
 }
 
 /**
  * Modifies the window size.
  */
 export function windowSet(size = WindowSize.Small, scale: boolean): void {
-  const pixelRatio = scale ? window.devicePixelRatio : 1;
+	const pixelRatio = scale ? window.devicePixelRatio : 1;
 
-  const sizeStr = `${WindowSize.Width * pixelRatio}x${size * pixelRatio}`;
+	const sizeStr = `${WindowSize.Width * pixelRatio}x${size * pixelRatio}`;
 
-  Byond.winset(null, {
-    'tgui_say.size': sizeStr,
-    'tgui_say.browser.size': sizeStr,
-  });
+	Byond.winset(null, {
+		'tgui_say.size': sizeStr,
+		'tgui_say.browser.size': sizeStr,
+	});
 }
 
 /** Helper function to set window size and visibility */
 function setWindowVisibility(visible: boolean, scale: boolean): void {
-  const pixelRatio = scale ? window.devicePixelRatio : 1;
+	const pixelRatio = scale ? window.devicePixelRatio : 1;
 
-  const sizeStr = `${WindowSize.Width * pixelRatio}x${WindowSize.Small * pixelRatio}`;
+	const sizeStr = `${WindowSize.Width * pixelRatio}x${WindowSize.Small * pixelRatio}`;
 
-  Byond.winset(null, {
-    'tgui_say.is-visible': visible,
-    'tgui_say.size': sizeStr,
-    'tgui_say.browser.size': sizeStr,
-  });
+	Byond.winset(null, {
+		'tgui_say.is-visible': visible,
+		'tgui_say.size': sizeStr,
+		'tgui_say.browser.size': sizeStr,
+	});
 }
 
 const CHANNEL_REGEX = /^[:.][\wА-Яа-яёЁ]\s/;
 
 /** Tests for a channel prefix, returning it or none */
-export function getPrefix(
-  value: string,
-): keyof typeof RADIO_PREFIXES | undefined {
-  if (!value || value.length < 3 || !CHANNEL_REGEX.test(value)) {
-    return;
-  }
+export function getPrefix(value: string): keyof typeof RADIO_PREFIXES | undefined {
+	if (!value || value.length < 3 || !CHANNEL_REGEX.test(value)) {
+		return;
+	}
 
-  const adjusted = value
-    .slice(0, 3)
-    ?.toLowerCase()
-    ?.replace('.', ':') as keyof typeof RADIO_PREFIXES;
+	const adjusted = value
+		.slice(0, 3)
+		?.toLowerCase()
+		?.replace('.', ':') as keyof typeof RADIO_PREFIXES;
 
-  if (!RADIO_PREFIXES[adjusted]) {
-    return;
-  }
+	if (!RADIO_PREFIXES[adjusted]) {
+		return;
+	}
 
-  return adjusted;
+	return adjusted;
 }

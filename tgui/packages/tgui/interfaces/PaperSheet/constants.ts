@@ -5,16 +5,16 @@ export const TEXTAREA_INPUT_HEIGHT = 300;
 export const REPLACEMENT_TOKEN_START_REGEX = /\[(\w*)$/;
 
 export const SPECIAL_TOKENS = {
-  blank_header: (value: string) => {
-    const content = value.replace(/^\[blank_header\s*|\]$/g, '').trim();
+	blank_header: (value: string) => {
+		const content = value.replace(/^\[blank_header\s*|\]$/g, '').trim();
 
-    const id = content.match(blankPropRegex('id'))?.[1]?.trim();
-    const name = content.match(blankPropRegex('name'))?.[1]?.trim();
-    const station = content.match(blankPropRegex('station'))?.[1]?.trim();
-    const category = content.match(blankPropRegex('category'))?.[1]?.trim();
-    const info = content.match(blankPropRegex('info'))?.[1]?.trim();
+		const id = content.match(blankPropRegex('id'))?.[1]?.trim();
+		const name = content.match(blankPropRegex('name'))?.[1]?.trim();
+		const station = content.match(blankPropRegex('station'))?.[1]?.trim();
+		const category = content.match(blankPropRegex('category'))?.[1]?.trim();
+		const info = content.match(blankPropRegex('info'))?.[1]?.trim();
 
-    return `
+		return `
 		<div class='blank'>
 		  <div class='blank_header'>
 			<div class='blank_logo'>
@@ -41,25 +41,25 @@ export const SPECIAL_TOKENS = {
 		  </span>
 		</div>
 	  `;
-  },
-  blank_footer: (value: string) => {
-    const content = value.replace(/^\[blank_footer\s*|\]$/g, '').trim();
-    const info = content.match(blankPropRegex('content'))?.[1]?.trim();
-    return `
+	},
+	blank_footer: (value: string) => {
+		const content = value.replace(/^\[blank_footer\s*|\]$/g, '').trim();
+		const info = content.match(blankPropRegex('content'))?.[1]?.trim();
+		return `
       <div class='blank_footer'>
         <hr>
         ${info || ''}
       </div>
     `;
-  },
-  nt_logo: (value: string) => {
-    const matchArray = value.match(propRegex('width'));
-    const widthValue = matchArray ? matchArray[1] : '';
-    return `<img src='${resolveAsset('nanotrasen-logo')}' ${widthValue ? `width='${widthValue}'` : ''}>`;
-  },
-  syndie_logo: (value: string) => {
-    const matchArray = value.match(propRegex('width'));
-    const widthValue = matchArray ? matchArray[1] : '';
-    return `<img src='${resolveAsset('syndielogo.png')}' ${widthValue && `width='${widthValue}`}'>`;
-  },
+	},
+	nt_logo: (value: string) => {
+		const matchArray = value.match(propRegex('width'));
+		const widthValue = matchArray ? matchArray[1] : '';
+		return `<img src='${resolveAsset('nanotrasen-logo')}' ${widthValue ? `width='${widthValue}'` : ''}>`;
+	},
+	syndie_logo: (value: string) => {
+		const matchArray = value.match(propRegex('width'));
+		const widthValue = matchArray ? matchArray[1] : '';
+		return `<img src='${resolveAsset('syndielogo.png')}' ${widthValue && `width='${widthValue}`}'>`;
+	},
 };

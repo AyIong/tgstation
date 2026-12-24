@@ -1,163 +1,137 @@
-import {
-  type ComponentProps,
-  type ReactNode,
-  useEffect,
-  useState,
-} from 'react';
+import { type ComponentProps, type ReactNode, useEffect, useState } from 'react';
 import { Box, Dropdown, Stack } from 'tgui-modern/components';
 import { classes } from 'tgui-modern/react';
 import { capitalizeFirst } from 'tgui-modern/string';
 
-import type {
-  Feature,
-  FeatureChoicedServerData,
-  FeatureValueProps,
-} from './base';
+import type { Feature, FeatureChoicedServerData, FeatureValueProps } from './base';
 
-export type DropdownInputProps = FeatureValueProps<
-  string,
-  string,
-  FeatureChoicedServerData
-> &
-  Partial<{
-    disabled: boolean;
-    buttons: boolean;
-  }>;
+export type DropdownInputProps = FeatureValueProps<string, string, FeatureChoicedServerData> &
+	Partial<{
+		disabled: boolean;
+		buttons: boolean;
+	}>;
 
-type IconnedDropdownInputProps = FeatureValueProps<
-  string,
-  string,
-  FeatureChoicedServerData
->;
+type IconnedDropdownInputProps = FeatureValueProps<string, string, FeatureChoicedServerData>;
 
 export type FeatureWithIcons<T> = Feature<string, T, FeatureChoicedServerData>;
 
 export type DropdownOptions = ComponentProps<typeof Dropdown>['options'];
 
 type DropdownEntry = {
-  displayText: ReactNode;
-  value: string | number;
+	displayText: ReactNode;
+	value: string | number;
 };
 
-export function generateOptions(
-  serverData: FeatureChoicedServerData,
-): DropdownEntry[] {
-  const { choices = [] } = serverData;
+export function generateOptions(serverData: FeatureChoicedServerData): DropdownEntry[] {
+	const { choices = [] } = serverData;
 
-  const newOptions: DropdownEntry[] = [];
+	const newOptions: DropdownEntry[] = [];
 
-  for (const choice of choices) {
-    const displayText: ReactNode = serverData.display_names
-      ? serverData.display_names[choice]
-      : capitalizeFirst(choice);
+	for (const choice of choices) {
+		const displayText: ReactNode = serverData.display_names
+			? serverData.display_names[choice]
+			: capitalizeFirst(choice);
 
-    newOptions.push({
-      displayText,
-      value: choice,
-    });
-  }
+		newOptions.push({
+			displayText,
+			value: choice,
+		});
+	}
 
-  return newOptions;
+	return newOptions;
 }
 
 export function FeatureDropdownInput(props: DropdownInputProps) {
-  const { serverData, disabled, buttons, handleSetValue, value } = props;
-  const dropdownOptions = serverData ? generateOptions(serverData) : [];
-  const displayText = serverData?.display_names?.[value] || String(value);
-  return (
-    <Dropdown
-      buttons={buttons}
-      disabled={disabled || !serverData}
-      onSelected={handleSetValue}
-      displayText={displayText ? capitalizeFirst(displayText) : ''}
-      options={dropdownOptions}
-      selected={value}
-      width="100%"
-    />
-  );
+	const { serverData, disabled, buttons, handleSetValue, value } = props;
+	const dropdownOptions = serverData ? generateOptions(serverData) : [];
+	const displayText = serverData?.display_names?.[value] || String(value);
+	return (
+		<Dropdown
+			buttons={buttons}
+			disabled={disabled || !serverData}
+			onSelected={handleSetValue}
+			displayText={displayText ? capitalizeFirst(displayText) : ''}
+			options={dropdownOptions}
+			selected={value}
+			width="100%"
+		/>
+	);
 }
 
 export type FeatureDropdownInputCoreProps = DropdownInputProps & {
-  populateOptions: (serverData: FeatureChoicedServerData) => DropdownOptions;
+	populateOptions: (serverData: FeatureChoicedServerData) => DropdownOptions;
 };
 
 export function FeatureDropdownInputCore(props: FeatureDropdownInputCoreProps) {
-  const {
-    serverData,
-    disabled,
-    buttons,
-    handleSetValue,
-    value,
-    populateOptions,
-  } = props;
-  const dropdownOptions = serverData ? populateOptions(serverData) : [];
-  const displayText = serverData?.display_names?.[value] || String(value);
-  return (
-    <Dropdown
-      buttons={buttons}
-      disabled={disabled || !serverData}
-      onSelected={handleSetValue}
-      displayText={displayText ? capitalizeFirst(displayText) : ''}
-      options={dropdownOptions}
-      selected={value}
-    />
-  );
+	const { serverData, disabled, buttons, handleSetValue, value, populateOptions } = props;
+	const dropdownOptions = serverData ? populateOptions(serverData) : [];
+	const displayText = serverData?.display_names?.[value] || String(value);
+	return (
+		<Dropdown
+			buttons={buttons}
+			disabled={disabled || !serverData}
+			onSelected={handleSetValue}
+			displayText={displayText ? capitalizeFirst(displayText) : ''}
+			options={dropdownOptions}
+			selected={value}
+		/>
+	);
 }
 
 export function FeatureIconnedDropdownInput(props: IconnedDropdownInputProps) {
-  const { serverData, handleSetValue, value } = props;
-  const [dropdownOptions, setDropdownOptions] = useState<DropdownOptions>([]);
+	const { serverData, handleSetValue, value } = props;
+	const [dropdownOptions, setDropdownOptions] = useState<DropdownOptions>([]);
 
-  function populateOptions() {
-    if (!serverData) return;
-    const { icons = {}, choices = [] } = serverData;
+	function populateOptions() {
+		if (!serverData) return;
+		const { icons = {}, choices = [] } = serverData;
 
-    const newOptions: DropdownOptions = [];
-    for (const choice of choices) {
-      let displayText: ReactNode = serverData.display_names?.[choice]
-        ? serverData.display_names?.[choice]
-        : capitalizeFirst(choice);
+		const newOptions: DropdownOptions = [];
+		for (const choice of choices) {
+			let displayText: ReactNode = serverData.display_names?.[choice]
+				? serverData.display_names?.[choice]
+				: capitalizeFirst(choice);
 
-      if (serverData.icons?.[choice]) {
-        displayText = (
-          <Stack>
-            <Stack.Item>
-              <Box
-                className={classes(['preferences32x32', icons[choice]])}
-                style={{ transform: 'scale(0.8)' }}
-              />
-            </Stack.Item>
-            <Stack.Item grow>{displayText}</Stack.Item>
-          </Stack>
-        );
-      }
+			if (serverData.icons?.[choice]) {
+				displayText = (
+					<Stack>
+						<Stack.Item>
+							<Box
+								className={classes(['preferences32x32', icons[choice]])}
+								style={{ transform: 'scale(0.8)' }}
+							/>
+						</Stack.Item>
+						<Stack.Item grow>{displayText}</Stack.Item>
+					</Stack>
+				);
+			}
 
-      newOptions.push({
-        displayText,
-        value: choice,
-      });
-    }
+			newOptions.push({
+				displayText,
+				value: choice,
+			});
+		}
 
-    setDropdownOptions(newOptions);
-  }
+		setDropdownOptions(newOptions);
+	}
 
-  useEffect(() => {
-    if (serverData) {
-      populateOptions();
-    }
-  }, [serverData]);
+	useEffect(() => {
+		if (serverData) {
+			populateOptions();
+		}
+	}, [serverData]);
 
-  const displayText = serverData?.display_names?.[value] || String(value);
-  // TODO(tgui-modern): Dropdown `menuWidth` is number-only now (was string | number).
-  return (
-    <Dropdown
-      buttons
-      displayText={displayText ? capitalizeFirst(displayText) : ''}
-      onSelected={handleSetValue}
-      options={dropdownOptions}
-      selected={value}
-      width="100%"
-      menuWidth="max-content"
-    />
-  );
+	const displayText = serverData?.display_names?.[value] || String(value);
+	// TODO(tgui-modern): Dropdown `menuWidth` is number-only now (was string | number).
+	return (
+		<Dropdown
+			buttons
+			displayText={displayText ? capitalizeFirst(displayText) : ''}
+			onSelected={handleSetValue}
+			options={dropdownOptions}
+			selected={value}
+			width="100%"
+			menuWidth="max-content"
+		/>
+	);
 }

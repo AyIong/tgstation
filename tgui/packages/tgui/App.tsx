@@ -3,9 +3,9 @@ import { store } from './events/store';
 import { RoutedComponent } from './routes';
 
 export function App() {
-  return (
-    <Provider store={store}>
-      <RoutedComponent />
-    </Provider>
-  );
+	return (
+		<Provider store={store}>
+			<RoutedComponent />
+		</Provider>
+	);
 }

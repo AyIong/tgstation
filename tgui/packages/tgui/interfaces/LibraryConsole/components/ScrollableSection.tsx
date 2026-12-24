@@ -2,25 +2,25 @@ import type { ReactNode } from 'react';
 import { Section, Stack } from 'tgui-modern/components';
 
 type Props = {
-  contents: ReactNode;
-  header: ReactNode;
+	contents: ReactNode;
+	header: ReactNode;
 };
 
 export function ScrollableSection(props: Props) {
-  const { contents, header } = props;
+	const { contents, header } = props;
 
-  return (
-    <Stack fill vertical>
-      <Stack.Item>
-        <Section fontSize="20px" textAlign="center" color="label">
-          {header}
-        </Section>
-      </Stack.Item>
-      <Stack.Item grow>
-        <Section fill scrollable>
-          {contents}
-        </Section>
-      </Stack.Item>
-    </Stack>
-  );
+	return (
+		<Stack fill vertical>
+			<Stack.Item>
+				<Section fontSize="20px" textAlign="center" color="label">
+					{header}
+				</Section>
+			</Stack.Item>
+			<Stack.Item grow>
+				<Section fill scrollable>
+					{contents}
+				</Section>
+			</Stack.Item>
+		</Stack>
+	);
 }

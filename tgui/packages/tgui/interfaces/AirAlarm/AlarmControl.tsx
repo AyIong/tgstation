@@ -9,51 +9,47 @@ import { AirAlarmControlVents } from './screens/Vents';
 import type { AlarmScreen } from './types';
 
 export const AIR_ALARM_ROUTES = {
-  home: {
-    title: 'Air Controls',
-    component: AirAlarmControlHome,
-  },
-  vents: {
-    title: 'Vent Controls',
-    component: AirAlarmControlVents,
-  },
-  scrubbers: {
-    title: 'Scrubber Controls',
-    component: AirAlarmControlScrubbers,
-  },
-  modes: {
-    title: 'Operating Mode',
-    component: AirAlarmControlModes,
-  },
-  thresholds: {
-    title: 'Alarm Thresholds',
-    component: AirAlarmControlThresholds,
-  },
+	home: {
+		title: 'Air Controls',
+		component: AirAlarmControlHome,
+	},
+	vents: {
+		title: 'Vent Controls',
+		component: AirAlarmControlVents,
+	},
+	scrubbers: {
+		title: 'Scrubber Controls',
+		component: AirAlarmControlScrubbers,
+	},
+	modes: {
+		title: 'Operating Mode',
+		component: AirAlarmControlModes,
+	},
+	thresholds: {
+		title: 'Alarm Thresholds',
+		component: AirAlarmControlThresholds,
+	},
 } as const;
 
-export function AirAlarmControl(props) {
-  const [screen, setScreen] = useState<AlarmScreen>('home');
+export function AirAlarmControl(_props) {
+	const [screen, setScreen] = useState<AlarmScreen>('home');
 
-  const route = AIR_ALARM_ROUTES[screen] || AIR_ALARM_ROUTES.home;
-  const Component = route.component;
-  const isHome = route.title === 'Air Controls';
+	const route = AIR_ALARM_ROUTES[screen] || AIR_ALARM_ROUTES.home;
+	const Component = route.component;
+	const isHome = route.title === 'Air Controls';
 
-  return (
-    <Section
-      fill
-      scrollable
-      title={route.title}
-      buttons={
-        <Button
-          startIcon="arrow-left"
-          onClick={() => setScreen('home')}
-          disabled={isHome}
-        >
-          Back
-        </Button>
-      }
-    >
-      <Component {...(isHome && { setScreen })} />
-    </Section>
-  );
+	return (
+		<Section
+			fill
+			scrollable
+			title={route.title}
+			buttons={
+				<Button startIcon="arrow-left" onClick={() => setScreen('home')} disabled={isHome}>
+					Back
+				</Button>
+			}
+		>
+			<Component {...(isHome && { setScreen })} />
+		</Section>
+	);
 }

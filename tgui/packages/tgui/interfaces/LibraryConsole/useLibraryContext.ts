@@ -1,20 +1,15 @@
-import {
-  createContext,
-  type Dispatch,
-  type SetStateAction,
-  useContext,
-} from 'react';
+import { createContext, type Dispatch, type SetStateAction, useContext } from 'react';
 
 type LibraryContextType = {
-  checkoutBookState: [boolean, Dispatch<SetStateAction<boolean>>];
-  uploadToDBState: [boolean, Dispatch<SetStateAction<boolean>>];
+	checkoutBookState: [boolean, Dispatch<SetStateAction<boolean>>];
+	uploadToDBState: [boolean, Dispatch<SetStateAction<boolean>>];
 };
 
 export const LibraryContext = createContext<LibraryContextType>({
-  checkoutBookState: [false, () => {}],
-  uploadToDBState: [false, () => {}],
+	checkoutBookState: [false, () => {}],
+	uploadToDBState: [false, () => {}],
 });
 
 export function useLibraryContext() {
-  return useContext(LibraryContext);
+	return useContext(LibraryContext);
 }

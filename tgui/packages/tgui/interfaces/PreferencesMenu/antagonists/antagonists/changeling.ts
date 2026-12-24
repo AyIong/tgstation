@@ -6,16 +6,16 @@ arsenal of biological weaponry with the DNA you collect.
 `;
 
 const Changeling: Antagonist = {
-  key: 'changeling',
-  name: 'Генокрад',
-  description: [
-    `
+	key: 'changeling',
+	name: 'Генокрад',
+	description: [
+		`
       Разумный инопланетный хищник, способный изменять свою форму,
       чтобы безупречно походить на человека.
     `,
-    CHANGELING_MECHANICAL_DESCRIPTION,
-  ],
-  category: Category.Roundstart,
+		CHANGELING_MECHANICAL_DESCRIPTION,
+	],
+	category: Category.Roundstart,
 };
 
 export default Changeling;

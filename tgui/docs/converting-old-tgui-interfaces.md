@@ -39,7 +39,7 @@ However, you may occasionally come across data inserts that instead of referenci
 `AnimatedNumber` is used like this
 
 ```jsx
-<AnimatedNumber value={data.example_data} />
+<AnimatedNumber value={data.example_data} />;
 ```
 
 Make sure you don't forget to import it.
@@ -89,9 +89,7 @@ Similarly to the previous example, just add a `||` operator to handle the
 
 ```jsx
 {
-	(!!data.condition && <Fragment>value</Fragment>) || (
-		<Fragment>other value</Fragment>
-	);
+	(!!data.condition && <Fragment>value</Fragment>) || <Fragment>other value</Fragment>;
 }
 ```
 
@@ -232,7 +230,7 @@ Equivalent of `<ui-display>` is `<Section>`
 becomes
 
 ```jsx
-<Section title="Status">Contents</Section>
+<Section title="Status">Contents</Section>;
 ```
 
 A feature sometimes used is if `ui-display` has the `button` property, it will contain a `partial` command. This becomes the `buttons` property on `Section`:
@@ -251,7 +249,7 @@ becomes
 ```jsx
 <Section title="Status" buttons={<Button />}>
 	Contents
-</Section>
+</Section>;
 ```
 
 ### `ui-section`
@@ -275,7 +273,7 @@ becomes
 <LabeledList>
 	<LabeledList.Item label="power">No Power</LabeledList.Item>
 	<LabeledList.Item label="connection">No Connection</LabeledList.Item>
-</LabeledList>
+</LabeledList>;
 ```
 
 Important to note that `LabeledList.Item` has `buttons` as well.
@@ -295,7 +293,7 @@ Also good to know that if you need the contents of a `LabeledList.Item` to be co
 becomes
 
 ```jsx
-<NoticeBox>Notice stuff!</NoticeBox>
+<NoticeBox>Notice stuff!</NoticeBox>;
 ```
 
 ### `ui-button`
@@ -322,5 +320,5 @@ becomes
 			param: value,
 		})
 	}
-/>
+/>;
 ```

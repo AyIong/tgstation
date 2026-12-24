@@ -1,12 +1,5 @@
 import { useContext } from 'react';
-import {
-  Button,
-  Icon,
-  ProgressBar,
-  Section,
-  Stack,
-  Tooltip,
-} from 'tgui-modern/components';
+import { Button, Icon, ProgressBar, Section, Stack, Tooltip } from 'tgui-modern/components';
 import { capitalizeFirst, toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
@@ -17,195 +10,180 @@ import { JobIcon } from './JobIcon';
 import type { OrbitData } from './types';
 
 /** Slide open menu with more info about the current observable */
-export function OrbitBlade(props) {
-  const { data } = useBackend<OrbitData>();
-  const { orbiting } = data;
+export function OrbitBlade(_props) {
+	const { data } = useBackend<OrbitData>();
+	const { orbiting } = data;
 
-  const { setBladeOpen, realNameDisplay, setRealNameDisplay } =
-    useContext(OrbitContext);
+	const { setBladeOpen, realNameDisplay, setRealNameDisplay } = useContext(OrbitContext);
 
-  return (
-    <Stack vertical width="244px">
-      <Stack.Item>
-        <Section
-          buttons={
-            <Button
-              color="bad"
-              startIcon="times"
-              onClick={() => setBladeOpen(false)}
-            />
-          }
-          color="label"
-          title="Orbit Settings"
-        >
-          Keep in mind: Orbit does not update automatically. You will need to
-          click the &quot;Refresh&quot; button to see the latest data.
-        </Section>
-      </Stack.Item>
-      <Stack.Item>
-        <ViewModeSelector />
-      </Stack.Item>
-      <Stack.Item>
-        <Section
-          buttons={
-            <Button
-              variant="transparent"
-              startIcon="passport"
-              selected={realNameDisplay}
-              onClick={() => setRealNameDisplay(!realNameDisplay)}
-            />
-          }
-          color="label"
-          title="Real Name Display"
-        >
-          Real Name mode will display actual character names and their
-          roundstart jobs insteas of being based on their worn ID. If the person
-          lacks a roundstart job, it will still display their ID job icon.
-        </Section>
-      </Stack.Item>
-      {!!orbiting && (
-        <Stack.Item>
-          <OrbitInfo />
-        </Stack.Item>
-      )}
-    </Stack>
-  );
+	return (
+		<Stack vertical width="244px">
+			<Stack.Item>
+				<Section
+					buttons={<Button color="bad" startIcon="times" onClick={() => setBladeOpen(false)} />}
+					color="label"
+					title="Orbit Settings"
+				>
+					Keep in mind: Orbit does not update automatically. You will need to click the
+					&quot;Refresh&quot; button to see the latest data.
+				</Section>
+			</Stack.Item>
+			<Stack.Item>
+				<ViewModeSelector />
+			</Stack.Item>
+			<Stack.Item>
+				<Section
+					buttons={
+						<Button
+							variant="transparent"
+							startIcon="passport"
+							selected={realNameDisplay}
+							onClick={() => setRealNameDisplay(!realNameDisplay)}
+						/>
+					}
+					color="label"
+					title="Real Name Display"
+				>
+					Real Name mode will display actual character names and their roundstart jobs insteas of
+					being based on their worn ID. If the person lacks a roundstart job, it will still display
+					their ID job icon.
+				</Section>
+			</Stack.Item>
+			{!!orbiting && (
+				<Stack.Item>
+					<OrbitInfo />
+				</Stack.Item>
+			)}
+		</Stack>
+	);
 }
 
-function ViewModeSelector(props) {
-  const { viewMode, setViewMode } = useContext(OrbitContext);
+function ViewModeSelector(_props) {
+	const { viewMode, setViewMode } = useContext(OrbitContext);
 
-  return (
-    <Section title="View Mode">
-      <Stack fill vertical>
-        <Stack.Item color="label">
-          Change the color and sorting scheme of observable items.
-        </Stack.Item>
+	return (
+		<Section title="View Mode">
+			<Stack fill vertical>
+				<Stack.Item color="label">
+					Change the color and sorting scheme of observable items.
+				</Stack.Item>
 
-        {Object.entries(VIEWMODE).map(([key, value]) => (
-          <Button
-            align="center"
-            variant="transparent"
-            fluid
-            startIcon={value}
-            key={key}
-            onClick={() => setViewMode(value)}
-            selected={value === viewMode}
-          >
-            {key}
-          </Button>
-        ))}
-      </Stack>
-    </Section>
-  );
+				{Object.entries(VIEWMODE).map(([key, value]) => (
+					<Button
+						align="center"
+						variant="transparent"
+						fluid
+						startIcon={value}
+						key={key}
+						onClick={() => setViewMode(value)}
+						selected={value === viewMode}
+					>
+						{key}
+					</Button>
+				))}
+			</Stack>
+		</Section>
+	);
 }
 
-function OrbitInfo(props) {
-  const { data } = useBackend<OrbitData>();
+function OrbitInfo(_props) {
+	const { data } = useBackend<OrbitData>();
 
-  const { orbiting } = data;
-  if (!orbiting) return;
+	const { orbiting } = data;
+	if (!orbiting) return;
 
-  const { name, full_name, health, job } = orbiting;
+	const { name, full_name, health, job } = orbiting;
 
-  let department;
-  if ('job' in orbiting && job) {
-    department = getDepartmentByJob(job);
-  }
+	let department;
+	if ('job' in orbiting && job) {
+		department = getDepartmentByJob(job);
+	}
 
-  let showAFK;
-  if ('client' in orbiting && !orbiting.client) {
-    showAFK = true;
-  }
+	let showAFK;
+	if ('client' in orbiting && !orbiting.client) {
+		showAFK = true;
+	}
 
-  return (
-    <Section title="Orbiting">
-      <Stack fill vertical>
-        <Stack.Item>
-          {toTitleCase(getDisplayName(full_name, name))}
-          {showAFK && (
-            <Tooltip
-              content="Away from keyboard"
-              position="bottom"
-              align="start"
-            >
-              <Icon ml={1} color="grey" name="bed" />
-            </Tooltip>
-          )}
-        </Stack.Item>
+	return (
+		<Section title="Orbiting">
+			<Stack fill vertical>
+				<Stack.Item>
+					{toTitleCase(getDisplayName(full_name, name))}
+					{showAFK && (
+						<Tooltip content="Away from keyboard" position="bottom" align="start">
+							<Icon ml={1} color="grey" name="bed" />
+						</Tooltip>
+					)}
+				</Stack.Item>
 
-        {!!job && (
-          <Stack.Item>
-            <Stack>
-              <Stack.Item>
-                <JobIcon item={orbiting} realNameDisplay={false} />
-              </Stack.Item>
-              <Stack.Item color="label" grow>
-                {job}
-              </Stack.Item>
-              {!!department && (
-                <Stack.Item color="grey">
-                  {capitalizeFirst(department)}
-                </Stack.Item>
-              )}
-            </Stack>
-          </Stack.Item>
-        )}
-        {health !== undefined && (
-          <Stack.Item>
-            <HealthDisplay health={health} />
-          </Stack.Item>
-        )}
+				{!!job && (
+					<Stack.Item>
+						<Stack>
+							<Stack.Item>
+								<JobIcon item={orbiting} realNameDisplay={false} />
+							</Stack.Item>
+							<Stack.Item color="label" grow>
+								{job}
+							</Stack.Item>
+							{!!department && <Stack.Item color="grey">{capitalizeFirst(department)}</Stack.Item>}
+						</Stack>
+					</Stack.Item>
+				)}
+				{health !== undefined && (
+					<Stack.Item>
+						<HealthDisplay health={health} />
+					</Stack.Item>
+				)}
 
-        <Stack.Item />
-      </Stack>
-    </Section>
-  );
+				<Stack.Item />
+			</Stack>
+		</Section>
+	);
 }
 
 function HealthDisplay(props: { health: number }) {
-  const { health } = props;
+	const { health } = props;
 
-  let icon = 'heart';
-  let howDead;
-  switch (true) {
-    case health <= HEALTH.Ruined:
-      howDead = `Very Dead: ${health}`;
-      icon = 'skull';
-      break;
-    case health <= HEALTH.Dead:
-      howDead = `Dead: ${health}`;
-      icon = 'heart-broken';
-      break;
-    case health <= HEALTH.Crit:
-      howDead = `Health critical: ${health}`;
-      icon = 'tired';
-      break;
-    case health <= HEALTH.Bad:
-      howDead = `Bad: ${health}`;
-      icon = 'heartbeat';
-      break;
-  }
+	let icon = 'heart';
+	let howDead;
+	switch (true) {
+		case health <= HEALTH.Ruined:
+			howDead = `Very Dead: ${health}`;
+			icon = 'skull';
+			break;
+		case health <= HEALTH.Dead:
+			howDead = `Dead: ${health}`;
+			icon = 'heart-broken';
+			break;
+		case health <= HEALTH.Crit:
+			howDead = `Health critical: ${health}`;
+			icon = 'tired';
+			break;
+		case health <= HEALTH.Bad:
+			howDead = `Bad: ${health}`;
+			icon = 'heartbeat';
+			break;
+	}
 
-  return (
-    <Stack align="center">
-      <Stack.Item>
-        <Icon color="grey" name={icon} />
-      </Stack.Item>
-      <Stack.Item color={howDead && 'bad'} grow>
-        {howDead || (
-          <ProgressBar
-            maxValue={100}
-            minValue={0}
-            ranges={{
-              good: [70, Infinity],
-              average: [20, HEALTH.Good],
-              bad: [0, HEALTH.Average],
-            }}
-            value={health}
-          />
-        )}
-      </Stack.Item>
-    </Stack>
-  );
+	return (
+		<Stack align="center">
+			<Stack.Item>
+				<Icon color="grey" name={icon} />
+			</Stack.Item>
+			<Stack.Item color={howDead && 'bad'} grow>
+				{howDead || (
+					<ProgressBar
+						maxValue={100}
+						minValue={0}
+						ranges={{
+							good: [70, Infinity],
+							average: [20, HEALTH.Good],
+							bad: [0, HEALTH.Average],
+						}}
+						value={health}
+					/>
+				)}
+			</Stack.Item>
+		</Stack>
+	);
 }

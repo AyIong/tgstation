@@ -3,10 +3,10 @@ import { useBackend } from 'tgui/backend';
 import { Box, Button, Input, Stack } from 'tgui-modern/components';
 
 type Props = {
-  color?: string;
-  field: string;
-  target_ref: string;
-  text: string;
+	color?: string;
+	field: string;
+	target_ref: string;
+	text: string;
 };
 
 /**
@@ -21,54 +21,52 @@ type Props = {
  *
  */
 export const EditableText = (props: Props) => {
-  const { color, field, target_ref, text } = props;
-  if (!field) return;
+	const { color, field, target_ref, text } = props;
+	if (!field) return;
 
-  const { act } = useBackend();
-  const [editing, setEditing] = useState(false);
+	const { act } = useBackend();
+	const [editing, setEditing] = useState(false);
 
-  return editing ? (
-    <Input
-      autoFocus
-      autoSelect
-      width="50%"
-      maxLength={512}
-      onEscape={() => setEditing(false)}
-      onEnter={(value) => {
-        setEditing(false);
-        act('edit_field', { field: field, ref: target_ref, value: value });
-      }}
-      value={text}
-    />
-  ) : (
-    <Stack>
-      <Stack.Item>
-        <Box
-          as="span"
-          color={!text ? 'grey' : color || 'white'}
-          style={{
-            textDecoration: 'underline',
-            textDecorationColor: 'white',
-            textDecorationThickness: '1px',
-            textUnderlineOffset: '1px',
-          }}
-          onClick={() => setEditing(true)}
-        >
-          {!text ? '(none)' : text}
-        </Box>
-      </Stack.Item>
-      <Stack.Item>
-        <Button
-          variant="transparent"
-          startIcon="backspace"
-          ml={1}
-          onClick={() =>
-            act('edit_field', { field: field, ref: target_ref, value: '' })
-          }
-          tooltip="Clear"
-          tooltipPosition="bottom"
-        />
-      </Stack.Item>
-    </Stack>
-  );
+	return editing ? (
+		<Input
+			autoFocus
+			autoSelect
+			width="50%"
+			maxLength={512}
+			onEscape={() => setEditing(false)}
+			onEnter={(value) => {
+				setEditing(false);
+				act('edit_field', { field: field, ref: target_ref, value: value });
+			}}
+			value={text}
+		/>
+	) : (
+		<Stack>
+			<Stack.Item>
+				<Box
+					as="span"
+					color={!text ? 'grey' : color || 'white'}
+					style={{
+						textDecoration: 'underline',
+						textDecorationColor: 'white',
+						textDecorationThickness: '1px',
+						textUnderlineOffset: '1px',
+					}}
+					onClick={() => setEditing(true)}
+				>
+					{!text ? '(none)' : text}
+				</Box>
+			</Stack.Item>
+			<Stack.Item>
+				<Button
+					variant="transparent"
+					startIcon="backspace"
+					ml={1}
+					onClick={() => act('edit_field', { field: field, ref: target_ref, value: '' })}
+					tooltip="Clear"
+					tooltipPosition="bottom"
+				/>
+			</Stack.Item>
+		</Stack>
+	);
 };

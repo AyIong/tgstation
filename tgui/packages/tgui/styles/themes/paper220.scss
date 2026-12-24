@@ -5,81 +5,81 @@
  */
 
 .theme-paper220:root {
-  // Base
-  --background-color: hsl(0, 0%, 90%);
-  --secondary-lightness-adjustment: -3;
-  --section-background: hsla(0, 0%, 0%, 0.1);
-  --primary-color: white;
-  --text-color: black;
-  --scrollbar-track: white;
-  --scrollbar-thumb: var(--color-neutral-lighter);
-  --border-primary-saturation: 0;
-  --base-gradient-spread: 0;
+	// Base
+	--background-color: hsl(0, 0%, 90%);
+	--secondary-lightness-adjustment: -3;
+	--section-background: hsla(0, 0%, 0%, 0.1);
+	--primary-color: white;
+	--text-color: black;
+	--scrollbar-track: white;
+	--scrollbar-thumb: var(--color-neutral-lighter);
+	--border-primary-saturation: 0;
+	--base-gradient-spread: 0;
 
-  // Components
-  --button-color: black;
-  --button-background-default: hsl(50, 50%, 90%);
-  --button-background-selected: hsl(0, 100%, 30%);
-  --button-background-caution: hsl(30, 90%, 40%);
-  --button-background-danger: hsl(60, 100%, 30%);
+	// Components
+	--button-color: black;
+	--button-background-default: hsl(50, 50%, 90%);
+	--button-background-selected: hsl(0, 100%, 30%);
+	--button-background-caution: hsl(30, 90%, 40%);
+	--button-background-danger: hsl(60, 100%, 30%);
 
-  .layout-content {
-    background-image: none;
-  }
+	.layout-content {
+		background-image: none;
+	}
 
-  .PaperInput {
-    position: relative;
-    display: inline-block;
-    width: 120px;
-    border: none;
-    background: transparent;
-    border-bottom: 1px solid black;
-    outline: none;
-    background-color: hsla(60, 100%, 60%, 0.8);
-    padding: 0 4px;
-    margin-right: 2px;
-    line-height: 17px;
-    overflow: visible;
-  }
+	.PaperInput {
+		position: relative;
+		display: inline-block;
+		width: 120px;
+		border: none;
+		background: transparent;
+		border-bottom: 1px solid black;
+		outline: none;
+		background-color: hsla(60, 100%, 60%, 0.8);
+		padding: 0 4px;
+		margin-right: 2px;
+		line-height: 17px;
+		overflow: visible;
+	}
 
-  .PaperInput__baseline {
-    display: inline-block;
-    color: transparent;
-  }
+	.PaperInput__baseline {
+		display: inline-block;
+		color: transparent;
+	}
 
-  .PaperInput__input {
-    display: block;
-    position: absolute;
-    inset: 0;
-    border: 0;
-    outline: 0;
-    width: 100%;
-    font-size: 12px;
-    line-height: 17px;
-    height: 17px;
-    margin: 0;
-    padding: 0 6px;
-    font-family: var(--font-family);
-    background-color: transparent;
-    color: inherit;
+	.PaperInput__input {
+		display: block;
+		position: absolute;
+		inset: 0;
+		border: 0;
+		outline: 0;
+		width: 100%;
+		font-size: 12px;
+		line-height: 17px;
+		height: 17px;
+		margin: 0;
+		padding: 0 6px;
+		font-family: var(--font-family);
+		background-color: transparent;
+		color: inherit;
 
-    &::placeholder {
-      font-style: italic;
-      color: var(--input-color-placeholder);
-    }
-  }
+		&::placeholder {
+			font-style: italic;
+			color: var(--input-color-placeholder);
+		}
+	}
 
-  .paper-text {
-    td:has(img) {
-      vertical-align: middle;
-    }
-  }
+	.paper-text {
+		td:has(img) {
+			vertical-align: middle;
+		}
+	}
 
-  .section-title {
-    border-bottom: none;
+	.section-title {
+		border-bottom: none;
 
-    &Text {
-      color: black;
-    }
-  }
+		&Text {
+			color: black;
+		}
+	}
 }

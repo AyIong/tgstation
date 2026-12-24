@@ -1,15 +1,15 @@
 import type { ZodObject } from 'zod';
 
 type MergeInput<TObj> = {
-  /**
-   * A zod object.
-   * @see Writing a Zod Schema: https://zod.dev/basics
-   */
-  schema: ZodObject<any>;
-  /** The input getting merged */
-  source: Record<string, unknown>;
-  /** The defaults, which is the shape of the output */
-  target: TObj;
+	/**
+	 * A zod object.
+	 * @see Writing a Zod Schema: https://zod.dev/basics
+	 */
+	schema: ZodObject<any>;
+	/** The input getting merged */
+	source: Record<string, unknown>;
+	/** The defaults, which is the shape of the output */
+	target: TObj;
 };
 
 /**
@@ -32,25 +32,23 @@ type MergeInput<TObj> = {
  * // result is { a: 'hello', b: 42 }
  * ```
  */
-export function smoothMerge<TObj extends Record<string, unknown>>(
-  input: MergeInput<TObj>,
-): TObj {
-  if (Object.keys(input.source).length === 0) return input.target;
+export function smoothMerge<TObj extends Record<string, unknown>>(input: MergeInput<TObj>): TObj {
+	if (Object.keys(input.source).length === 0) return input.target;
 
-  const validated = {};
+	const validated = {};
 
-  for (const [key, value] of Object.entries(input.source)) {
-    // Skip keys that are not in the schema
-    if (!(key in input.schema.shape)) continue;
+	for (const [key, value] of Object.entries(input.source)) {
+		// Skip keys that are not in the schema
+		if (!(key in input.schema.shape)) continue;
 
-    const fieldSchema = input.schema.shape[key];
-    const result = fieldSchema.safeParse(value);
+		const fieldSchema = input.schema.shape[key];
+		const result = fieldSchema.safeParse(value);
 
-    // Only assign fields which pass validation
-    if (result.success) {
-      validated[key] = result.data;
-    }
-  }
+		// Only assign fields which pass validation
+		if (result.success) {
+			validated[key] = result.data;
+		}
+	}
 
-  return { ...input.target, ...validated };
+	return { ...input.target, ...validated };
 }

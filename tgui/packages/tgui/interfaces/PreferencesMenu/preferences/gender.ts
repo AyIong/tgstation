@@ -1,16 +1,16 @@
 export enum Gender {
-  Male = 'male',
-  Female = 'female',
+	Male = 'male',
+	Female = 'female',
 }
 
 export const GENDERS = {
-  [Gender.Male]: {
-    icon: 'mars',
-    text: 'Он/Его',
-  },
+	[Gender.Male]: {
+		icon: 'mars',
+		text: 'Он/Его',
+	},
 
-  [Gender.Female]: {
-    icon: 'venus',
-    text: 'Она/Ее',
-  },
+	[Gender.Female]: {
+		icon: 'venus',
+		text: 'Она/Ее',
+	},
 };

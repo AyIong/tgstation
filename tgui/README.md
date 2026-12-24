@@ -52,16 +52,16 @@ or `tools/build/build.sh` on Linux. For interactive Windows sessions, the
 `bin/tgui-build.cmd`, `bin/tgui-preview.cmd` and `bin/tgui-dev.cmd` shortcuts
 keep the window open on errors.
 
-| Target | What it does |
-| --- | --- |
-| `tgui` | Build production bundles with Rspack. |
-| `tgui-lint` | Run Biome lint and the TypeScript compiler without applying fixes. |
-| `tgui-tsc` | Run TypeScript checks alone. |
-| `tgui-test` | Run the [Bun tests](docs/writing-tests.md). |
-| `tgui-preview` | Serve [browser previews](docs/preview.md) with fixture data. |
-| `tgui-dev` | Watch for changes and update the BYOND cache. Use `--reload` for one refresh or `--debug` for logging. |
-| `tgui-analyze` | Run the bundle analyzer. |
-| `tgui-clean` | Remove bundles, temporary files, generated fonts and installed dependencies in both workspaces. |
+| Target         | What it does                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------------ |
+| `tgui`         | Build production bundles with Rspack.                                                                  |
+| `tgui-lint`    | Run Biome lint and the TypeScript compiler without applying fixes.                                     |
+| `tgui-tsc`     | Run TypeScript checks alone.                                                                           |
+| `tgui-test`    | Run the [Bun tests](docs/writing-tests.md).                                                            |
+| `tgui-preview` | Serve [browser previews](docs/preview.md) with fixture data.                                           |
+| `tgui-dev`     | Watch for changes and update the BYOND cache. Use `--reload` for one refresh or `--debug` for logging. |
+| `tgui-analyze` | Run the bundle analyzer.                                                                               |
+| `tgui-clean`   | Remove bundles, temporary files, generated fonts and installed dependencies in both workspaces.        |
 
 With dependencies installed, run `bun tgui:build`, `bun tgui:tsc`, `bun tgui:test`,
 `bun tgui:preview`, `bun tgui:dev` and `bun tgui:analyze` from [tgui/](package.json).

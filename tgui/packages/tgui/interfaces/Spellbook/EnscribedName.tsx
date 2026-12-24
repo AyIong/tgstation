@@ -2,23 +2,16 @@ import { Box, Divider } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import type { SpellbookData } from './types';
 
-export function EnscribedName(props) {
-  const { data } = useBackend<SpellbookData>();
-  const { owner } = data;
+export function EnscribedName(_props) {
+	const { data } = useBackend<SpellbookData>();
+	const { owner } = data;
 
-  return (
-    <>
-      <Box
-        mt={25}
-        mb={-3}
-        fontSize="50px"
-        color="bad"
-        textAlign="center"
-        fontFamily="Ink Free"
-      >
-        {owner}
-      </Box>
-      <Divider />
-    </>
-  );
+	return (
+		<>
+			<Box mt={25} mb={-3} fontSize="50px" color="bad" textAlign="center" fontFamily="Ink Free">
+				{owner}
+			</Box>
+			<Divider />
+		</>
+	);
 }

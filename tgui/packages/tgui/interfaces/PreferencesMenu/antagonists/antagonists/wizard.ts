@@ -6,13 +6,13 @@ export const WIZARD_MECHANICAL_DESCRIPTION = `
     `;
 
 const Wizard: Antagonist = {
-  key: 'wizard',
-  name: 'Волшебник',
-  description: [
-    `"GREETINGS. WE'RE THE WIZARDS OF THE WIZARD'S FEDERATION."`,
-    WIZARD_MECHANICAL_DESCRIPTION,
-  ],
-  category: Category.Roundstart,
+	key: 'wizard',
+	name: 'Волшебник',
+	description: [
+		`"GREETINGS. WE'RE THE WIZARDS OF THE WIZARD'S FEDERATION."`,
+		WIZARD_MECHANICAL_DESCRIPTION,
+	],
+	category: Category.Roundstart,
 };
 
 export default Wizard;

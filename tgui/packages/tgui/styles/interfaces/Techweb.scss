@@ -1,68 +1,68 @@
 .Techweb__NodeProgress {
-  margin-bottom: var(--space-xl);
+	margin-bottom: var(--space-xl);
 }
 
 .Techweb__DesignIcon {
-  margin: 0 var(--space-s);
+	margin: 0 var(--space-s);
 }
 
 .Techweb__OverviewNodes {
-  padding-top: var(--space-m);
+	padding-top: var(--space-m);
 }
 
 .Techweb__HeaderContent {
-  padding: var(--space-m);
-  background-color: black;
-  border: var(--border-width-1) solid var(--primary-color);
+	padding: var(--space-m);
+	background-color: black;
+	border: var(--border-width-1) solid var(--primary-color);
 }
 
 .Techweb__HeaderContent > * > :not(:last-child) {
-  margin-bottom: var(--space-m);
+	margin-bottom: var(--space-m);
 }
 
 .Techweb__HeaderSectionTabs {
-  margin-top: var(--space-l);
-  background-color: black;
-  border: var(--border-width-1) solid var(--primary-color);
-  padding-left: var(--space-m);
-  padding-right: var(--space-m);
+	margin-top: var(--space-l);
+	background-color: black;
+	border: var(--border-width-1) solid var(--primary-color);
+	padding-left: var(--space-m);
+	padding-right: var(--space-m);
 }
 
 .Techweb__HeaderTabTitle {
-  border-right: var(--border-width-1) solid var(--primary-color);
-  padding-right: var(--space-m);
-  margin-right: var(--space-m);
-  font-weight: bold;
+	border-right: var(--border-width-1) solid var(--primary-color);
+	padding-right: var(--space-m);
+	margin-right: var(--space-m);
+	font-weight: bold;
 }
 
 .Techweb__HeaderSectionTabs input {
-  background-color: hsla(0, 0%, 100%, 0.05);
+	background-color: hsla(0, 0%, 100%, 0.05);
 }
 
 .Techweb__PointSummary {
-  list-style: none;
-  margin: var(--space-m) 0 0 var(--space-l);
-  padding: 0;
+	list-style: none;
+	margin: var(--space-m) 0 0 var(--space-l);
+	padding: 0;
 }
 
 .Techweb__SecProtocol {
-  color: var(--color-bad);
-  margin-left: var(--space-s);
+	color: var(--color-bad);
+	margin-left: var(--space-s);
 }
 
 .Techweb__SecProtocol.engaged {
-  color: var(--color-good);
+	color: var(--color-good);
 }
 
 .Techweb__DesignModal > :not(:last-child) {
-  margin-bottom: var(--space-m);
+	margin-bottom: var(--space-m);
 }
 
 .Techweb__LockedModal > :not(:last-child) {
-  margin-bottom: var(--space-m);
+	margin-bottom: var(--space-m);
 }
 
 .Techweb__ExperimentDiscount {
-  color: var(--color-label);
-  margin: var(--space-m) 0;
+	color: var(--color-label);
+	margin: var(--space-m) 0;
 }

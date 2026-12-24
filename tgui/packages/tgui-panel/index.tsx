@@ -20,50 +20,50 @@ import { wsSend } from './websocket/helpers';
 const root = createRoot(document.getElementById('react-root')!);
 
 function render(component: React.ReactElement) {
-  root.render(component);
+	root.render(component);
 }
 
 function setupApp() {
-  // Delay setup
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupApp);
-    return;
-  }
+	// Delay setup
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', setupApp);
+		return;
+	}
 
-  setupGlobalEvents({
-    ignoreWindowFocus: true,
-  });
+	setupGlobalEvents({
+		ignoreWindowFocus: true,
+	});
 
-  setupPanelFocusHacks();
-  captureExternalLinks();
+	setupPanelFocusHacks();
+	captureExternalLinks();
 
-  render(<App />);
+	render(<App />);
 
-  // Dispatch incoming messages as store actions
-  Byond.subscribe((type, payload) => {
-    bus.dispatch({ type, payload });
-    wsSend({ type, payload });
-  });
+	// Dispatch incoming messages as store actions
+	Byond.subscribe((type, payload) => {
+		bus.dispatch({ type, payload });
+		wsSend({ type, payload });
+	});
 
-  // Unhide the panel
-  Byond.winset('output_selector.legacy_output_selector', {
-    left: 'output_browser',
-  });
+	// Unhide the panel
+	Byond.winset('output_selector.legacy_output_selector', {
+		left: 'output_browser',
+	});
 
-  Byond.winget('output_browser').then((output: { size: string }) => {
-    Byond.winset('browseroutput', {
-      size: output.size,
-    });
-  });
+	Byond.winget('output_browser').then((output: { size: string }) => {
+		Byond.winset('browseroutput', {
+			size: output.size,
+		});
+	});
 
-  // Enable hot module reloading
-  if (import.meta.webpackHot) {
-    setupHotReloading();
+	// Enable hot module reloading
+	if (import.meta.webpackHot) {
+		setupHotReloading();
 
-    import.meta.webpackHot.accept(['./app'], () => {
-      render(<App />);
-    });
-  }
+		import.meta.webpackHot.accept(['./app'], () => {
+			render(<App />);
+		});
+	}
 }
 
 setupApp();

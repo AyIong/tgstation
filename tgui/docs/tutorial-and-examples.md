@@ -139,10 +139,7 @@ export const SampleInterface = (props, context) => {
 						<LabeledList.Item label="Health">{health}</LabeledList.Item>
 						<LabeledList.Item label="Color">{color}</LabeledList.Item>
 						<LabeledList.Item label="Button">
-							<Button
-								content="Dispatch a 'test' action"
-								onClick={() => act('test')}
-							/>
+							<Button content="Dispatch a 'test' action" onClick={() => act('test')} />
 						</LabeledList.Item>
 					</LabeledList>
 				</Section>
@@ -181,19 +178,13 @@ expressions that look like html, and turns them into function calls.
 Take a look at this example:
 
 ```jsx
-<div className={'color-' + status}>You are in {status} condition!</div>
+<div className={'color-' + status}>You are in {status} condition!</div>;
 ```
 
 After compiling the code above, this is what it becomes:
 
 ```js
-createElement(
-	'div',
-	{ className: 'color-' + status },
-	'You are in ',
-	status,
-	' condition!',
-);
+createElement('div', { className: 'color-' + status }, 'You are in ', status, ' condition!');
 ```
 
 It is very important to remember, that JSX is just a javascript expression
@@ -214,7 +205,7 @@ to a `<ProgressBar />` element. If `showProgress` is `false`, the whole
 expression evaluates to `false`, and `false` is not rendered by React.
 
 ```jsx
-<Box>{showProgress && <ProgressBar value={progress} />}</Box>
+<Box>{showProgress && <ProgressBar value={progress} />}</Box>;
 ```
 
 You can also use the `||` operator (the logical OR), which works the same way,
@@ -232,7 +223,7 @@ and builds a new array based on what was returned by that function.
 			{item.content}
 		</LabeledList.Item>
 	))}
-</LabeledList>
+</LabeledList>;
 ```
 
 If you need more examples of what you can do with React, see the
@@ -323,10 +314,7 @@ export const SampleInterface = (props, context) => {
 						<LabeledList.Item label="Health">{health}</LabeledList.Item>
 						<LabeledList.Item label="Color">{color}</LabeledList.Item>
 						<LabeledList.Item label="Button">
-							<Button
-								content="Dispatch a 'test' action"
-								onClick={() => act('test')}
-							/>
+							<Button content="Dispatch a 'test' action" onClick={() => act('test')} />
 						</LabeledList.Item>
 					</LabeledList>
 				</Section>

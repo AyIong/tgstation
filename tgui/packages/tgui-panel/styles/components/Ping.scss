@@ -3,26 +3,25 @@
  * SPDX-License-Identifier: MIT
  */
 
-@use 'sass:math';
+@use "sass:math";
 
 .Ping {
-  position: relative;
-  padding: var(--space-xs) var(--space-sm);
-  border: var(--border-width-1) solid
-    hsl(from var(--border-color-primary) h 10 50 / 0.33);
-  border-radius: var(--border-radius-2);
-  min-width: 4em;
-  max-width: 5em;
-  text-align: right;
+	position: relative;
+	padding: var(--space-xs) var(--space-sm);
+	border: var(--border-width-1) solid hsl(from var(--border-color-primary) h 10 50 / 0.33);
+	border-radius: var(--border-radius-2);
+	min-width: 4em;
+	max-width: 5em;
+	text-align: right;
 }
 
 .Ping__indicator {
-  content: '';
-  position: absolute;
-  top: var(--space-m);
-  left: var(--space-m);
-  width: 0.5em;
-  height: 0.5em;
-  background-color: hsl(0, 0%, 53.3%);
-  border-radius: var(--border-radius-2);
+	content: "";
+	position: absolute;
+	top: var(--space-m);
+	left: var(--space-m);
+	width: 0.5em;
+	height: 0.5em;
+	background-color: hsl(0, 0%, 53.3%);
+	border-radius: var(--border-radius-2);
 }

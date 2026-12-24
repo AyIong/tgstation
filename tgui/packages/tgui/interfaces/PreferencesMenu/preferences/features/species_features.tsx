@@ -1,348 +1,308 @@
 import {
-  type Feature,
-  type FeatureChoiced,
-  type FeatureChoicedServerData,
-  FeatureColorInput,
-  type FeatureValueProps,
+	type Feature,
+	type FeatureChoiced,
+	type FeatureChoicedServerData,
+	FeatureColorInput,
+	type FeatureValueProps,
 } from './base';
 import { FeatureDropdownInput } from './dropdowns';
 
 export const eye_color: Feature<string> = {
-  name: 'Глаза - цвет',
-  component: FeatureColorInput,
+	name: 'Глаза - цвет',
+	component: FeatureColorInput,
 };
 
 export const facial_hair_color: Feature<string> = {
-  name: 'Лицевая растительность - цвет',
-  component: FeatureColorInput,
+	name: 'Лицевая растительность - цвет',
+	component: FeatureColorInput,
 };
 
 export const facial_hair_gradient: FeatureChoiced = {
-  name: 'Лицевая растительность - градиент',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Лицевая растительность - градиент',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const facial_hair_gradient_color: Feature<string> = {
-  name: 'Лицевая растительность - цвет градиента',
-  component: FeatureColorInput,
+	name: 'Лицевая растительность - цвет градиента',
+	component: FeatureColorInput,
 };
 
 export const hair_color: Feature<string> = {
-  name: 'Волосы - цвет',
-  component: FeatureColorInput,
+	name: 'Волосы - цвет',
+	component: FeatureColorInput,
 };
 
 export const hair_gradient: FeatureChoiced = {
-  name: 'Волосы - градиент',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Волосы - градиент',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const hair_gradient_color: Feature<string> = {
-  name: 'Волосы - цвет градиента',
-  component: FeatureColorInput,
+	name: 'Волосы - цвет градиента',
+	component: FeatureColorInput,
 };
 
 export const feature_cat_ears: FeatureChoiced = {
-  name: 'Уши',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Уши',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const feature_cat_tail: FeatureChoiced = {
-  name: 'Хвост',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Хвост',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const feature_monkey_tail: FeatureChoiced = {
-  name: 'Хвост',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Хвост',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const feature_lizard_legs: FeatureChoiced = {
-  name: 'Ноги',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Ноги',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const feature_lizard_spines: FeatureChoiced = {
-  name: 'Шипы',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Шипы',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const feature_lizard_tail: FeatureChoiced = {
-  name: 'Хвост',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Хвост',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const feature_mcolor: Feature<string> = {
-  name: 'Цвет мутанта',
-  component: FeatureColorInput,
+	name: 'Цвет мутанта',
+	component: FeatureColorInput,
 };
 
 export const underwear_color: Feature<string> = {
-  name: 'Нижнее белье - цвет',
-  component: FeatureColorInput,
+	name: 'Нижнее белье - цвет',
+	component: FeatureColorInput,
 };
 
 export const feature_vampire_status: Feature<string> = {
-  name: 'Статус вампира',
-  component: FeatureDropdownInput,
+	name: 'Статус вампира',
+	component: FeatureDropdownInput,
 };
 
 export const heterochromatic: Feature<string> = {
-  name: 'Глаза - цвет гетерохромии (правый глаз)',
-  component: FeatureColorInput,
+	name: 'Глаза - цвет гетерохромии (правый глаз)',
+	component: FeatureColorInput,
 };
 
 // BANDASTATION EDIT START
 // MARK: Vulpkanin features
 export const feature_vulpkanin_tail: FeatureChoiced = {
-  name: 'Хвост',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Хвост',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const feature_vulpkanin_head_markings: FeatureChoiced = {
-  name: 'Раскраска головы',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Раскраска головы',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const vulpkanin_head_markings_color: Feature<string> = {
-  name: 'Раскраска головы - цвет',
-  component: FeatureColorInput,
+	name: 'Раскраска головы - цвет',
+	component: FeatureColorInput,
 };
 
 export const vulpkanin_body_markings_color: Feature<string> = {
-  name: 'Раскраска тела - цвет',
-  component: FeatureColorInput,
+	name: 'Раскраска тела - цвет',
+	component: FeatureColorInput,
 };
 
 export const feature_vulpkanin_head_accessories: FeatureChoiced = {
-  name: 'Кастомизация головы',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Кастомизация головы',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const vulpkanin_head_accessories_color: Feature<string> = {
-  name: 'Кастомизация головы - цвет',
-  component: FeatureColorInput,
+	name: 'Кастомизация головы - цвет',
+	component: FeatureColorInput,
 };
 
 export const feature_vulpkanin_facial_hair: FeatureChoiced = {
-  name: 'Волосы на лице',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Волосы на лице',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const vulpkanin_facial_hair_color: Feature<string> = {
-  name: 'Волосы на лице - цвет',
-  component: FeatureColorInput,
+	name: 'Волосы на лице - цвет',
+	component: FeatureColorInput,
 };
 
 export const feature_vulpkanin_tail_markings: FeatureChoiced = {
-  name: 'Хвост - раскраска',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Хвост - раскраска',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const vulpkanin_tail_markings_color: Feature<string> = {
-  name: 'Хвост - цвет',
-  component: FeatureColorInput,
+	name: 'Хвост - цвет',
+	component: FeatureColorInput,
 };
 
 // MARK: Tajaran features
 export const feature_tajaran_tail: FeatureChoiced = {
-  name: 'Хвост',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Хвост',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const feature_tajaran_head_markings: FeatureChoiced = {
-  name: 'Узор меха головы',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Узор меха головы',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const tajaran_head_markings_color: Feature<string> = {
-  name: 'Узор меха головы - цвет',
-  component: FeatureColorInput,
+	name: 'Узор меха головы - цвет',
+	component: FeatureColorInput,
 };
 
 export const tajaran_body_markings_color: Feature<string> = {
-  name: 'Узор меха - цвет',
-  component: FeatureColorInput,
+	name: 'Узор меха - цвет',
+	component: FeatureColorInput,
 };
 
 export const feature_tajaran_facial_hair: FeatureChoiced = {
-  name: 'Растительность на лице',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Растительность на лице',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const tajaran_facial_hair_color: Feature<string> = {
-  name: 'Растительность на лице - цвет',
-  component: FeatureColorInput,
+	name: 'Растительность на лице - цвет',
+	component: FeatureColorInput,
 };
 
 export const feature_tajaran_tail_markings: FeatureChoiced = {
-  name: 'Хвост - узор',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Хвост - узор',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const tajaran_tail_markings_color: Feature<string> = {
-  name: 'Хвост - цвет узора',
-  component: FeatureColorInput,
+	name: 'Хвост - цвет узора',
+	component: FeatureColorInput,
 };
 
 // MARK: Skrell features
 export const skrell_head_tentacle_color: Feature<string> = {
-  name: 'Щупальца на голове: цвет',
-  component: FeatureColorInput,
+	name: 'Щупальца на голове: цвет',
+	component: FeatureColorInput,
 };
 
 export const feature_skrell_head_tentacle_ornament: FeatureChoiced = {
-  name: 'Украшение для щупалец',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Украшение для щупалец',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const feature_skrell_cloth_wrap_toggle: FeatureChoiced = {
-  name: 'Ткань для щупалец',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput buttons {...props} />;
-  },
+	name: 'Ткань для щупалец',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput buttons {...props} />;
+	},
 };
 
 export const skrell_cloth_wrap_color: Feature<string> = {
-  name: 'Ткань для щупалец: цвет',
-  component: FeatureColorInput,
+	name: 'Ткань для щупалец: цвет',
+	component: FeatureColorInput,
 };
 
 export const drask_arm_spines_color: Feature<string> = {
-  name: 'Цвет термонаростов',
-  component: FeatureColorInput,
+	name: 'Цвет термонаростов',
+	component: FeatureColorInput,
 };
 
 export const drask_skin_tone: FeatureChoiced = {
-  name: 'Тон кожи драска',
-  component: FeatureDropdownInput,
+	name: 'Тон кожи драска',
+	component: FeatureDropdownInput,
 };
 
 export const feature_fish_tail_color: Feature<string> = {
-  name: 'Fish tail color',
-  component: FeatureColorInput,
+	name: 'Fish tail color',
+	component: FeatureColorInput,
 };
 
 // MARK: Vox features
 export const vox_snout_color: Feature<string> = {
-  name: 'Клюв - цвет',
-  component: FeatureColorInput,
+	name: 'Клюв - цвет',
+	component: FeatureColorInput,
 };
 
 export const vox_quills_color: Feature<string> = {
-  name: 'Перья - цвет',
-  component: FeatureColorInput,
+	name: 'Перья - цвет',
+	component: FeatureColorInput,
 };
 
 export const vox_facial_quills_color: Feature<string> = {
-  name: 'Перья на лице - цвет',
-  component: FeatureColorInput,
+	name: 'Перья на лице - цвет',
+	component: FeatureColorInput,
 };
 
 export const vox_limb_markings_color: Feature<string> = {
-  name: 'Конечности - цвет',
-  component: FeatureColorInput,
+	name: 'Конечности - цвет',
+	component: FeatureColorInput,
 };
 
 export const feature_vox_body_markings: FeatureChoiced = {
-  name: 'Узор груди',
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    return <FeatureDropdownInput {...props} />;
-  },
+	name: 'Узор груди',
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		return <FeatureDropdownInput {...props} />;
+	},
 };
 
 export const vox_body_markings_color: Feature<string> = {
-  name: 'Узор груди - цвет',
-  component: FeatureColorInput,
+	name: 'Узор груди - цвет',
+	component: FeatureColorInput,
 };
 
 export const resomi_crest_color: Feature<string> = {
-  name: 'Цвет хохолка',
-  component: FeatureColorInput,
+	name: 'Цвет хохолка',
+	component: FeatureColorInput,
 };
 
 export const feature_resomi_markings: FeatureChoiced = {
-  name: 'Узор оперения',
-  component: FeatureDropdownInput,
+	name: 'Узор оперения',
+	component: FeatureDropdownInput,
 };
 
 export const resomi_markings_color: Feature<string> = {
-  name: 'Цвет узора оперения',
-  component: FeatureColorInput,
+	name: 'Цвет узора оперения',
+	component: FeatureColorInput,
 };

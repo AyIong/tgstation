@@ -10,87 +10,79 @@ import { RawContents } from './RawContents';
 import type { SearchItem } from './types';
 
 type Data = {
-  contents: SearchItem[];
+	contents: SearchItem[];
 };
 
-export function LootPanel(props) {
-  const { data } = useBackend<Data>();
-  const { contents = [] } = data;
+export function LootPanel(_props) {
+	const { data } = useBackend<Data>();
+	const { contents = [] } = data;
 
-  // limitations: items with different stack counts, charges etc.
-  const contentsByPathName = useMemo(() => {
-    const acc: Record<string, SearchItem[]> = {};
+	// limitations: items with different stack counts, charges etc.
+	const contentsByPathName = useMemo(() => {
+		const acc: Record<string, SearchItem[]> = {};
 
-    for (let i = 0; i < contents.length; i++) {
-      const item = contents[i];
-      if (item.path) {
-        if (!acc[item.path + item.name]) {
-          acc[item.path + item.name] = [];
-        }
-        acc[item.path + item.name].push(item);
-      } else {
-        acc[item.ref] = [item];
-      }
-    }
-    return acc;
-  }, [contents]);
+		for (let i = 0; i < contents.length; i++) {
+			const item = contents[i];
+			if (item.path) {
+				if (!acc[item.path + item.name]) {
+					acc[item.path + item.name] = [];
+				}
+				acc[item.path + item.name].push(item);
+			} else {
+				acc[item.ref] = [item];
+			}
+		}
+		return acc;
+	}, [contents]);
 
-  const [grouping, setGrouping] = useState(true);
-  const [searchText, setSearchText] = useState('');
+	const [grouping, setGrouping] = useState(true);
+	const [searchText, setSearchText] = useState('');
 
-  const headerHeight = 38;
-  const itemHeight = 38;
-  const minHeight = headerHeight + itemHeight;
-  const maxHeight = headerHeight + itemHeight * 10;
-  const height: number = clamp(
-    headerHeight +
-      (!grouping ? contents.length : Object.keys(contentsByPathName).length) *
-        itemHeight,
-    minHeight,
-    maxHeight,
-  );
+	const headerHeight = 38;
+	const itemHeight = 38;
+	const minHeight = headerHeight + itemHeight;
+	const maxHeight = headerHeight + itemHeight * 10;
+	const height: number = clamp(
+		headerHeight +
+			(!grouping ? contents.length : Object.keys(contentsByPathName).length) * itemHeight,
+		minHeight,
+		maxHeight,
+	);
 
-  return (
-    <Window
-      width={300}
-      height={height}
-      buttons={
-        <Stack align="center">
-          <Input
-            onChange={setSearchText}
-            placeholder="Search items..."
-            value={searchText}
-          />
-          <Button
-            m={0}
-            startIcon={grouping ? 'layer-group' : 'object-ungroup'}
-            selected={grouping}
-            onClick={() => setGrouping(!grouping)}
-            tooltip="Toggle Grouping"
-          />
-        </Stack>
-      }
-    >
-      <Window.Content
-        fitted
-        scrollable={height === maxHeight}
-        onKeyDown={(event) => {
-          if (isEscape(event.key)) {
-            Byond.sendMessage('close');
-          }
-        }}
-      >
-        <Section>
-          {grouping ? (
-            <GroupedContents
-              contents={contentsByPathName}
-              searchText={searchText}
-            />
-          ) : (
-            <RawContents contents={contents} searchText={searchText} />
-          )}
-        </Section>
-      </Window.Content>
-    </Window>
-  );
+	return (
+		<Window
+			width={300}
+			height={height}
+			buttons={
+				<Stack align="center">
+					<Input onChange={setSearchText} placeholder="Search items..." value={searchText} />
+					<Button
+						m={0}
+						startIcon={grouping ? 'layer-group' : 'object-ungroup'}
+						selected={grouping}
+						onClick={() => setGrouping(!grouping)}
+						tooltip="Toggle Grouping"
+					/>
+				</Stack>
+			}
+		>
+			<Window.Content
+				fitted
+				scrollable={height === maxHeight}
+				onKeyDown={(event) => {
+					if (isEscape(event.key)) {
+						Byond.sendMessage('close');
+					}
+				}}
+			>
+				<Section>
+					{grouping ? (
+						<GroupedContents contents={contentsByPathName} searchText={searchText} />
+					) : (
+						<RawContents contents={contents} searchText={searchText} />
+					)}
+				</Section>
+			</Window.Content>
+		</Window>
+	);
 }

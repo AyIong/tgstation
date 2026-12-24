@@ -3,33 +3,20 @@ import { filter, map } from 'es-toolkit/compat';
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
 import { sendAct } from 'tgui/events/act';
-import {
-  Button,
-  Icon,
-  ImageButton,
-  Popup,
-  Section,
-  Stack,
-} from 'tgui-modern/components';
-import {
-  ChoicedSelection,
-  MainFeatureButton,
-} from '../../common/AppearanceSelection';
+import { Button, Icon, ImageButton, Popup, Section, Stack } from 'tgui-modern/components';
+import { ChoicedSelection, MainFeatureButton } from '../../common/AppearanceSelection';
 import { CharacterPreview } from '../../common/CharacterPreview';
 import { Preference } from '../components/Preference';
 import { RandomizationButton } from '../components/RandomizationButton';
 import { BodyModificationsPage } from '../preferences/BodyModificationsPage';
 import { features } from '../preferences/features';
-import {
-  type FeatureChoicedServerData,
-  FeatureValueInput,
-} from '../preferences/features/base';
+import { type FeatureChoicedServerData, FeatureValueInput } from '../preferences/features/base';
 import { GENDERS, Gender } from '../preferences/gender';
 import {
-  createSetPreference,
-  type PreferencesMenuData,
-  RandomSetting,
-  type ServerData,
+	createSetPreference,
+	type PreferencesMenuData,
+	RandomSetting,
+	type ServerData,
 } from '../types';
 import { useRandomToggleState } from '../useRandomToggleState';
 import { useServerPrefs } from '../useServerPrefs';
@@ -37,421 +24,379 @@ import { DeleteCharacterPopup } from './DeleteCharacterPopup';
 import { AlternativeNames, NameInput } from './names';
 
 type CharacterControlsProps = {
-  handleRotate: () => void;
-  handleOpenSpecies: () => void;
-  handleOpenAugmentations: () => void; // BANDASTATION ADD: Augmentations
-  gender: Gender;
-  setGender: (gender: Gender) => void;
-  showGender: boolean;
-  canDeleteCharacter: boolean;
-  handleDeleteCharacter: () => void;
+	handleRotate: () => void;
+	handleOpenSpecies: () => void;
+	handleOpenAugmentations: () => void; // BANDASTATION ADD: Augmentations
+	gender: Gender;
+	setGender: (gender: Gender) => void;
+	showGender: boolean;
+	canDeleteCharacter: boolean;
+	handleDeleteCharacter: () => void;
 };
 
 function CharacterControls(props: CharacterControlsProps) {
-  return (
-    <Stack className="PreferencesMenu__CharacterControls">
-      <Button
-        startIcon="undo"
-        tooltip="Повернуть"
-        tooltipPosition="top"
-        onClick={props.handleRotate}
-      />
-      <Button
-        startIcon="paw"
-        tooltip="Вид"
-        tooltipPosition="top"
-        onClick={props.handleOpenSpecies}
-      />
-      {props.showGender && (
-        <GenderButton gender={props.gender} handleSetGender={props.setGender} />
-      )}
-      <Button
-        startIcon="robot"
-        tooltip="Модификации тела"
-        tooltipPosition="top"
-        onClick={() => props.handleOpenAugmentations()}
-      />
-      <Button
-        color="red"
-        startIcon="trash"
-        tooltip="Удалить персонажа"
-        tooltipPosition="top"
-        disabled={!props.canDeleteCharacter}
-        onClick={props.handleDeleteCharacter}
-      />
-    </Stack>
-  );
+	return (
+		<Stack className="PreferencesMenu__CharacterControls">
+			<Button
+				startIcon="undo"
+				tooltip="Повернуть"
+				tooltipPosition="top"
+				onClick={props.handleRotate}
+			/>
+			<Button
+				startIcon="paw"
+				tooltip="Вид"
+				tooltipPosition="top"
+				onClick={props.handleOpenSpecies}
+			/>
+			{props.showGender && <GenderButton gender={props.gender} handleSetGender={props.setGender} />}
+			<Button
+				startIcon="robot"
+				tooltip="Модификации тела"
+				tooltipPosition="top"
+				onClick={() => props.handleOpenAugmentations()}
+			/>
+			<Button
+				color="red"
+				startIcon="trash"
+				tooltip="Удалить персонажа"
+				tooltipPosition="top"
+				disabled={!props.canDeleteCharacter}
+				onClick={props.handleDeleteCharacter}
+			/>
+		</Stack>
+	);
 }
 
 type GenderButtonProps = {
-  handleSetGender: (gender: Gender) => void;
-  gender: Gender;
+	handleSetGender: (gender: Gender) => void;
+	gender: Gender;
 };
 
 function GenderButton(props: GenderButtonProps) {
-  return (
-    <Popup
-      content={
-        <Stack className="PreferencesMenu__CharacterControls Gender">
-          <Section>
-            {Object.values(Gender).map((gender) => {
-              return (
-                <Button
-                  key={gender}
-                  selected={gender === props.gender}
-                  startIcon={GENDERS[gender]?.icon || 'question'}
-                  tooltip={GENDERS[gender]?.text || 'Кто ты, воин?'}
-                  tooltipPosition="top"
-                  onClick={() => {
-                    props.handleSetGender(gender);
-                  }}
-                />
-              );
-            })}
-          </Section>
-        </Stack>
-      }
-      position="top"
-    >
-      <div>
-        <Button
-          startIcon={GENDERS[props.gender]?.icon || 'question'}
-          tooltip="Пол"
-          tooltipPosition="top"
-        />
-      </div>
-    </Popup>
-  );
+	return (
+		<Popup
+			content={
+				<Stack className="PreferencesMenu__CharacterControls Gender">
+					<Section>
+						{Object.values(Gender).map((gender) => {
+							return (
+								<Button
+									key={gender}
+									selected={gender === props.gender}
+									startIcon={GENDERS[gender]?.icon || 'question'}
+									tooltip={GENDERS[gender]?.text || 'Кто ты, воин?'}
+									tooltipPosition="top"
+									onClick={() => {
+										props.handleSetGender(gender);
+									}}
+								/>
+							);
+						})}
+					</Section>
+				</Stack>
+			}
+			position="top"
+		>
+			<div>
+				<Button
+					startIcon={GENDERS[props.gender]?.icon || 'question'}
+					tooltip="Пол"
+					tooltipPosition="top"
+				/>
+			</div>
+		</Popup>
+	);
 }
 
 type CatalogItem = {
-  name: string;
-  supplemental_feature?: string;
+	name: string;
+	supplemental_feature?: string;
 };
 
 type MainFeatureProps = {
-  catalog: FeatureChoicedServerData & CatalogItem;
-  currentValue: string;
-  handleSelect: (newClothing: string) => void;
-  randomization?: RandomSetting;
-  setRandomization: (newSetting: RandomSetting) => void;
+	catalog: FeatureChoicedServerData & CatalogItem;
+	currentValue: string;
+	handleSelect: (newClothing: string) => void;
+	randomization?: RandomSetting;
+	setRandomization: (newSetting: RandomSetting) => void;
 };
 
 function MainFeature(props: MainFeatureProps) {
-  const { data } = useBackend<PreferencesMenuData>();
-  const {
-    catalog,
-    currentValue,
-    handleSelect,
-    randomization,
-    setRandomization,
-  } = props;
+	const { data } = useBackend<PreferencesMenuData>();
+	const { catalog, currentValue, handleSelect, randomization, setRandomization } = props;
 
-  const supplementalFeature = catalog.supplemental_feature;
-  return (
-    <Popup
-      content={
-        <ChoicedSelection
-          name={catalog.name}
-          catalog={catalog}
-          selected={currentValue}
-          supplementalInput={
-            supplementalFeature && (
-              <FeatureValueInput
-                shrink
-                feature={features[supplementalFeature]}
-                featureId={supplementalFeature}
-                value={
-                  data.character_preferences.supplemental_features[
-                    supplementalFeature
-                  ]
-                }
-              />
-            )
-          }
-          onSelect={handleSelect}
-        />
-      }
-      position="right"
-      align="start"
-    >
-      <MainFeatureButton
-        asset={['preferences32x32', catalog.icons![currentValue]]}
-        buttons={
-          randomization && (
-            <RandomizationButton
-              value={randomization}
-              setValue={setRandomization}
-            />
-          )
-        }
-      />
-    </Popup>
-  );
+	const supplementalFeature = catalog.supplemental_feature;
+	return (
+		<Popup
+			content={
+				<ChoicedSelection
+					name={catalog.name}
+					catalog={catalog}
+					selected={currentValue}
+					supplementalInput={
+						supplementalFeature && (
+							<FeatureValueInput
+								shrink
+								feature={features[supplementalFeature]}
+								featureId={supplementalFeature}
+								value={data.character_preferences.supplemental_features[supplementalFeature]}
+							/>
+						)
+					}
+					onSelect={handleSelect}
+				/>
+			}
+			position="right"
+			align="start"
+		>
+			<MainFeatureButton
+				asset={['preferences32x32', catalog.icons![currentValue]]}
+				buttons={
+					randomization && <RandomizationButton value={randomization} setValue={setRandomization} />
+				}
+			/>
+		</Popup>
+	);
 }
 
-const createSetRandomization =
-  (preference: string) => (newSetting: RandomSetting) => {
-    sendAct('set_random_preference', {
-      preference,
-      value: newSetting,
-    });
-  };
+const createSetRandomization = (preference: string) => (newSetting: RandomSetting) => {
+	sendAct('set_random_preference', {
+		preference,
+		value: newSetting,
+	});
+};
 
 function sortPreferences(array: [string, unknown][]) {
-  return sortBy(array, [([featureId]) => features[featureId]?.name]);
+	return sortBy(array, [([featureId]) => features[featureId]?.name]);
 }
 
 type PreferenceListProps = {
-  preferences: Record<string, unknown>;
-  randomizations: Record<string, RandomSetting>;
+	preferences: Record<string, unknown>;
+	randomizations: Record<string, RandomSetting>;
 };
 
 export function PreferenceList(props: PreferenceListProps) {
-  const { act } = useBackend<PreferencesMenuData>();
-  const { preferences, randomizations } = props;
+	const { act } = useBackend<PreferencesMenuData>();
+	const { preferences, randomizations } = props;
 
-  return Object.entries(preferences).length > 0 ? (
-    <Stack vertical>
-      {sortPreferences(Object.entries(preferences)).map(
-        ([featureId, value]) => {
-          const feature = features[featureId];
-          const randomSetting = randomizations[featureId];
-          if (feature === undefined) {
-            return (
-              <Stack.Item key={featureId} bold>
-                Компонент {featureId} не распознан.
-              </Stack.Item>
-            );
-          }
+	return Object.entries(preferences).length > 0 ? (
+		<Stack vertical>
+			{sortPreferences(Object.entries(preferences)).map(([featureId, value]) => {
+				const feature = features[featureId];
+				const randomSetting = randomizations[featureId];
+				if (feature === undefined) {
+					return (
+						<Stack.Item key={featureId} bold>
+							Компонент {featureId} не распознан.
+						</Stack.Item>
+					);
+				}
 
-          return (
-            <Preference
-              key={featureId}
-              id={featureId}
-              name={feature.name}
-              description={feature.description}
-              childrenClassName="Character"
-            >
-              <FeatureValueInput
-                value={value}
-                feature={feature}
-                featureId={featureId}
-              />
-              {randomSetting && (
-                <RandomizationButton
-                  setValue={createSetRandomization(featureId)}
-                  value={randomSetting}
-                />
-              )}
-            </Preference>
-          );
-        },
-      )}
-    </Stack>
-  ) : (
-    <Stack fill vertical align="center" justify="center" my="auto" g={3}>
-      <Stack.Item>
-        <Icon name="face-sad-cry" size={7.5} color="blue" />
-      </Stack.Item>
-      <Stack.Item bold fontSize={1.25} color="label" textAlign="center">
-        К сожалению, выбранная раса не имеет дополнительных параметров
-        внешности.
-      </Stack.Item>
-    </Stack>
-  );
+				return (
+					<Preference
+						key={featureId}
+						id={featureId}
+						name={feature.name}
+						description={feature.description}
+						childrenClassName="Character"
+					>
+						<FeatureValueInput value={value} feature={feature} featureId={featureId} />
+						{randomSetting && (
+							<RandomizationButton
+								setValue={createSetRandomization(featureId)}
+								value={randomSetting}
+							/>
+						)}
+					</Preference>
+				);
+			})}
+		</Stack>
+	) : (
+		<Stack fill vertical align="center" justify="center" my="auto" g={3}>
+			<Stack.Item>
+				<Icon name="face-sad-cry" size={7.5} color="blue" />
+			</Stack.Item>
+			<Stack.Item bold fontSize={1.25} color="label" textAlign="center">
+				К сожалению, выбранная раса не имеет дополнительных параметров внешности.
+			</Stack.Item>
+		</Stack>
+	);
 }
 
 export function getRandomization(
-  preferences: Record<string, unknown>,
-  serverData: ServerData | undefined,
-  randomBodyEnabled: boolean,
+	preferences: Record<string, unknown>,
+	serverData: ServerData | undefined,
+	randomBodyEnabled: boolean,
 ): Record<string, RandomSetting> {
-  const { data } = useBackend<PreferencesMenuData>();
-  if (!randomBodyEnabled || !serverData) {
-    return {};
-  }
+	const { data } = useBackend<PreferencesMenuData>();
+	if (!randomBodyEnabled || !serverData) {
+		return {};
+	}
 
-  return Object.fromEntries(
-    map(
-      filter(Object.keys(preferences), (key) =>
-        serverData.random.randomizable.includes(key),
-      ),
-      (key) => [
-        key,
-        data.character_preferences.randomization[key] || RandomSetting.Disabled,
-      ],
-    ),
-  );
+	return Object.fromEntries(
+		map(
+			filter(Object.keys(preferences), (key) => serverData.random.randomizable.includes(key)),
+			(key) => [key, data.character_preferences.randomization[key] || RandomSetting.Disabled],
+		),
+	);
 }
 
 type MainPageProps = {
-  openSpecies: () => void;
+	openSpecies: () => void;
 };
 
 export function MainPage(props: MainPageProps) {
-  const { act, data } = useBackend<PreferencesMenuData>();
+	const { act, data } = useBackend<PreferencesMenuData>();
 
-  const [deleteCharacterPopupOpen, setDeleteCharacterPopupOpen] =
-    useState(false);
-  const [randomToggleEnabled] = useRandomToggleState();
-  const [augmentationInputOpen, setAugmentationInputOpen] = useState(false);
+	const [deleteCharacterPopupOpen, setDeleteCharacterPopupOpen] = useState(false);
+	const [randomToggleEnabled] = useRandomToggleState();
+	const [augmentationInputOpen, setAugmentationInputOpen] = useState(false);
 
-  const serverData = useServerPrefs();
+	const serverData = useServerPrefs();
 
-  const currentSpeciesData =
-    serverData?.species[data.character_preferences.misc.species];
+	const currentSpeciesData = serverData?.species[data.character_preferences.misc.species];
 
-  const contextualPreferences =
-    data.character_preferences.secondary_features || [];
+	const contextualPreferences = data.character_preferences.secondary_features || [];
 
-  const mainFeatures = [
-    ...Object.entries(data.character_preferences.clothing ?? {}),
-    ...Object.entries(data.character_preferences.features ?? {}),
-  ];
+	const mainFeatures = [
+		...Object.entries(data.character_preferences.clothing ?? {}),
+		...Object.entries(data.character_preferences.features ?? {}),
+	];
 
-  const randomBodyEnabled =
-    data.character_preferences.non_contextual.random_body !==
-      RandomSetting.Disabled || randomToggleEnabled;
+	const randomBodyEnabled =
+		data.character_preferences.non_contextual.random_body !== RandomSetting.Disabled ||
+		randomToggleEnabled;
 
-  const randomizationOfMainFeatures = getRandomization(
-    Object.fromEntries(mainFeatures),
-    serverData,
-    randomBodyEnabled,
-  );
+	const randomizationOfMainFeatures = getRandomization(
+		Object.fromEntries(mainFeatures),
+		serverData,
+		randomBodyEnabled,
+	);
 
-  const nonContextualPreferences = {
-    ...data.character_preferences.non_contextual,
-  };
+	const nonContextualPreferences = {
+		...data.character_preferences.non_contextual,
+	};
 
-  if (randomBodyEnabled) {
-    nonContextualPreferences.random_species =
-      data.character_preferences.randomization.species;
-    // BANDASTATION ADDITION START - TTS
-    nonContextualPreferences.random_tts_seed =
-      data.character_preferences.randomization.tts_seed;
-    // BANDASTATION ADDITION END - TTS
-  } else {
-    // We can't use random_name/is_accessible because the
-    // server doesn't know whether the random toggle is on.
-    delete nonContextualPreferences.random_name;
-  }
+	if (randomBodyEnabled) {
+		nonContextualPreferences.random_species = data.character_preferences.randomization.species;
+		// BANDASTATION ADDITION START - TTS
+		nonContextualPreferences.random_tts_seed = data.character_preferences.randomization.tts_seed;
+		// BANDASTATION ADDITION END - TTS
+	} else {
+		// We can't use random_name/is_accessible because the
+		// server doesn't know whether the random toggle is on.
+		delete nonContextualPreferences.random_name;
+	}
 
-  const Character = (
-    <Section fill className="PreferencesMenu__Character">
-      <Stack fill vertical>
-        <Stack.Item>
-          <CharacterControls
-            gender={data.character_preferences.misc.gender}
-            handleOpenSpecies={props.openSpecies}
-            handleOpenAugmentations={() => setAugmentationInputOpen(true)} // BANDASTATION ADDITION - Feat: Augmentations
-            handleRotate={() => {
-              act('rotate');
-            }}
-            setGender={createSetPreference(act, 'gender')}
-            showGender={currentSpeciesData ? !!currentSpeciesData.sexes : true}
-            canDeleteCharacter={
-              Object.values(data.character_profiles).filter((name) => !!name)
-                .length > 1
-            }
-            handleDeleteCharacter={() => setDeleteCharacterPopupOpen(true)}
-          />
-        </Stack.Item>
-        <Stack.Item grow style={{ alignSelf: 'center' }}>
-          <CharacterPreview height="100%" id={data.character_preview_view} />
-        </Stack.Item>
-        <Stack.Item>
-          <NameInput
-            large
-            canRandomize
-            name={data.character_preferences.names[data.name_to_use]}
-            nameType={data.name_to_use}
-          />
-        </Stack.Item>
-      </Stack>
-    </Section>
-  );
+	const Character = (
+		<Section fill className="PreferencesMenu__Character">
+			<Stack fill vertical>
+				<Stack.Item>
+					<CharacterControls
+						gender={data.character_preferences.misc.gender}
+						handleOpenSpecies={props.openSpecies}
+						handleOpenAugmentations={() => setAugmentationInputOpen(true)} // BANDASTATION ADDITION - Feat: Augmentations
+						handleRotate={() => {
+							act('rotate');
+						}}
+						setGender={createSetPreference(act, 'gender')}
+						showGender={currentSpeciesData ? !!currentSpeciesData.sexes : true}
+						canDeleteCharacter={
+							Object.values(data.character_profiles).filter((name) => !!name).length > 1
+						}
+						handleDeleteCharacter={() => setDeleteCharacterPopupOpen(true)}
+					/>
+				</Stack.Item>
+				<Stack.Item grow style={{ alignSelf: 'center' }}>
+					<CharacterPreview height="100%" id={data.character_preview_view} />
+				</Stack.Item>
+				<Stack.Item>
+					<NameInput
+						large
+						canRandomize
+						name={data.character_preferences.names[data.name_to_use]}
+						nameType={data.name_to_use}
+					/>
+				</Stack.Item>
+			</Stack>
+		</Section>
+	);
 
-  const MainFeatures = (
-    <Section fill scrollable pl={0.7} width={6.5} ml={-1}>
-      <Stack vertical direction="column-reverse">
-        {mainFeatures.map(([clothingKey, clothing]) => {
-          const catalog = serverData?.[
-            clothingKey
-          ] as FeatureChoicedServerData & {
-            name: string;
-          };
+	const MainFeatures = (
+		<Section fill scrollable pl={0.7} width={6.5} ml={-1}>
+			<Stack vertical direction="column-reverse">
+				{mainFeatures.map(([clothingKey, clothing]) => {
+					const catalog = serverData?.[clothingKey] as FeatureChoicedServerData & {
+						name: string;
+					};
 
-          return (
-            <Stack.Item key={clothingKey}>
-              {!catalog ? (
-                <ImageButton imageSize={48} />
-              ) : (
-                <MainFeature
-                  catalog={catalog}
-                  currentValue={clothing}
-                  handleSelect={createSetPreference(act, clothingKey)}
-                  randomization={randomizationOfMainFeatures[clothingKey]}
-                  setRandomization={createSetRandomization(clothingKey)}
-                />
-              )}
-            </Stack.Item>
-          );
-        })}
-      </Stack>
-    </Section>
-  );
+					return (
+						<Stack.Item key={clothingKey}>
+							{!catalog ? (
+								<ImageButton imageSize={48} />
+							) : (
+								<MainFeature
+									catalog={catalog}
+									currentValue={clothing}
+									handleSelect={createSetPreference(act, clothingKey)}
+									randomization={randomizationOfMainFeatures[clothingKey]}
+									setRandomization={createSetRandomization(clothingKey)}
+								/>
+							)}
+						</Stack.Item>
+					);
+				})}
+			</Stack>
+		</Section>
+	);
 
-  return (
-    <Stack fill>
-      {augmentationInputOpen && (
-        <BodyModificationsPage
-          handleClose={() => setAugmentationInputOpen(false)}
-        />
-      )}
+	return (
+		<Stack fill>
+			{augmentationInputOpen && (
+				<BodyModificationsPage handleClose={() => setAugmentationInputOpen(false)} />
+			)}
 
-      {deleteCharacterPopupOpen && (
-        <DeleteCharacterPopup
-          close={() => setDeleteCharacterPopupOpen(false)}
-        />
-      )}
-      <Stack.Item>
-        <Stack fill vertical>
-          <Stack.Item basis="50%">{Character}</Stack.Item>
-          <Stack.Item grow mr={1}>
-            <AlternativeNames names={data.character_preferences.names} />
-          </Stack.Item>
-        </Stack>
-      </Stack.Item>
-      <Stack.Item>{MainFeatures}</Stack.Item>
-      <Stack.Item grow>
-        <Stack fill vertical>
-          <Stack.Item basis="37.5%">
-            <Section fill scrollable>
-              <PreferenceList
-                preferences={contextualPreferences}
-                randomizations={getRandomization(
-                  contextualPreferences,
-                  serverData,
-                  randomBodyEnabled,
-                )}
-              />
-            </Section>
-          </Stack.Item>
-          <Stack.Item grow>
-            <Section fill scrollable>
-              <PreferenceList
-                preferences={nonContextualPreferences}
-                randomizations={getRandomization(
-                  nonContextualPreferences,
-                  serverData,
-                  randomBodyEnabled,
-                )}
-              />
-            </Section>
-          </Stack.Item>
-        </Stack>
-      </Stack.Item>
-    </Stack>
-  );
+			{deleteCharacterPopupOpen && (
+				<DeleteCharacterPopup close={() => setDeleteCharacterPopupOpen(false)} />
+			)}
+			<Stack.Item>
+				<Stack fill vertical>
+					<Stack.Item basis="50%">{Character}</Stack.Item>
+					<Stack.Item grow mr={1}>
+						<AlternativeNames names={data.character_preferences.names} />
+					</Stack.Item>
+				</Stack>
+			</Stack.Item>
+			<Stack.Item>{MainFeatures}</Stack.Item>
+			<Stack.Item grow>
+				<Stack fill vertical>
+					<Stack.Item basis="37.5%">
+						<Section fill scrollable>
+							<PreferenceList
+								preferences={contextualPreferences}
+								randomizations={getRandomization(
+									contextualPreferences,
+									serverData,
+									randomBodyEnabled,
+								)}
+							/>
+						</Section>
+					</Stack.Item>
+					<Stack.Item grow>
+						<Section fill scrollable>
+							<PreferenceList
+								preferences={nonContextualPreferences}
+								randomizations={getRandomization(
+									nonContextualPreferences,
+									serverData,
+									randomBodyEnabled,
+								)}
+							/>
+						</Section>
+					</Stack.Item>
+				</Stack>
+			</Stack.Item>
+		</Stack>
+	);
 }

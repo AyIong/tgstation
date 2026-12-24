@@ -4,18 +4,18 @@ import './byond';
 import './layouts';
 
 const logger = {
-  debug: () => {},
-  error: () => {},
-  info: () => {},
-  log: () => {},
-  warn: () => {},
+	debug: () => {},
+	error: () => {},
+	info: () => {},
+	log: () => {},
+	warn: () => {},
 };
 
 mock.module('../logging', () => ({
-  createLogger: () => logger,
-  logger,
+	createLogger: () => logger,
+	logger,
 }));
 
 mock.module('../events/act', () => ({
-  sendAct: () => ({}),
+	sendAct: () => ({}),
 }));

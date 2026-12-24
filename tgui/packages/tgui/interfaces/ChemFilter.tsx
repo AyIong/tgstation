@@ -6,75 +6,75 @@ import type { CssColor } from '../constants';
 import { Window } from '../layouts';
 
 type Data = {
-  left: string[];
-  right: string[];
+	left: string[];
+	right: string[];
 };
 
 type Props = {
-  title: string;
-  list: string[];
-  buttonColor: CssColor;
+	title: string;
+	list: string[];
+	buttonColor: CssColor;
 };
 
 export const ChemFilterPane = (props: Props) => {
-  const { act } = useBackend();
-  const { title, list, buttonColor } = props;
-  const titleKey = title.toLowerCase();
+	const { act } = useBackend();
+	const { title, list, buttonColor } = props;
+	const titleKey = title.toLowerCase();
 
-  return (
-    <Section
-      title={title}
-      minHeight="240px"
-      buttons={
-        <Button
-          startIcon="plus"
-          color={buttonColor}
-          onClick={() =>
-            act('add', {
-              which: titleKey,
-            })
-          }
-        >
-          Add Reagent
-        </Button>
-      }
-    >
-      {list.map((filter) => (
-        <Fragment key={filter}>
-          <Button
-            fluid
-            startIcon="minus"
-            onClick={() =>
-              act('remove', {
-                which: titleKey,
-                reagent: filter,
-              })
-            }
-          >
-            {filter}
-          </Button>
-        </Fragment>
-      ))}
-    </Section>
-  );
+	return (
+		<Section
+			title={title}
+			minHeight="240px"
+			buttons={
+				<Button
+					startIcon="plus"
+					color={buttonColor}
+					onClick={() =>
+						act('add', {
+							which: titleKey,
+						})
+					}
+				>
+					Add Reagent
+				</Button>
+			}
+		>
+			{list.map((filter) => (
+				<Fragment key={filter}>
+					<Button
+						fluid
+						startIcon="minus"
+						onClick={() =>
+							act('remove', {
+								which: titleKey,
+								reagent: filter,
+							})
+						}
+					>
+						{filter}
+					</Button>
+				</Fragment>
+			))}
+		</Section>
+	);
 };
 
-export const ChemFilter = (props) => {
-  const { data } = useBackend<Data>();
-  const { left = [], right = [] } = data;
+export const ChemFilter = (_props) => {
+	const { data } = useBackend<Data>();
+	const { left = [], right = [] } = data;
 
-  return (
-    <Window width={500} height={300}>
-      <Window.Content scrollable>
-        <Stack>
-          <Stack.Item grow>
-            <ChemFilterPane title="Left" list={left} buttonColor="yellow" />
-          </Stack.Item>
-          <Stack.Item grow>
-            <ChemFilterPane title="Right" list={right} buttonColor="red" />
-          </Stack.Item>
-        </Stack>
-      </Window.Content>
-    </Window>
-  );
+	return (
+		<Window width={500} height={300}>
+			<Window.Content scrollable>
+				<Stack>
+					<Stack.Item grow>
+						<ChemFilterPane title="Left" list={left} buttonColor="yellow" />
+					</Stack.Item>
+					<Stack.Item grow>
+						<ChemFilterPane title="Right" list={right} buttonColor="red" />
+					</Stack.Item>
+				</Stack>
+			</Window.Content>
+		</Window>
+	);
 };

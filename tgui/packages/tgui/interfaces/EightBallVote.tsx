@@ -1,11 +1,4 @@
-import {
-  Box,
-  Button,
-  Divider,
-  NoticeBox,
-  Section,
-  Stack,
-} from 'tgui-modern/components';
+import { Box, Button, Divider, NoticeBox, Section, Stack } from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 import { toTitleCase } from 'tgui-modern/string';
 
@@ -13,82 +6,82 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 type Data = {
-  answers: Answer[];
-  question: string;
-  shaking: BooleanLike;
+	answers: Answer[];
+	question: string;
+	shaking: BooleanLike;
 };
 
 type Answer = {
-  amount: number;
-  answer: string;
-  selected: BooleanLike;
+	amount: number;
+	answer: string;
+	selected: BooleanLike;
 };
 
-export function EightBallVote(props) {
-  const { data } = useBackend<Data>();
-  const { shaking } = data;
+export function EightBallVote(_props) {
+	const { data } = useBackend<Data>();
+	const { shaking } = data;
 
-  const idealHeight = shaking ? 265 : 70;
-  return (
-    <Window width={300} height={idealHeight}>
-      <Window.Content pb={'2.5em'}>
-        {!shaking ? (
-          <NoticeBox danger textAlign={'center'}>
-            No question is currently being asked.
-          </NoticeBox>
-        ) : (
-          <>
-            <NoticeBox success textAlign={'center'}>
-              A question is currently being asked!
-            </NoticeBox>
-            <EightBallVoteQuestion />
-          </>
-        )}
-      </Window.Content>
-    </Window>
-  );
+	const idealHeight = shaking ? 265 : 70;
+	return (
+		<Window width={300} height={idealHeight}>
+			<Window.Content pb={'2.5em'}>
+				{!shaking ? (
+					<NoticeBox danger textAlign={'center'}>
+						No question is currently being asked.
+					</NoticeBox>
+				) : (
+					<>
+						<NoticeBox success textAlign={'center'}>
+							A question is currently being asked!
+						</NoticeBox>
+						<EightBallVoteQuestion />
+					</>
+				)}
+			</Window.Content>
+		</Window>
+	);
 }
 
-function EightBallVoteQuestion(props) {
-  const { act, data } = useBackend<Data>();
-  const { shaking, question, answers = [] } = data;
+function EightBallVoteQuestion(_props) {
+	const { act, data } = useBackend<Data>();
+	const { shaking, question, answers = [] } = data;
 
-  return (
-    <Section height="100%">
-      <Stack bold align="start" textAlign="center" fontSize="16px" m={1}>
-        <Stack.Item>&quot;</Stack.Item>
-        <Stack.Item grow>{question}</Stack.Item>
-        <Stack.Item>&quot;</Stack.Item>
-      </Stack>
+	return (
+		<Section height="100%">
+			<Stack bold align="start" textAlign="center" fontSize="16px" m={1}>
+				<Stack.Item>&quot;</Stack.Item>
+				<Stack.Item grow>{question}</Stack.Item>
+				<Stack.Item>&quot;</Stack.Item>
+			</Stack>
 
-      <Divider />
+			<Divider />
 
-      <Stack>
-        {answers.map((answer) => (
-          <Stack.Item grow key={answer.answer}>
-            <Button
-              fluid
-              bold
-              disabled={!shaking}
-              selected={answer.selected}
-              fontSize="16px"
-              lineHeight="24px"
-              textAlign="center"
-              mb={1}
-              onClick={() =>
-                act('vote', {
-                  answer: answer.answer,
-                })
-              }
-            >
-              {toTitleCase(answer.answer)}
-            </Button>
-            <Box bold textAlign="center" fontSize="30px">
-              {answer.amount}
-            </Box>
-          </Stack.Item>
-        ))}
-      </Stack>
-    </Section>
-  );
+			<Stack>
+				{answers.map((answer) => (
+					<Stack.Item grow key={answer.answer}>
+						<Button
+							fluid
+							bold
+							disabled={!shaking}
+							selected={answer.selected}
+							fontSize="16px"
+							lineHeight="24px"
+							textAlign="center"
+							mb={1}
+							onClick={() =>
+								act('vote', {
+									answer: answer.answer,
+								})
+							}
+						>
+							{toTitleCase(answer.answer)}
+						</Button>
+						<Box bold textAlign="center" fontSize="30px">
+							{answer.amount}
+						</Box>
+					</Stack.Item>
+				))}
+			</Stack>
+		</Section>
+	);
 }

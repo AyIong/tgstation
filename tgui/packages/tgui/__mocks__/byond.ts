@@ -1,29 +1,29 @@
 const ByondMock = {
-  windowId: 'test-window',
-  IS_BYOND: true,
-  BLINK: true,
-  strictMode: true,
-  storageCdn: '',
+	windowId: 'test-window',
+	IS_BYOND: true,
+	BLINK: true,
+	strictMode: true,
+	storageCdn: '',
 
-  call: () => ({}),
-  callAsync: async () => ({}),
-  topic: () => {},
-  command: () => {},
+	call: () => ({}),
+	callAsync: async () => ({}),
+	topic: () => {},
+	command: () => {},
 
-  winget: async () => ({}),
-  winset: () => {},
+	winget: async () => ({}),
+	winset: () => {},
 
-  parseJson: (text: string) => JSON.parse(text),
+	parseJson: (text: string) => JSON.parse(text),
 
-  sendMessage: () => {},
-  subscribe: () => {},
-  subscribeTo: () => {},
+	sendMessage: () => {},
+	subscribe: () => {},
+	subscribeTo: () => {},
 
-  loadCss: () => {},
-  loadJs: () => {},
+	loadCss: () => {},
+	loadJs: () => {},
 
-  iconRefMap: {},
-  saveBlob: () => {},
+	iconRefMap: {},
+	saveBlob: () => {},
 };
 
 // @ts-expect-error

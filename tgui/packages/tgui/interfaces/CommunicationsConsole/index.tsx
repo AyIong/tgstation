@@ -9,79 +9,73 @@ import { PageMessages } from './Messages';
 import { NoConnectionModal } from './NoConnectionModal';
 import { type CommsConsoleData, ShuttleState } from './types';
 
-export function CommunicationsConsole(props) {
-  const { act, data } = useBackend<CommsConsoleData>();
-  const {
-    authenticated,
-    authorizeName,
-    canLogOut,
-    canRequestSafeCode,
-    emagged,
-    hasConnection,
-    page,
-    safeCodeDeliveryArea,
-    safeCodeDeliveryWait,
-  } = data;
+export function CommunicationsConsole(_props) {
+	const { act, data } = useBackend<CommsConsoleData>();
+	const {
+		authenticated,
+		authorizeName,
+		canLogOut,
+		canRequestSafeCode,
+		emagged,
+		hasConnection,
+		page,
+		safeCodeDeliveryArea,
+		safeCodeDeliveryWait,
+	} = data;
 
-  let currentPage;
-  switch (page) {
-    case ShuttleState.BUYING_SHUTTLE:
-      currentPage = <PageBuyingShuttle />;
-      break;
-    case ShuttleState.CHANGING_STATUS:
-      currentPage = <PageChangingStatus />;
-      break;
-    case ShuttleState.MAIN:
-      currentPage = <PageMain />;
-      break;
-    case ShuttleState.MESSAGES:
-      currentPage = <PageMessages />;
-      break;
-    default:
-      currentPage = <Box>Page not implemented: {page}</Box>;
-      break;
-  }
+	let currentPage;
+	switch (page) {
+		case ShuttleState.BUYING_SHUTTLE:
+			currentPage = <PageBuyingShuttle />;
+			break;
+		case ShuttleState.CHANGING_STATUS:
+			currentPage = <PageChangingStatus />;
+			break;
+		case ShuttleState.MAIN:
+			currentPage = <PageMain />;
+			break;
+		case ShuttleState.MESSAGES:
+			currentPage = <PageMessages />;
+			break;
+		default:
+			currentPage = <Box>Page not implemented: {page}</Box>;
+			break;
+	}
 
-  return (
-    <Window width={400} height={650} theme={emagged ? 'syndicate' : undefined}>
-      <Window.Content scrollable>
-        {!hasConnection && <NoConnectionModal />}
+	return (
+		<Window width={400} height={650} theme={emagged ? 'syndicate' : undefined}>
+			<Window.Content scrollable>
+				{!hasConnection && <NoConnectionModal />}
 
-        {(canLogOut || !authenticated) && (
-          <Section title="Authentication">
-            <Button
-              startIcon={authenticated ? 'sign-out-alt' : 'sign-in-alt'}
-              color={authenticated ? 'bad' : 'good'}
-              onClick={() => act('toggleAuthentication')}
-            >
-              {authenticated
-                ? `Log Out${authorizeName ? ` (${authorizeName})` : ''}`
-                : 'Log In'}
-            </Button>
-          </Section>
-        )}
+				{(canLogOut || !authenticated) && (
+					<Section title="Authentication">
+						<Button
+							startIcon={authenticated ? 'sign-out-alt' : 'sign-in-alt'}
+							color={authenticated ? 'bad' : 'good'}
+							onClick={() => act('toggleAuthentication')}
+						>
+							{authenticated ? `Log Out${authorizeName ? ` (${authorizeName})` : ''}` : 'Log In'}
+						</Button>
+					</Section>
+				)}
 
-        {canRequestSafeCode ? (
-          <Section title="Emergency Safe Code">
-            <Button
-              startIcon="key"
-              color="good"
-              onClick={() => act('requestSafeCodes')}
-            >
-              Request Safe Code
-            </Button>
-          </Section>
-        ) : (
-          !!safeCodeDeliveryWait && (
-            <Section title="Emergency Safe Code Delivery" color="label">
-              {`Drop pod to ${safeCodeDeliveryArea} in \
+				{canRequestSafeCode ? (
+					<Section title="Emergency Safe Code">
+						<Button startIcon="key" color="good" onClick={() => act('requestSafeCodes')}>
+							Request Safe Code
+						</Button>
+					</Section>
+				) : (
+					!!safeCodeDeliveryWait && (
+						<Section title="Emergency Safe Code Delivery" color="label">
+							{`Drop pod to ${safeCodeDeliveryArea} in \
             ${Math.round(safeCodeDeliveryWait / 10)}s`}
-            </Section>
-          )
-        )}
+						</Section>
+					)
+				)}
 
-        {!!authenticated && currentPage}
-      </Window.Content>
-    </Window>
-  );
+				{!!authenticated && currentPage}
+			</Window.Content>
+		</Window>
+	);
 }

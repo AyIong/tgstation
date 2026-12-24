@@ -3,22 +3,20 @@ import { CATEGORY_ICONS_COOKING, CATEGORY_ICONS_CRAFTING } from './constants';
 import type { CraftingData } from './types';
 
 export function findIcon(atom_id: number, data: CraftingData): string {
-  let icon: string = data.icon_data[atom_id];
-  if (!icon) {
-    icon = `${data.mode ? 'cooking32x32' : 'crafting32x32'} a${atom_id}`;
-  }
+	let icon: string = data.icon_data[atom_id];
+	if (!icon) {
+		icon = `${data.mode ? 'cooking32x32' : 'crafting32x32'} a${atom_id}`;
+	}
 
-  return icon;
+	return icon;
 }
 
 export function getFAIcon(category: string, mode: BooleanLike): string {
-  const icons = mode ? CATEGORY_ICONS_COOKING : CATEGORY_ICONS_CRAFTING;
-  return icons[category] || 'circle';
+	const icons = mode ? CATEGORY_ICONS_COOKING : CATEGORY_ICONS_CRAFTING;
+	return icons[category] || 'circle';
 }
 
 export function toggleArrayItem<T>(array: T[] | undefined, item: T): T[] {
-  if (!array) return [item];
-  return array.includes(item)
-    ? array.filter((i) => i !== item)
-    : [...array, item];
+	if (!array) return [item];
+	return array.includes(item) ? array.filter((i) => i !== item) : [...array, item];
 }

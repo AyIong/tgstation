@@ -6,152 +6,144 @@ import { classes } from 'tgui-modern/react';
 
 import type { PreferencesMenuData } from '../../../types';
 import {
-  CheckboxInput,
-  type FeatureChoiced,
-  type FeatureChoicedServerData,
-  type FeatureToggle,
-  type FeatureValueProps,
+	CheckboxInput,
+	type FeatureChoiced,
+	type FeatureChoicedServerData,
+	type FeatureToggle,
+	type FeatureValueProps,
 } from '../base';
 import { FeatureDropdownInput } from '../dropdowns';
 
 export const ghost_accs: FeatureChoiced = {
-  name: 'Призрак: аксессуары',
-  category: 'Призрак',
-  description: 'Влияет на то, какие изменения будет иметь ваш призрак.',
-  component: FeatureDropdownInput,
+	name: 'Призрак: аксессуары',
+	category: 'Призрак',
+	description: 'Влияет на то, какие изменения будет иметь ваш призрак.',
+	component: FeatureDropdownInput,
 };
 
 type GhostForm = {
-  displayText: ReactNode;
-  value: string;
+	displayText: ReactNode;
+	value: string;
 };
 
 function insertGhostForm(collection: GhostForm[], value: GhostForm) {
-  return binaryInsertWith(collection, value, ({ value }) => value);
+	return binaryInsertWith(collection, value, ({ value }) => value);
 }
 
-function GhostFormInput(
-  props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-) {
-  const { data } = useBackend<PreferencesMenuData>();
+function GhostFormInput(props: FeatureValueProps<string, string, FeatureChoicedServerData>) {
+	const { data } = useBackend<PreferencesMenuData>();
 
-  const serverData = props.serverData;
-  if (!serverData) {
-    return;
-  }
+	const serverData = props.serverData;
+	if (!serverData) {
+		return;
+	}
 
-  const displayNames = serverData.display_names;
-  if (!displayNames) {
-    return <Box color="red">No display names for ghost_form!</Box>;
-  }
+	const displayNames = serverData.display_names;
+	if (!displayNames) {
+		return <Box color="red">No display names for ghost_form!</Box>;
+	}
 
-  const displayTexts = {};
-  let options: {
-    displayText: ReactNode;
-    value: string;
-  }[] = [];
+	const displayTexts = {};
+	let options: {
+		displayText: ReactNode;
+		value: string;
+	}[] = [];
 
-  for (const [name, displayName] of Object.entries(displayNames)) {
-    if (!data.content_unlocked && name !== 'ghost' && name !== 'ghost_static') {
-      continue;
-    }
+	for (const [name, displayName] of Object.entries(displayNames)) {
+		if (!data.content_unlocked && name !== 'ghost' && name !== 'ghost_static') {
+			continue;
+		}
 
-    const displayText = (
-      <Stack key={name}>
-        <Stack.Item>
-          <Box
-            className={classes([`preferences32x32`, serverData.icons![name]])}
-          />
-        </Stack.Item>
+		const displayText = (
+			<Stack key={name}>
+				<Stack.Item>
+					<Box className={classes([`preferences32x32`, serverData.icons![name]])} />
+				</Stack.Item>
 
-        <Stack.Item grow={1}>{displayName}</Stack.Item>
-      </Stack>
-    );
+				<Stack.Item grow={1}>{displayName}</Stack.Item>
+			</Stack>
+		);
 
-    displayTexts[name] = displayText;
+		displayTexts[name] = displayText;
 
-    const optionEntry = {
-      displayText,
-      value: name,
-    };
+		const optionEntry = {
+			displayText,
+			value: name,
+		};
 
-    // Put the default ghost on top
-    if (name === 'ghost') {
-      options.unshift(optionEntry);
-    } else {
-      options = insertGhostForm(options, optionEntry);
-    }
-  }
+		// Put the default ghost on top
+		if (name === 'ghost') {
+			options.unshift(optionEntry);
+		} else {
+			options = insertGhostForm(options, optionEntry);
+		}
+	}
 
-  return (
-    <Dropdown
-      selected={props.value}
-      placeholder={displayTexts[props.value]}
-      onSelected={props.handleSetValue}
-      width="100%"
-      options={options}
-    />
-  );
+	return (
+		<Dropdown
+			selected={props.value}
+			placeholder={displayTexts[props.value]}
+			onSelected={props.handleSetValue}
+			width="100%"
+			options={options}
+		/>
+	);
 }
 
 export const ghost_form: FeatureChoiced = {
-  name: 'Призрак: форма',
-  category: 'Призрак',
-  description:
-    'Персонаж — внешность тела или выбранного персонажа из меню. Можно выбрать обычного призрака. Остальные формы требуют подписку BYOND.',
-  component: GhostFormInput,
+	name: 'Призрак: форма',
+	category: 'Призрак',
+	description:
+		'Персонаж — внешность тела или выбранного персонажа из меню. Можно выбрать обычного призрака. Остальные формы требуют подписку BYOND.',
+	component: GhostFormInput,
 };
 
 export const ghost_hud: FeatureToggle = {
-  name: 'Призрак: HUD',
-  category: 'Призрак',
-  description: 'Переключает наличие кнопок на HUD призрака.',
-  component: CheckboxInput,
+	name: 'Призрак: HUD',
+	category: 'Призрак',
+	description: 'Переключает наличие кнопок на HUD призрака.',
+	component: CheckboxInput,
 };
 
 export const ghost_orbit: FeatureChoiced = {
-  name: 'Призрак: орбитирование',
-  category: 'Призрак',
-  description: `
+	name: 'Призрак: орбитирование',
+	category: 'Призрак',
+	description: `
     Форма, по которой ваш призрак будет орбитировать.
     Необходима подписка BYOND.
   `,
-  component: (
-    props: FeatureValueProps<string, string, FeatureChoicedServerData>,
-  ) => {
-    const { data } = useBackend<PreferencesMenuData>();
+	component: (props: FeatureValueProps<string, string, FeatureChoicedServerData>) => {
+		const { data } = useBackend<PreferencesMenuData>();
 
-    return (
-      <FeatureDropdownInput {...props} disabled={!data.content_unlocked} />
-    );
-  },
+		return <FeatureDropdownInput {...props} disabled={!data.content_unlocked} />;
+	},
 };
 
 export const ghost_others: FeatureChoiced = {
-  name: 'Призрак: окружающие',
-  category: 'Призрак',
-  description: `
+	name: 'Призрак: окружающие',
+	category: 'Призрак',
+	description: `
     Должны ли призраки других показываться с их настройками, только с их
     стандартным спрайтом, или только показывать их стандартным белым призраком?
   `,
-  component: FeatureDropdownInput,
+	component: FeatureDropdownInput,
 };
 
 export const inquisitive_ghost: FeatureToggle = {
-  name: 'Призрак: осмотр',
-  category: 'Призрак',
-  description: 'Нажатие по чему-то будет вызывать осмотр.',
-  component: CheckboxInput,
+	name: 'Призрак: осмотр',
+	category: 'Призрак',
+	description: 'Нажатие по чему-то будет вызывать осмотр.',
+	component: CheckboxInput,
 };
 
 export const ghost_roles: FeatureToggle = {
-  name: 'Получать гост-роли',
-  category: 'Призрак',
-  description: `
+	name: 'Получать гост-роли',
+	category: 'Призрак',
+	description: `
     Если вы отключите это, вы не будете получать оповещения о гост-ролях, вообще!
     Каждое оповещение БУДЕТ заглушено для вас, когда вы являетесь призраком.
     Полезная опция для тех, кто не хочет играть на гост-ролях или не любит их
     оповещения, используйте на свой страх и риск.
 `,
-  component: CheckboxInput,
+	component: CheckboxInput,
 };

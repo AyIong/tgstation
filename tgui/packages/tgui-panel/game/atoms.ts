@@ -19,9 +19,9 @@ export const characterProfilesAtom = atom<string[]>([]);
  */
 const nowAtom = atom(0);
 nowAtom.onMount = (set) => {
-  set(Date.now());
-  const id = setInterval(() => set(Date.now()), 1000);
-  return () => clearInterval(id);
+	set(Date.now());
+	const id = setInterval(() => set(Date.now()), 1000);
+	return () => clearInterval(id);
 };
 
 /**
@@ -32,18 +32,18 @@ nowAtom.onMount = (set) => {
  * rerenders once lost (value stays equal).
  */
 export const connectionLostAtAtom = atom<number | null>((get) => {
-  const lastPingedAt = get(lastPingedAtAtom);
-  if (!lastPingedAt) return null;
+	const lastPingedAt = get(lastPingedAtAtom);
+	if (!lastPingedAt) return null;
 
-  const now = get(nowAtom);
-  const deadline = lastPingedAt + CONNECTION_LOST_AFTER;
+	const now = get(nowAtom);
+	const deadline = lastPingedAt + CONNECTION_LOST_AFTER;
 
-  return now >= deadline ? deadline : null;
+	return now >= deadline ? deadline : null;
 });
 
 //------- Convenience --------------------------------------------------------//
 
 export const gameAtom = atom((get) => ({
-  roundRestartedAt: get(roundRestartedAtAtom),
-  connectionLostAt: get(connectionLostAtAtom),
+	roundRestartedAt: get(roundRestartedAtAtom),
+	connectionLostAt: get(connectionLostAtAtom),
 }));

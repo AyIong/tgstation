@@ -1,15 +1,7 @@
 import { sortBy } from 'es-toolkit';
 import { filter } from 'es-toolkit/compat';
 import { useState } from 'react';
-import {
-  Button,
-  ByondUi,
-  Input,
-  NoticeBox,
-  Section,
-  Stack,
-  Tabs,
-} from 'tgui-modern/components';
+import { Button, ByondUi, Input, NoticeBox, Section, Stack, Tabs } from 'tgui-modern/components';
 import { type BooleanLike, classes } from 'tgui-modern/react';
 import { createSearch } from 'tgui-modern/string';
 
@@ -18,60 +10,57 @@ import { Window } from '../layouts';
 import { type MapData, NanoMap } from './common/NanoMap';
 
 type Data = {
-  order_bot?: string;
-  destinations?: { id: string; x: number; y: number }[];
-  neural_routes?: { name: string; ref: string }[];
-  neural_hops?: number;
-  neural_cost?: number;
-  activeCamera: Camera & { status: BooleanLike };
-  cameras: Camera[];
-  can_spy: BooleanLike;
-  mapRef: string;
-  network: string[];
-  mapData: MapData;
+	order_bot?: string;
+	destinations?: { id: string; x: number; y: number }[];
+	neural_routes?: { name: string; ref: string }[];
+	neural_hops?: number;
+	neural_cost?: number;
+	activeCamera: Camera & { status: BooleanLike };
+	cameras: Camera[];
+	can_spy: BooleanLike;
+	mapRef: string;
+	network: string[];
+	mapData: MapData;
 };
 
 type Camera = {
-  name: string;
-  ref: string;
-  x: number;
-  y: number;
-  z: number;
-  status: BooleanLike;
+	name: string;
+	ref: string;
+	x: number;
+	y: number;
+	z: number;
+	status: BooleanLike;
 };
 
 /**
  * Returns previous and next camera names relative to the currently
  * active camera.
  */
-const prevNextCamera = (
-  cameras: Camera[],
-  activeCamera: Camera & { status: BooleanLike },
-) => {
-  if (!activeCamera || cameras.length < 2) {
-    return [];
-  }
+const prevNextCamera = (cameras: Camera[], activeCamera: Camera & { status: BooleanLike }) => {
+	if (!activeCamera || cameras.length < 2) {
+		return [];
+	}
 
-  const index = cameras.findIndex((camera) => camera.ref === activeCamera.ref);
+	const index = cameras.findIndex((camera) => camera.ref === activeCamera.ref);
 
-  switch (index) {
-    case -1: // Current camera is not in the list
-      return [cameras[cameras.length - 1].ref, cameras[0].ref];
+	switch (index) {
+		case -1: // Current camera is not in the list
+			return [cameras[cameras.length - 1].ref, cameras[0].ref];
 
-    case 0: // First camera
-      if (cameras.length === 2) return [cameras[1].ref, cameras[1].ref]; // Only two
+		case 0: // First camera
+			if (cameras.length === 2) return [cameras[1].ref, cameras[1].ref]; // Only two
 
-      return [cameras[cameras.length - 1].ref, cameras[index + 1].ref];
+			return [cameras[cameras.length - 1].ref, cameras[index + 1].ref];
 
-    case cameras.length - 1: // Last camera
-      if (cameras.length === 2) return [cameras[0].ref, cameras[0].ref];
+		case cameras.length - 1: // Last camera
+			if (cameras.length === 2) return [cameras[0].ref, cameras[0].ref];
 
-      return [cameras[index - 1].ref, cameras[0].ref];
+			return [cameras[index - 1].ref, cameras[0].ref];
 
-    default:
-      // Middle camera
-      return [cameras[index - 1].ref, cameras[index + 1].ref];
-  }
+		default:
+			// Middle camera
+			return [cameras[index - 1].ref, cameras[index + 1].ref];
+	}
 };
 
 /**
@@ -80,300 +69,285 @@ const prevNextCamera = (
  * Filters cameras, applies search terms and sorts the alphabetically.
  */
 const selectCameras = (cameras: Camera[], searchText = ''): Camera[] => {
-  let queriedCameras = filter(cameras, (camera: Camera) => !!camera.name);
-  if (searchText) {
-    const testSearch = createSearch(
-      searchText,
-      (camera: Camera) => camera.name,
-    );
-    queriedCameras = filter(queriedCameras, testSearch);
-  }
-  queriedCameras = sortBy(queriedCameras, [(c) => c.name]);
+	let queriedCameras = filter(cameras, (camera: Camera) => !!camera.name);
+	if (searchText) {
+		const testSearch = createSearch(searchText, (camera: Camera) => camera.name);
+		queriedCameras = filter(queriedCameras, testSearch);
+	}
+	queriedCameras = sortBy(queriedCameras, [(c) => c.name]);
 
-  return queriedCameras;
+	return queriedCameras;
 };
 
-export const CameraConsole220 = (props) => {
-  const { data } = useBackend<Data>();
-  return (
-    <Window width={1170} height={775}>
-      <Window.Content
-        className={data.neural_routes ? 'ChromieKnight' : undefined}
-      >
-        <Stack vertical fill g={0}>
-          <Stack.Item>
-            <NeuralCameraRoutes />
-            <NeuralBotOrders />
-          </Stack.Item>
-          <Stack.Item grow minHeight={0}>
-            <CameraContent />
-          </Stack.Item>
-        </Stack>
-      </Window.Content>
-    </Window>
-  );
+export const CameraConsole220 = (_props) => {
+	const { data } = useBackend<Data>();
+	return (
+		<Window width={1170} height={775}>
+			<Window.Content className={data.neural_routes ? 'ChromieKnight' : undefined}>
+				<Stack vertical fill g={0}>
+					<Stack.Item>
+						<NeuralCameraRoutes />
+						<NeuralBotOrders />
+					</Stack.Item>
+					<Stack.Item grow minHeight={0}>
+						<CameraContent />
+					</Stack.Item>
+				</Stack>
+			</Window.Content>
+		</Window>
+	);
 };
 
-export const CameraContent = (props) => {
-  const [searchText, setSearchText] = useState('');
-  const [tab, setTab] = useState('Map');
-  const decideTab = (tab) => {
-    switch (tab) {
-      case 'List':
-        return (
-          <CameraListSelector
-            searchText={searchText}
-            setSearchText={setSearchText}
-          />
-        );
-      case 'Map':
-        return <CameraMapSelector />;
-      default:
-        return "WE SHOULDN'T BE HERE!";
-    }
-  };
+export const CameraContent = (_props) => {
+	const [searchText, setSearchText] = useState('');
+	const [tab, setTab] = useState('Map');
+	const decideTab = (tab) => {
+		switch (tab) {
+			case 'List':
+				return <CameraListSelector searchText={searchText} setSearchText={setSearchText} />;
+			case 'Map':
+				return <CameraMapSelector />;
+			default:
+				return "WE SHOULDN'T BE HERE!";
+		}
+	};
 
-  return (
-    <Stack fill g={0}>
-      <Stack.Item grow minWidth={0}>
-        <Stack fill vertical g={0}>
-          <Stack.Item textAlign="center">
-            <Tabs fluid>
-              <Tabs.Tab
-                key="Map"
-                icon={{
-                  name: 'map-marked-alt',
-                }}
-                selected={tab === 'Map'}
-                onClick={() => setTab('Map')}
-              >
-                Карта
-              </Tabs.Tab>
-              <Tabs.Tab
-                key="List"
-                icon={{
-                  name: 'table',
-                }}
-                selected={tab === 'List'}
-                onClick={() => setTab('List')}
-              >
-                Список
-              </Tabs.Tab>
-            </Tabs>
-          </Stack.Item>
-          <Stack.Item grow>{decideTab(tab)}</Stack.Item>
-        </Stack>
-      </Stack.Item>
-      <Stack.Item grow={tab === 'Map' ? 1.5 : 3}>
-        <CameraControls searchText={searchText} />
-      </Stack.Item>
-    </Stack>
-  );
+	return (
+		<Stack fill g={0}>
+			<Stack.Item grow minWidth={0}>
+				<Stack fill vertical g={0}>
+					<Stack.Item textAlign="center">
+						<Tabs fluid>
+							<Tabs.Tab
+								key="Map"
+								icon={{
+									name: 'map-marked-alt',
+								}}
+								selected={tab === 'Map'}
+								onClick={() => setTab('Map')}
+							>
+								Карта
+							</Tabs.Tab>
+							<Tabs.Tab
+								key="List"
+								icon={{
+									name: 'table',
+								}}
+								selected={tab === 'List'}
+								onClick={() => setTab('List')}
+							>
+								Список
+							</Tabs.Tab>
+						</Tabs>
+					</Stack.Item>
+					<Stack.Item grow>{decideTab(tab)}</Stack.Item>
+				</Stack>
+			</Stack.Item>
+			<Stack.Item grow={tab === 'Map' ? 1.5 : 3}>
+				<CameraControls searchText={searchText} />
+			</Stack.Item>
+		</Stack>
+	);
 };
 
 const CameraListSelector = (props) => {
-  const { act, data } = useBackend<Data>();
-  const { searchText, setSearchText } = props;
-  const { activeCamera } = data;
-  const cameras = selectCameras(data.cameras, searchText);
+	const { act, data } = useBackend<Data>();
+	const { searchText, setSearchText } = props;
+	const { activeCamera } = data;
+	const cameras = selectCameras(data.cameras, searchText);
 
-  return (
-    <Stack fill vertical>
-      <Stack.Item mt={1}>
-        <Input
-          autoFocus
-          expensive
-          fluid
-          placeholder="Search for a camera"
-          onChange={setSearchText}
-          value={searchText}
-        />
-      </Stack.Item>
-      <Stack.Item grow>
-        <Section fill scrollable>
-          {cameras.map((camera) => (
-            // We're not using the component here because performance
-            // would be absolutely abysmal (50+ ms for each re-render).
-            <div
-              key={camera.ref}
-              title={camera.name}
-              className={classes([
-                'Button',
-                'Button--fluid',
-                'Button--color--transparent',
-                'Button--ellipsis',
-                activeCamera?.ref === camera.ref
-                  ? 'Button--selected'
-                  : 'candystripe',
-              ])}
-              onClick={() =>
-                act('switch_camera', {
-                  camera: camera.ref,
-                })
-              }
-            >
-              {camera.name}
-            </div>
-          ))}
-        </Section>
-      </Stack.Item>
-    </Stack>
-  );
+	return (
+		<Stack fill vertical>
+			<Stack.Item mt={1}>
+				<Input
+					autoFocus
+					expensive
+					fluid
+					placeholder="Search for a camera"
+					onChange={setSearchText}
+					value={searchText}
+				/>
+			</Stack.Item>
+			<Stack.Item grow>
+				<Section fill scrollable>
+					{cameras.map((camera) => (
+						// We're not using the component here because performance
+						// would be absolutely abysmal (50+ ms for each re-render).
+						<div
+							key={camera.ref}
+							title={camera.name}
+							className={classes([
+								'Button',
+								'Button--fluid',
+								'Button--color--transparent',
+								'Button--ellipsis',
+								activeCamera?.ref === camera.ref ? 'Button--selected' : 'candystripe',
+							])}
+							onClick={() =>
+								act('switch_camera', {
+									camera: camera.ref,
+								})
+							}
+						>
+							{camera.name}
+						</div>
+					))}
+				</Section>
+			</Stack.Item>
+		</Stack>
+	);
 };
 
-export const CameraMapSelector = (props) => {
-  const { act, data } = useBackend<Data>();
-  const { activeCamera, mapData } = data;
-  const cameras = selectCameras(data.cameras, '');
-  const [selectedLevel, setSelectedLevel] = useState<number>(mapData.mainFloor);
+export const CameraMapSelector = (_props) => {
+	const { act, data } = useBackend<Data>();
+	const { activeCamera, mapData } = data;
+	const cameras = selectCameras(data.cameras, '');
+	const [selectedLevel, setSelectedLevel] = useState<number>(mapData.mainFloor);
 
-  return (
-    <NanoMap mapData={mapData} onLevelChange={setSelectedLevel}>
-      {cameras.map((camera) => (
-        <NanoMap.Button
-          key={camera.ref}
-          posX={camera.x}
-          posY={camera.y}
-          tooltip={camera.name}
-          color={!camera.status && 'bad'}
-          selected={activeCamera?.ref === camera.ref}
-          hidden={camera.z !== selectedLevel}
-          onClick={() =>
-            act('switch_camera', {
-              camera: camera.ref,
-            })
-          }
-        />
-      ))}
-    </NanoMap>
-  );
+	return (
+		<NanoMap mapData={mapData} onLevelChange={setSelectedLevel}>
+			{cameras.map((camera) => (
+				<NanoMap.Button
+					key={camera.ref}
+					posX={camera.x}
+					posY={camera.y}
+					tooltip={camera.name}
+					color={!camera.status && 'bad'}
+					selected={activeCamera?.ref === camera.ref}
+					hidden={camera.z !== selectedLevel}
+					onClick={() =>
+						act('switch_camera', {
+							camera: camera.ref,
+						})
+					}
+				/>
+			))}
+		</NanoMap>
+	);
 };
 
 const CameraControls = (props: { searchText: string }) => {
-  const { act, data } = useBackend<Data>();
-  const { activeCamera, can_spy, mapRef } = data;
-  const { searchText } = props;
+	const { act, data } = useBackend<Data>();
+	const { activeCamera, can_spy, mapRef } = data;
+	const { searchText } = props;
 
-  const cameras = selectCameras(data.cameras, searchText);
-  const [prevCamera, nextCamera] = prevNextCamera(cameras, activeCamera);
+	const cameras = selectCameras(data.cameras, searchText);
+	const [prevCamera, nextCamera] = prevNextCamera(cameras, activeCamera);
 
-  return (
-    <Section fill>
-      <Stack fill vertical>
-        <Stack.Item>
-          <Stack fill>
-            <Stack.Item grow>
-              {activeCamera?.status ? (
-                <NoticeBox info>{activeCamera.name}</NoticeBox>
-              ) : (
-                <NoticeBox danger>No input signal</NoticeBox>
-              )}
-            </Stack.Item>
-            <Stack.Item>
-              {!!can_spy && (
-                <Button
-                  startIcon="magnifying-glass"
-                  tooltip="Track Person"
-                  onClick={() => act('start_tracking')}
-                />
-              )}
-            </Stack.Item>
-            <Stack.Item>
-              <Button
-                startIcon="chevron-left"
-                disabled={!prevCamera}
-                onClick={() =>
-                  act('switch_camera', {
-                    camera: prevCamera,
-                  })
-                }
-              />
-            </Stack.Item>
-            <Stack.Item>
-              <Button
-                startIcon="chevron-right"
-                disabled={!nextCamera}
-                onClick={() =>
-                  act('switch_camera', {
-                    camera: nextCamera,
-                  })
-                }
-              />
-            </Stack.Item>
-          </Stack>
-        </Stack.Item>
-        <Stack.Item grow>
-          <ByondUi
-            height="100%"
-            width="100%"
-            params={{
-              id: mapRef,
-              type: 'map',
-            }}
-          />
-        </Stack.Item>
-      </Stack>
-    </Section>
-  );
+	return (
+		<Section fill>
+			<Stack fill vertical>
+				<Stack.Item>
+					<Stack fill>
+						<Stack.Item grow>
+							{activeCamera?.status ? (
+								<NoticeBox info>{activeCamera.name}</NoticeBox>
+							) : (
+								<NoticeBox danger>No input signal</NoticeBox>
+							)}
+						</Stack.Item>
+						<Stack.Item>
+							{!!can_spy && (
+								<Button
+									startIcon="magnifying-glass"
+									tooltip="Track Person"
+									onClick={() => act('start_tracking')}
+								/>
+							)}
+						</Stack.Item>
+						<Stack.Item>
+							<Button
+								startIcon="chevron-left"
+								disabled={!prevCamera}
+								onClick={() =>
+									act('switch_camera', {
+										camera: prevCamera,
+									})
+								}
+							/>
+						</Stack.Item>
+						<Stack.Item>
+							<Button
+								startIcon="chevron-right"
+								disabled={!nextCamera}
+								onClick={() =>
+									act('switch_camera', {
+										camera: nextCamera,
+									})
+								}
+							/>
+						</Stack.Item>
+					</Stack>
+				</Stack.Item>
+				<Stack.Item grow>
+					<ByondUi
+						height="100%"
+						width="100%"
+						params={{
+							id: mapRef,
+							type: 'map',
+						}}
+					/>
+				</Stack.Item>
+			</Stack>
+		</Section>
+	);
 };
 
 const NeuralBotOrders = () => {
-  const { act, data } = useBackend<Data>();
-  const [expanded, setExpanded] = useState(false);
-  const tiles = data.destinations;
-  if (!tiles?.length) return null;
-  const minX = Math.min(...tiles.map((tile) => tile.x));
-  const maxX = Math.max(...tiles.map((tile) => tile.x));
-  const maxY = Math.max(...tiles.map((tile) => tile.y));
-  return (
-    <Section title={`Место назначения · ${data.order_bot}`}>
-      <Button selected={expanded} onClick={() => setExpanded(!expanded)}>
-        Сетка обзора камеры
-      </Button>
-      {expanded && (
-        <div
-          className="ChromieKnight__grid"
-          style={{ gridTemplateColumns: `repeat(${maxX - minX + 1}, 2rem)` }}
-        >
-          {tiles.map((tile) => (
-            <button
-              key={tile.id}
-              type="button"
-              className="ChromieKnight__cell"
-              style={{
-                gridColumn: tile.x - minX + 1,
-                gridRow: maxY - tile.y + 1,
-              }}
-              title={`Клетка ${tile.x}, ${tile.y}`}
-              onClick={() => {
-                act('bot_order', { destination: tile.id });
-                setExpanded(false);
-              }}
-            />
-          ))}
-        </div>
-      )}
-    </Section>
-  );
+	const { act, data } = useBackend<Data>();
+	const [expanded, setExpanded] = useState(false);
+	const tiles = data.destinations;
+	if (!tiles?.length) return null;
+	const minX = Math.min(...tiles.map((tile) => tile.x));
+	const maxX = Math.max(...tiles.map((tile) => tile.x));
+	const maxY = Math.max(...tiles.map((tile) => tile.y));
+	return (
+		<Section title={`Место назначения · ${data.order_bot}`}>
+			<Button selected={expanded} onClick={() => setExpanded(!expanded)}>
+				Сетка обзора камеры
+			</Button>
+			{expanded && (
+				<div
+					className="ChromieKnight__grid"
+					style={{ gridTemplateColumns: `repeat(${maxX - minX + 1}, 2rem)` }}
+				>
+					{tiles.map((tile) => (
+						<button
+							key={tile.id}
+							type="button"
+							className="ChromieKnight__cell"
+							style={{
+								gridColumn: tile.x - minX + 1,
+								gridRow: maxY - tile.y + 1,
+							}}
+							title={`Клетка ${tile.x}, ${tile.y}`}
+							onClick={() => {
+								act('bot_order', { destination: tile.id });
+								setExpanded(false);
+							}}
+						/>
+					))}
+				</div>
+			)}
+		</Section>
+	);
 };
 
 const NeuralCameraRoutes = () => {
-  const { act, data } = useBackend<Data>();
-  if (!data.neural_routes) return null;
-  return (
-    <Section
-      title={`Camera Network · ${data.network.join(' / ')} · переходов ${data.neural_hops} · ${data.neural_cost}% / 10 с`}
-    >
-      {data.neural_routes.map((camera) => (
-        <Button
-          key={camera.ref}
-          onClick={() => act('neural_route', { camera: camera.ref })}
-        >
-          Стандартная маршрутизация: {camera.name}
-        </Button>
-      ))}
-      {data.neural_routes.length === 0 &&
-        'В поле зрения текущей камеры нет доступных переходов в другую сеть.'}
-    </Section>
-  );
+	const { act, data } = useBackend<Data>();
+	if (!data.neural_routes) return null;
+	return (
+		<Section
+			title={`Camera Network · ${data.network.join(' / ')} · переходов ${data.neural_hops} · ${data.neural_cost}% / 10 с`}
+		>
+			{data.neural_routes.map((camera) => (
+				<Button key={camera.ref} onClick={() => act('neural_route', { camera: camera.ref })}>
+					Стандартная маршрутизация: {camera.name}
+				</Button>
+			))}
+			{data.neural_routes.length === 0 &&
+				'В поле зрения текущей камеры нет доступных переходов в другую сеть.'}
+		</Section>
+	);
 };

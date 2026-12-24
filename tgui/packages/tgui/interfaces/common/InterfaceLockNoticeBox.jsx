@@ -17,45 +17,44 @@ import { useBackend } from '../../backend';
  * it's preferred to stick to defaults.
  */
 export const InterfaceLockNoticeBox = (props) => {
-  const { act, data } = useBackend();
-  const {
-    siliconUser = data.siliconUser,
-    locked = data.locked,
-    onLockStatusChange = () => act('lock'),
-    accessText = 'ID-картой',
-    preventLocking = data.preventLocking,
-  } = props;
-  // For silicon users
-  if (siliconUser) {
-    return (
-      <NoticeBox color="grey">
-        <Stack align="center">
-          <Stack.Item>Состояние блокировки интерфейса:</Stack.Item>
-          <Stack.Item grow={1} />
-          <Stack.Item>
-            <Button
-              m={0}
-              color={locked ? 'red' : 'green'}
-              startIcon={locked ? 'lock' : 'unlock'}
-              disabled={preventLocking}
-              onClick={() => {
-                if (onLockStatusChange) {
-                  onLockStatusChange(!locked);
-                }
-              }}
-            >
-              {locked ? 'Заблокирован' : 'Разблокирован'}
-            </Button>
-          </Stack.Item>
-        </Stack>
-      </NoticeBox>
-    );
-  }
-  // For everyone else
-  return (
-    <NoticeBox>
-      Проведите {accessText}, чтобы{' '}
-      {locked ? 'разблокировать' : 'заблокировать'} интерфейс.
-    </NoticeBox>
-  );
+	const { act, data } = useBackend();
+	const {
+		siliconUser = data.siliconUser,
+		locked = data.locked,
+		onLockStatusChange = () => act('lock'),
+		accessText = 'ID-картой',
+		preventLocking = data.preventLocking,
+	} = props;
+	// For silicon users
+	if (siliconUser) {
+		return (
+			<NoticeBox color="grey">
+				<Stack align="center">
+					<Stack.Item>Состояние блокировки интерфейса:</Stack.Item>
+					<Stack.Item grow={1} />
+					<Stack.Item>
+						<Button
+							m={0}
+							color={locked ? 'red' : 'green'}
+							startIcon={locked ? 'lock' : 'unlock'}
+							disabled={preventLocking}
+							onClick={() => {
+								if (onLockStatusChange) {
+									onLockStatusChange(!locked);
+								}
+							}}
+						>
+							{locked ? 'Заблокирован' : 'Разблокирован'}
+						</Button>
+					</Stack.Item>
+				</Stack>
+			</NoticeBox>
+		);
+	}
+	// For everyone else
+	return (
+		<NoticeBox>
+			Проведите {accessText}, чтобы {locked ? 'разблокировать' : 'заблокировать'} интерфейс.
+		</NoticeBox>
+	);
 };

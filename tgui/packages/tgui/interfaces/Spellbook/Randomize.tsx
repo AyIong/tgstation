@@ -3,50 +3,49 @@ import { useBackend } from '../../backend';
 import { PointLocked } from './Locked';
 import type { SpellbookData } from './types';
 
-export function Randomize(props) {
-  const { act, data } = useBackend<SpellbookData>();
-  const { points, semi_random_bonus, full_random_bonus } = data;
+export function Randomize(_props) {
+	const { act, data } = useBackend<SpellbookData>();
+	const { points, semi_random_bonus, full_random_bonus } = data;
 
-  return (
-    <Stack fill vertical>
-      {points < 10 && <PointLocked />}
-      <Stack.Item>
-        Частичная рандомизация гарантирует получение хотя бы некоторой
-        мобильности и смертоносности. Гарантировано получение заклинаний на{' '}
-        {semi_random_bonus} очков.
-      </Stack.Item>
-      <Stack.Item>
-        <Button.Confirm
-          confirmedContent="Погнали?"
-          confirmedIcon="dice-three"
-          lineHeight={6}
-          fluid
-          startIcon="dice-three"
-          onClick={() => act('semirandomize')}
-        >
-          Частичная рандомизация
-        </Button.Confirm>
-        <Divider />
-      </Stack.Item>
-      <Stack.Item>
-        Полная рандомизация даст что угодно. И назад дороги нет! Гарантировано
-        получение заклинаний на {full_random_bonus} очков.
-      </Stack.Item>
-      <Stack.Item>
-        <NoticeBox danger>
-          <Button.Confirm
-            confirmedContent="Погнали?"
-            confirmedIcon="dice"
-            lineHeight={6}
-            fluid
-            color="black"
-            startIcon="dice"
-            onClick={() => act('randomize')}
-          >
-            Полная рандомизация
-          </Button.Confirm>
-        </NoticeBox>
-      </Stack.Item>
-    </Stack>
-  );
+	return (
+		<Stack fill vertical>
+			{points < 10 && <PointLocked />}
+			<Stack.Item>
+				Частичная рандомизация гарантирует получение хотя бы некоторой мобильности и смертоносности.
+				Гарантировано получение заклинаний на {semi_random_bonus} очков.
+			</Stack.Item>
+			<Stack.Item>
+				<Button.Confirm
+					confirmedContent="Погнали?"
+					confirmedIcon="dice-three"
+					lineHeight={6}
+					fluid
+					startIcon="dice-three"
+					onClick={() => act('semirandomize')}
+				>
+					Частичная рандомизация
+				</Button.Confirm>
+				<Divider />
+			</Stack.Item>
+			<Stack.Item>
+				Полная рандомизация даст что угодно. И назад дороги нет! Гарантировано получение заклинаний
+				на {full_random_bonus} очков.
+			</Stack.Item>
+			<Stack.Item>
+				<NoticeBox danger>
+					<Button.Confirm
+						confirmedContent="Погнали?"
+						confirmedIcon="dice"
+						lineHeight={6}
+						fluid
+						color="black"
+						startIcon="dice"
+						onClick={() => act('randomize')}
+					>
+						Полная рандомизация
+					</Button.Confirm>
+				</NoticeBox>
+			</Stack.Item>
+		</Stack>
+	);
 }

@@ -4,7 +4,7 @@ import { roundRestartedAtAtom } from '../../game/atoms';
 import { store } from '../store';
 
 export function roundrestart() {
-  resetInstrumentMusic();
-  store.set(roundRestartedAtAtom, Date.now());
-  saveChatToStorage();
+	resetInstrumentMusic();
+	store.set(roundRestartedAtAtom, Date.now());
+	saveChatToStorage();
 }

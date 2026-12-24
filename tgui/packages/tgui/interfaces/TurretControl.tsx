@@ -6,57 +6,57 @@ import { Window } from '../layouts';
 import { InterfaceLockNoticeBox } from './common/InterfaceLockNoticeBox';
 
 type Data = {
-  enabled: BooleanLike;
-  lethal: BooleanLike;
-  locked: BooleanLike;
-  shootCyborgs: BooleanLike;
-  siliconUser: BooleanLike;
+	enabled: BooleanLike;
+	lethal: BooleanLike;
+	locked: BooleanLike;
+	shootCyborgs: BooleanLike;
+	siliconUser: BooleanLike;
 };
 
-export const TurretControl = (props) => {
-  const { act, data } = useBackend<Data>();
-  const { enabled, lethal, locked, siliconUser, shootCyborgs } = data;
-  const isLocked = locked && !siliconUser;
+export const TurretControl = (_props) => {
+	const { act, data } = useBackend<Data>();
+	const { enabled, lethal, locked, siliconUser, shootCyborgs } = data;
+	const isLocked = locked && !siliconUser;
 
-  return (
-    <Window width={305} height={siliconUser ? 168 : 164}>
-      <Window.Content>
-        <InterfaceLockNoticeBox />
-        <Section>
-          <LabeledList>
-            <LabeledList.Item label="Turret Status">
-              <Button
-                startIcon={enabled ? 'power-off' : 'times'}
-                selected={enabled}
-                disabled={isLocked}
-                onClick={() => act('power')}
-              >
-                {enabled ? 'Enabled' : 'Disabled'}
-              </Button>
-            </LabeledList.Item>
-            <LabeledList.Item label="Turret Mode">
-              <Button
-                startIcon={lethal ? 'exclamation-triangle' : 'minus-circle'}
-                color={lethal ? 'bad' : 'average'}
-                disabled={isLocked}
-                onClick={() => act('mode')}
-              >
-                {lethal ? 'Lethal' : 'Stun'}
-              </Button>
-            </LabeledList.Item>
-            <LabeledList.Item label="Target Cyborgs">
-              <Button
-                startIcon={shootCyborgs ? 'check' : 'times'}
-                selected={shootCyborgs}
-                disabled={isLocked}
-                onClick={() => act('shoot_silicons')}
-              >
-                {shootCyborgs ? 'Yes' : 'No'}
-              </Button>
-            </LabeledList.Item>
-          </LabeledList>
-        </Section>
-      </Window.Content>
-    </Window>
-  );
+	return (
+		<Window width={305} height={siliconUser ? 168 : 164}>
+			<Window.Content>
+				<InterfaceLockNoticeBox />
+				<Section>
+					<LabeledList>
+						<LabeledList.Item label="Turret Status">
+							<Button
+								startIcon={enabled ? 'power-off' : 'times'}
+								selected={enabled}
+								disabled={isLocked}
+								onClick={() => act('power')}
+							>
+								{enabled ? 'Enabled' : 'Disabled'}
+							</Button>
+						</LabeledList.Item>
+						<LabeledList.Item label="Turret Mode">
+							<Button
+								startIcon={lethal ? 'exclamation-triangle' : 'minus-circle'}
+								color={lethal ? 'bad' : 'average'}
+								disabled={isLocked}
+								onClick={() => act('mode')}
+							>
+								{lethal ? 'Lethal' : 'Stun'}
+							</Button>
+						</LabeledList.Item>
+						<LabeledList.Item label="Target Cyborgs">
+							<Button
+								startIcon={shootCyborgs ? 'check' : 'times'}
+								selected={shootCyborgs}
+								disabled={isLocked}
+								onClick={() => act('shoot_silicons')}
+							>
+								{shootCyborgs ? 'Yes' : 'No'}
+							</Button>
+						</LabeledList.Item>
+					</LabeledList>
+				</Section>
+			</Window.Content>
+		</Window>
+	);
 };

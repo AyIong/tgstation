@@ -4,23 +4,23 @@ import { NoticeBox, VirtualList } from 'tgui-modern/components';
 import { Vent } from '../../common/AtmosControls';
 import type { AirAlarmData } from '../types';
 
-export function AirAlarmControlVents(props) {
-  const { data } = useBackend<AirAlarmData>();
-  const { vents } = data;
+export function AirAlarmControlVents(_props) {
+	const { data } = useBackend<AirAlarmData>();
+	const { vents } = data;
 
-  if (!vents || vents.length === 0) {
-    return (
-      <NoticeBox info textAlign="center">
-        Nothing to show
-      </NoticeBox>
-    );
-  }
+	if (!vents || vents.length === 0) {
+		return (
+			<NoticeBox info textAlign="center">
+				Nothing to show
+			</NoticeBox>
+		);
+	}
 
-  return (
-    <VirtualList>
-      {vents.map((vent) => (
-        <Vent key={vent.refID} {...vent} />
-      ))}
-    </VirtualList>
-  );
+	return (
+		<VirtualList>
+			{vents.map((vent) => (
+				<Vent key={vent.refID} {...vent} />
+			))}
+		</VirtualList>
+	);
 }

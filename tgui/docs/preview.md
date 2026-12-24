@@ -38,14 +38,14 @@ JSON имеет форму штатного TGUI update:
 
 ```json
 {
-  "config": {
-    "interface": { "name": "Radio" },
-    "title": "Handheld Radio",
-    "window": { "size": [330, 210] }
-  },
-  "data": {},
-  "static_data": {},
-  "shared": {}
+	"config": {
+		"interface": { "name": "Radio" },
+		"title": "Handheld Radio",
+		"window": { "size": [330, 210] }
+	},
+	"data": {},
+	"static_data": {},
+	"shared": {}
 }
 ```
 

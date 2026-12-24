@@ -1,9 +1,6 @@
-import {
-  FeatureIconnedDropdownInput,
-  type FeatureWithIcons,
-} from '../dropdowns';
+import { FeatureIconnedDropdownInput, type FeatureWithIcons } from '../dropdowns';
 
 export const glasses: FeatureWithIcons<string> = {
-  name: 'Очки',
-  component: FeatureIconnedDropdownInput,
+	name: 'Очки',
+	component: FeatureIconnedDropdownInput,
 };

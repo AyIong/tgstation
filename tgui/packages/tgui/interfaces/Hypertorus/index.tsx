@@ -10,145 +10,141 @@ import { HypertorusRecipes } from './Recipes';
 import { HypertorusTemperatures } from './Temperatures';
 
 export type HypertorusData = {
-  start_power: number;
-  start_cooling: number;
-  start_fuel: number;
-  start_moderator: number;
-  power_level: number;
-  selected: string;
-  selectable_fuel: HypertorusFuel[];
-  base_max_temperature: number;
+	start_power: number;
+	start_cooling: number;
+	start_fuel: number;
+	start_moderator: number;
+	power_level: number;
+	selected: string;
+	selectable_fuel: HypertorusFuel[];
+	base_max_temperature: number;
 };
 
 export type HypertorusGas = {
-  id: string;
-  amount: number;
+	id: string;
+	amount: number;
 };
 
 export type HypertorusFilter = {
-  gas_id: string;
-  gas_name: string;
-  enabled: BooleanLike;
+	gas_id: string;
+	gas_name: string;
+	enabled: BooleanLike;
 };
 
 export type HypertorusFuel = {
-  id: string | null;
-  requirements: string[];
-  fusion_byproducts: string[];
-  product_gases: string[];
-  recipe_cooling_multiplier: number;
-  recipe_heating_multiplier: number;
-  energy_loss_multiplier: number;
-  fuel_consumption_multiplier: number;
-  gas_production_multiplier: number;
-  temperature_multiplier: number;
+	id: string | null;
+	requirements: string[];
+	fusion_byproducts: string[];
+	product_gases: string[];
+	recipe_cooling_multiplier: number;
+	recipe_heating_multiplier: number;
+	energy_loss_multiplier: number;
+	fuel_consumption_multiplier: number;
+	gas_production_multiplier: number;
+	temperature_multiplier: number;
 };
 
-const HypertorusMainControls = (props) => {
-  const { act, data } = useBackend<HypertorusData>();
-  const {
-    start_power,
-    start_cooling,
-    start_fuel,
-    start_moderator,
-    power_level,
-    base_max_temperature,
-  } = data;
+const HypertorusMainControls = (_props) => {
+	const { act, data } = useBackend<HypertorusData>();
+	const {
+		start_power,
+		start_cooling,
+		start_fuel,
+		start_moderator,
+		power_level,
+		base_max_temperature,
+	} = data;
 
-  return (
-    <Section>
-      <Stack>
-        <Stack.Item color="label" mb={1}>
-          {'Питание: '}
-          <Button
-            disabled={power_level > 0}
-            startIcon={start_power ? 'power-off' : 'times'}
-            selected={start_power}
-            onClick={() => act('start_power')}
-          >
-            {start_power ? 'Вкл' : 'Выкл'}
-          </Button>
-        </Stack.Item>
-        <Stack.Item color="label">
-          {'Запуск охлаждения: '}
-          <Button
-            disabled={
-              start_fuel === 1 ||
-              start_moderator === 1 ||
-              start_power === 0 ||
-              (start_cooling && power_level > 0)
-            }
-            startIcon={start_cooling ? 'power-off' : 'times'}
-            selected={start_cooling}
-            onClick={() => act('start_cooling')}
-          >
-            {start_cooling ? 'Вкл' : 'Выкл'}
-          </Button>
-        </Stack.Item>
-      </Stack>
-      <Collapsible title="Выбор рецепта">
-        <HypertorusRecipes
-          baseMaxTemperature={base_max_temperature}
-          enableRecipeSelection={power_level === 0}
-          onRecipe={(id) => act('fuel', { mode: id })}
-        />
-      </Collapsible>
-    </Section>
-  );
+	return (
+		<Section>
+			<Stack>
+				<Stack.Item color="label" mb={1}>
+					{'Питание: '}
+					<Button
+						disabled={power_level > 0}
+						startIcon={start_power ? 'power-off' : 'times'}
+						selected={start_power}
+						onClick={() => act('start_power')}
+					>
+						{start_power ? 'Вкл' : 'Выкл'}
+					</Button>
+				</Stack.Item>
+				<Stack.Item color="label">
+					{'Запуск охлаждения: '}
+					<Button
+						disabled={
+							start_fuel === 1 ||
+							start_moderator === 1 ||
+							start_power === 0 ||
+							(start_cooling && power_level > 0)
+						}
+						startIcon={start_cooling ? 'power-off' : 'times'}
+						selected={start_cooling}
+						onClick={() => act('start_cooling')}
+					>
+						{start_cooling ? 'Вкл' : 'Выкл'}
+					</Button>
+				</Stack.Item>
+			</Stack>
+			<Collapsible title="Выбор рецепта">
+				<HypertorusRecipes
+					baseMaxTemperature={base_max_temperature}
+					enableRecipeSelection={power_level === 0}
+					onRecipe={(id) => act('fuel', { mode: id })}
+				/>
+			</Collapsible>
+		</Section>
+	);
 };
 
 const HypertorusLayout = () => {
-  return (
-    <Stack className="hypertorus-layout" wrap>
-      <Stack.Item grow width="100%">
-        <HypertorusMainControls />
-      </Stack.Item>
-      <Stack.Item grow="20" width="350px" minWidth="280px">
-        <HypertorusGases />
-      </Stack.Item>
-      <Stack.Item grow width="420px" overflowX="auto">
-        <HypertorusTemperatures />
-      </Stack.Item>
-      <Stack.Item grow="4" width="580px">
-        <Stack className="hypertorus-layout" wrap>
-          <Stack.Item grow width="860px">
-            <HypertorusParameters />
-          </Stack.Item>
-          <Stack.Item grow width="580px">
-            <HypertorusSecondaryControls />
-          </Stack.Item>
-        </Stack>
-      </Stack.Item>
-      <Stack.Item grow width="100%">
-        <HypertorusWasteRemove />
-      </Stack.Item>
-    </Stack>
-  );
+	return (
+		<Stack className="hypertorus-layout" wrap>
+			<Stack.Item grow width="100%">
+				<HypertorusMainControls />
+			</Stack.Item>
+			<Stack.Item grow="20" width="350px" minWidth="280px">
+				<HypertorusGases />
+			</Stack.Item>
+			<Stack.Item grow width="420px" overflowX="auto">
+				<HypertorusTemperatures />
+			</Stack.Item>
+			<Stack.Item grow="4" width="580px">
+				<Stack className="hypertorus-layout" wrap>
+					<Stack.Item grow width="860px">
+						<HypertorusParameters />
+					</Stack.Item>
+					<Stack.Item grow width="580px">
+						<HypertorusSecondaryControls />
+					</Stack.Item>
+				</Stack>
+			</Stack.Item>
+			<Stack.Item grow width="100%">
+				<HypertorusWasteRemove />
+			</Stack.Item>
+		</Stack>
+	);
 };
 
-export const Hypertorus = (props) => {
-  // The HFR has a ridiculous amount of knobs and information.
-  // Ideally we'd display a large window for it all...
-  const idealWidth = 850,
-    idealHeight = 980;
+export const Hypertorus = (_props) => {
+	// The HFR has a ridiculous amount of knobs and information.
+	// Ideally we'd display a large window for it all...
+	const idealWidth = 850,
+		idealHeight = 980;
 
-  // ...but we should check for small screens, to play nicely with eg laptops.
-  const winWidth = window.screen.availWidth;
-  const winHeight = window.screen.availHeight;
+	// ...but we should check for small screens, to play nicely with eg laptops.
+	const winWidth = window.screen.availWidth;
+	const winHeight = window.screen.availHeight;
 
-  // Make sure we don't start larger than 50%/80% of screen width/height.
-  const width = Math.min(idealWidth, winWidth * 0.5);
-  const height = Math.min(idealHeight, winHeight * 0.8);
+	// Make sure we don't start larger than 50%/80% of screen width/height.
+	const width = Math.min(idealWidth, winWidth * 0.5);
+	const height = Math.min(idealHeight, winHeight * 0.8);
 
-  return (
-    <Window
-      title="Панель управления Hypertorus Fusion Reactor"
-      width={width}
-      height={height}
-    >
-      <Window.Content scrollable>
-        <HypertorusLayout />
-      </Window.Content>
-    </Window>
-  );
+	return (
+		<Window title="Панель управления Hypertorus Fusion Reactor" width={width} height={height}>
+			<Window.Content scrollable>
+				<HypertorusLayout />
+			</Window.Content>
+		</Window>
+	);
 };

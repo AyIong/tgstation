@@ -6,33 +6,33 @@ import { Window } from '../layouts';
 import { NukeKeypad } from './NuclearBomb';
 
 type Data = {
-  input_code: string;
-  locked: BooleanLike;
-  lock_set: BooleanLike;
-  lock_code: BooleanLike;
+	input_code: string;
+	locked: BooleanLike;
+	lock_set: BooleanLike;
+	lock_code: BooleanLike;
 };
 
-export const LockedSafe = (props) => {
-  const { act, data } = useBackend<Data>();
-  const { input_code, locked, lock_code } = data;
-  return (
-    <Window width={300} height={400} theme="ntos">
-      <Window.Content>
-        <Box m="6px">
-          <Box mb="6px" className="NuclearBomb__displayBox">
-            {input_code}
-          </Box>
-          <Box className="NuclearBomb__displayBox">
-            {!lock_code && 'No password set.'}
-            {!!lock_code && (!locked ? 'Unlocked' : 'Locked')}
-          </Box>
-          <Stack ml="3px" mt="10px">
-            <Stack.Item>
-              <NukeKeypad />
-            </Stack.Item>
-          </Stack>
-        </Box>
-      </Window.Content>
-    </Window>
-  );
+export const LockedSafe = (_props) => {
+	const { act, data } = useBackend<Data>();
+	const { input_code, locked, lock_code } = data;
+	return (
+		<Window width={300} height={400} theme="ntos">
+			<Window.Content>
+				<Box m="6px">
+					<Box mb="6px" className="NuclearBomb__displayBox">
+						{input_code}
+					</Box>
+					<Box className="NuclearBomb__displayBox">
+						{!lock_code && 'No password set.'}
+						{!!lock_code && (!locked ? 'Unlocked' : 'Locked')}
+					</Box>
+					<Stack ml="3px" mt="10px">
+						<Stack.Item>
+							<NukeKeypad />
+						</Stack.Item>
+					</Stack>
+				</Box>
+			</Window.Content>
+		</Window>
+	);
 };

@@ -1,58 +1,54 @@
 :root {
-  --mineswepper-border-base: var(--background-color);
-  --mineswepper-border: hsl(
-    from var(--mineswepper-border-base) h s calc(l + 20)
-  );
+	--mineswepper-border-base: var(--background-color);
+	--mineswepper-border: hsl(from var(--mineswepper-border-base) h s calc(l + 20));
 
-  &.theme-ntOS95 {
-    --mineswepper-border-base: var(--section-background);
-  }
+	&.theme-ntOS95 {
+		--mineswepper-border-base: var(--section-background);
+	}
 }
 
 .Minesweeper__closed {
-  cursor: var(--cursor-pointer);
-  vertical-align: middle;
-  border: var(--border-width-2) outset var(--mineswepper-border) !important;
-  outline: none !important;
-  transition-duration: 0s;
+	cursor: var(--cursor-pointer);
+	vertical-align: middle;
+	border: var(--border-width-2) outset var(--mineswepper-border);
+	outline: none;
+	transition-duration: 0s;
 
-  &:hover {
-    border-color: hsl(
-      from var(--mineswepper-border) h s calc(l + 10)
-    ) !important;
-  }
+	&:hover {
+		border-color: hsl(from var(--mineswepper-border) h s calc(l + 10));
+	}
 }
 
 .Minesweeper__open {
-  position: relative;
-  pointer-events: none;
-  vertical-align: middle;
-  text-align: center;
-  font-size: medium;
-  background-color: hsl(from var(--mineswepper-border-base) h s calc(l + 7.5));
-  outline: none !important;
+	position: relative;
+	pointer-events: none;
+	vertical-align: middle;
+	text-align: center;
+	font-size: medium;
+	background-color: hsl(from var(--mineswepper-border-base) h s calc(l + 7.5));
+	outline: none;
 }
 
 .Minesweeper__list {
-  tr > td {
-    text-align: center;
-  }
+	tr > td {
+		text-align: center;
+	}
 
-  tr:not(:first-child) {
-    cursor: var(--cursor-pointer);
-    height: 2em;
-    line-height: 1.75em;
-    transition: background-color 50ms;
+	tr:not(:first-child) {
+		cursor: var(--cursor-pointer);
+		height: 2em;
+		line-height: 1.75em;
+		transition: background-color 50ms;
 
-    &:hover,
-    &:active {
-      background-color: var(--background-color);
-    }
-  }
+		&:hover,
+		&:active {
+			background-color: var(--background-color);
+		}
+	}
 }
 
 .Minesweeper__infobox {
-  user-select: none;
-  max-height: 8em;
-  border: var(--border-width-3) outset var(--mineswepper-border);
+	user-select: none;
+	max-height: 8em;
+	border: var(--border-width-3) outset var(--mineswepper-border);
 }

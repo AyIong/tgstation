@@ -4,23 +4,23 @@ import { NoticeBox, VirtualList } from 'tgui-modern/components';
 import { Scrubber } from '../../common/AtmosControls';
 import type { AirAlarmData } from '../types';
 
-export function AirAlarmControlScrubbers(props) {
-  const { data } = useBackend<AirAlarmData>();
-  const { scrubbers } = data;
+export function AirAlarmControlScrubbers(_props) {
+	const { data } = useBackend<AirAlarmData>();
+	const { scrubbers } = data;
 
-  if (!scrubbers || scrubbers.length === 0) {
-    return (
-      <NoticeBox info textAlign="center">
-        Nothing to show
-      </NoticeBox>
-    );
-  }
+	if (!scrubbers || scrubbers.length === 0) {
+		return (
+			<NoticeBox info textAlign="center">
+				Nothing to show
+			</NoticeBox>
+		);
+	}
 
-  return (
-    <VirtualList>
-      {scrubbers.map((scrubber) => (
-        <Scrubber key={scrubber.refID} {...scrubber} />
-      ))}
-    </VirtualList>
-  );
+	return (
+		<VirtualList>
+			{scrubbers.map((scrubber) => (
+				<Scrubber key={scrubber.refID} {...scrubber} />
+			))}
+		</VirtualList>
+	);
 }

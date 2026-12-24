@@ -4,9 +4,9 @@ import { Panel } from './Panel';
 
 /** Just an expandable wrapper for setup shenanigans and providers */
 export function App() {
-  return (
-    <Provider store={store}>
-      <Panel />
-    </Provider>
-  );
+	return (
+		<Provider store={store}>
+			<Panel />
+		</Provider>
+	);
 }

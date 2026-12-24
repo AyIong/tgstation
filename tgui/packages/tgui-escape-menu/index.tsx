@@ -9,24 +9,24 @@ import { updateScaling } from './scaling';
 let reactRoot: Root | null = null;
 
 document.onreadystatechange = () => {
-  if (document.readyState !== 'complete') return;
+	if (document.readyState !== 'complete') return;
 
-  updateScaling();
+	updateScaling();
 
-  window.addEventListener('resize', () => {
-    if (isResizeFrozen()) return;
-    updateScaling();
-  });
+	window.addEventListener('resize', () => {
+		if (isResizeFrozen()) return;
+		updateScaling();
+	});
 
-  if (!reactRoot) {
-    const root = document.getElementById('react-root');
-    reactRoot = createRoot(root!);
-  }
+	if (!reactRoot) {
+		const root = document.getElementById('react-root');
+		reactRoot = createRoot(root!);
+	}
 
-  reactRoot.render(<EscapeMenu />);
+	reactRoot.render(<EscapeMenu />);
 
-  Byond.subscribeTo('asset/stylesheet', loadStyleSheet);
-  Byond.subscribeTo('asset/mappings', (payload: Record<string, string>) => {
-    loadMappings(payload, assetMap);
-  });
+	Byond.subscribeTo('asset/stylesheet', loadStyleSheet);
+	Byond.subscribeTo('asset/mappings', (payload: Record<string, string>) => {
+		loadMappings(payload, assetMap);
+	});
 };

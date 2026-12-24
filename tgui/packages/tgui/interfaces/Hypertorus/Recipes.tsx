@@ -5,22 +5,22 @@ import { Box, Button, Icon, Table, Tooltip } from 'tgui-modern/components';
 import type { HypertorusData } from '.';
 
 type Recipe = {
-  param: string;
-  label: string;
-  icon: string | string[];
-  scale: number;
-  override_base?: number;
-  tooltip?: (value: number, data: any) => string;
+	param: string;
+	label: string;
+	icon: string | string[];
+	scale: number;
+	override_base?: number;
+	tooltip?: (value: number, data: any) => string;
 };
 
 type GasCellProps = {
-  gasid: string;
+	gasid: string;
 };
 
 type RecipeProps = {
-  baseMaxTemperature: number;
-  enableRecipeSelection: boolean;
-  onRecipe: (recipe: string) => void;
+	baseMaxTemperature: number;
+	enableRecipeSelection: boolean;
+	onRecipe: (recipe: string) => void;
 };
 
 /*
@@ -51,184 +51,173 @@ type RecipeProps = {
  *
  */
 const recipe_effect_structure: Recipe[] = [
-  {
-    param: 'recipe_cooling_multiplier',
-    label: 'Cooling',
-    icon: 'snowflake-o',
-    scale: 3,
-  },
-  {
-    param: 'recipe_heating_multiplier',
-    label: 'Heating',
-    icon: 'fire',
-    scale: 3,
-  },
-  {
-    param: 'energy_loss_multiplier',
-    label: 'Energy loss',
-    icon: 'sun-o',
-    scale: 3,
-  },
-  {
-    param: 'fuel_consumption_multiplier',
-    label: 'Fuel use',
-    icon: ['window-minimize', 'arrow-down'],
-    scale: 1.5,
-  },
-  {
-    param: 'gas_production_multiplier',
-    label: 'Production',
-    icon: ['window-minimize', 'arrow-up'],
-    scale: 1.5,
-  },
-  {
-    param: 'temperature_multiplier',
-    label: 'Max temperature',
-    icon: 'thermometer-full',
-    override_base: 0.85,
-    scale: 1.15,
-    tooltip: (v, d) =>
-      `Maximum: ${(d.baseMaxTemperature * v).toExponential()} K`,
-  },
+	{
+		param: 'recipe_cooling_multiplier',
+		label: 'Cooling',
+		icon: 'snowflake-o',
+		scale: 3,
+	},
+	{
+		param: 'recipe_heating_multiplier',
+		label: 'Heating',
+		icon: 'fire',
+		scale: 3,
+	},
+	{
+		param: 'energy_loss_multiplier',
+		label: 'Energy loss',
+		icon: 'sun-o',
+		scale: 3,
+	},
+	{
+		param: 'fuel_consumption_multiplier',
+		label: 'Fuel use',
+		icon: ['window-minimize', 'arrow-down'],
+		scale: 1.5,
+	},
+	{
+		param: 'gas_production_multiplier',
+		label: 'Production',
+		icon: ['window-minimize', 'arrow-up'],
+		scale: 1.5,
+	},
+	{
+		param: 'temperature_multiplier',
+		label: 'Max temperature',
+		icon: 'thermometer-full',
+		override_base: 0.85,
+		scale: 1.15,
+		tooltip: (v, d) => `Maximum: ${(d.baseMaxTemperature * v).toExponential()} K`,
+	},
 ];
 
 const effect_to_icon = (effect_value, effect_scale, base) => {
-  if (effect_value === base) {
-    return 'minus';
-  }
-  if (effect_value > base) {
-    if (effect_value > base * effect_scale) {
-      return 'angle-double-up';
-    }
-    return 'angle-up';
-  }
-  if (effect_value < base / effect_scale) {
-    return 'angle-double-down';
-  }
-  return 'angle-down';
+	if (effect_value === base) {
+		return 'minus';
+	}
+	if (effect_value > base) {
+		if (effect_value > base * effect_scale) {
+			return 'angle-double-up';
+		}
+		return 'angle-up';
+	}
+	if (effect_value < base / effect_scale) {
+		return 'angle-double-down';
+	}
+	return 'angle-down';
 };
 
 const MemoRow = (props) => {
-  const { active, children, key, ...rest } = props;
-  return (
-    <Table.Row
-      className={`hypertorus-recipes__row${
-        active ? ' hypertorus-recipes__activerow' : ''
-      }`}
-      {...rest}
-    >
-      {children}
-    </Table.Row>
-  );
+	const { active, children, key, ...rest } = props;
+	return (
+		<Table.Row
+			className={`hypertorus-recipes__row${active ? ' hypertorus-recipes__activerow' : ''}`}
+			{...rest}
+		>
+			{children}
+		</Table.Row>
+	);
 };
 
 const GasCellItem = (props: GasCellProps) => {
-  const { gasid, ...rest } = props;
+	const { gasid, ...rest } = props;
 
-  if (!gasid) return <Table.Cell />;
+	if (!gasid) return <Table.Cell />;
 
-  return (
-    <Table.Cell key={gasid} {...rest}>
-      <Box color={getGasColor(gasid)}>{getGasLabel(gasid)}</Box>
-    </Table.Cell>
-  );
+	return (
+		<Table.Cell key={gasid} {...rest}>
+			<Box color={getGasColor(gasid)}>{getGasLabel(gasid)}</Box>
+		</Table.Cell>
+	);
 };
 
 export const HypertorusRecipes = (props: RecipeProps) => {
-  const { enableRecipeSelection, onRecipe, ...rest } = props;
-  const { data } = useBackend<HypertorusData>();
-  const { selectable_fuel, selected } = data;
+	const { enableRecipeSelection, onRecipe, ...rest } = props;
+	const { data } = useBackend<HypertorusData>();
+	const { selectable_fuel, selected } = data;
 
-  return (
-    <Box overflowX="auto">
-      <Table>
-        <MemoRow header>
-          <Table.Cell />
-          <Table.Cell colSpan={2}>Топливо</Table.Cell>
-          <Table.Cell colSpan={2}>Побочные продукты синтеза</Table.Cell>
-          <Table.Cell colSpan={6}>Вырабатываемые газы</Table.Cell>
-          <Table.Cell colSpan={6}>Эффекты</Table.Cell>
-        </MemoRow>
-        <MemoRow header>
-          <Table.Cell />
-          <Table.Cell>Основное</Table.Cell>
-          <Table.Cell>Дополнительное</Table.Cell>
-          <Table.Cell colSpan={2} />
-          <Table.Cell>Tier 1</Table.Cell>
-          <Table.Cell>Tier 2</Table.Cell>
-          <Table.Cell>Tier 3</Table.Cell>
-          <Table.Cell>Tier 4</Table.Cell>
-          <Table.Cell>Tier 5</Table.Cell>
-          <Table.Cell>Tier 6</Table.Cell>
-          {
-            // Lay out our pictographic headers for effects.
-            recipe_effect_structure.map(({ param, label, icon }) => (
-              <Table.Cell key={param} color="label">
-                <Tooltip content={label}>
-                  {typeof icon === 'string' ? (
-                    <Icon className="hypertorus-recipes__icon" name={icon} />
-                  ) : (
-                    <Icon.Stack className="hypertorus-recipes__icon">
-                      {icon.map((icon) => (
-                        <Icon key={icon} name={icon} />
-                      ))}
-                    </Icon.Stack>
-                  )}
-                </Tooltip>
-              </Table.Cell>
-            ))
-          }
-        </MemoRow>
-        {selectable_fuel
-          .filter((excluded) => excluded.id)
-          .map((recipe) => {
-            const active = recipe.id === selected;
+	return (
+		<Box overflowX="auto">
+			<Table>
+				<MemoRow header>
+					<Table.Cell />
+					<Table.Cell colSpan={2}>Топливо</Table.Cell>
+					<Table.Cell colSpan={2}>Побочные продукты синтеза</Table.Cell>
+					<Table.Cell colSpan={6}>Вырабатываемые газы</Table.Cell>
+					<Table.Cell colSpan={6}>Эффекты</Table.Cell>
+				</MemoRow>
+				<MemoRow header>
+					<Table.Cell />
+					<Table.Cell>Основное</Table.Cell>
+					<Table.Cell>Дополнительное</Table.Cell>
+					<Table.Cell colSpan={2} />
+					<Table.Cell>Tier 1</Table.Cell>
+					<Table.Cell>Tier 2</Table.Cell>
+					<Table.Cell>Tier 3</Table.Cell>
+					<Table.Cell>Tier 4</Table.Cell>
+					<Table.Cell>Tier 5</Table.Cell>
+					<Table.Cell>Tier 6</Table.Cell>
+					{
+						// Lay out our pictographic headers for effects.
+						recipe_effect_structure.map(({ param, label, icon }) => (
+							<Table.Cell key={param} color="label">
+								<Tooltip content={label}>
+									{typeof icon === 'string' ? (
+										<Icon className="hypertorus-recipes__icon" name={icon} />
+									) : (
+										<Icon.Stack className="hypertorus-recipes__icon">
+											{icon.map((icon) => (
+												<Icon key={icon} name={icon} />
+											))}
+										</Icon.Stack>
+									)}
+								</Tooltip>
+							</Table.Cell>
+						))
+					}
+				</MemoRow>
+				{selectable_fuel
+					.filter((excluded) => excluded.id)
+					.map((recipe) => {
+						const active = recipe.id === selected;
 
-            return (
-              <MemoRow key={recipe.id} active={active}>
-                <Table.Cell>
-                  <Button
-                    startIcon={recipe.id === selected ? 'times' : 'power-off'}
-                    disabled={!enableRecipeSelection}
-                    key={recipe.id}
-                    selected={recipe.id === selected}
-                    onClick={onRecipe.bind(null, recipe.id)}
-                  />
-                </Table.Cell>
-                <GasCellItem gasid={recipe.requirements[0]} />
-                <GasCellItem gasid={recipe.requirements[1]} />
-                <GasCellItem gasid={recipe.fusion_byproducts[0]} />
-                <GasCellItem gasid={recipe.fusion_byproducts[1]} />
-                {recipe.product_gases.map((gasid) => (
-                  <GasCellItem key={gasid} gasid={gasid} />
-                ))}
-                {recipe_effect_structure.map(
-                  ({ param, tooltip, scale, override_base }) => {
-                    const value = recipe[param];
-                    // Note that the minus icon is wider than the arrow icons,
-                    // so we set the width to work with both without jumping.
-                    return (
-                      <Table.Cell key={param}>
-                        <Tooltip
-                          content={(tooltip || ((v) => `x${v}`))(value, rest)}
-                        >
-                          <Icon
-                            className="hypertorus-recipes__icon"
-                            name={effect_to_icon(
-                              value,
-                              scale,
-                              override_base || 1,
-                            )}
-                          />
-                        </Tooltip>
-                      </Table.Cell>
-                    );
-                  },
-                )}
-              </MemoRow>
-            );
-          })}
-      </Table>
-    </Box>
-  );
+						return (
+							<MemoRow key={recipe.id} active={active}>
+								<Table.Cell>
+									<Button
+										startIcon={recipe.id === selected ? 'times' : 'power-off'}
+										disabled={!enableRecipeSelection}
+										key={recipe.id}
+										selected={recipe.id === selected}
+										onClick={onRecipe.bind(null, recipe.id)}
+									/>
+								</Table.Cell>
+								<GasCellItem gasid={recipe.requirements[0]} />
+								<GasCellItem gasid={recipe.requirements[1]} />
+								<GasCellItem gasid={recipe.fusion_byproducts[0]} />
+								<GasCellItem gasid={recipe.fusion_byproducts[1]} />
+								{recipe.product_gases.map((gasid) => (
+									<GasCellItem key={gasid} gasid={gasid} />
+								))}
+								{recipe_effect_structure.map(({ param, tooltip, scale, override_base }) => {
+									const value = recipe[param];
+									// Note that the minus icon is wider than the arrow icons,
+									// so we set the width to work with both without jumping.
+									return (
+										<Table.Cell key={param}>
+											<Tooltip content={(tooltip || ((v) => `x${v}`))(value, rest)}>
+												<Icon
+													className="hypertorus-recipes__icon"
+													name={effect_to_icon(value, scale, override_base || 1)}
+												/>
+											</Tooltip>
+										</Table.Cell>
+									);
+								})}
+							</MemoRow>
+						);
+					})}
+			</Table>
+		</Box>
+	);
 };

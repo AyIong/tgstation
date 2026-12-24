@@ -1,56 +1,52 @@
 // TODO(tgui-modern): check by hand: tgui-core component variables left as is, they do not exist in tgui-modern: --button-background-caution, --button-background-danger
-@use 'sass:color';
+@use "sass:color";
 
-@use '~tgui-modern/styles/functions' as fn;
+@use "~tgui-modern/styles/functions" as fn;
 
 :root {
-  --nuclear-beige: hsl(50, 33%, 84%);
+	--nuclear-beige: hsl(50, 33%, 84%);
 }
 
 .NuclearBomb__displayBox {
-  background-color: hsl(150, 100%, 1%);
-  border: var(--border-width-2) inset var(--nuclear-beige);
-  color: hsl(132, 100%, 45%);
-  font-size: 2em;
-  font-family: var(--font-family-mono);
-  padding: var(--space-s);
+	background-color: hsl(150, 100%, 1%);
+	border: var(--border-width-2) inset var(--nuclear-beige);
+	color: hsl(132, 100%, 45%);
+	font-size: 2em;
+	font-family: var(--font-family-mono);
+	padding: var(--space-s);
 }
 
 .NuclearBomb__Button {
-  outline-width: 0.25rem !important;
-  border-width: 0.65rem !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-  transition-duration: 0s;
-  border-style: outset !important;
-  border-color: var(--nuclear-beige);
+	outline-width: 0.25rem;
+	border-width: 0.65rem;
+	padding-left: 0;
+	padding-right: 0;
+	transition-duration: 0s;
+	border-style: outset;
+	border-color: var(--nuclear-beige);
 
-  i.icon {
-    margin: 0;
-  }
+	i.icon {
+		margin: 0;
+	}
 
-  &:active {
-    border-style: inset !important;
+	&:active {
+		border-style: inset;
 
-    .button-content {
-      opacity: 0.75;
-      transform: translate(0px, 2px);
-    }
-  }
+		.button-content {
+			opacity: 0.75;
+			transform: translate(0px, 2px);
+		}
+	}
 }
 
 .NuclearBomb__Button--keypad {
-  background-color: var(--nuclear-beige);
-  border-color: var(--nuclear-beige);
+	background-color: var(--nuclear-beige);
+	border-color: var(--nuclear-beige);
 
-  &:hover:not(:active) {
-    background-color: hsl(
-      from var(--nuclear-beige) h s calc(l + var(--adjust-hover))
-    ) !important;
-    border-color: hsl(
-      from var(--nuclear-beige) h s calc(l + var(--adjust-hover))
-    ) !important;
-  }
+	&:hover:not(:active) {
+		background-color: hsl(from var(--nuclear-beige) h s calc(l + var(--adjust-hover)));
+		border-color: hsl(from var(--nuclear-beige) h s calc(l + var(--adjust-hover)));
+	}
 }
 
 .NuclearBomb__Button--1,
@@ -63,39 +59,31 @@
 .NuclearBomb__Button--8,
 .NuclearBomb__Button--9,
 .NuclearBomb__Button--0 {
-  color: rgb(56, 52, 52);
-  background-color: var(--nuclear-beige) !important;
+	color: rgb(56, 52, 52);
+	background-color: var(--nuclear-beige);
 }
 
 .NuclearBomb__Button--E {
-  background-color: var(--button-background-caution) !important;
-  border-color: var(--button-background-caution) !important;
-  &:hover:not(:active) {
-    background-color: hsl(
-      from var(--button-background-caution) h s calc(l + var(--adjust-hover))
-    ) !important;
-    border-color: hsl(
-      from var(--button-background-caution) h s calc(l + var(--adjust-hover))
-    ) !important;
-  }
+	background-color: var(--button-background-caution);
+	border-color: var(--button-background-caution);
+	&:hover:not(:active) {
+		background-color: hsl(from var(--button-background-caution) h s calc(l + var(--adjust-hover)));
+		border-color: hsl(from var(--button-background-caution) h s calc(l + var(--adjust-hover)));
+	}
 }
 
 .NuclearBomb__Button--C {
-  background-color: var(--button-background-danger) !important;
-  border-color: var(--button-background-danger) !important;
-  &:hover:not(:active) {
-    background-color: hsl(
-      from var(--button-background-danger) h s calc(l + var(--adjust-hover))
-    ) !important;
-    border-color: hsl(
-      from var(--button-background-danger) h s calc(l + var(--adjust-hover))
-    ) !important;
-  }
+	background-color: var(--button-background-danger);
+	border-color: var(--button-background-danger);
+	&:hover:not(:active) {
+		background-color: hsl(from var(--button-background-danger) h s calc(l + var(--adjust-hover)));
+		border-color: hsl(from var(--button-background-danger) h s calc(l + var(--adjust-hover)));
+	}
 }
 
 .NuclearBomb__NTIcon {
-  background-image: url('tgui-modern/assets/bg-nanotrasen.svg');
-  background-size: 70%;
-  background-position: center;
-  background-repeat: no-repeat;
+	background-image: url("tgui-modern/assets/bg-nanotrasen.svg");
+	background-size: 70%;
+	background-position: center;
+	background-repeat: no-repeat;
 }

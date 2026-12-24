@@ -5,49 +5,46 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 type Data = {
-  allowed: BooleanLike;
-  items: { ref: string; name: string }[];
+	allowed: BooleanLike;
+	items: { ref: string; name: string }[];
 };
 
-export const NoticeBoard = (props) => {
-  const { act, data } = useBackend<Data>();
-  const { allowed, items = [] } = data;
+export const NoticeBoard = (_props) => {
+	const { act, data } = useBackend<Data>();
+	const { allowed, items = [] } = data;
 
-  return (
-    <Window width={425} height={220}>
-      <Window.Content backgroundColor="#704D25">
-        {!items.length ? (
-          <Section>
-            <Box color="white" align="center">
-              The notice board is empty!
-            </Box>
-          </Section>
-        ) : (
-          items.map((item) => (
-            <Stack
-              key={item.ref}
-              color="black"
-              backgroundColor="white"
-              style={{ padding: '2px 2px 0 2px' }}
-            >
-              <Stack.Item align="center" grow>
-                <Box align="center">{item.name}</Box>
-              </Stack.Item>
-              <Stack.Item>
-                <Button
-                  startIcon="eye"
-                  onClick={() => act('examine', { ref: item.ref })}
-                />
-                <Button
-                  startIcon="eject"
-                  disabled={!allowed}
-                  onClick={() => act('remove', { ref: item.ref })}
-                />
-              </Stack.Item>
-            </Stack>
-          ))
-        )}
-      </Window.Content>
-    </Window>
-  );
+	return (
+		<Window width={425} height={220}>
+			<Window.Content backgroundColor="#704D25">
+				{!items.length ? (
+					<Section>
+						<Box color="white" align="center">
+							The notice board is empty!
+						</Box>
+					</Section>
+				) : (
+					items.map((item) => (
+						<Stack
+							key={item.ref}
+							color="black"
+							backgroundColor="white"
+							style={{ padding: '2px 2px 0 2px' }}
+						>
+							<Stack.Item align="center" grow>
+								<Box align="center">{item.name}</Box>
+							</Stack.Item>
+							<Stack.Item>
+								<Button startIcon="eye" onClick={() => act('examine', { ref: item.ref })} />
+								<Button
+									startIcon="eject"
+									disabled={!allowed}
+									onClick={() => act('remove', { ref: item.ref })}
+								/>
+							</Stack.Item>
+						</Stack>
+					))
+				)}
+			</Window.Content>
+		</Window>
+	);
 };

@@ -4,32 +4,32 @@ import { useBackend } from '../../backend';
 import type { SCREENS } from './types';
 
 type FakeDesktopButtonProps = {
-  children: React.ReactNode;
-  name: string;
-  setScreenmode: (mode: SCREENS) => void;
-  ownerScreenMode: SCREENS;
+	children: React.ReactNode;
+	name: string;
+	setScreenmode: (mode: SCREENS) => void;
+	ownerScreenMode: SCREENS;
 };
 
 export const FakeDesktopButton = (props: FakeDesktopButtonProps) => {
-  const { act } = useBackend();
-  const { children, name, setScreenmode, ownerScreenMode } = props;
+	const { act } = useBackend();
+	const { children, name, setScreenmode, ownerScreenMode } = props;
 
-  return (
-    <>
-      <Stack.Item>
-        <Button
-          variant="transparent"
-          onClick={() => {
-            setScreenmode(ownerScreenMode);
-            act('typesound');
-          }}
-        >
-          {children}
-        </Button>
-      </Stack.Item>
-      <Stack.Item color="white" textAlign="center">
-        {name}
-      </Stack.Item>
-    </>
-  );
+	return (
+		<>
+			<Stack.Item>
+				<Button
+					variant="transparent"
+					onClick={() => {
+						setScreenmode(ownerScreenMode);
+						act('typesound');
+					}}
+				>
+					{children}
+				</Button>
+			</Stack.Item>
+			<Stack.Item color="white" textAlign="center">
+				{name}
+			</Stack.Item>
+		</>
+	);
 };

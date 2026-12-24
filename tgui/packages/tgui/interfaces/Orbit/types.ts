@@ -3,55 +3,55 @@ import type { BooleanLike } from 'tgui-modern/react';
 import type { VIEWMODE } from './constants';
 
 export type Antagonist = Observable & {
-  antag: string;
-  antag_group: string;
-  icon: string;
-  icon_state: string;
+	antag: string;
+	antag_group: string;
+	icon: string;
+	icon_state: string;
 };
 
 export type AntagGroup = [string, Antagonist[]];
 
 export type OrbitData = {
-  alive: Observable[];
-  antagonists: Antagonist[];
-  away_crews: Record<string, Observable[]>;
-  critical: Critical[];
-  dead: Observable[];
-  deadchat_controlled: Observable[];
-  ghosts: Observable[];
-  misc: Observable[];
-  npcs: Observable[];
-  delta_droids: Observable[];
-  // BANDASTATION ADD - SSD INDICATOR
-  ssds: Observable[];
-  orbiting: Observable | null;
-  can_observe: BooleanLike;
+	alive: Observable[];
+	antagonists: Antagonist[];
+	away_crews: Record<string, Observable[]>;
+	critical: Critical[];
+	dead: Observable[];
+	deadchat_controlled: Observable[];
+	ghosts: Observable[];
+	misc: Observable[];
+	npcs: Observable[];
+	delta_droids: Observable[];
+	// BANDASTATION ADD - SSD INDICATOR
+	ssds: Observable[];
+	orbiting: Observable | null;
+	can_observe: BooleanLike;
 };
 
 export type Observable = {
-  full_name: string;
-  ref: string;
-  // Optionals
+	full_name: string;
+	ref: string;
+	// Optionals
 } & Partial<{
-  client: BooleanLike;
-  extra: string;
-  health: number;
-  icon: string;
-  icon_state: string;
-  mind_icon: string;
-  mind_icon_state: string;
-  job: string;
-  mind_job: string;
-  mind_job_icon: string;
-  name: string;
-  orbiters: number;
-  ckey: string;
+	client: BooleanLike;
+	extra: string;
+	health: number;
+	icon: string;
+	icon_state: string;
+	mind_icon: string;
+	mind_icon_state: string;
+	job: string;
+	mind_job: string;
+	mind_job_icon: string;
+	name: string;
+	orbiters: number;
+	ckey: string;
 }>;
 
 type Critical = {
-  extra: string;
-  full_name: string;
-  ref: string;
+	extra: string;
+	full_name: string;
+	ref: string;
 };
 
 export type ViewMode = (typeof VIEWMODE)[keyof typeof VIEWMODE];

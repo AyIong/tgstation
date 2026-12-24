@@ -5,38 +5,38 @@ import { Window } from '../layouts';
 import { sanitizeText } from '../sanitize';
 
 type MarkdownViewerData = {
-  title: string;
-  content: string;
-  author: string;
+	title: string;
+	content: string;
+	author: string;
 };
 
 export const MarkdownViewer = (_: any) => {
-  const { data } = useBackend<MarkdownViewerData>();
-  return (
-    <Window theme="paper" title={data.title} width={420} height={500}>
-      <Window.Content scrollable backgroundColor={'#FFFFFF'}>
-        <MarkdownRenderer content={data.content} />
-      </Window.Content>
-    </Window>
-  );
+	const { data } = useBackend<MarkdownViewerData>();
+	return (
+		<Window theme="paper" title={data.title} width={420} height={500}>
+			<Window.Content scrollable backgroundColor={'#FFFFFF'}>
+				<MarkdownRenderer content={data.content} />
+			</Window.Content>
+		</Window>
+	);
 };
 
 type MarkdownRendererProps = {
-  content: string;
-  sanitize?: boolean;
+	content: string;
+	sanitize?: boolean;
 };
 
 export const MarkdownRenderer = (props: MarkdownRendererProps) => {
-  let { content, sanitize } = props;
+	let { content, sanitize } = props;
 
-  content = marked(content, { async: false });
-  if (sanitize) {
-    content = sanitizeText(content, /* advHtml = */ false);
-  }
+	content = marked(content, { async: false });
+	if (sanitize) {
+		content = sanitizeText(content, /* advHtml = */ false);
+	}
 
-  return <Box dangerouslySetInnerHTML={{ __html: content }} />;
+	return <Box dangerouslySetInnerHTML={{ __html: content }} />;
 };
 
 MarkdownRenderer.defaultProps = {
-  sanitize: true,
+	sanitize: true,
 };

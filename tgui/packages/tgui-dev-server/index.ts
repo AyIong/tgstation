@@ -12,20 +12,20 @@ import { RspackCompiler } from './webpack';
 const reloadOnce = process.argv.includes('--reload');
 
 async function setupServer() {
-  fs.mkdirSync('./public/.tmp', { recursive: true });
+	fs.mkdirSync('./public/.tmp', { recursive: true });
 
-  const compiler = new RspackCompiler();
+	const compiler = new RspackCompiler();
 
-  await compiler.setup();
+	await compiler.setup();
 
-  // Reload cache once
-  if (reloadOnce) {
-    await reloadByondCache(compiler.bundleDir);
-    return;
-  }
+	// Reload cache once
+	if (reloadOnce) {
+		await reloadByondCache(compiler.bundleDir);
+		return;
+	}
 
-  // Run a development server
-  await compiler.watch();
+	// Run a development server
+	await compiler.watch();
 }
 
 setupServer();

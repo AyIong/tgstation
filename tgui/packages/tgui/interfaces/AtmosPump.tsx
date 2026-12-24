@@ -1,100 +1,95 @@
-import {
-  Button,
-  LabeledList,
-  NumberInput,
-  Section,
-} from 'tgui-modern/components';
+import { Button, LabeledList, NumberInput, Section } from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
 type Data = {
-  on: BooleanLike;
-  max_rate: number;
-  rate: number;
-  pressure: number;
-  max_pressure: number;
+	on: BooleanLike;
+	max_rate: number;
+	rate: number;
+	pressure: number;
+	max_pressure: number;
 };
 
-export const AtmosPump = (props) => {
-  const { act, data } = useBackend<Data>();
-  const { on, max_rate, max_pressure, rate, pressure } = data;
+export const AtmosPump = (_props) => {
+	const { act, data } = useBackend<Data>();
+	const { on, max_rate, max_pressure, rate, pressure } = data;
 
-  return (
-    <Window width={335} height={115}>
-      <Window.Content>
-        <Section>
-          <LabeledList>
-            <LabeledList.Item label="Power">
-              <Button
-                startIcon={on ? 'power-off' : 'times'}
-                selected={on}
-                onClick={() => act('power')}
-              >
-                {on ? 'On' : 'Off'}
-              </Button>
-            </LabeledList.Item>
-            {max_rate ? (
-              <LabeledList.Item label="Transfer Rate">
-                <NumberInput
-                  value={rate}
-                  step={1}
-                  width="63px"
-                  unit="L/s"
-                  minValue={0}
-                  maxValue={max_rate}
-                  onChange={(value) =>
-                    act('rate', {
-                      rate: value,
-                    })
-                  }
-                />
-                <Button
-                  ml={1}
-                  startIcon="plus"
-                  disabled={rate === max_rate}
-                  onClick={() =>
-                    act('rate', {
-                      rate: 'max',
-                    })
-                  }
-                >
-                  Max
-                </Button>
-              </LabeledList.Item>
-            ) : (
-              <LabeledList.Item label="Output Pressure">
-                <NumberInput
-                  value={pressure}
-                  unit="kPa"
-                  width="75px"
-                  minValue={0}
-                  maxValue={max_pressure}
-                  step={10}
-                  onChange={(value) =>
-                    act('pressure', {
-                      pressure: value,
-                    })
-                  }
-                />
-                <Button
-                  ml={1}
-                  startIcon="plus"
-                  disabled={pressure === max_pressure}
-                  onClick={() =>
-                    act('pressure', {
-                      pressure: 'max',
-                    })
-                  }
-                >
-                  Max
-                </Button>
-              </LabeledList.Item>
-            )}
-          </LabeledList>
-        </Section>
-      </Window.Content>
-    </Window>
-  );
+	return (
+		<Window width={335} height={115}>
+			<Window.Content>
+				<Section>
+					<LabeledList>
+						<LabeledList.Item label="Power">
+							<Button
+								startIcon={on ? 'power-off' : 'times'}
+								selected={on}
+								onClick={() => act('power')}
+							>
+								{on ? 'On' : 'Off'}
+							</Button>
+						</LabeledList.Item>
+						{max_rate ? (
+							<LabeledList.Item label="Transfer Rate">
+								<NumberInput
+									value={rate}
+									step={1}
+									width="63px"
+									unit="L/s"
+									minValue={0}
+									maxValue={max_rate}
+									onChange={(value) =>
+										act('rate', {
+											rate: value,
+										})
+									}
+								/>
+								<Button
+									ml={1}
+									startIcon="plus"
+									disabled={rate === max_rate}
+									onClick={() =>
+										act('rate', {
+											rate: 'max',
+										})
+									}
+								>
+									Max
+								</Button>
+							</LabeledList.Item>
+						) : (
+							<LabeledList.Item label="Output Pressure">
+								<NumberInput
+									value={pressure}
+									unit="kPa"
+									width="75px"
+									minValue={0}
+									maxValue={max_pressure}
+									step={10}
+									onChange={(value) =>
+										act('pressure', {
+											pressure: value,
+										})
+									}
+								/>
+								<Button
+									ml={1}
+									startIcon="plus"
+									disabled={pressure === max_pressure}
+									onClick={() =>
+										act('pressure', {
+											pressure: 'max',
+										})
+									}
+								>
+									Max
+								</Button>
+							</LabeledList.Item>
+						)}
+					</LabeledList>
+				</Section>
+			</Window.Content>
+		</Window>
+	);
 };

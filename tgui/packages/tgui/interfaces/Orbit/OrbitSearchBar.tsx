@@ -8,135 +8,133 @@ import { isJobCkeyOrNameMatch, sortByOrbiters } from './helpers';
 import type { OrbitData } from './types';
 
 /** Search bar for the orbit ui. Has a few buttons to switch between view modes and auto-observe */
-export function OrbitSearchBar(props) {
-  const {
-    autoObserve,
-    bladeOpen,
-    realNameDisplay,
-    searchQuery,
-    viewMode,
-    setAutoObserve,
-    setBladeOpen,
-    setRealNameDisplay,
-    setSearchQuery,
-    setViewMode,
-  } = useContext(OrbitContext);
+export function OrbitSearchBar(_props) {
+	const {
+		autoObserve,
+		bladeOpen,
+		realNameDisplay,
+		searchQuery,
+		viewMode,
+		setAutoObserve,
+		setBladeOpen,
+		setRealNameDisplay,
+		setSearchQuery,
+		setViewMode,
+	} = useContext(OrbitContext);
 
-  const { act, data } = useBackend<OrbitData>();
+	const { act, data } = useBackend<OrbitData>();
 
-  /** Gets a list of Observables, then filters the most relevant to orbit */
-  function orbitMostRelevant(query: string) {
-    const mostRelevant = [
-      data.alive,
-      data.antagonists,
-      ...Object.values(data.away_crews ?? {}),
-      data.critical,
-      data.deadchat_controlled,
-      data.dead,
-      data.ghosts,
-      data.misc,
-      data.npcs,
-    ]
-      .flat()
-      .filter((observable) => isJobCkeyOrNameMatch(observable, query))
-      .sort(sortByOrbiters)[0];
+	/** Gets a list of Observables, then filters the most relevant to orbit */
+	function orbitMostRelevant(query: string) {
+		const mostRelevant = [
+			data.alive,
+			data.antagonists,
+			...Object.values(data.away_crews ?? {}),
+			data.critical,
+			data.deadchat_controlled,
+			data.dead,
+			data.ghosts,
+			data.misc,
+			data.npcs,
+		]
+			.flat()
+			.filter((observable) => isJobCkeyOrNameMatch(observable, query))
+			.sort(sortByOrbiters)[0];
 
-    if (mostRelevant !== undefined) {
-      act('orbit', {
-        ref: mostRelevant.ref,
-        auto_observe: autoObserve,
-      });
-    }
-  }
+		if (mostRelevant !== undefined) {
+			act('orbit', {
+				ref: mostRelevant.ref,
+				auto_observe: autoObserve,
+			});
+		}
+	}
 
-  /** Iterates through the view modes and switches to the next one */
-  function swapViewMode() {
-    const thisIndex = Object.values(VIEWMODE).indexOf(viewMode);
-    const nextIndex = (thisIndex + 1) % Object.values(VIEWMODE).length;
+	/** Iterates through the view modes and switches to the next one */
+	function swapViewMode() {
+		const thisIndex = Object.values(VIEWMODE).indexOf(viewMode);
+		const nextIndex = (thisIndex + 1) % Object.values(VIEWMODE).length;
 
-    setViewMode(Object.values(VIEWMODE)[nextIndex]);
-  }
+		setViewMode(Object.values(VIEWMODE)[nextIndex]);
+	}
 
-  const viewModeTitle = Object.entries(VIEWMODE).find(
-    ([_key, value]) => value === viewMode,
-  )?.[0];
+	const viewModeTitle = Object.entries(VIEWMODE).find(([_key, value]) => value === viewMode)?.[0];
 
-  return (
-    <Section>
-      <Stack>
-        <Stack.Item>
-          <Icon name="search" />
-        </Stack.Item>
-        <Stack.Item grow>
-          <Input
-            autoFocus
-            fluid
-            onEnter={orbitMostRelevant}
-            onChange={setSearchQuery}
-            placeholder="Search..."
-            value={searchQuery}
-            expensive
-          />
-        </Stack.Item>
-        <Stack.Divider />
-        <Stack.Item>
-          <Button
-            variant="transparent"
-            startIcon={viewMode}
-            onClick={swapViewMode}
-            tooltip={`Color scheme: ${viewModeTitle}`}
-            tooltipPosition="bottom"
-            tooltipAlign="start"
-          />
-        </Stack.Item>
-        {!!data.can_observe && (
-          <Stack.Item>
-            <Button
-              color={autoObserve && 'good'}
-              variant="transparent"
-              startIcon={autoObserve ? 'toggle-on' : 'toggle-off'}
-              onClick={() => setAutoObserve(!autoObserve)}
-              tooltip={`Toggle Auto-Observe. When active, you'll
+	return (
+		<Section>
+			<Stack>
+				<Stack.Item>
+					<Icon name="search" />
+				</Stack.Item>
+				<Stack.Item grow>
+					<Input
+						autoFocus
+						fluid
+						onEnter={orbitMostRelevant}
+						onChange={setSearchQuery}
+						placeholder="Search..."
+						value={searchQuery}
+						expensive
+					/>
+				</Stack.Item>
+				<Stack.Divider />
+				<Stack.Item>
+					<Button
+						variant="transparent"
+						startIcon={viewMode}
+						onClick={swapViewMode}
+						tooltip={`Color scheme: ${viewModeTitle}`}
+						tooltipPosition="bottom"
+						tooltipAlign="start"
+					/>
+				</Stack.Item>
+				{!!data.can_observe && (
+					<Stack.Item>
+						<Button
+							color={autoObserve && 'good'}
+							variant="transparent"
+							startIcon={autoObserve ? 'toggle-on' : 'toggle-off'}
+							onClick={() => setAutoObserve(!autoObserve)}
+							tooltip={`Toggle Auto-Observe. When active, you'll
             see the UI / full inventory of whoever you're orbiting. Neat!`}
-              tooltipPosition="bottom"
-              tooltipAlign="start"
-            />
-          </Stack.Item>
-        )}
-        <Stack.Item>
-          <Button
-            variant="transparent"
-            startIcon="sync-alt"
-            onClick={() => act('refresh')}
-            tooltip="Refresh"
-            tooltipPosition="bottom"
-            tooltipAlign="start"
-          />
-        </Stack.Item>
-        <Stack.Item>
-          <Button
-            variant="transparent"
-            startIcon="passport"
-            onClick={() => setRealNameDisplay(!realNameDisplay)}
-            selected={realNameDisplay}
-            tooltip="Toggle real name display. When active, you'll see real
+							tooltipPosition="bottom"
+							tooltipAlign="start"
+						/>
+					</Stack.Item>
+				)}
+				<Stack.Item>
+					<Button
+						variant="transparent"
+						startIcon="sync-alt"
+						onClick={() => act('refresh')}
+						tooltip="Refresh"
+						tooltipPosition="bottom"
+						tooltipAlign="start"
+					/>
+				</Stack.Item>
+				<Stack.Item>
+					<Button
+						variant="transparent"
+						startIcon="passport"
+						onClick={() => setRealNameDisplay(!realNameDisplay)}
+						selected={realNameDisplay}
+						tooltip="Toggle real name display. When active, you'll see real
             names instead of disguises in orbit menu."
-            tooltipPosition="bottom"
-            tooltipAlign="start"
-          />
-        </Stack.Item>
-        <Stack.Item>
-          <Button
-            variant="transparent"
-            startIcon="sliders-h"
-            onClick={() => setBladeOpen(!bladeOpen)}
-            selected={bladeOpen}
-            tooltip="Toggle settings blade"
-            tooltipPosition="left"
-            tooltipAlign="end"
-          />
-        </Stack.Item>
-      </Stack>
-    </Section>
-  );
+						tooltipPosition="bottom"
+						tooltipAlign="start"
+					/>
+				</Stack.Item>
+				<Stack.Item>
+					<Button
+						variant="transparent"
+						startIcon="sliders-h"
+						onClick={() => setBladeOpen(!bladeOpen)}
+						selected={bladeOpen}
+						tooltip="Toggle settings blade"
+						tooltipPosition="left"
+						tooltipAlign="end"
+					/>
+				</Stack.Item>
+			</Stack>
+		</Section>
+	);
 }

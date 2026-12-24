@@ -6,45 +6,45 @@ import DOMPurify from 'dompurify';
 
 // Default values
 const defTag = [
-  'b',
-  'blockquote',
-  'br',
-  'center',
-  'code',
-  'dd',
-  'del',
-  'div',
-  'dl',
-  'dt',
-  'em',
-  'font',
-  'h1',
-  'h2',
-  'h3',
-  'h4',
-  'h5',
-  'h6',
-  'hr',
-  'i',
-  'ins',
-  'li',
-  'menu',
-  'ol',
-  'p',
-  'pre',
-  'span',
-  'strong',
-  'table',
-  'tbody',
-  'td',
-  'th',
-  'thead',
-  'tfoot',
-  'tr',
-  'u',
-  'ul',
+	'b',
+	'blockquote',
+	'br',
+	'center',
+	'code',
+	'dd',
+	'del',
+	'div',
+	'dl',
+	'dt',
+	'em',
+	'font',
+	'h1',
+	'h2',
+	'h3',
+	'h4',
+	'h5',
+	'h6',
+	'hr',
+	'i',
+	'ins',
+	'li',
+	'menu',
+	'ol',
+	'p',
+	'pre',
+	'span',
+	'strong',
+	'table',
+	'tbody',
+	'td',
+	'th',
+	'thead',
+	'tfoot',
+	'tr',
+	'u',
+	'ul',
 
-  'small',
+	'small',
 ];
 
 // Advanced HTML tags that we can trust admins (but not players) with
@@ -63,23 +63,23 @@ const defAttr = ['class', 'style', 'background'];
  * @param advTags - List of advanced HTML tags allowed for trusted sources
  */
 export function sanitizeText(
-  input: string,
-  advHtml = false,
-  tags = defTag,
-  forbidAttr = defAttr,
-  advTags = advTag,
+	input: string,
+	advHtml = false,
+	tags = defTag,
+	forbidAttr = defAttr,
+	advTags = advTag,
 ) {
-  // This is VERY important to think first if you NEED
-  // the tag you put in here. We are pushing all this
-  // though dangerouslySetInnerHTML and even though
-  // the default DOMPurify kills javascript, it doesn't
-  // kill href links or such
-  if (advHtml) {
-    tags = tags.concat(advTags);
-    forbidAttr = [];
-  }
-  return DOMPurify.sanitize(input, {
-    ALLOWED_TAGS: tags,
-    FORBID_ATTR: forbidAttr,
-  });
+	// This is VERY important to think first if you NEED
+	// the tag you put in here. We are pushing all this
+	// though dangerouslySetInnerHTML and even though
+	// the default DOMPurify kills javascript, it doesn't
+	// kill href links or such
+	if (advHtml) {
+		tags = tags.concat(advTags);
+		forbidAttr = [];
+	}
+	return DOMPurify.sanitize(input, {
+		ALLOWED_TAGS: tags,
+		FORBID_ATTR: forbidAttr,
+	});
 }

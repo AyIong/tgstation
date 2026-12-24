@@ -1,35 +1,34 @@
-
-@use '~tgui-modern/styles/functions' as fn;
+@use "~tgui-modern/styles/functions" as fn;
 
 .NtosNanopaint__NewDialog__TemplateCell {
-  border-radius: 0%;
-  background-color: var(--background-color);
+	border-radius: 0%;
+	background-color: var(--background-color);
 
-  &:nth-child(odd) {
-    background-color: fn.fg(var(--background-color));
-  }
+	&:nth-child(odd) {
+		background-color: fn.fg(var(--background-color));
+	}
 
-  &:hover {
-    background-color: fn.fg(var(--primary-color));
-  }
+	&:hover {
+		background-color: fn.fg(var(--primary-color));
+	}
 }
 
 .NtosNanopaint__NewDialog__TemplatePreview {
-  border-color: black;
-  border-width: 1px;
-  background-color: white;
-  margin: 0.5rem;
+	border-color: black;
+	border-width: 1px;
+	background-color: white;
+	margin: 0.5rem;
 }
 
 .NtosNanopaint__SelectDialog__EntryCell {
-  border-radius: 0%;
-  background-color: var(--background-color);
+	border-radius: 0%;
+	background-color: var(--background-color);
 
-  &.button.selected {
-    background-color: var(--primary-color);
-  }
+	&.button.selected {
+		background-color: var(--primary-color);
+	}
 
-  &:hover {
-    background-color: fn.fg(var(--primary-color));
-  }
+	&:hover {
+		background-color: fn.fg(var(--primary-color));
+	}
 }
