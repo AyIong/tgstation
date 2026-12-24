@@ -1,18 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.4.16/schema.json",
-	"assist": {
-		"actions": {
-			"source": {
-				"organizeImports": "on"
-			}
-		},
-		"enabled": true
-	},
-	"css": {
-		"formatter": {
-			"quoteStyle": "double"
-		}
-	},
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
 	"files": {
 		"ignoreUnknown": false,
 		"includes": [
@@ -24,31 +11,41 @@
 			"!**/bun.lock"
 		]
 	},
-	"formatter": {
+	"assist": {
 		"enabled": true,
-		"indentStyle": "tab",
-		"lineEnding": "lf"
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
+	},
+	"css": {
+		"formatter": {
+			"quoteStyle": "double"
+		}
+	},
+	"formatter": {
+		"enabled": true
 	},
 	"javascript": {
 		"formatter": {
-			"indentStyle": "space",
 			"quoteStyle": "single"
 		}
 	},
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true,
 			"a11y": "off",
+			"preset": "recommended",
 			"complexity": {
 				"useArrowFunction": "error"
 			},
 			"correctness": {
 				"noUnusedImports": "error",
-				"noUnusedVariables": "off",
+				"noUnusedVariables": "warn",
 				"useExhaustiveDependencies": "off",
-				"noUnusedFunctionParameters": "off",
-				"useHookAtTopLevel": "off"
+				"noUnusedFunctionParameters": "warn",
+				"useHookAtTopLevel": "error"
 			},
 			"security": {
 				"noDangerouslySetInnerHtml": "off"

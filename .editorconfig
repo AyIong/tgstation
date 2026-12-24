@@ -8,5 +8,5 @@ indent_style = space
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[*.{dm,json,md}]
+[*.{dm,json,md,js,ts,jsx,tsx,css,scss}]
 indent_style = tab
