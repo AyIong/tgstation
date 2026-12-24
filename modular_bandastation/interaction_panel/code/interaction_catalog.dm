@@ -13,7 +13,7 @@
 	var/category
 	/// Card accent tone: neutral, friendly, aggressive, species.
 	var/tone = "neutral"
-	/// FontAwesome icon name verified in html/font-awesome.
+	/// FontAwesome icon name verified in html/FontAwesome.
 	var/icon
 	/// TRUE if the action requires Adjacent(target).
 	var/contact = FALSE
