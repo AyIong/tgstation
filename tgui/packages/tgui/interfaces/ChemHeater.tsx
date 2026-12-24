@@ -2,12 +2,12 @@ import {
   AnimatedNumber,
   Box,
   Button,
-  Stack,
   Icon,
   NumberInput,
   ProgressBar,
   RoundGauge,
   Section,
+  Stack,
   Table,
 } from 'tgui-modern/components';
 import { round, toFixed } from 'tgui-modern/math';
@@ -237,7 +237,8 @@ export const ChemHeater = (props) => {
                     act('disp_vol', {
                       target: value,
                     })
-                  } />
+                  }
+                />
               </Table.Cell>
             </Table.Row>
             <Table.Row>
@@ -257,7 +258,8 @@ export const ChemHeater = (props) => {
                     act('temperature', {
                       target: value,
                     })
-                  } />
+                  }
+                />
               </Table.Cell>
               <Table.Cell collapsing color="label">
                 Acidic:

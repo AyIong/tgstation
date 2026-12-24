@@ -779,7 +779,9 @@ export const IpcOS = () => {
                               title={`${entry.name} · ${entry.size} GB`}
                               buttons={
                                 <Button
-                                  startIcon={entry.installed ? 'check' : 'download'}
+                                  startIcon={
+                                    entry.installed ? 'check' : 'download'
+                                  }
                                   disabled={
                                     !canManage ||
                                     Boolean(data.download_id) ||

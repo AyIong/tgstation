@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { Button, Divider, Input, LabeledList, NoticeBox, Section, Stack, Table } from 'tgui-modern/components';
+import {
+  Button,
+  Divider,
+  Input,
+  LabeledList,
+  NoticeBox,
+  Section,
+  Stack,
+  Table,
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -43,7 +52,9 @@ const ServerScreen = (props) => {
         <Section
           title="Server Information"
           buttons={
-            <Button startIcon="home" onClick={() => act('return_home')}>Main Menu</Button>
+            <Button startIcon="home" onClick={() => act('return_home')}>
+              Main Menu
+            </Button>
           }
         >
           <LabeledList>
@@ -85,7 +96,11 @@ const MainScreen = (props) => {
             placeholder="Network ID"
             onEnter={() => act('scan_network', { network_id: networkId })}
           />
-          <Button onClick={() => act('scan_network', { network_id: networkId })}>Scan</Button>
+          <Button
+            onClick={() => act('scan_network', { network_id: networkId })}
+          >
+            Scan
+          </Button>
         </Section>
       </Stack.Item>
       <Stack.Item grow>
@@ -98,7 +113,10 @@ const MainScreen = (props) => {
               startIcon="trash"
               color="red"
               disabled={servers.length === 0}
-              onClick={() => act('clear_buffer')}>Clear Buffer</Button>
+              onClick={() => act('clear_buffer')}
+            >
+              Clear Buffer
+            </Button>
           }
         >
           <Table>
@@ -112,7 +130,9 @@ const MainScreen = (props) => {
                 <Table.Cell>{s.ref}</Table.Cell>
                 <Table.Cell>{s.id}</Table.Cell>
                 <Table.Cell>
-                  <Button onClick={() => act('view_server', { server: s.ref })}>{s.name}</Button>
+                  <Button onClick={() => act('view_server', { server: s.ref })}>
+                    {s.name}
+                  </Button>
                 </Table.Cell>
               </Table.Row>
             ))}

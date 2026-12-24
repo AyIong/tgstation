@@ -1,4 +1,4 @@
-import { Button, LabeledList, Section, Divider } from 'tgui-modern/components';
+import { Button, Divider, LabeledList, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -35,7 +35,10 @@ export const AiAirlock = (props) => {
                 <Button
                   startIcon="lightbulb-o"
                   disabled={!data.power.main}
-                  onClick={() => act('disrupt-main')}>Disrupt</Button>
+                  onClick={() => act('disrupt-main')}
+                >
+                  Disrupt
+                </Button>
               }
             >
               {data.power.main ? 'Online' : 'Offline'}{' '}
@@ -51,7 +54,10 @@ export const AiAirlock = (props) => {
                 <Button
                   startIcon="lightbulb-o"
                   disabled={!data.power.backup}
-                  onClick={() => act('disrupt-backup')}>Disrupt</Button>
+                  onClick={() => act('disrupt-backup')}
+                >
+                  Disrupt
+                </Button>
               }
             >
               {data.power.backup ? 'Online' : 'Offline'}{' '}
@@ -68,15 +74,24 @@ export const AiAirlock = (props) => {
                   <Button
                     startIcon="wrench"
                     disabled={!(data.wires.shock && data.shock === 0)}
-                    onClick={() => act('shock-restore')}>Restore</Button>
+                    onClick={() => act('shock-restore')}
+                  >
+                    Restore
+                  </Button>
                   <Button
                     startIcon="bolt"
                     disabled={!data.wires.shock}
-                    onClick={() => act('shock-temp')}>Temporary</Button>
+                    onClick={() => act('shock-temp')}
+                  >
+                    Temporary
+                  </Button>
                   <Button
                     startIcon="bolt"
                     disabled={!data.wires.shock}
-                    onClick={() => act('shock-perm')}>Permanent</Button>
+                    onClick={() => act('shock-perm')}
+                  >
+                    Permanent
+                  </Button>
                 </>
               }
             >
@@ -97,7 +112,10 @@ export const AiAirlock = (props) => {
                   startIcon={data.id_scanner ? 'power-off' : 'times'}
                   selected={data.id_scanner}
                   disabled={!data.wires.id_scanner}
-                  onClick={() => act('idscan-toggle')}>{data.id_scanner ? 'Enabled' : 'Disabled'}</Button>
+                  onClick={() => act('idscan-toggle')}
+                >
+                  {data.id_scanner ? 'Enabled' : 'Disabled'}
+                </Button>
               }
             >
               {!data.wires.id_scanner && '[Wires have been cut!]'}
@@ -108,7 +126,10 @@ export const AiAirlock = (props) => {
                 <Button
                   startIcon={data.emergency ? 'power-off' : 'times'}
                   selected={data.emergency}
-                  onClick={() => act('emergency-toggle')}>{data.emergency ? 'Enabled' : 'Disabled'}</Button>
+                  onClick={() => act('emergency-toggle')}
+                >
+                  {data.emergency ? 'Enabled' : 'Disabled'}
+                </Button>
               }
             />
             <Divider />
@@ -120,7 +141,10 @@ export const AiAirlock = (props) => {
                   startIcon={data.locked ? 'lock' : 'unlock'}
                   selected={data.locked}
                   disabled={!data.wires.bolts}
-                  onClick={() => act('bolt-toggle')}>{data.locked ? 'Lowered' : 'Raised'}</Button>
+                  onClick={() => act('bolt-toggle')}
+                >
+                  {data.locked ? 'Lowered' : 'Raised'}
+                </Button>
               }
             >
               {!data.wires.bolts && '[Wires have been cut!]'}
@@ -133,7 +157,10 @@ export const AiAirlock = (props) => {
                   startIcon={data.feedback ? 'power-off' : 'times'}
                   selected={data.feedback}
                   disabled={!data.wires.feedback}
-                  onClick={() => act('light-toggle')}>{data.feedback ? 'Enabled' : 'Disabled'}</Button>
+                  onClick={() => act('light-toggle')}
+                >
+                  {data.feedback ? 'Enabled' : 'Disabled'}
+                </Button>
               }
             >
               {!data.wires.feedback && '[Wires have been cut!]'}
@@ -146,7 +173,10 @@ export const AiAirlock = (props) => {
                   startIcon={data.safe ? 'power-off' : 'times'}
                   selected={data.safe}
                   disabled={!data.wires.safe}
-                  onClick={() => act('safe-toggle')}>{data.safe ? 'Enabled' : 'Disabled'}</Button>
+                  onClick={() => act('safe-toggle')}
+                >
+                  {data.safe ? 'Enabled' : 'Disabled'}
+                </Button>
               }
             >
               {!data.wires.safe && '[Wires have been cut!]'}
@@ -159,7 +189,10 @@ export const AiAirlock = (props) => {
                   startIcon={data.speed ? 'power-off' : 'times'}
                   selected={data.speed}
                   disabled={!data.wires.timing}
-                  onClick={() => act('speed-toggle')}>{data.speed ? 'Enabled' : 'Disabled'}</Button>
+                  onClick={() => act('speed-toggle')}
+                >
+                  {data.speed ? 'Enabled' : 'Disabled'}
+                </Button>
               }
             >
               {!data.wires.timing && '[Wires have been cut!]'}
@@ -173,7 +206,10 @@ export const AiAirlock = (props) => {
                   startIcon={data.opened ? 'sign-out-alt' : 'sign-in-alt'}
                   selected={data.opened}
                   disabled={data.locked || data.welded}
-                  onClick={() => act('open-close')}>{data.opened ? 'Open' : 'Closed'}</Button>
+                  onClick={() => act('open-close')}
+                >
+                  {data.opened ? 'Open' : 'Closed'}
+                </Button>
               }
             >
               {!!(data.locked || data.welded) && (

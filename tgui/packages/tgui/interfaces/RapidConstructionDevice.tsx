@@ -51,7 +51,12 @@ export const SiloItem = (props) => {
   const { silo_enabled } = data;
   return (
     <LabeledList.Item label="Silo Link">
-      <Button.Checkbox checked={silo_enabled} onClick={() => act('toggle_silo')}>{silo_enabled ? 'Silo Online' : 'Silo Offline'}</Button.Checkbox>
+      <Button.Checkbox
+        checked={silo_enabled}
+        onClick={() => act('toggle_silo')}
+      >
+        {silo_enabled ? 'Silo Online' : 'Silo Offline'}
+      </Button.Checkbox>
     </LabeledList.Item>
   );
 };
@@ -66,7 +71,10 @@ const CategoryItem = (props) => {
           key={root}
           selected={selected_root === root}
           variant="transparent"
-          onClick={() => act('root_category', { root_category: root })}>{root}</Button>
+          onClick={() => act('root_category', { root_category: root })}
+        >
+          {root}
+        </Button>
       ))}
     </LabeledList.Item>
   );

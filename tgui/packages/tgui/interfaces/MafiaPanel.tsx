@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { Box, Button, Collapsible, NoticeBox, Section, Stack, Tabs, TextArea } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Collapsible,
+  NoticeBox,
+  Section,
+  Stack,
+  Tabs,
+  TextArea,
+} from 'tgui-modern/components';
 import { formatTime } from 'tgui-modern/format';
 import { type BooleanLike, classes } from 'tgui-modern/react';
 import { decodeHtmlEntities } from 'tgui-modern/string';
@@ -117,7 +126,8 @@ export const MafiaPanelData = (props) => {
                             Вы можетенажать на знак вопроса,
                             чтобы получить краткую информациюо самой роли.`}
                           tooltipPosition="bottom"
-                          tooltipAlign="start" />
+                          tooltipAlign="start"
+                        />
                       </Tabs.Tab>
                       <Tabs.Tab
                         align="center"
@@ -133,7 +143,8 @@ export const MafiaPanelData = (props) => {
                             можно сохранить для дальнейшего использования. Вы можете
                             также отправить их в чат с помощью кнопки.`}
                           tooltipPosition="bottom"
-                          tooltipAlign="start" />
+                          tooltipAlign="start"
+                        />
                       </Tabs.Tab>
                     </Tabs>
                   </Stack.Item>
@@ -223,7 +234,10 @@ const MafiaLobby = (props) => {
             `}
             onClick={() => act('mf_signup')}
             tooltipPosition="bottom"
-            tooltipAlign="start">Присоеденится</Button>
+            tooltipAlign="start"
+          >
+            Присоеденится
+          </Button>
           <Button
             startIcon="arrow-right"
             tooltip={`
@@ -233,7 +247,10 @@ const MafiaLobby = (props) => {
             `}
             onClick={() => act('vote_to_start')}
             tooltipPosition="bottom"
-            tooltipAlign="start">Начать сейчас!</Button>
+            tooltipAlign="start"
+          >
+            Начать сейчас!
+          </Button>
         </>
       }
     >
@@ -377,7 +394,10 @@ const MafiaNotesTab = (props) => {
         color="bad"
         fluid
         textAlign="center"
-        onClick={() => act('send_notes_to_chat')}>Отправить в чат</Button.Confirm>
+        onClick={() => act('send_notes_to_chat')}
+      >
+        Отправить в чат
+      </Button.Confirm>
     </Section>
   );
 };
@@ -398,12 +418,20 @@ const MafiaJudgement = (props) => {
           Настало время проголосовать, голосуйте за невиновность или виновность
           обвиняемого!
         </Box>
-        <Button startIcon="angry" color="bad" onClick={() => act('vote_guilty')}>
+        <Button
+          startIcon="angry"
+          color="bad"
+          onClick={() => act('vote_guilty')}
+        >
           Виновен
         </Button>
       </Stack>
       <Stack justify="center">
-        <Button startIcon="meh" color="white" onClick={() => act('vote_abstain')}>
+        <Button
+          startIcon="meh"
+          color="white"
+          onClick={() => act('vote_abstain')}
+        >
           Воздержался
         </Button>
       </Stack>

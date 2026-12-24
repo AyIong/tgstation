@@ -126,7 +126,8 @@ export function PresetsPage(props) {
               onChange={(value) => setHue(value)}
               step={5}
               value={hue}
-              width="40px" />
+              width="40px"
+            />
             <Stack.Item
               inline
               backgroundColor={`hsl(${hue}, 50%, 50%)`}
@@ -221,7 +222,8 @@ function PresetButtons(props: PresetButtonsProps) {
         onClick={() => deletePreset(presetId)}
         tooltip="Deletes the selected preset"
         tooltipPosition="bottom"
-        tooltipAlign="start" />
+        tooltipAlign="start"
+      />
     </>
   );
 }

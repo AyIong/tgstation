@@ -98,7 +98,8 @@ function CheckoutModal(props) {
               act('set_checkout', {
                 book_name: e,
               });
-            }} />
+            }}
+          />
         </Stack.Item>
         <Stack.Item>
           <LabeledList>
@@ -116,7 +117,8 @@ function CheckoutModal(props) {
                 minValue={1}
                 maxValue={120}
                 step={1}
-                onChange={(value) => setCheckoutPeriod(value)} />
+                onChange={(value) => setCheckoutPeriod(value)}
+              />
             </LabeledList.Item>
           </LabeledList>
         </Stack.Item>

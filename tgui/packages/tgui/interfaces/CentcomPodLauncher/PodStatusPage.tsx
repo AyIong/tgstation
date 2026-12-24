@@ -111,7 +111,8 @@ function Extras(props) {
           onClick={() => act('gamePanel')}
           tooltip="Game Panel"
           tooltipPosition="top"
-          tooltipAlign="start" />
+          tooltipAlign="start"
+        />
         <Button
           variant="transparent"
           startIcon="hammer"
@@ -120,7 +121,8 @@ function Extras(props) {
           onClick={() => act('buildMode')}
           tooltip="Build Mode"
           tooltipPosition="top"
-          tooltipAlign="start" />
+          tooltipAlign="start"
+        />
         <Button
           variant="transparent"
           startIcon={compact ? 'expand' : 'compress'}
@@ -132,7 +134,8 @@ function Extras(props) {
           }}
           tooltip={compact ? 'Expand mode' : 'Compact mode'}
           tooltipPosition="top"
-          tooltipAlign="start" />
+          tooltipAlign="start"
+        />
       </Box>
     </Stack.Item>
   );

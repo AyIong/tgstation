@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
   Button,
-  Popup,
   LabeledList,
+  Popup,
   Section,
   Stack,
 } from 'tgui-modern/components';

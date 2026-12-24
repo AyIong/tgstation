@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { Box, Button, LabeledList, Section, Table } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  LabeledList,
+  Section,
+  Table,
+} from 'tgui-modern/components';
 import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { resolveAsset } from '../assets';
@@ -99,7 +105,10 @@ export const PaintingAdminPanel = (props) => {
                     endIcon="minus-circle"
                     onClick={() =>
                       act('remove_tag', { tag, ref: chosenPainting.ref })
-                    }>{tag}</Button>
+                    }
+                  >
+                    {tag}
+                  </Button>
                 ))}
                 <Button
                   color="green"
@@ -130,7 +139,10 @@ export const PaintingAdminPanel = (props) => {
                 onClick={() => {
                   setChosenPaintingRef(undefined);
                   act('delete', { ref: chosenPainting.ref });
-                }}>Delete</Button.Confirm>
+                }}
+              >
+                Delete
+              </Button.Confirm>
               <Button
                 onClick={() => act('dumpit', { ref: chosenPainting.ref })}
               >

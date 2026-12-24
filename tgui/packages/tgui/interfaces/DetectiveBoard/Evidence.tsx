@@ -149,7 +149,7 @@ export function Evidence(props: Props) {
                 <Button
                   startIcon={{
                     name: 'trash',
-                    color: 'red'
+                    color: 'red',
                   }}
                   color="white"
                   onClick={() => {
@@ -158,7 +158,8 @@ export function Evidence(props: Props) {
                       evidence_ref: evidence.ref,
                     });
                   }}
-                  onMouseDown={() => setCanDrag(false)} />
+                  onMouseDown={() => setCanDrag(false)}
+                />
               </Stack.Item>
             </Stack>
             <Box

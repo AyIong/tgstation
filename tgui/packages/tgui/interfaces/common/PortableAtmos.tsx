@@ -71,7 +71,11 @@ export const PortableBasicInfo = (props) => {
         title="Holding Tank"
         minHeight="82px"
         buttons={
-          <Button startIcon="eject" disabled={!holding} onClick={() => act('eject')}>
+          <Button
+            startIcon="eject"
+            disabled={!holding}
+            onClick={() => act('eject')}
+          >
             Eject
           </Button>
         }

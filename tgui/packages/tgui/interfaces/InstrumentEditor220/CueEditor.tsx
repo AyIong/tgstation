@@ -230,9 +230,11 @@ export function CueEditor({
         </Stack.Item>
         <Stack.Item>
           <Button
-            startIcon={selectedCount === rows.length && rows.length
-              ? 'square'
-              : 'check-square'}
+            startIcon={
+              selectedCount === rows.length && rows.length
+                ? 'square'
+                : 'check-square'
+            }
             tooltip="Select all / clear selection"
             disabled={disabled || !rows.length}
             onClick={() =>

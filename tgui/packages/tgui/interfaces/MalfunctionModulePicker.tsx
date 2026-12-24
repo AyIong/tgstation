@@ -1,7 +1,6 @@
 import { Box, Icon, Section, Stack } from 'tgui-modern/components';
-
-import { Window } from '../layouts';
 import { useBackend } from '../backend';
+import { Window } from '../layouts';
 import { GenericUplink, type Item } from './Uplink/GenericUplink';
 
 type MalfModuleData = {

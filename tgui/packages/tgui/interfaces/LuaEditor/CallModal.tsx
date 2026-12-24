@@ -37,7 +37,8 @@ export const CallModal = (props: CallModalProps) => {
           >
             Cancel
           </Button>
-        }>
+        }
+      >
         <ListMapper name="Arguments" list={callArguments} editable />
         <Button
           onClick={() => {

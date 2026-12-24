@@ -57,7 +57,8 @@ export const ChemMixingChamber = (props) => {
                         act('temperature', {
                           target: value,
                         })
-                      } />
+                      }
+                    />
                   </Stack.Item>
                 </Stack>
               }
@@ -112,7 +113,10 @@ export const ChemMixingChamber = (props) => {
                           act('add', {
                             amount: reagentQuantity,
                           })
-                        }>Add Reagent</Button>
+                        }
+                      >
+                        Add Reagent
+                      </Button>
                     </Stack.Item>
                     <Stack.Item>
                       <NumberInput
@@ -122,7 +126,8 @@ export const ChemMixingChamber = (props) => {
                         maxValue={100}
                         step={1}
                         width="39px"
-                        onChange={(value) => setReagentQuantity(value)} />
+                        onChange={(value) => setReagentQuantity(value)}
+                      />
                       <Box inline mr={1} />
                     </Stack.Item>
                   </Stack>

@@ -97,7 +97,7 @@ const RoundSection = (props) => {
           fluid
           dmIcon={{
             icon: 'icons/mob/simple/mob.dmi',
-            icon_state: 'ghost'
+            icon_state: 'ghost',
           }}
           tooltip="Click to re-enter your corpse."
           onClick={() => act('return_to_body')}
@@ -108,7 +108,8 @@ const RoundSection = (props) => {
               tooltip="Become unable to be resusitated, permanently leaving your corpse behind."
               onClick={() => act('DNR')}
             />
-          }>
+          }
+        >
           Re-enter {body_name}
         </ImageButton>
       )}
@@ -116,20 +117,22 @@ const RoundSection = (props) => {
         fluid
         dmIcon={{
           icon: 'icons/obj/machines/wallmounts.dmi',
-          icon_state: 'newscaster_off'
+          icon_state: 'newscaster_off',
         }}
         onClick={() => act('crew_manifest')}
-        fontSize="11px">
+        fontSize="11px"
+      >
         View Crew Manifest
       </ImageButton>
       <ImageButton
         fluid
         dmIcon={{
           icon: 'icons/obj/aicards.dmi',
-          icon_state: 'pai'
+          icon_state: 'pai',
         }}
         onClick={() => act('signup_pai')}
-        fontSize="11px">
+        fontSize="11px"
+      >
         Sign up as pAI
       </ImageButton>
     </>

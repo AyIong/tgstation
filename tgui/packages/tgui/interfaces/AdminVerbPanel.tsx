@@ -1,5 +1,4 @@
 import { storage } from 'common/storage';
-import { fetchRetry } from 'tgui-modern/http';
 import {
   ARG_SOURCE_LIST,
   ARG_TYPE_MESSAGE,
@@ -24,6 +23,7 @@ import {
   Table,
   TextArea,
 } from 'tgui-modern/components';
+import { fetchRetry } from 'tgui-modern/http';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -278,7 +278,8 @@ export function AdminVerbPanel() {
                         setSelectedCategory(cat);
                         setSelectedVerb(null);
                         setSelectedTarget(null);
-                      }}>
+                      }}
+                    >
                       {cat}
                     </Button>
                   </Stack.Item>
@@ -302,7 +303,8 @@ export function AdminVerbPanel() {
                     setSelectedCategory('\0favourites');
                     setSelectedVerb(null);
                     setSelectedTarget(null);
-                  }}>
+                  }}
+                >
                   Favourites
                 </Button>
               )}
@@ -328,7 +330,8 @@ export function AdminVerbPanel() {
                     setSelectedCategory(cat);
                     setSelectedVerb(null);
                     setSelectedTarget(null);
-                  }}>
+                  }}
+                >
                   {cat}
                 </Button>
               ))}
@@ -390,7 +393,8 @@ export function AdminVerbPanel() {
                           e.stopPropagation();
                           toggleFavourite(verb.type);
                         }}
-                        style={{ flex: '0 0 auto' }} />
+                        style={{ flex: '0 0 auto' }}
+                      />
                     </div>
                   ))}
                 </Section>
@@ -485,8 +489,13 @@ export function AdminVerbPanel() {
                           color={selectedVerb.type in favourites && 'yellow'}
                           variant="transparent"
                           onClick={() => toggleFavourite(selectedVerb.type)}
-                          mr={0.5} />
-                        <Button startIcon="play" color="good" onClick={invokeVerb} />
+                          mr={0.5}
+                        />
+                        <Button
+                          startIcon="play"
+                          color="good"
+                          onClick={invokeVerb}
+                        />
                       </>
                     }
                   >

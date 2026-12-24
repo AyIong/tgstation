@@ -599,7 +599,8 @@ export function AppearanceDebug() {
                   setSelection(null);
                   if (!(value in planeToText)) setPlaneFilter(null);
                   setPlaneFilter(value);
-                }} />
+                }}
+              />
             </Stack.Item>
             <Stack.Item>
               <Button
@@ -611,7 +612,8 @@ export function AppearanceDebug() {
                 onClick={() => {
                   setSelection(null);
                   setHideEmissives(!hideEmissives);
-                }} />
+                }}
+              />
             </Stack.Item>
             <Stack.Item>
               <Button
@@ -674,7 +676,8 @@ export function AppearanceDebug() {
                     if (!(value in planeToText)) act('resetForcedPlane');
                     act('setForcedPlane', { plane: planeToText[value] });
                   }}
-                  width="" />
+                  width=""
+                />
                 <Button
                   tooltip="Reset forced plane"
                   startIcon="times"

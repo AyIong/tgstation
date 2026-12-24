@@ -766,7 +766,8 @@ function CatalogSelect(props: {
                 fluid
                 innerStyle={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}
                 selected={entry.id === value}
-                onClick={() => choose(entry)}>
+                onClick={() => choose(entry)}
+              >
                 <span>{entry.name}</span> ·{' '}
                 <PriceRange
                   min={entry.price}

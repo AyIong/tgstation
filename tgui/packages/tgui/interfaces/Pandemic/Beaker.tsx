@@ -45,15 +45,24 @@ export const BeakerDisplay = (props) => {
             startIcon="times"
             color="bad"
             disabled={cant_empty}
-            onClick={() => act('empty_eject_beaker')}>Empty and Eject</Button>
+            onClick={() => act('empty_eject_beaker')}
+          >
+            Empty and Eject
+          </Button>
           <Button
             startIcon="trash"
             disabled={cant_empty}
-            onClick={() => act('empty_beaker')}>Empty</Button>
+            onClick={() => act('empty_beaker')}
+          >
+            Empty
+          </Button>
           <Button
             startIcon="eject"
             disabled={!has_beaker}
-            onClick={() => act('eject_beaker')}>Eject</Button>
+            onClick={() => act('eject_beaker')}
+          >
+            Eject
+          </Button>
         </>
       }
     >

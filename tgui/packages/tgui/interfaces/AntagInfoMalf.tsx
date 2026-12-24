@@ -90,7 +90,8 @@ function FlavorSection(props) {
             Вы не обязаны ему следовать, если только вам не нужны
             идеи, как провести раунд."
           tooltipPosition="bottom"
-          tooltipAlign="start">
+          tooltipAlign="start"
+        >
           Статистика
         </Button>
       }

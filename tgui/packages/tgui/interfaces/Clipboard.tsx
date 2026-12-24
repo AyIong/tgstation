@@ -2,9 +2,9 @@ import {
   Box,
   Button,
   Divider,
-  Stack,
   LabeledList,
   Section,
+  Stack,
 } from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 
@@ -94,10 +94,11 @@ export const Clipboard = (props) => {
               <Button
                 startIcon={{
                   name: 'chevron-up',
-                  color: 'black'
+                  color: 'black',
                 }}
                 variant="transparent"
-                onClick={() => act('move_top_paper', { ref: paper_ref[index] })} />
+                onClick={() => act('move_top_paper', { ref: paper_ref[index] })}
+              />
             </Stack.Item>
             <Stack.Item align="center" grow={1}>
               <Box align="center">{paper_item}</Box>

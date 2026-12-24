@@ -196,7 +196,11 @@ export function Experiment(props: ExperimentProps) {
               <Stack>
                 <Stack.Item>{tag}</Stack.Item>
                 <Stack.Item>
-                  <Tooltip content={performance_hint} position="bottom" align="start">
+                  <Tooltip
+                    content={performance_hint}
+                    position="bottom"
+                    align="start"
+                  >
                     <Icon name="question-circle" mx={0.5} />
                     <div className="ExperimentConfigure__PerformanceHint" />
                   </Tooltip>

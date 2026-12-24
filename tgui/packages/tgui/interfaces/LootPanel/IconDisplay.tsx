@@ -18,7 +18,9 @@ export function IconDisplay(props: Props) {
     size: { height, width },
   } = props;
 
-  const fallback = <Icon name="spinner" size={1.5} animation="spin" color="gray" />;
+  const fallback = (
+    <Icon name="spinner" size={1.5} animation="spin" color="gray" />
+  );
 
   if (!icon) {
     return fallback;

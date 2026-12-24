@@ -46,7 +46,10 @@ export const FloatGenerator = (props: FloatGeneratorProps) => {
                   ? ['num', 0, 1, RandToNumber.UNIFORM_RAND]
                   : 0,
               })
-            }>Generator</Button>
+            }
+          >
+            Generator
+          </Button>
         </Stack.Item>
         {!Array.isArray(float) ? (
           <Stack.Item>
@@ -61,7 +64,8 @@ export const FloatGenerator = (props: FloatGeneratorProps) => {
                   var: var_name,
                   new_value: value,
                 })
-              } />
+              }
+            />
           </Stack.Item>
         ) : (
           <GeneratorListEntry var_name={var_name} generator={float} />
@@ -96,7 +100,10 @@ export const FloatGeneratorColor = (props: FloatGeneratorColorProps) => {
                   ? ['num', 0, 1, RandToNumber.UNIFORM_RAND]
                   : '#FFFFFF',
               })
-            }>Generator</Button>
+            }
+          >
+            Generator
+          </Button>
         </Stack.Item>
         {typeof float === 'string' ? (
           <Stack.Item>
@@ -150,7 +157,10 @@ export const EntryGeneratorNumbersList = (
                   ? ['sphere', [0, 0, 0], [1, 1, 1], RandToNumber.UNIFORM_RAND]
                   : [1, 1, 1],
               })
-            }>Generator</Button>
+            }
+          >
+            Generator
+          </Button>
         </Stack.Item>
         <Stack.Item>
           <Button
@@ -179,7 +189,8 @@ export const EntryGeneratorNumbersList = (
                   var: var_name,
                   new_value: value,
                 })
-              } />
+              }
+            />
           </Stack.Item>
         ) : isStringArray(input) ? (
           <GeneratorListEntry
@@ -200,7 +211,8 @@ export const EntryGeneratorNumbersList = (
                   var: var_name,
                   new_value: [value, input![1], input![2]],
                 })
-              } />
+              }
+            />
             <NumberInput
               tickWhileDragging
               minValue={-Infinity}
@@ -212,7 +224,8 @@ export const EntryGeneratorNumbersList = (
                   var: var_name,
                   new_value: [input![0], value, input![2]],
                 })
-              } />
+              }
+            />
             {allow_z ? (
               <NumberInput
                 tickWhileDragging
@@ -225,7 +238,8 @@ export const EntryGeneratorNumbersList = (
                     var: var_name,
                     new_value: [input![0], input![1], value],
                   })
-                } />
+                }
+              />
             ) : null}
           </Stack.Item>
         )}

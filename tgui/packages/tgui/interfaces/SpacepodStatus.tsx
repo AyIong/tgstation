@@ -1,5 +1,10 @@
 import type { ReactNode } from 'react';
-import { AnimatedNumber, Button, Icon, ProgressBar } from 'tgui-modern/components';
+import {
+  AnimatedNumber,
+  Button,
+  Icon,
+  ProgressBar,
+} from 'tgui-modern/components';
 import { classes } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

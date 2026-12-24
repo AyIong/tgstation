@@ -63,16 +63,23 @@ const ItemList = (props) => {
   if (!item_retrieval_allowed) {
     return <NoticeBox>Вы не авторизованы для менеджмента предметов.</NoticeBox>;
   }
-  return ((item_ref_list.length && (<Section fill scrollable>
-    <LabeledList>
-      {item_ref_list.map((item) => (
-        <LabeledList.Item key={item} label={item_ref_name[item]}>
-          <Button
-            startIcon="exclamation-circle"
-            color="bad"
-            onClick={() => act('item_get', { item_get: item })}>Извлечь</Button>
-        </LabeledList.Item>
-      ))}
-    </LabeledList>
-  </Section>)) || <NoticeBox>Нет предметов на хранении!</NoticeBox>);
+  return (
+    (item_ref_list.length && (
+      <Section fill scrollable>
+        <LabeledList>
+          {item_ref_list.map((item) => (
+            <LabeledList.Item key={item} label={item_ref_name[item]}>
+              <Button
+                startIcon="exclamation-circle"
+                color="bad"
+                onClick={() => act('item_get', { item_get: item })}
+              >
+                Извлечь
+              </Button>
+            </LabeledList.Item>
+          ))}
+        </LabeledList>
+      </Section>
+    )) || <NoticeBox>Нет предметов на хранении!</NoticeBox>
+  );
 };

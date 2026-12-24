@@ -80,8 +80,10 @@ function MasterControls() {
           minValue={min_speed_multiplier}
           maxValue={max_speed_multiplier}
           unit="x"
-          onChange={value => act('adjust_interaction_speed', { new_speed: value })
-          } />
+          onChange={(value) =>
+            act('adjust_interaction_speed', { new_speed: value })
+          }
+        />
       </Stack.Item>
       <Stack.Item>
         <Button
@@ -111,7 +113,7 @@ function MasterControls() {
       </Stack.Item>
     </Stack>
   );
-};
+}
 
 type ConfigRowProps = {
   label: string;
@@ -133,7 +135,11 @@ const ConfigRow = (props: ConfigRowProps) => {
         <Box style={{ marginLeft: '5px' }}>{label}</Box>
       </Table.Cell>
       <Table.Cell
-        style={{ width: 'min-content', whiteSpace: 'nowrap', textAlign: 'right' }}
+        style={{
+          width: 'min-content',
+          whiteSpace: 'nowrap',
+          textAlign: 'right',
+        }}
       >
         <Button tooltip={tooltip} onClick={onClick} selected={!!selected}>
           {content}
@@ -167,25 +173,29 @@ function TaskEditModal(props: TaskEditModalProps) {
 
   const isCargo = !!task.turf;
   const isPickup = task.task_type.includes('pickup');
-  const isDropoff = task.task_type === 'drop' || task.task_type === 'throw' || task.task_type === 'use';
+  const isDropoff =
+    task.task_type === 'drop' ||
+    task.task_type === 'throw' ||
+    task.task_type === 'use';
   const isInteract = task.task_type.includes('interact');
   const isMove = task.task_type === 'move';
 
-  const currentButton = task.turf
-    ? getPointButtonNumber(task.turf)
-    : null;
+  const currentButton = task.turf ? getPointButtonNumber(task.turf) : null;
 
   return (
-    <Modal.Inline style={{ padding: '6px', width: '340px', boxSizing: 'initial' }}>
+    <Modal.Inline
+      style={{ padding: '6px', width: '340px', boxSizing: 'initial' }}
+    >
       <Section
         title={`Edit: ${task.name}`}
-        buttons={
-          <Button startIcon="xmark" color="bad" onClick={onClose} />
-        }
+        buttons={<Button startIcon="xmark" color="bad" onClick={onClose} />}
       >
         {task.task_type.includes('wait') && (
           <Table>
-            <Table.Row className="candystripe" style={{ height: '2em', lineHeight: '2em' }}>
+            <Table.Row
+              className="candystripe"
+              style={{ height: '2em', lineHeight: '2em' }}
+            >
               <Table.Cell>
                 <Box style={{ marginLeft: '5px' }}>Wait Time</Box>
               </Table.Cell>
@@ -196,12 +206,13 @@ function TaskEditModal(props: TaskEditModalProps) {
                   maxValue={60}
                   step={1}
                   unit="s"
-                  onChange={value => adjust('set_wait_time', value)} />
+                  onChange={(value) => adjust('set_wait_time', value)}
+                />
               </Table.Cell>
             </Table.Row>
           </Table>
         )}
-      {isCargo && (
+        {isCargo && (
           <Stack>
             <Stack.Item>
               <Box
@@ -220,7 +231,9 @@ function TaskEditModal(props: TaskEditModalProps) {
                     key={n}
                     disabled={n === 5}
                     color={currentButton === n ? 'good' : 'primary'}
-                    onClick={() => n !== 5 && adjust('move_to', { buttonNumber: n })}
+                    onClick={() =>
+                      n !== 5 && adjust('move_to', { buttonNumber: n })
+                    }
                     style={{ margin: '0', padding: '0', textAlign: 'center' }}
                     startIcon={buttonNumberToIcon[n]}
                   />
@@ -366,7 +379,7 @@ function TaskEditModal(props: TaskEditModalProps) {
       )}
     </Modal.Inline>
   );
-};
+}
 
 const TaskList = () => {
   const { act, data } = useBackend<ManipulatorData>();
@@ -393,8 +406,7 @@ const TaskList = () => {
     if (updated) setEditingTask(updated);
   }, [tasks_data]);
 
-  const strategyIcon =
-    TASKING_STRATEGY_ICONS[tasking_strategy] ?? 'list-ol';
+  const strategyIcon = TASKING_STRATEGY_ICONS[tasking_strategy] ?? 'list-ol';
 
   return (
     <>
@@ -406,9 +418,14 @@ const TaskList = () => {
               startIcon={strategyIcon}
               variant="transparent"
               tooltip="Cycle tasking strategy"
-              onClick={() => act('cycle_tasking_strategy', {
-                new_strategy: tasking_strategy === 'Sequential' ? 'Strict order' : 'Sequential',
-              })}
+              onClick={() =>
+                act('cycle_tasking_strategy', {
+                  new_strategy:
+                    tasking_strategy === 'Sequential'
+                      ? 'Strict order'
+                      : 'Sequential',
+                })
+              }
             >
               {tasking_strategy}
             </Button>
@@ -426,19 +443,26 @@ const TaskList = () => {
         <Stack vertical>
           {tasks_data.map((task, index) => {
             const isActive = current_task === task.id;
-            const taskTypeKey = Object.keys(TASK_TYPE_LABELS).find((k) =>
-              task.task_type.includes(k),
-            ) ?? 'wait';
+            const taskTypeKey =
+              Object.keys(TASK_TYPE_LABELS).find((k) =>
+                task.task_type.includes(k),
+              ) ?? 'wait';
 
             return (
               <Stack.Item
                 key={task.id}
                 style={{
                   padding: '5px',
-                  border: isActive ? '1px solid #bdad5e' : '1px solid transparent',
+                  border: isActive
+                    ? '1px solid #bdad5e'
+                    : '1px solid transparent',
                   borderRadius: '2px',
-                  boxShadow: isActive ? '0 0 6px 2px rgba(200, 168, 0, 0.55)' : undefined,
-                  backgroundColor: isActive ? 'rgba(151, 142, 95, 0.55)' : undefined
+                  boxShadow: isActive
+                    ? '0 0 6px 2px rgba(200, 168, 0, 0.55)'
+                    : undefined,
+                  backgroundColor: isActive
+                    ? 'rgba(151, 142, 95, 0.55)'
+                    : undefined,
                 }}
                 className="candystripe"
               >
@@ -458,29 +482,43 @@ const TaskList = () => {
                   <Stack.Item>
                     <Icon
                       name={TASK_TYPE_ICONS[taskTypeKey] ?? 'circle'}
-                      style={{ width: '1.2em', textAlign: 'center', marginRight: '5px' }}
+                      style={{
+                        width: '1.2em',
+                        textAlign: 'center',
+                        marginRight: '5px',
+                      }}
                     />
                   </Stack.Item>
                   <Stack.Item grow>
-                      <Box>
-                        <Box bold style={{ display: 'inline' }}>
-                          {TASK_TYPE_LABELS[taskTypeKey] ?? task.task_type}
-                        </Box>
-                        <Box color="label" fontSize="11px">
-
-                          {task.item_filters && task.item_filters.length > 0 && (
-                            <Box>
-                              {'...any of: ' +
-                                task.item_filters.slice(0, 3).join(', ') +
-                                (task.item_filters.length > 3 ? ` and ${task.item_filters.length - 3} more` : '') +
-                                '...'}
-                            </Box>
-                          )}
-                          {task.turf && <Box>...{task.task_type === 'move' ? 'to' : 'at'} [{task.turf}]...</Box>}
-                          {task.time && <Box>...for {task.time} second{task.time > 1 && "s"}...</Box>}
-                          {task.sub_name && <Box>...{task.sub_name}</Box>}
-                        </Box>
+                    <Box>
+                      <Box bold style={{ display: 'inline' }}>
+                        {TASK_TYPE_LABELS[taskTypeKey] ?? task.task_type}
                       </Box>
+                      <Box color="label" fontSize="11px">
+                        {task.item_filters && task.item_filters.length > 0 && (
+                          <Box>
+                            {'...any of: ' +
+                              task.item_filters.slice(0, 3).join(', ') +
+                              (task.item_filters.length > 3
+                                ? ` and ${task.item_filters.length - 3} more`
+                                : '') +
+                              '...'}
+                          </Box>
+                        )}
+                        {task.turf && (
+                          <Box>
+                            ...{task.task_type === 'move' ? 'to' : 'at'} [
+                            {task.turf}]...
+                          </Box>
+                        )}
+                        {task.time && (
+                          <Box>
+                            ...for {task.time} second{task.time > 1 && 's'}...
+                          </Box>
+                        )}
+                        {task.sub_name && <Box>...{task.sub_name}</Box>}
+                      </Box>
+                    </Box>
                   </Stack.Item>
                   <Stack.Item>
                     <Button
@@ -538,7 +576,7 @@ const TaskList = () => {
             <Button
               startIcon="plus"
               onClick={() => act('create_task', { task_type: selectedType })}
-              style={{lineHeight: '22px'}}
+              style={{ lineHeight: '22px' }}
             >
               New
             </Button>
@@ -567,7 +605,9 @@ export const BigManipulator = () => {
           title="Action Panel"
           buttons={
             <Button
-              startIcon={!active ? 'play' : stopping ? 'hourglass-start' : 'stop'}
+              startIcon={
+                !active ? 'play' : stopping ? 'hourglass-start' : 'stop'
+              }
               color={!active ? 'good' : stopping ? 'blue' : 'bad'}
               onClick={() => act('run_cycle')}
             >
@@ -577,27 +617,29 @@ export const BigManipulator = () => {
         >
           <MasterControls />
         </Section>
-        <Section
-
-        >
+        <Section>
           <Stack>
             <Stack.Item grow>
-            <Button style={{
-              width: '100%',
-              lineHeight: '24px'
-            }}
-              startIcon={data.disk_inserted ? "eject" : 'info'}
-              disabled={!data.disk_inserted || !!active || !!stopping}
-              color={!data.disk_inserted && "none"}
-              onClick={() => act('disk_eject')}
-            >
-              { data.disk_inserted ? `floppy drive (tasks: ${data.disk_task_count})` : "No drives inserted" }
-            </Button>
+              <Button
+                style={{
+                  width: '100%',
+                  lineHeight: '24px',
+                }}
+                startIcon={data.disk_inserted ? 'eject' : 'info'}
+                disabled={!data.disk_inserted || !!active || !!stopping}
+                color={!data.disk_inserted && 'none'}
+                onClick={() => act('disk_eject')}
+              >
+                {data.disk_inserted
+                  ? `floppy drive (tasks: ${data.disk_task_count})`
+                  : 'No drives inserted'}
+              </Button>
             </Stack.Item>
             <Stack.Item>
-              <Button style={{
-              lineHeight: '24px'
-            }}
+              <Button
+                style={{
+                  lineHeight: '24px',
+                }}
                 startIcon="download"
                 disabled={!data.disk_inserted || !!active || !!stopping}
                 onClick={() => act('disk_read')}
@@ -606,25 +648,38 @@ export const BigManipulator = () => {
               </Button>
             </Stack.Item>
             <Stack.Item>
-              <Button style={{
-              lineHeight: '24px'
-            }}
+              <Button
+                style={{
+                  lineHeight: '24px',
+                }}
                 startIcon="upload"
-                disabled={!data.disk_inserted || !!data.disk_read_only || !!active || !!stopping}
+                disabled={
+                  !data.disk_inserted ||
+                  !!data.disk_read_only ||
+                  !!active ||
+                  !!stopping
+                }
                 onClick={() => act('disk_write')}
               >
                 Write
               </Button>
             </Stack.Item>
             <Stack.Item>
-              <Button.Confirm style={{
-              lineHeight: '24px'
-            }}
+              <Button.Confirm
+                style={{
+                  lineHeight: '24px',
+                }}
                 startIcon="trash"
-                disabled={!data.disk_inserted || !!data.disk_read_only || !!active || !!stopping}
+                disabled={
+                  !data.disk_inserted ||
+                  !!data.disk_read_only ||
+                  !!active ||
+                  !!stopping
+                }
                 confirmedContent="Clear?"
                 onClick={() => act('disk_clear')}
-              >Clear
+              >
+                Clear
               </Button.Confirm>
             </Stack.Item>
           </Stack>

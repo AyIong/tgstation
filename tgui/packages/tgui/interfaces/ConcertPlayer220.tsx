@@ -67,8 +67,13 @@ export const ConcertPlayer220 = () => {
                 startIcon={data.playing ? 'stop' : 'play'}
                 selected={data.playing}
                 disabled={!selected || !data.operational}
-                onClick={() => act('play')}>{data.playing ? 'Stop' : 'Play'}</Button>
-              <Button.Checkbox checked={data.loop} onClick={() => act('loop')}>Loop</Button.Checkbox>
+                onClick={() => act('play')}
+              >
+                {data.playing ? 'Stop' : 'Play'}
+              </Button>
+              <Button.Checkbox checked={data.loop} onClick={() => act('loop')}>
+                Loop
+              </Button.Checkbox>
             </Stack.Item>
             <Stack.Item grow>
               <Slider
@@ -77,7 +82,7 @@ export const ConcertPlayer220 = () => {
                 maxValue={100}
                 step={1}
                 format={(value) => `${Math.round(value)}%`}
-                onChange={value => act('volume', { value })}
+                onChange={(value) => act('volume', { value })}
               />
             </Stack.Item>
           </Stack>
@@ -90,11 +95,14 @@ export const ConcertPlayer220 = () => {
               disabled={
                 locked || data.upload_cooldown > 0 || data.tracks.length >= 12
               }
-              onClick={() => act('upload')}>{data.busy
+              onClick={() => act('upload')}
+            >
+              {data.busy
                 ? 'Recording...'
                 : data.upload_cooldown
                   ? `Record OGG (${data.upload_cooldown}s)`
-                  : 'Record OGG'}</Button>
+                  : 'Record OGG'}
+            </Button>
           }
         >
           <Box color="label" mb={1}>
@@ -124,7 +132,9 @@ export const ConcertPlayer220 = () => {
                         }
                       />
                     ) : (
-                      <Box style={{ overflowWrap: 'anywhere' }}>{track.name}</Box>
+                      <Box style={{ overflowWrap: 'anywhere' }}>
+                        {track.name}
+                      </Box>
                     )}
                   </Stack.Item>
                   <Stack.Item width="4.5em" textAlign="right" color="label">
@@ -145,7 +155,9 @@ export const ConcertPlayer220 = () => {
                         startIcon="arrow-down"
                         tooltip="Move down"
                         disabled={locked || index === data.tracks.length - 1}
-                        onClick={() => act('move', { ref: track.ref, value: 1 })}
+                        onClick={() =>
+                          act('move', { ref: track.ref, value: 1 })
+                        }
                       />
                       <Button.Confirm
                         startIcon="trash"
@@ -165,7 +177,10 @@ export const ConcertPlayer220 = () => {
             {data.receivers.map((receiver) => (
               <Stack.Item key={receiver.ref}>
                 <Stack align="center">
-                  <Stack.Item grow color={receiver.active ? undefined : 'label'}>
+                  <Stack.Item
+                    grow
+                    color={receiver.active ? undefined : 'label'}
+                  >
                     {receiver.name || 'Disconnected receiver'}
                   </Stack.Item>
                   <Stack.Item>

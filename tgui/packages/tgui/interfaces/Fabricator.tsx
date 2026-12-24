@@ -100,7 +100,9 @@ const PrintButton = (props: PrintButtonProps) => {
           !canPrint && 'FabricatorRecipe__Button--disabled',
         ])}
         color={'transparent'}
-        onClick={() => act('build', { design_path: design.path, amount: quantity })}
+        onClick={() =>
+          act('build', { design_path: design.path, amount: quantity })
+        }
       >
         &times;{quantity}
       </div>

@@ -87,7 +87,8 @@ const RangeDisplay = (props) => {
           act('set_range', {
             new_range: value,
           })
-        } />
+        }
+      />
     </LabeledList.Item>
   );
 };

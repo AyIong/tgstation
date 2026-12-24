@@ -75,7 +75,9 @@ export const ChoiceBeaconWeapons = () => {
                 <Section
                   fill
                   scrollable
-                  title={selected ? capitalizeAll(selected.name) : 'Характеристики'}
+                  title={
+                    selected ? capitalizeAll(selected.name) : 'Характеристики'
+                  }
                 >
                   {selected ? (
                     <WeaponInfo weapon={selected} />
@@ -95,7 +97,9 @@ export const ChoiceBeaconWeapons = () => {
               color="good"
               textAlign="center"
               disabled={!selected}
-              onClick={() => selected && act('deliver', { choice: selected.name })}
+              onClick={() =>
+                selected && act('deliver', { choice: selected.name })
+              }
             >
               Доставить
             </Button>

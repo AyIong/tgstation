@@ -3,13 +3,27 @@ import React, {
   type Dispatch,
   type SetStateAction,
 } from 'react';
-import { Box, Button, Collapsible, LabeledList, Section, Tooltip, Divider } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Collapsible,
+  Divider,
+  LabeledList,
+  Section,
+  Tooltip,
+} from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import { logger } from '../../logging';
-import type { CallInfo, LuaEditorModal, Variant, VariantList } from './types';
-import type { ListElement, ListPath } from './types';
+import type {
+  CallInfo,
+  ListElement,
+  ListPath,
+  LuaEditorModal,
+  Variant,
+  VariantList,
+} from './types';
 
 const mapListVariantsInner = (value: any, variant: Variant) => {
   if (Array.isArray(variant)) {
@@ -219,9 +233,7 @@ export const ListMapper = (props: ListMapperProps) => {
     );
     return (
       <>
-        {i > 0 && (key === null || key === undefined) && (
-          <Divider />
-        )}
+        {i > 0 && (key === null || key === undefined) && <Divider />}
         <LabeledList.Item
           label={keyNode}
           buttons={
@@ -269,7 +281,11 @@ export const ListMapper = (props: ListMapperProps) => {
   );
 
   const buttons = vvAct && list?.length > 0 && (
-    <Button startIcon="search" tooltip="VV List" onClick={() => vvAct(path ?? [])} />
+    <Button
+      startIcon="search"
+      tooltip="VV List"
+      onClick={() => vvAct(path ?? [])}
+    />
   );
 
   return collapsible ? (

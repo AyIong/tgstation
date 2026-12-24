@@ -43,20 +43,29 @@ export const RadioactiveMicrolaser = (props) => {
               <Button
                 startIcon={irradiate ? 'power-off' : 'times'}
                 selected={irradiate}
-                onClick={() => act('irradiate')}>{irradiate ? 'On' : 'Off'}</Button>
+                onClick={() => act('irradiate')}
+              >
+                {irradiate ? 'On' : 'Off'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Stealth Mode">
               <Button
                 startIcon={stealth ? 'eye-slash' : 'eye'}
                 disabled={!irradiate}
                 selected={stealth}
-                onClick={() => act('stealth')}>{stealth ? 'On' : 'Off'}</Button>
+                onClick={() => act('stealth')}
+              >
+                {stealth ? 'On' : 'Off'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Scan Mode">
               <Button
                 startIcon={scanmode ? 'mortar-pestle' : 'heartbeat'}
                 disabled={irradiate && stealth}
-                onClick={() => act('scanmode')}>{scanmode ? 'Scan Reagents' : 'Scan Health'}</Button>
+                onClick={() => act('scanmode')}
+              >
+                {scanmode ? 'Scan Reagents' : 'Scan Health'}
+              </Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>

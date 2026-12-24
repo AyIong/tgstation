@@ -1,4 +1,10 @@
-import { Box, Button, Icon, LabeledList, Section } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Icon,
+  LabeledList,
+  Section,
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -63,8 +69,9 @@ const AirLockButtons = (props) => {
     case 'pressurize':
     case 'depressurize':
       return (
-        <Button startIcon="stop-circle" onClick={() => act('abort')}>Abort
-                  </Button>
+        <Button startIcon="stop-circle" onClick={() => act('abort')}>
+          Abort
+        </Button>
       );
     case 'closed':
       return (
@@ -115,7 +122,8 @@ const PressureIndicator = (props) => {
 
   return (
     <Box color={color}>
-      {sensorPressure}kPa {icon && <Icon name={icon} animation={spin ? 'spin' : undefined} />}
+      {sensorPressure}kPa{' '}
+      {icon && <Icon name={icon} animation={spin ? 'spin' : undefined} />}
     </Box>
   );
 };

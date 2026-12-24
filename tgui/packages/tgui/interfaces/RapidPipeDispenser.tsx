@@ -294,7 +294,8 @@ function RecipeRow(props: RecipeRowProps) {
               }}
               selected={preview.selected}
               tooltip={preview.dir_name}
-              tooltipPosition="bottom" />
+              tooltipPosition="bottom"
+            />
           </Stack.Item>
         ))}
       </Stack>
@@ -318,7 +319,7 @@ function PipeTypeSection(props) {
           <Tabs.Tab
             key={category.cat_name}
             icon={{
-              name: ICON_BY_CATEGORY_NAME[category.cat_name]
+              name: ICON_BY_CATEGORY_NAME[category.cat_name],
             }}
             selected={category.cat_name === shownCategory.cat_name}
             onClick={() => setCategoryName(category.cat_name)}
@@ -387,7 +388,10 @@ export function SmartPipeBlockSection(props) {
               />
             </Stack.Item>
             <Stack.Item>
-              <Button startIcon="circle" onClick={() => act('init_reset', {})} />
+              <Button
+                startIcon="circle"
+                onClick={() => act('init_reset', {})}
+              />
             </Stack.Item>
             <Stack.Item>
               <Button

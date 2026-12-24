@@ -17,7 +17,7 @@ type Presets = {
   short: number;
   medium: number;
   long: number;
-}
+};
 // BANDASTATION EDIT END
 
 export const BrigTimer = (props) => {
@@ -33,11 +33,17 @@ export const BrigTimer = (props) => {
               <Button
                 startIcon="clock-o"
                 selected={timing}
-                onClick={() => act(timing ? 'stop' : 'start')}>{timing ? 'Stop' : 'Start'}</Button>
+                onClick={() => act(timing ? 'stop' : 'start')}
+              >
+                {timing ? 'Stop' : 'Start'}
+              </Button>
               <Button
                 startIcon="lightbulb-o"
                 disabled={flash_charging}
-                onClick={() => act('flash')}>{flash_charging ? 'Recharging' : 'Flash'}</Button>
+                onClick={() => act('flash')}
+              >
+                {flash_charging ? 'Recharging' : 'Flash'}
+              </Button>
             </>
           }
         >
@@ -50,7 +56,10 @@ export const BrigTimer = (props) => {
             onClick={() => act('time', { adjust: -100 })}
           />{' '}
           {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}{' '}
-          <Button startIcon="forward" onClick={() => act('time', { adjust: 100 })} />
+          <Button
+            startIcon="forward"
+            onClick={() => act('time', { adjust: 100 })}
+          />
           <Button
             startIcon="fast-forward"
             onClick={() => act('time', { adjust: 600 })}
@@ -58,13 +67,16 @@ export const BrigTimer = (props) => {
           <br />
           <Button
             startIcon="hourglass-start"
-            onClick={() => act('preset', { preset: 'short' })}>{data.presets.short + "m"}</Button>
+            onClick={() => act('preset', { preset: 'short' })}
+          >{`${data.presets.short}m`}</Button>
           <Button
             startIcon="hourglass-start"
-            onClick={() => act('preset', { preset: 'medium' })}>{data.presets.medium + "m"}</Button>
+            onClick={() => act('preset', { preset: 'medium' })}
+          >{`${data.presets.medium}m`}</Button>
           <Button
             startIcon="hourglass-start"
-            onClick={() => act('preset', { preset: 'long' })}>{data.presets.long + "m"}</Button>
+            onClick={() => act('preset', { preset: 'long' })}
+          >{`${data.presets.long}m`}</Button>
         </Section>
       </Window.Content>
     </Window>

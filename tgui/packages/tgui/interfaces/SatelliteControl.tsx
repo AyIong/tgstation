@@ -76,7 +76,8 @@ const SatelliteDisplay = (props) => {
               act('toggle', {
                 id: satellite.id,
               })
-            }>{`#${satellite.id} ${satellite.mode}`}</Button.Checkbox>
+            }
+          >{`#${satellite.id} ${satellite.mode}`}</Button.Checkbox>
         ))}
       </Box>
     </Section>

@@ -29,21 +29,30 @@ export const TurretControl = (props) => {
                 startIcon={enabled ? 'power-off' : 'times'}
                 selected={enabled}
                 disabled={isLocked}
-                onClick={() => act('power')}>{enabled ? 'Enabled' : 'Disabled'}</Button>
+                onClick={() => act('power')}
+              >
+                {enabled ? 'Enabled' : 'Disabled'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Turret Mode">
               <Button
                 startIcon={lethal ? 'exclamation-triangle' : 'minus-circle'}
                 color={lethal ? 'bad' : 'average'}
                 disabled={isLocked}
-                onClick={() => act('mode')}>{lethal ? 'Lethal' : 'Stun'}</Button>
+                onClick={() => act('mode')}
+              >
+                {lethal ? 'Lethal' : 'Stun'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Target Cyborgs">
               <Button
                 startIcon={shootCyborgs ? 'check' : 'times'}
                 selected={shootCyborgs}
                 disabled={isLocked}
-                onClick={() => act('shoot_silicons')}>{shootCyborgs ? 'Yes' : 'No'}</Button>
+                onClick={() => act('shoot_silicons')}
+              >
+                {shootCyborgs ? 'Yes' : 'No'}
+              </Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>

@@ -85,7 +85,8 @@ export const StateLawUi = () => {
             color="blue"
             disabled={locked}
             onClick={() => act('state_laws')}
-            italic={!!locked}>
+            italic={!!locked}
+          >
             {locked ? 'On Cooldown' : 'State Laws'}
           </Button.Confirm>
         </Section>

@@ -109,7 +109,8 @@ export const sound_tts_volume_announcement: Feature<number> = {
 export const sound_tts_volume_telepathy: Feature<number> = {
   name: 'TTS - громкость телепатической речи',
   category: 'Звук',
-  description: 'Громкость text-to-speech для телепатии (хайвмайнд генокрадов, телепатия ревенанта и тд).',
+  description:
+    'Громкость text-to-speech для телепатии (хайвмайнд генокрадов, телепатия ревенанта и тд).',
   component: FeatureSliderInput,
 };
 

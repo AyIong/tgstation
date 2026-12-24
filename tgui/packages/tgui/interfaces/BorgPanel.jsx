@@ -25,7 +25,9 @@ export const BorgPanel = (props) => {
         <Section
           title={borg.name}
           buttons={
-            <Button startIcon="pencil-alt" onClick={() => act('rename')}>Rename</Button>
+            <Button startIcon="pencil-alt" onClick={() => act('rename')}>
+              Rename
+            </Button>
           }
         >
           <LabeledList>
@@ -33,15 +35,24 @@ export const BorgPanel = (props) => {
               <Button
                 startIcon={borg.emagged ? 'check-square-o' : 'square-o'}
                 selected={borg.emagged}
-                onClick={() => act('toggle_emagged')}>Emagged</Button>
+                onClick={() => act('toggle_emagged')}
+              >
+                Emagged
+              </Button>
               <Button
                 startIcon={borg.lockdown ? 'check-square-o' : 'square-o'}
                 selected={borg.lockdown}
-                onClick={() => act('toggle_lockdown')}>Locked Down</Button>
+                onClick={() => act('toggle_lockdown')}
+              >
+                Locked Down
+              </Button>
               <Button
                 startIcon={borg.scrambledcodes ? 'check-square-o' : 'square-o'}
                 selected={borg.scrambledcodes}
-                onClick={() => act('toggle_scrambledcodes')}>Scrambled Codes</Button>
+                onClick={() => act('toggle_scrambledcodes')}
+              >
+                Scrambled Codes
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Charge">
               {!cell.missing ? (
@@ -52,9 +63,19 @@ export const BorgPanel = (props) => {
                 <span className="color-bad">No cell installed</span>
               )}
               <br />
-              <Button startIcon="pencil-alt" onClick={() => act('set_charge')}>Set</Button>
-              <Button startIcon="eject" onClick={() => act('change_cell')}>Change</Button>
-              <Button startIcon="trash" color="bad" onClick={() => act('remove_cell')}>Remove</Button>
+              <Button startIcon="pencil-alt" onClick={() => act('set_charge')}>
+                Set
+              </Button>
+              <Button startIcon="eject" onClick={() => act('change_cell')}>
+                Change
+              </Button>
+              <Button
+                startIcon="trash"
+                color="bad"
+                onClick={() => act('remove_cell')}
+              >
+                Remove
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Radio Channels">
               {channels.map((channel) => (
@@ -66,22 +87,30 @@ export const BorgPanel = (props) => {
                     act('toggle_radio', {
                       channel: channel.name,
                     })
-                  }>{channel.name}</Button>
+                  }
+                >
+                  {channel.name}
+                </Button>
               ))}
             </LabeledList.Item>
             <LabeledList.Item label="Model">
               {modules.map((module) => (
                 <Button
                   key={module.type}
-                  startIcon={borg.active_module === module.type
-                    ? 'check-square-o'
-                    : 'square-o'}
+                  startIcon={
+                    borg.active_module === module.type
+                      ? 'check-square-o'
+                      : 'square-o'
+                  }
                   selected={borg.active_module === module.type}
                   onClick={() =>
                     act('setmodule', {
                       module: module.type,
                     })
-                  }>{module.name}</Button>
+                  }
+                >
+                  {module.name}
+                </Button>
               ))}
             </LabeledList.Item>
             <LabeledList.Item label="Upgrades">
@@ -94,7 +123,10 @@ export const BorgPanel = (props) => {
                     act('toggle_upgrade', {
                       upgrade: upgrade.type,
                     })
-                  }>{upgrade.name}</Button>
+                  }
+                >
+                  {upgrade.name}
+                </Button>
               ))}
             </LabeledList.Item>
             <LabeledList.Item label="Master AI">
@@ -107,7 +139,10 @@ export const BorgPanel = (props) => {
                     act('slavetoai', {
                       slavetoai: ai.ref,
                     })
-                  }>{ai.name}</Button>
+                  }
+                >
+                  {ai.name}
+                </Button>
               ))}
             </LabeledList.Item>
           </LabeledList>
@@ -118,7 +153,10 @@ export const BorgPanel = (props) => {
             <Button
               startIcon={borg.lawupdate ? 'check-square-o' : 'square-o'}
               selected={borg.lawupdate}
-              onClick={() => act('toggle_lawupdate')}>Lawsync</Button>
+              onClick={() => act('toggle_lawupdate')}
+            >
+              Lawsync
+            </Button>
           }
         >
           {laws.map((law) => (

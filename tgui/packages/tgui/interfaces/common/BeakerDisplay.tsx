@@ -117,7 +117,8 @@ export const BeakerSectionDisplay = (props: BeakerProps) => {
                 !hasBeakerInHand && 'You need to hold a container in your hand'
               }
               tooltipPosition="bottom"
-              tooltipAlign="start">
+              tooltipAlign="start"
+            >
               Insert
             </Button>
           )

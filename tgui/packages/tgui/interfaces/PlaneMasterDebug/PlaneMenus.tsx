@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { Button, Dropdown, Modal, Section, Stack } from 'tgui-modern/components';
+import {
+  Button,
+  Dropdown,
+  Modal,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { BlendModes, type Plane } from './types';
@@ -233,9 +239,9 @@ function InfoModal() {
         quite powerful. <br />
         Even just setting alpha to show and hide things can be quite useful.{' '}
         <br />
+        <br />I won&apos;t get into every effect we do here, you can learn more
+        about each plane by clicking on the little button in their top right.{' '}
         <br />
-        I won&apos;t get into every effect we do here, you can learn more about
-        each plane by clicking on the little button in their top right. <br />
         <br />
       </Section>
     </Modal.Inline>

@@ -16,7 +16,13 @@ export const StateSelectModal = (props: StateSelectModalProps) => {
   const { states } = data;
 
   return (
-    <Modal.Inline position="absolute" width="30%" height="50%" top="25%" left="35%">
+    <Modal.Inline
+      position="absolute"
+      width="30%"
+      height="50%"
+      top="25%"
+      left="35%"
+    >
       <Section
         fill
         title="States"

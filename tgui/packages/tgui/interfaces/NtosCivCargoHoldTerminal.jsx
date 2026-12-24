@@ -1,10 +1,10 @@
 import {
   Box,
   Button,
-  Stack,
   LabeledList,
   NoticeBox,
   Section,
+  Stack,
 } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';

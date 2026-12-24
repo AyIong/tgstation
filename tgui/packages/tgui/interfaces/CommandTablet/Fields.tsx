@@ -74,7 +74,8 @@ export function EntrySelect(props: {
       selected={value || null}
       onSelected={onChange}
       placeholder={placeholder}
-      width="100%" />
+      width="100%"
+    />
   );
 }
 

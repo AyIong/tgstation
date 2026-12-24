@@ -32,13 +32,19 @@ export const PaintingMachine = (props) => {
                   act('trim_pda', {
                     selection: selectedPDA,
                   })
-                }>Paint PDA</Button.Confirm>
+                }
+              >
+                Paint PDA
+              </Button.Confirm>
               <Button.Confirm
                 disabled={!hasPDA}
                 confirmedContent="Confirm?"
                 onClick={() => {
                   act('reset_pda');
-                }}>Reset Imprint</Button.Confirm>
+                }}
+              >
+                Reset Imprint
+              </Button.Confirm>
             </>
           }
         >
@@ -61,7 +67,10 @@ export const PaintingMachine = (props) => {
               <Button.Confirm
                 disabled={!hasID}
                 confirmedContent="Confirm?"
-                onClick={() => act('reset_card')}>Reset ID Account</Button.Confirm>
+                onClick={() => act('reset_card')}
+              >
+                Reset ID Account
+              </Button.Confirm>
               <Button.Confirm
                 disabled={!hasID}
                 confirmedContent="Confirm?"
@@ -69,7 +78,10 @@ export const PaintingMachine = (props) => {
                   act('trim_card', {
                     selection: selectedTrim,
                   })
-                }>Imprint ID Trim</Button.Confirm>
+                }
+              >
+                Imprint ID Trim
+              </Button.Confirm>
               <Button
                 startIcon="question-circle"
                 tooltip={
@@ -101,7 +113,11 @@ export const PaintingMachine = (props) => {
 export const EjectButton = (props) => {
   const { name, onClickEject } = props;
 
-  return (<Button fluid startIcon="eject" onClick={() => onClickEject()}>{name}</Button>);
+  return (
+    <Button fluid startIcon="eject" onClick={() => onClickEject()}>
+      {name}
+    </Button>
+  );
 };
 
 export const PainterDropdown = (props) => {

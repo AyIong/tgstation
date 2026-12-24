@@ -120,7 +120,8 @@ export const Smes = () => {
                       act('input', {
                         target: value * POWER_MUL,
                       })
-                    } />
+                    }
+                  />
                 </Stack.Item>
                 <Stack.Item>
                   <Button
@@ -204,7 +205,8 @@ export const Smes = () => {
                       act('output', {
                         target: value * POWER_MUL,
                       })
-                    } />
+                    }
+                  />
                 </Stack.Item>
                 <Stack.Item>
                   <Button

@@ -229,10 +229,14 @@ function LoadoutSelectedItem(props: LoadoutSelectedItemProps) {
       fluid
       textAlign="left"
       imageSize={32}
-      dmIcon={item.icon && item.icon_state ? {
-        icon: item.icon,
-        icon_state: item.icon_state
-      } : undefined}
+      dmIcon={
+        item.icon && item.icon_state
+          ? {
+              icon: item.icon,
+              icon_state: item.icon_state,
+            }
+          : undefined
+      }
       buttonsAlt={
         <>
           {!!item.buttons.length && (
@@ -251,7 +255,8 @@ function LoadoutSelectedItem(props: LoadoutSelectedItemProps) {
             onClick={() => act('select_item', { path: path, deselect: true })}
           />
         </>
-      }>
+      }
+    >
       {item.name}
     </ImageButton>
   );
@@ -280,7 +285,8 @@ function LoadoutSelectedSection(props: LoadoutSelectedSectionProps) {
           tooltip="Очистить выбранные предметы."
           onClick={() => act('clear_all_items')}
           tooltipPosition="bottom"
-          tooltipAlign="end" />
+          tooltipAlign="end"
+        />
       }
     >
       {loadout_list &&

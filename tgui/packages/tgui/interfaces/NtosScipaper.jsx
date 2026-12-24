@@ -341,7 +341,10 @@ const PartnersBrowser = (props) => {
                           purchased_boost: node.id,
                           boost_seller: partner.path,
                         })
-                      }>Purchase</Button>
+                      }
+                    >
+                      Purchase
+                    </Button>
                   </Table.Cell>
                 </Table.Row>
               ))}

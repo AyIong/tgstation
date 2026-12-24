@@ -1,4 +1,9 @@
-import { Button, LabeledList, NoticeBox, Section } from 'tgui-modern/components';
+import {
+  Button,
+  LabeledList,
+  NoticeBox,
+  Section,
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -21,7 +26,10 @@ export const ProbingConsole = (props) => {
           buttons={
             <Button
               startIcon={open ? 'sign-out-alt' : 'sign-in-alt'}
-              onClick={() => act('door')}>{open ? 'Close' : 'Open'}</Button>
+              onClick={() => act('door')}
+            >
+              {open ? 'Close' : 'Open'}
+            </Button>
           }
         >
           {(occupant && (
@@ -50,21 +58,30 @@ export const ProbingConsole = (props) => {
                     act('experiment', {
                       experiment_type: 1,
                     })
-                  }>Probe</Button>
+                  }
+                >
+                  Probe
+                </Button>
                 <Button
                   startIcon="brain"
                   onClick={() =>
                     act('experiment', {
                       experiment_type: 2,
                     })
-                  }>Dissect</Button>
+                  }
+                >
+                  Dissect
+                </Button>
                 <Button
                   startIcon="search"
                   onClick={() =>
                     act('experiment', {
                       experiment_type: 3,
                     })
-                  }>Analyze</Button>
+                  }
+                >
+                  Analyze
+                </Button>
               </LabeledList.Item>
             </LabeledList>
           )) || <NoticeBox>No Subject</NoticeBox>}

@@ -69,7 +69,12 @@ export const CodexGigas = (props) => {
             <Names />
             <Suffixes />
             <LabeledList.Item label="Submit">
-              <Button disabled={currentSection < 4} onClick={() => act('search')}>Search</Button>
+              <Button
+                disabled={currentSection < 4}
+                onClick={() => act('search')}
+              >
+                Search
+              </Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>
@@ -88,7 +93,10 @@ const Prefixes = (props) => {
         <Button
           key={prefix.toLowerCase()}
           disabled={currentSection !== 1}
-          onClick={() => act(`${prefix} `)}>{prefix}</Button>
+          onClick={() => act(`${prefix} `)}
+        >
+          {prefix}
+        </Button>
       ))}
     </LabeledList.Item>
   );
@@ -104,7 +112,10 @@ const Titles = (props) => {
         <Button
           key={title.toLowerCase()}
           disabled={currentSection !== 2}
-          onClick={() => act(title)}>{title}</Button>
+          onClick={() => act(title)}
+        >
+          {title}
+        </Button>
       ))}
     </LabeledList.Item>
   );
@@ -120,7 +131,10 @@ const Names = (props) => {
         <Button
           key={name.toLowerCase()}
           disabled={currentSection !== 3}
-          onClick={() => act(name)}>{name}</Button>
+          onClick={() => act(name)}
+        >
+          {name}
+        </Button>
       ))}
     </LabeledList.Item>
   );
@@ -136,7 +150,10 @@ const Suffixes = (props) => {
         <Button
           key={suffix.toLowerCase()}
           disabled={currentSection !== 4}
-          onClick={() => act(` ${suffix}`)}>{suffix}</Button>
+          onClick={() => act(` ${suffix}`)}
+        >
+          {suffix}
+        </Button>
       ))}
     </LabeledList.Item>
   );

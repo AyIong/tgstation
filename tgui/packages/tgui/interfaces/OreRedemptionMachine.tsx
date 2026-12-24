@@ -271,7 +271,7 @@ function MaterialSearchHeader(props: SearchProps) {
           <Tabs>
             <Tabs.Tab
               icon={{
-                name: 'list'
+                name: 'list',
               }}
               lineHeight="23px"
               selected={tab === 'material'}
@@ -287,7 +287,7 @@ function MaterialSearchHeader(props: SearchProps) {
             </Tabs.Tab>
             <Tabs.Tab
               icon={{
-                name: 'list'
+                name: 'list',
               }}
               lineHeight="23px"
               selected={tab === 'alloy'}

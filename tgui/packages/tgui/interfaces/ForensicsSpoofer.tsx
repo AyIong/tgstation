@@ -51,14 +51,22 @@ export const ForensicsSpoofer = (props) => {
                     width="100%"
                     startIcon={silent ? 'eye-slash' : 'eye'}
                     tooltip="On Silent Mode this device will make the same sounds and sights as an actual Forensics Scanner."
-                    onClick={() => act('stealth')}>{silent ? 'Silent Mode: On' : 'Silent Mode: Off'}</Button>
+                    onClick={() => act('stealth')}
+                  >
+                    {silent ? 'Silent Mode: On' : 'Silent Mode: Off'}
+                  </Button>
                 </Stack.Item>
                 <Stack.Item width="50%">
                   <Button
                     width="100%"
-                    startIcon={scanmode ? 'magnifying-glass' : 'share-from-square'}
+                    startIcon={
+                      scanmode ? 'magnifying-glass' : 'share-from-square'
+                    }
                     color={scanmode ? 'blue' : 'red'}
-                    onClick={() => act('scanmode')}>{scanmode ? 'Mode: Scan' : 'Mode: Apply'}</Button>
+                    onClick={() => act('scanmode')}
+                  >
+                    {scanmode ? 'Mode: Scan' : 'Mode: Apply'}
+                  </Button>
                 </Stack.Item>
               </Stack>
             </Section>
@@ -68,7 +76,7 @@ export const ForensicsSpoofer = (props) => {
               <Tabs fluid>
                 <Tabs.Tab
                   icon={{
-                    name: 'fingerprint'
+                    name: 'fingerprint',
                   }}
                   selected={currentTab === 0}
                   onClick={() => setTab(0)}
@@ -78,7 +86,7 @@ export const ForensicsSpoofer = (props) => {
                 </Tabs.Tab>
                 <Tabs.Tab
                   icon={{
-                    name: 'shirt'
+                    name: 'shirt',
                   }}
                   selected={currentTab === 1}
                   width="50%"

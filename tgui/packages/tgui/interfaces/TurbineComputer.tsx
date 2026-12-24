@@ -56,7 +56,8 @@ const TurbineDisplay = (props) => {
               act('regulate', {
                 regulate: value * 0.01,
               })
-            } />
+            }
+          />
         </LabeledList.Item>
         <LabeledList.Item label="Turbine Integrity">
           <ProgressBar

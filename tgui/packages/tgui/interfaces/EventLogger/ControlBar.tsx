@@ -39,7 +39,8 @@ export function ControlBar(props: ControlBarProps) {
           color={awaitingPick && 'caution'}
           variant="transparent"
           selected={awaitingPick}
-          onClick={() => act('start_pick_target')}>
+          onClick={() => act('start_pick_target')}
+        >
           {awaitingPick ? 'Click a target...' : 'Pick Target'}
         </Button>
       </Stack.Item>

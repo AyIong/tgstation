@@ -201,7 +201,11 @@ const BetweenBattlePanel = (props) => {
         mana to full before the next battle, but you may also be ambushed,
         forcing you into the next fight without any additional healing.
       </Box>
-      <Button startIcon="bed" width="100%" onClick={() => act('continue_with_rest')}>
+      <Button
+        startIcon="bed"
+        width="100%"
+        onClick={() => act('continue_with_rest')}
+      >
         Attempt to sleep
       </Button>
       <Button

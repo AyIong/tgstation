@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Button, NoticeBox, Section, Stack, Tabs } from 'tgui-modern/components';
+import {
+  Button,
+  NoticeBox,
+  Section,
+  Stack,
+  Tabs,
+} from 'tgui-modern/components';
 
 import { SymptomDisplay } from './Symptom';
 import type { Data } from './types';

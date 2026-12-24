@@ -52,7 +52,8 @@ export function SettingsStatPanel(props) {
                     format={(value) => toFixed(value)}
                     onChange={(value, e) =>
                       updateSettings({ statFontSize: value })
-                    } />
+                    }
+                  />
                 )}
               </Stack.Item>
             </LabeledList.Item>

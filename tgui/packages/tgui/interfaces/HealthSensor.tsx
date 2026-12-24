@@ -29,11 +29,17 @@ export const HealthSensor = (props) => {
               <Button
                 startIcon={scanning ? 'power-off' : 'times'}
                 selected={scanning}
-                onClick={() => act('scanning')}>{scanning ? 'On' : 'Off'}</Button>
+                onClick={() => act('scanning')}
+              >
+                {scanning ? 'On' : 'Off'}
+              </Button>
               <Button
                 startIcon={target ? 'skull' : 'heartbeat'}
                 color="red"
-                onClick={() => act('target')}>{target ? 'Checking for Death' : 'Checking for Crit'}</Button>
+                onClick={() => act('target')}
+              >
+                {target ? 'Checking for Death' : 'Checking for Crit'}
+              </Button>
             </>
           }
         >

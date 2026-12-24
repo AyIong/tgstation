@@ -2,13 +2,13 @@ import {
   BlockQuote,
   Box,
   Button,
+  Divider,
   Icon,
   LabeledList,
   Modal,
   NoticeBox,
   Section,
   Stack,
-  Divider,
 } from 'tgui-modern/components';
 import { formatTime } from 'tgui-modern/format';
 
@@ -71,7 +71,9 @@ const ScanSelectionSection = (props) => {
           fill
           title="Site Data"
           buttons={
-            <Button onClick={() => act('select_site', { site_ref: null })}>Back</Button>
+            <Button onClick={() => act('select_site', { site_ref: null })}>
+              Back
+            </Button>
           }
         >
           <LabeledList>
@@ -103,7 +105,12 @@ const ScanSelectionSection = (props) => {
                   its general characteristics.
                 </BlockQuote>
                 <Box>
-                  <Button disabled={scan_power <= 0} onClick={() => act('start_point_scan')}>Scan</Button>
+                  <Button
+                    disabled={scan_power <= 0}
+                    onClick={() => act('start_point_scan')}
+                  >
+                    Scan
+                  </Button>
                   <Box inline pl={3}>
                     Estimated Time: {point_cost}.
                   </Box>
@@ -117,7 +124,12 @@ const ScanSelectionSection = (props) => {
                   details.
                 </BlockQuote>
                 <Box>
-                  <Button disabled={scan_power <= 0} onClick={() => act('start_deep_scan')}>Scan</Button>
+                  <Button
+                    disabled={scan_power <= 0}
+                    onClick={() => act('start_deep_scan')}
+                  >
+                    Scan
+                  </Button>
                   <Box inline pl={3}>
                     Estimated Time: {deep_cost}.
                   </Box>
@@ -156,7 +168,13 @@ const ScanInProgressModal = (props) => {
           {scan_power}
         </LabeledList.Item>
         <LabeledList.Item label="Emergency Stop">
-          <Button.Confirm color="red" startIcon="times" onClick={() => act('stop_scan')}>STOP SCAN</Button.Confirm>
+          <Button.Confirm
+            color="red"
+            startIcon="times"
+            onClick={() => act('stop_scan')}
+          >
+            STOP SCAN
+          </Button.Confirm>
         </LabeledList.Item>
       </LabeledList>
     </Modal.Inline>
@@ -258,7 +276,12 @@ export const ExoscannerConsole = (props) => {
                   title="Configure Targeted Scans"
                   scrollable
                   buttons={
-                    <Button onClick={() => act('open_experiments')} startIcon="tasks">View Experiments</Button>
+                    <Button
+                      onClick={() => act('open_experiments')}
+                      startIcon="tasks"
+                    >
+                      View Experiments
+                    </Button>
                   }
                 >
                   <Stack vertical>
@@ -267,7 +290,10 @@ export const ExoscannerConsole = (props) => {
                         <Button
                           onClick={() =>
                             act('select_site', { site_ref: site.ref })
-                          }>{site.name}</Button>
+                          }
+                        >
+                          {site.name}
+                        </Button>
                       </Stack.Item>
                     ))}
                   </Stack>

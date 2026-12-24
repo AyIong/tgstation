@@ -20,7 +20,8 @@ export function PodBays(props) {
               Clears everything
               from the selected bay`}
             tooltipPosition="top"
-            tooltipAlign="end" />
+            tooltipAlign="end"
+          />
           <Button
             variant="transparent"
             startIcon="question"
@@ -33,7 +34,8 @@ export function PodBays(props) {
               to the "Load from Bay"
               options at the top left.`}
             tooltipPosition="top"
-            tooltipAlign="end" />
+            tooltipAlign="end"
+          />
         </>
       }
       fill
@@ -45,7 +47,8 @@ export function PodBays(props) {
           onClick={() => act('switchBay', { bayNumber: `${i + 1}` })}
           selected={bayNumber === `${i + 1}`}
           tooltipPosition="bottom"
-          tooltipAlign="end">
+          tooltipAlign="end"
+        >
           {bay.title}
         </Button>
       ))}

@@ -17,10 +17,7 @@ import { createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
-import {
-  CATEGORY_ICONS_COOKING,
-  CATEGORY_ICONS_CRAFTING,
-} from './constants';
+import { CATEGORY_ICONS_COOKING, CATEGORY_ICONS_CRAFTING } from './constants';
 import { FoodtypeContent } from './content/FoodtypeContent';
 import { MaterialContent } from './content/MaterialContent';
 import { RecipeContent, RecipeContentCompact } from './content/RecipeContent';
@@ -374,7 +371,8 @@ export function PersonalCrafting(props: any) {
                                                 ),
                                               );
                                               setPages(1);
-                                            }}>
+                                            }}
+                                          >
                                             <Icon
                                               name={getFAIcon(cuisine, mode)}
                                               mr={1}

@@ -55,7 +55,7 @@ export const NtosCyborgRemoteMonitorContent = (props) => {
         <Tabs>
           <Tabs.Tab
             icon={{
-              name: 'robot'
+              name: 'robot',
             }}
             lineHeight="23px"
             selected={tab_main === 1}
@@ -65,7 +65,7 @@ export const NtosCyborgRemoteMonitorContent = (props) => {
           </Tabs.Tab>
           <Tabs.Tab
             icon={{
-              name: 'clipboard'
+              name: 'clipboard',
             }}
             lineHeight="23px"
             selected={tab_main === 2}
@@ -97,7 +97,10 @@ export const NtosCyborgRemoteMonitorContent = (props) => {
                         act('messagebot', {
                           ref: cyborg.ref,
                         })
-                      }>Отправить сообщение</Button>
+                      }
+                    >
+                      Отправить сообщение
+                    </Button>
                   }
                 >
                   <LabeledList>

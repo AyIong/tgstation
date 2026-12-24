@@ -82,7 +82,8 @@ export const SmartVend = (props) => {
                     </>
                   }
                   tooltipPosition="bottom"
-                  tooltipAlign="end" />
+                  tooltipAlign="end"
+                />
               </Stack.Item>
             </Stack>
           }
@@ -109,10 +110,14 @@ const ItemTile = ({ item }) => {
   return (
     <ImageButton
       key={item.path}
-      dmIcon={item.icon && item.icon_state ? {
-        icon: item.icon,
-        icon_state: item.icon_state
-      } : undefined}
+      dmIcon={
+        item.icon && item.icon_state
+          ? {
+              icon: item.icon,
+              icon_state: item.icon_state,
+            }
+          : undefined
+      }
       disabled={item.amount < 1}
       tooltip={item.name}
       tooltipPosition={'bottom'}
@@ -151,7 +156,8 @@ const ItemTile = ({ item }) => {
           path: item.path,
           amount: item.amount,
         })
-      }>
+      }
+    >
       {item.name}
     </ImageButton>
   ) as any;
@@ -165,10 +171,14 @@ const ItemList = ({ item }) => {
       key={item.path}
       fluid
       imageSize={32}
-      dmIcon={item.icon && item.icon_state ? {
-        icon: item.icon,
-        icon_state: item.icon_state
-      } : undefined}
+      dmIcon={
+        item.icon && item.icon_state
+          ? {
+              icon: item.icon,
+              icon_state: item.icon_state,
+            }
+          : undefined
+      }
       disabled={item.amount < 1}
       buttons={
         <Stack
@@ -202,7 +212,8 @@ const ItemList = ({ item }) => {
           path: item.path,
           amount: item.amount,
         })
-      }>
+      }
+    >
       <Stack textAlign="left">
         <Stack.Item grow>{item.name}</Stack.Item>
         <Stack.Item opacity={0.5} fontSize={0.8}>

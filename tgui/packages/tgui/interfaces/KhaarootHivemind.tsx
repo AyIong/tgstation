@@ -87,7 +87,7 @@ export function KhaarootHivemind() {
               <Tabs>
                 <Tabs.Tab
                   icon={{
-                    name: 'users'
+                    name: 'users',
                   }}
                   selected={tab === 'thralls'}
                   onClick={() => setTab('thralls')}
@@ -96,7 +96,7 @@ export function KhaarootHivemind() {
                 </Tabs.Tab>
                 <Tabs.Tab
                   icon={{
-                    name: 'list'
+                    name: 'list',
                   }}
                   selected={tab === 'events'}
                   onClick={() => setTab('events')}

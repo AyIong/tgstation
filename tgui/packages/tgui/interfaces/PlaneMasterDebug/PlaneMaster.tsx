@@ -91,7 +91,8 @@ export function PlaneMaster(props: PlaneMasterProps) {
                 windowPosition[0] -= 150;
                 setWindowPosition(windowPosition);
                 setPlaneOpen(true);
-              }} />
+              }}
+            />
           </Stack.Item>
         </Stack>
       </Box>
@@ -147,7 +148,8 @@ export function PlaneMaster(props: PlaneMasterProps) {
                     setActivePlane(plane.plane);
                     setConnectionOpen(true);
                   }}
-                  tooltip="Connect to another plane" />
+                  tooltip="Connect to another plane"
+                />
               </Stack.Item>
             </Stack>
           </Stack.Item>

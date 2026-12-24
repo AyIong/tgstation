@@ -74,7 +74,7 @@ function TicketsMainPage(props: TicketsMainPageProps) {
         <Tabs fluid textAlign="center">
           <Tabs.Tab
             icon={{
-              name: 'envelope-open-text'
+              name: 'envelope-open-text',
             }}
             color="average"
             selected={selectedTab === TICKET_MANAGER_TABS.OpenTickets}
@@ -84,7 +84,7 @@ function TicketsMainPage(props: TicketsMainPageProps) {
           </Tabs.Tab>
           <Tabs.Tab
             icon={{
-              name: 'trash-can'
+              name: 'trash-can',
             }}
             color="good"
             selected={selectedTab === TICKET_MANAGER_TABS.ClosedTickets}

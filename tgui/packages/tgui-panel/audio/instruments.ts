@@ -85,7 +85,13 @@ function reportVoiceError(
   // The server invalidates readiness on this report; a recovery must acknowledge again.
   voice.readySent = false;
   const { id, token, hash } = voice.packet;
-  Byond.sendMessage('audio/instrumentError', { id, token, hash, reason, detail });
+  Byond.sendMessage('audio/instrumentError', {
+    id,
+    token,
+    hash,
+    reason,
+    detail,
+  });
 }
 
 function clearTransfer(cancel: boolean) {
@@ -233,10 +239,7 @@ function synchronize(voice: Voice, force = false, userGesture = false) {
   clearTimeout(voice.startTimer);
   if (voice.autoplayBlocked && !userGesture) return;
   if (voice.packet.prepare && !voice.readySent) {
-    if (
-      audio.readyState >= 3 &&
-      !voice.pending
-    ) {
+    if (audio.readyState >= 3 && !voice.pending) {
       audio.muted = true;
       audio.volume = 0;
       playVoice(voice, () => {
@@ -274,7 +277,8 @@ function synchronize(voice: Voice, force = false, userGesture = false) {
       logger.warn('seek failed', error);
     }
   }
-  if (audio.paused && !voice.pending) playVoice(voice, () => reportReady(voice));
+  if (audio.paused && !voice.pending)
+    playVoice(voice, () => reportReady(voice));
 }
 
 function retryBlockedVoices() {
@@ -508,10 +512,7 @@ export function abortInstrumentTransfer(packet: {
       : !packet.transfer || packet.transfer !== active.transfer)
   )
     return;
-  if (
-    packet.reason === 'ack_timeout' ||
-    packet.reason === 'panel_not_ready'
-  ) {
+  if (packet.reason === 'ack_timeout' || packet.reason === 'panel_not_ready') {
     retryTransfer(active, packet.reason);
     return;
   }

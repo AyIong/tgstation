@@ -33,12 +33,18 @@ export const GulagTeleporterConsole = (props) => {
               <Button
                 disabled={teleporter_lock}
                 selected={teleporter_state_open}
-                onClick={() => act('toggle_open')}>{teleporter_state_open ? 'Open' : 'Closed'}</Button>
+                onClick={() => act('toggle_open')}
+              >
+                {teleporter_state_open ? 'Open' : 'Closed'}
+              </Button>
               <Button
                 startIcon={teleporter_lock ? 'lock' : 'unlock'}
                 selected={teleporter_lock}
                 disabled={teleporter_state_open}
-                onClick={() => act('teleporter_lock')}>{teleporter_lock ? 'Locked' : 'Unlocked'}</Button>
+                onClick={() => act('teleporter_lock')}
+              >
+                {teleporter_lock ? 'Locked' : 'Unlocked'}
+              </Button>
             </>
           }
         >
@@ -48,7 +54,9 @@ export const GulagTeleporterConsole = (props) => {
               color={teleporter ? 'good' : 'bad'}
               buttons={
                 !teleporter && (
-                  <Button onClick={() => act('scan_teleporter')}>Reconnect</Button>
+                  <Button onClick={() => act('scan_teleporter')}>
+                    Reconnect
+                  </Button>
                 )
               }
             >
@@ -70,7 +78,9 @@ export const GulagTeleporterConsole = (props) => {
         <Section title="Prisoner Details">
           <LabeledList>
             <LabeledList.Item label="Prisoner ID">
-              <Button fluid onClick={() => act('handle_id')}>{id ? id_name : 'No ID'}</Button>
+              <Button fluid onClick={() => act('handle_id')}>
+                {id ? id_name : 'No ID'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Point Goal">
               <NumberInput
@@ -94,7 +104,10 @@ export const GulagTeleporterConsole = (props) => {
           disabled={!can_teleport}
           textAlign="center"
           color="bad"
-          onClick={() => act('teleport')}>Process Prisoner</Button>
+          onClick={() => act('teleport')}
+        >
+          Process Prisoner
+        </Button>
       </Window.Content>
     </Window>
   );

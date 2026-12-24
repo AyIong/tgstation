@@ -167,7 +167,7 @@ function LaunchpadButtonPad(props) {
                 fluid
                 startIcon={{
                   name: buttonConfig.icon,
-                  rotation: buttonConfig.iconRotation
+                  rotation: buttonConfig.iconRotation,
                 }}
                 key={j}
                 mb={1}
@@ -176,7 +176,8 @@ function LaunchpadButtonPad(props) {
                     x: buttonConfig.x,
                     y: buttonConfig.y,
                   })
-                }>
+                }
+              >
                 {buttonConfig.text}
               </Button>
             ))}
@@ -219,7 +220,8 @@ function TargetingControls(props) {
               }
               step={1}
               value={inputConfig.value}
-              width="90px" />
+              width="90px"
+            />
           </Stack.Item>
         </Stack>
       ))}

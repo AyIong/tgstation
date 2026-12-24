@@ -646,7 +646,11 @@ export function MidiEditor({
                   );
                 }}
               />
-              <Button startIcon="expand" tooltip="Fit composition" onClick={fit} />
+              <Button
+                startIcon="expand"
+                tooltip="Fit composition"
+                onClick={fit}
+              />
               <Button.Checkbox
                 checked={follow}
                 onClick={() => setFollow(!follow)}
@@ -729,7 +733,7 @@ export function MidiEditor({
             step={0.1}
             format={musicDecimal}
             disabled={maxViewTime === 0}
-            onChange={value => {
+            onChange={(value) => {
               setFollow(false);
               setViewTime(Math.min(maxViewTime, value));
             }}
@@ -1055,7 +1059,7 @@ export function MidiEditor({
             maxValue={maxTime}
             step={0.1}
             format={musicDecimal}
-            onChange={value => act('sequence_seek', { seconds: value })}
+            onChange={(value) => act('sequence_seek', { seconds: value })}
           />
           <Stack mt={1} wrap>
             {Array.from({ length: 16 }, (_, i) => (

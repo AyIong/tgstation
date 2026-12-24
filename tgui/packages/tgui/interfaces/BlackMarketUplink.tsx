@@ -148,7 +148,10 @@ export const BlackMarketUplink = (props) => {
                           market: viewing_market,
                           category: viewing_category,
                         })
-                      }>Buy</Button>
+                      }
+                    >
+                      Buy
+                    </Button>
                   </Stack.Item>
                 </Stack>
                 {item.desc}
@@ -200,12 +203,15 @@ const ShipmentSelector = (props: ShipmentSelectorProps) => {
                     total: totalCost,
                   });
                   onClose();
-                }}>{`${formatMoney(totalCost)} cr`}</Button>
+                }}
+              >{`${formatMoney(totalCost)} cr`}</Button>
             </Stack.Item>
           );
         })}
       </Stack>
-      <Button color="bad" onClick={onClose}>Cancel</Button>
+      <Button color="bad" onClick={onClose}>
+        Cancel
+      </Button>
     </Modal.Inline>
   );
 };

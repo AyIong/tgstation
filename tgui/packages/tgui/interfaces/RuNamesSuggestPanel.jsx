@@ -92,7 +92,8 @@ export const RuNamesSuggestPanel = (props) => {
                 prepositional,
               ],
             })
-          }>
+          }
+        >
           Отправить
         </Button.Confirm>
       </Section>

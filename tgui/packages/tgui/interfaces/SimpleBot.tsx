@@ -151,8 +151,9 @@ function PaiButton(props) {
         variant="transparent"
         startIcon="robot"
         tooltip={`Вставьте активную карту PAI, чтобы управлять этим устройством.`}
-      >No PAI Inserted
-              </Button>
+      >
+        No PAI Inserted
+      </Button>
     );
   }
 
@@ -162,8 +163,9 @@ function PaiButton(props) {
       startIcon="eject"
       onClick={() => act('eject_pai')}
       tooltip={`Извлекает установленный PAI.`}
-    >Eject PAI
-          </Button>
+    >
+      Eject PAI
+    </Button>
   );
 }
 
@@ -184,9 +186,7 @@ function SettingsDisplay(props) {
   return (
     <LabeledControls>
       <LabeledControls.Item label="Питание">
-        <Tooltip
-          content={power ? 'Выключает бота.' : 'Включает бота.'}
-        >
+        <Tooltip content={power ? 'Выключает бота.' : 'Включает бота.'}>
           <Icon
             size={2}
             name="power-off"
@@ -319,7 +319,7 @@ function MedbotThreshold(props: ControlProps) {
         step={5}
         unit="%"
         value={control[1]}
-        onChange={value => act(control[0], { threshold: value })}
+        onChange={(value) => act(control[0], { threshold: value })}
       />
     </Tooltip>
   );

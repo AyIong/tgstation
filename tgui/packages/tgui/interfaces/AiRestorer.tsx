@@ -53,7 +53,10 @@ export const AiRestorerContent = (props) => {
           fluid
           startIcon="eject"
           disabled={!AI_present}
-          onClick={() => act('PRG_eject')}>{AI_present ? name : '----------'}</Button>
+          onClick={() => act('PRG_eject')}
+        >
+          {AI_present ? name : '----------'}
+        </Button>
       )}
       {!!AI_present && (
         <Section
@@ -88,7 +91,10 @@ export const AiRestorerContent = (props) => {
             startIcon="plus"
             disabled={restoring}
             mt={1}
-            onClick={() => act('PRG_beginReconstruction')}>Begin Reconstruction</Button>
+            onClick={() => act('PRG_beginReconstruction')}
+          >
+            Begin Reconstruction
+          </Button>
           <Section title="Laws">
             {laws.map((law) => (
               <Box key={law} className="candystripe">

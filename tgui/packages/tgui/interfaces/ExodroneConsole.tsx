@@ -11,6 +11,7 @@ import {
   Box,
   Button,
   Dimmer,
+  Divider,
   Icon,
   Image,
   LabeledList,
@@ -19,7 +20,6 @@ import {
   Section,
   Stack,
   Tooltip,
-  Divider,
 } from 'tgui-modern/components';
 import { formatTime } from 'tgui-modern/format';
 import { capitalize } from 'tgui-modern/string';
@@ -306,9 +306,10 @@ const ToolSelectionModal = (props) => {
                       tooltip={all_tools[tool_name].description}
                       startIcon={{
                         name: all_tools[tool_name].icon,
-                        size: 3
+                        size: 3,
                       }}
-                      style={{ paddingTop: '15px' }} />
+                      style={{ paddingTop: '15px' }}
+                    />
                   </Stack.Item>
                   <Stack.Item>
                     <span style={{ color: 'rgba(255, 255, 255, 0.5)' }}>
@@ -605,77 +606,83 @@ const TravelTargetSelectionScreen = (props: {
   const valid_destinations = sites?.filter(
     (destination) => !site || destination.ref !== site.ref,
   );
-  return ((drone.drone_status === DroneStatusEnum.Travel && (<TravelDimmer drone={drone} />)) || (<Section
-    title="Travel Destinations"
-    fill
-    scrollable
-    buttons={
-      <>
-        {props.showCancelButton && (
-          <Button ml={5} mr={0} onClick={() => props.onSelectionDone()}>
-            Cancel
-          </Button>
-        )}
-        <Box mt={props.showCancelButton && -3.5} />
-      </>
-    }
-  >
-    {sites && !sites.length && !choosingTools && <NoSiteDimmer />}
-    {site && (
+  return (
+    (drone.drone_status === DroneStatusEnum.Travel && (
+      <TravelDimmer drone={drone} />
+    )) || (
       <Section
-        mt={1}
-        title="Home"
-        buttons={
-          <Box>
-            ETA:{' '}
-            {formatTime(site.distance * drone_travel_coefficent, 'short')}
-            <Button
-              ml={1}
-              onClick={() => travel_to(null)}
-              disabled={!can_travel}
-              startIcon={can_travel ? 'rocket' : 'triangle-exclamation'}
-            >
-              {can_travel ? 'Launch' : travel_error}
-            </Button>
-          </Box>
-        }
-      />
-    )}
-    {valid_destinations?.map((destination) => (
-      <Section
-        key={destination.ref}
-        title={destination.name}
+        title="Travel Destinations"
+        fill
+        scrollable
         buttons={
           <>
-            ETA: {formatTime(travel_cost(destination), 'short')}
-            <Button
-              ml={1}
-              onClick={() => travel_to(destination.ref)}
-              disabled={!can_travel}
-              startIcon={can_travel ? 'rocket' : 'triangle-exclamation'}
-            >
-              {can_travel ? 'Launch' : travel_error}
-            </Button>
+            {props.showCancelButton && (
+              <Button ml={5} mr={0} onClick={() => props.onSelectionDone()}>
+                Cancel
+              </Button>
+            )}
+            <Box mt={props.showCancelButton && -3.5} />
           </>
         }
       >
-        <LabeledList>
-          <LabeledList.Item label="Location">
-            {destination.coordinates}
-          </LabeledList.Item>
-          <LabeledList.Item label="Description">
-            {destination.description}
-          </LabeledList.Item>
-          <Divider />
-          {non_empty_bands(destination).map((band) => (
-            <LabeledList.Item key={band} label={band}>
-              {destination.band_info[band]}
-            </LabeledList.Item>
-          ))}
-        </LabeledList>
+        {sites && !sites.length && !choosingTools && <NoSiteDimmer />}
+        {site && (
+          <Section
+            mt={1}
+            title="Home"
+            buttons={
+              <Box>
+                ETA:{' '}
+                {formatTime(site.distance * drone_travel_coefficent, 'short')}
+                <Button
+                  ml={1}
+                  onClick={() => travel_to(null)}
+                  disabled={!can_travel}
+                  startIcon={can_travel ? 'rocket' : 'triangle-exclamation'}
+                >
+                  {can_travel ? 'Launch' : travel_error}
+                </Button>
+              </Box>
+            }
+          />
+        )}
+        {valid_destinations?.map((destination) => (
+          <Section
+            key={destination.ref}
+            title={destination.name}
+            buttons={
+              <>
+                ETA: {formatTime(travel_cost(destination), 'short')}
+                <Button
+                  ml={1}
+                  onClick={() => travel_to(destination.ref)}
+                  disabled={!can_travel}
+                  startIcon={can_travel ? 'rocket' : 'triangle-exclamation'}
+                >
+                  {can_travel ? 'Launch' : travel_error}
+                </Button>
+              </>
+            }
+          >
+            <LabeledList>
+              <LabeledList.Item label="Location">
+                {destination.coordinates}
+              </LabeledList.Item>
+              <LabeledList.Item label="Description">
+                {destination.description}
+              </LabeledList.Item>
+              <Divider />
+              {non_empty_bands(destination).map((band) => (
+                <LabeledList.Item key={band} label={band}>
+                  {destination.band_info[band]}
+                </LabeledList.Item>
+              ))}
+            </LabeledList>
+          </Section>
+        ))}
       </Section>
-    ))}
-  </Section>));
+    )
+  );
 };
 
 const TravelDimmer = (props: { drone: DroneTravel }) => {

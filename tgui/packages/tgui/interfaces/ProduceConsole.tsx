@@ -146,7 +146,9 @@ function ShoppingTab(props) {
                       verticalAlign="middle"
                       height="36px"
                       width="36px"
-                      fallback={<Icon name="spinner" size={2} animation="spin" />}
+                      fallback={
+                        <Icon name="spinner" size={2} animation="spin" />
+                      }
                     />
                   </Table.Cell>
                 )}
@@ -382,7 +384,8 @@ function CheckoutTab(props) {
                 }
                 onClick={() => act('express')}
                 tooltipPosition="top"
-                tooltipAlign="start">
+                tooltipAlign="start"
+              >
                 Экспресс: {total_cost * express_cost_multiplier}{' '}
                 <CreditIcon credit_type={credit_type} color="black" />
               </Button>

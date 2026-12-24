@@ -1,5 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Box, Button, Icon, Input, Section, Stack } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Icon,
+  Input,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import type { CommandData, Role } from './data';
 import { crewOption, EntrySelect } from './Fields';
@@ -102,7 +109,8 @@ export function Access() {
                   act(device.frozen ? 'unfreeze' : 'freeze', {
                     id: device.id,
                   })
-                }>
+                }
+              >
                 {device.frozen ? 'Разблокировать' : 'Заблокировать'}
               </Button.Confirm>
             </div>

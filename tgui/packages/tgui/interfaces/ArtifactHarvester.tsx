@@ -218,7 +218,9 @@ export const ArtifactHarvester = (props) => {
               <Stack.Item grow style={etched}>
                 {source ? source.serial.toUpperCase() : 'НЕТ ИСТОЧНИКА'}
               </Stack.Item>
-              <Stack.Item style={{ ...etched, color: lit ? traceColor : '#3a3f47' }}>
+              <Stack.Item
+                style={{ ...etched, color: lit ? traceColor : '#3a3f47' }}
+              >
                 {source ? WORDS[state] || '' : ''}
               </Stack.Item>
             </Stack>

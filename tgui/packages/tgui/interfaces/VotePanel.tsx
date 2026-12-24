@@ -3,13 +3,13 @@ import {
   Box,
   Button,
   Dimmer,
+  Divider,
   Icon,
   LabeledList,
   NoticeBox,
   Section,
   Stack,
   Tooltip,
-  Divider,
 } from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 
@@ -249,7 +249,9 @@ const ChoicesPanel = (props) => {
                   choice.name === user.singleSelection && (
                     <Icon align="right" mr={2} color="green" name="vote-yea" />
                   )}
-                {(currentVote.displayStatistics || user.isLowerAdmin) ? `${choice.votes} Votes` : null}
+                {currentVote.displayStatistics || user.isLowerAdmin
+                  ? `${choice.votes} Votes`
+                  : null}
               </LabeledList.Item>
               <Divider />
             </Box>

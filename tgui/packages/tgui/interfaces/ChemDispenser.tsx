@@ -4,11 +4,11 @@ import {
   Box,
   Button,
   Collapsible,
-  Popup,
   Icon,
   Input,
   LabeledList,
   NoticeBox,
+  Popup,
   ProgressBar,
   Section,
   Stack,
@@ -187,7 +187,8 @@ export const ChemDispenser = (props) => {
                         selected={showPhCol}
                         onClick={() => setShowPhCol(!showPhCol)}
                         tooltipPosition="bottom"
-                        tooltipAlign="start" />
+                        tooltipAlign="start"
+                      />
                       <Button
                         startIcon="book"
                         disabled={!beaker}
@@ -198,14 +199,18 @@ export const ChemDispenser = (props) => {
                         }
                         onClick={() => act('reaction_lookup')}
                         tooltipPosition="bottom"
-                        tooltipAlign="start">
+                        tooltipAlign="start"
+                      >
                         Reactions
                       </Button>
                       <Button
-                        startIcon={showReactionList ? 'arrow-left' : 'arrow-right'}
+                        startIcon={
+                          showReactionList ? 'arrow-left' : 'arrow-right'
+                        }
                         onClick={() => setShowReactionList(!showReactionList)}
                         tooltipPosition="bottom"
-                        tooltipAlign="start">
+                        tooltipAlign="start"
+                      >
                         Recipes
                       </Button>
                     </>
@@ -361,7 +366,8 @@ export const ChemDispenser = (props) => {
                           'You need to hold a container in your hand!'
                         }
                         tooltipPosition="left"
-                        tooltipAlign="start">
+                        tooltipAlign="start"
+                      >
                         Insert
                       </Button>
                     </Box>
@@ -802,7 +808,8 @@ const ReactionComponentDisplay = (props: ReactionComponentDisplayProps) => {
           </Stack>
         </Box>
       }
-      position="left">
+      position="left"
+    >
       <Button startIcon="book" fluid backgroundColor="default">
         {formatReagentName(reagentComponent.amount, reagentComponent.name)}
       </Button>

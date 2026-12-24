@@ -13,8 +13,8 @@ export const JobSlotDropdown = (props: JobSlotDropdownProps) => {
 
   const currentProfileName = data.character_profiles[data.active_slot - 1];
   const assignedProfileSlot =
-    data.job_preferences.find((pref) => pref.job === name)?.assigned_profile_slot ??
-    null;
+    data.job_preferences.find((pref) => pref.job === name)
+      ?.assigned_profile_slot ?? null;
   const currentSlotNumber = assignedProfileSlot ?? 0;
   const currentSlotName =
     currentSlotNumber > 0
@@ -43,12 +43,13 @@ export const JobSlotDropdown = (props: JobSlotDropdownProps) => {
     <Tooltip
       content={currentSlotName ?? 'Активный персонаж'}
       position="top"
-      align="end">
+      align="end"
+    >
       <div>
         <Dropdown
           iconOnly={currentSlotNumber === 0}
           icon={{
-            name: currentSlotNumber === 0 ? 'user' : undefined
+            name: currentSlotNumber === 0 ? 'user' : undefined,
           }}
           width="auto"
           selected={String(currentSlotNumber)}
@@ -59,7 +60,8 @@ export const JobSlotDropdown = (props: JobSlotDropdownProps) => {
               job: name,
               profile: slot > 0 ? slot : -1,
             });
-          }} />
+          }}
+        />
       </div>
     </Tooltip>
   );

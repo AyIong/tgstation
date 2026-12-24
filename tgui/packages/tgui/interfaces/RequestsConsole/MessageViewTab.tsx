@@ -81,7 +81,10 @@ const MessageDisplay = (props: { message: RequestMessage }) => {
                 act('quick_reply', {
                   reply_recipient: message.sender_department,
                 });
-              }}>Quick Reply</Button>
+              }}
+            >
+              Quick Reply
+            </Button>
           </Section>
         )}
       </Section>

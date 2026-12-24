@@ -42,7 +42,7 @@ export const AbductorConsole = (props) => {
         <Tabs>
           <Tabs.Tab
             icon={{
-              name: 'list'
+              name: 'list',
             }}
             lineHeight="23px"
             selected={tab === 1}
@@ -52,7 +52,7 @@ export const AbductorConsole = (props) => {
           </Tabs.Tab>
           <Tabs.Tab
             icon={{
-              name: 'list'
+              name: 'list',
             }}
             lineHeight="23px"
             selected={tab === 2}
@@ -137,7 +137,10 @@ const EmergencyTeleporter = (props) => {
         <Button
           startIcon="exclamation-circle"
           color="bad"
-          onClick={() => act('teleporter_send')}>Activate</Button>
+          onClick={() => act('teleporter_send')}
+        >
+          Activate
+        </Button>
       }
     >
       <LabeledList>
@@ -185,7 +188,10 @@ const VestSettings = (props) => {
           </Button>
         </LabeledList.Item>
         <LabeledList.Item label="Disguise">
-          <Button startIcon="user-secret" onClick={() => act('select_disguise')}>
+          <Button
+            startIcon="user-secret"
+            onClick={() => act('select_disguise')}
+          >
             Select
           </Button>
         </LabeledList.Item>

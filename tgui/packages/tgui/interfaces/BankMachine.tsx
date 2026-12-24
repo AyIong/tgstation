@@ -33,7 +33,10 @@ export const BankMachine = (props) => {
                 <Button
                   startIcon={siphoning ? 'times' : 'sync'}
                   selected={siphoning}
-                  onClick={() => act(siphoning ? 'halt' : 'siphon')}>{siphoning ? 'Stop Siphoning' : 'Siphon Credits'}</Button>
+                  onClick={() => act(siphoning ? 'halt' : 'siphon')}
+                >
+                  {siphoning ? 'Stop Siphoning' : 'Siphon Credits'}
+                </Button>
               }
             >
               <AnimatedNumber

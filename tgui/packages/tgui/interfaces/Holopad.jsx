@@ -1,12 +1,12 @@
 import {
   Box,
   Button,
-  Stack,
   Icon,
   LabeledList,
   Modal,
   NoticeBox,
   Section,
+  Stack,
 } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
@@ -30,7 +30,10 @@ export const Holopad = (props) => {
               lineHeight="40px"
               startIcon="times"
               color="bad"
-              onClick={() => act('hang_up')}>Hang Up</Button>
+              onClick={() => act('hang_up')}
+            >
+              Hang Up
+            </Button>
           </Box>
         </Modal.Inline>
       )}
@@ -62,7 +65,10 @@ const HolopadContent = (props) => {
           <Button
             startIcon="bell"
             disabled={!on_network || on_cooldown}
-            onClick={() => act('AIrequest')}>{on_cooldown ? "AI's Presence Requested" : "Request AI's Presence"}</Button>
+            onClick={() => act('AIrequest')}
+          >
+            {on_cooldown ? "AI's Presence Requested" : "Request AI's Presence"}
+          </Button>
         }
       >
         <LabeledList>
@@ -70,7 +76,10 @@ const HolopadContent = (props) => {
             <Button
               startIcon="phone-alt"
               disabled={!on_network}
-              onClick={() => act('holocall', { headcall: allowed })}>{allowed ? 'Connect To Holopad' : 'Call Holopad'}</Button>
+              onClick={() => act('holocall', { headcall: allowed })}
+            >
+              {allowed ? 'Connect To Holopad' : 'Call Holopad'}
+            </Button>
           </LabeledList.Item>
           {holo_calls.map((call) => {
             return (
@@ -86,15 +95,24 @@ const HolopadContent = (props) => {
                     act(call.connected ? 'disconnectcall' : 'connectcall', {
                       holopad: call.ref,
                     })
-                  }>{call.connected
+                  }
+                >
+                  {call.connected
                     ? `Disconnect call from ${call.caller}`
-                    : `Answer call from ${call.caller}`}</Button>
+                    : `Answer call from ${call.caller}`}
+                </Button>
               </LabeledList.Item>
             );
           })}
           {holo_calls.filter((call) => !call.connected).length > 0 && (
             <LabeledList.Item key="reject">
-              <Button startIcon="phone-slash" color="bad" onClick={() => act('rejectall')}>Reject incoming call(s)</Button>
+              <Button
+                startIcon="phone-slash"
+                color="bad"
+                onClick={() => act('rejectall')}
+              >
+                Reject incoming call(s)
+              </Button>
             </LabeledList.Item>
           )}
         </LabeledList>
@@ -105,7 +123,10 @@ const HolopadContent = (props) => {
           <Button
             startIcon="eject"
             disabled={!disk || replay_mode || record_mode}
-            onClick={() => act('disk_eject')}>Eject</Button>
+            onClick={() => act('disk_eject')}
+          >
+            Eject
+          </Button>
         }
       >
         {(!disk && <NoticeBox>No holodisk</NoticeBox>) || (
@@ -115,28 +136,43 @@ const HolopadContent = (props) => {
                 startIcon={replay_mode ? 'pause' : 'play'}
                 selected={replay_mode}
                 disabled={record_mode || !disk_record}
-                onClick={() => act('replay_mode')}>{replay_mode ? 'Stop' : 'Replay'}</Button>
+                onClick={() => act('replay_mode')}
+              >
+                {replay_mode ? 'Stop' : 'Replay'}
+              </Button>
               <Button
                 startIcon="sync"
                 selected={loop_mode}
                 disabled={record_mode || !disk_record}
-                onClick={() => act('loop_mode')}>{loop_mode ? 'Looping' : 'Loop'}</Button>
+                onClick={() => act('loop_mode')}
+              >
+                {loop_mode ? 'Looping' : 'Loop'}
+              </Button>
               <Button
                 startIcon="exchange-alt"
                 disabled={!replay_mode}
-                onClick={() => act('offset')}>Change Offset</Button>
+                onClick={() => act('offset')}
+              >
+                Change Offset
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Recorder">
               <Button
                 startIcon={record_mode ? 'pause' : 'video'}
                 selected={record_mode}
                 disabled={(disk_record && !record_mode) || replay_mode}
-                onClick={() => act('record_mode')}>{record_mode ? 'End Recording' : 'Record'}</Button>
+                onClick={() => act('record_mode')}
+              >
+                {record_mode ? 'End Recording' : 'Record'}
+              </Button>
               <Button
                 startIcon="trash"
                 color="bad"
                 disabled={!disk_record || replay_mode || record_mode}
-                onClick={() => act('record_clear')}>Clear Recording</Button>
+                onClick={() => act('record_clear')}
+              >
+                Clear Recording
+              </Button>
             </LabeledList.Item>
           </LabeledList>
         )}

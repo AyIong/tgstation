@@ -66,7 +66,8 @@ const WireList = () => {
                 act('view_wireset', {
                   view_wireset: wire.ref,
                 })
-              }>
+              }
+            >
               {wire.name}
             </Button>
           </Stack.Item>
@@ -133,7 +134,11 @@ const MainMenu = () => {
           </Button>
         </Stack.Item>
         <Stack.Item>
-          <Button {...buttonProps} startIcon="font" onClick={() => act('edit_area')}>
+          <Button
+            {...buttonProps}
+            startIcon="font"
+            onClick={() => act('edit_area')}
+          >
             Change area name
           </Button>
         </Stack.Item>
@@ -141,7 +146,8 @@ const MainMenu = () => {
           <Button
             {...buttonProps}
             endIcon={area_allows_shuttle_docking ? 'toggle-on' : 'toggle-off'}
-            onClick={() => act('toggle_allow_shuttle_docking')}>
+            onClick={() => act('toggle_allow_shuttle_docking')}
+          >
             Allow shuttle docking
           </Button>
         </Stack.Item>

@@ -198,7 +198,8 @@ const PrintButton = (props: PrintButtonProps) => {
         ])}
         color={'transparent'}
         onClick={() =>
-          canPrint && act('make', { design_path: design.path, multiplier: quantity })
+          canPrint &&
+          act('make', { design_path: design.path, multiplier: quantity })
         }
       >
         &times;{quantity}

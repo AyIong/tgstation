@@ -1,4 +1,10 @@
-import { Button, Dropdown, Input, Section, Stack } from 'tgui-modern/components';
+import {
+  Button,
+  Dropdown,
+  Input,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -11,7 +17,13 @@ export const CircuitModule = (props) => {
       <Window.Content scrollable>
         <Stack vertical>
           <Stack.Item>
-            <Button textAlign="center" fluid onClick={() => act('open_internal_circuit')}>View Internal Circuit</Button>
+            <Button
+              textAlign="center"
+              fluid
+              onClick={() => act('open_internal_circuit')}
+            >
+              View Internal Circuit
+            </Button>
           </Stack.Item>
           <Stack.Item>
             <Stack width="100%">
@@ -46,7 +58,14 @@ export const CircuitModule = (props) => {
                       />
                     ))}
                     <Stack.Item>
-                      <Button fluid color="good" startIcon="plus" onClick={() => act('add_input_port')}>Add Input Port</Button>
+                      <Button
+                        fluid
+                        color="good"
+                        startIcon="plus"
+                        onClick={() => act('add_input_port')}
+                      >
+                        Add Input Port
+                      </Button>
                     </Stack.Item>
                   </Stack>
                 </Section>
@@ -86,7 +105,10 @@ export const CircuitModule = (props) => {
                         fluid
                         color="good"
                         startIcon="plus"
-                        onClick={() => act('add_output_port')}>Add Output Port</Button>
+                        onClick={() => act('add_output_port')}
+                      >
+                        Add Output Port
+                      </Button>
                     </Stack.Item>
                   </Stack>
                 </Section>

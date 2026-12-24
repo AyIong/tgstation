@@ -119,10 +119,11 @@ function Controls() {
               lineHeight={2}
               startIcon={{
                 name: 'cog',
-                animation: processing ? 'spin' : undefined
+                animation: processing ? 'spin' : undefined,
               }}
               disabled={!can_process || processing}
-              onClick={() => act('activate')}>
+              onClick={() => act('activate')}
+            >
               Generate
             </Button>
           }
@@ -247,7 +248,8 @@ function Item(props: Props) {
               design_path: path,
               amount: amount,
             })
-          }>
+          }
+        >
           {parseFloat((cost * amount).toFixed(2))}
         </Button>
       </Table.Cell>

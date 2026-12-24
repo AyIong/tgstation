@@ -35,7 +35,8 @@ export function ReconnectButton() {
           Byond.command('.quit');
         }}
         tooltipPosition="bottom"
-        tooltipAlign="end" />
+        tooltipAlign="end"
+      />
     </>
   );
 }

@@ -79,7 +79,10 @@ const ObjectDisplay = (props) => {
           startIcon="redo-alt"
           color="blue"
           disabled={scanning}
-          onClick={() => act('scan')}>{scanning ? 'Сканирование...' : 'Сканировать'}</Button>
+          onClick={() => act('scan')}
+        >
+          {scanning ? 'Сканирование...' : 'Сканировать'}
+        </Button>
         {!object.length && !scanning && <div>Не обнаружены сигналы</div>}
         {!scanning &&
           object.map((object) => (

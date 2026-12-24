@@ -30,7 +30,10 @@ export const AtmosPump = (props) => {
               <Button
                 startIcon={on ? 'power-off' : 'times'}
                 selected={on}
-                onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
+                onClick={() => act('power')}
+              >
+                {on ? 'On' : 'Off'}
+              </Button>
             </LabeledList.Item>
             {max_rate ? (
               <LabeledList.Item label="Transfer Rate">
@@ -45,7 +48,8 @@ export const AtmosPump = (props) => {
                     act('rate', {
                       rate: value,
                     })
-                  } />
+                  }
+                />
                 <Button
                   ml={1}
                   startIcon="plus"
@@ -54,7 +58,10 @@ export const AtmosPump = (props) => {
                     act('rate', {
                       rate: 'max',
                     })
-                  }>Max</Button>
+                  }
+                >
+                  Max
+                </Button>
               </LabeledList.Item>
             ) : (
               <LabeledList.Item label="Output Pressure">
@@ -69,7 +76,8 @@ export const AtmosPump = (props) => {
                     act('pressure', {
                       pressure: value,
                     })
-                  } />
+                  }
+                />
                 <Button
                   ml={1}
                   startIcon="plus"
@@ -78,7 +86,10 @@ export const AtmosPump = (props) => {
                     act('pressure', {
                       pressure: 'max',
                     })
-                  }>Max</Button>
+                  }
+                >
+                  Max
+                </Button>
               </LabeledList.Item>
             )}
           </LabeledList>

@@ -2,9 +2,9 @@ import {
   Box,
   Button,
   Chart,
-  Stack,
   Icon,
   LabeledList,
+  Stack,
   Tooltip,
 } from 'tgui-modern/components';
 
@@ -73,7 +73,8 @@ export const RecipeLookup = (props) => {
                 act('reagent_click', {
                   id: product.id,
                 })
-              }>{`${product.ratio}u ${product.name}`}</Button>
+              }
+            >{`${product.ratio}u ${product.name}`}</Button>
           ))}
         </LabeledList.Item>
       )}
@@ -87,7 +88,8 @@ export const RecipeLookup = (props) => {
                 act('reagent_click', {
                   id: reactant.id,
                 })
-              }>{`${reactant.ratio}u ${reactant.name}`}</Button>
+              }
+            >{`${reactant.ratio}u ${reactant.name}`}</Button>
             {!!reactant.tooltipBool && (
               <Button
                 startIcon="flask"
@@ -118,7 +120,8 @@ export const RecipeLookup = (props) => {
                     act('reagent_click', {
                       id: catalyst.id,
                     })
-                  }>{`${catalyst.ratio}u ${catalyst.name}`}</Button>
+                  }
+                >{`${catalyst.ratio}u ${catalyst.name}`}</Button>
               )) || (
                 <Button
                   startIcon="vial"
@@ -127,7 +130,8 @@ export const RecipeLookup = (props) => {
                     act('reagent_click', {
                       id: catalyst.id,
                     })
-                  }>{`${catalyst.ratio}u ${catalyst.name}`}</Button>
+                  }
+                >{`${catalyst.ratio}u ${catalyst.name}`}</Button>
               )}
             </Box>
           ))}
@@ -139,7 +143,10 @@ export const RecipeLookup = (props) => {
             variant="transparent"
             textColor="white"
             tooltipPosition="right"
-            tooltip="The required container for this reaction to occur in.">{recipe.reqContainer}</Button>
+            tooltip="The required container for this reaction to occur in."
+          >
+            {recipe.reqContainer}
+          </Button>
         </LabeledList.Item>
       )}
       <LabeledList.Item bold label="Purity">

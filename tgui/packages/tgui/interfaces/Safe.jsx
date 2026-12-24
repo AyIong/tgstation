@@ -55,7 +55,8 @@ const Dialer = (properties) => {
           act(!right ? 'turnright' : 'turnleft', {
             num: amount,
           })
-        }>{`${right ? 'Right' : 'Left'} ${amount}`}</Button>
+        }
+      >{`${right ? 'Right' : 'Left'} ${amount}`}</Button>
     );
   };
   return (
@@ -64,7 +65,10 @@ const Dialer = (properties) => {
         disabled={locked && !broken}
         startIcon={open ? 'lock' : 'lock-open'}
         mb="0.5rem"
-        onClick={() => act('open')}>{open ? 'Close' : 'Open'}</Button>
+        onClick={() => act('open')}
+      >
+        {open ? 'Close' : 'Open'}
+      </Button>
       <br />
       <Box position="absolute">
         {[dialButton(50), dialButton(10), dialButton(1)]}

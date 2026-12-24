@@ -138,7 +138,7 @@ function TitleActions(props) {
         <Tabs m={-1}>
           <Tabs.Tab
             icon={{
-              name: 'table'
+              name: 'table',
             }}
             selected={tab === 'List'}
             onClick={() => setTab('List')}
@@ -147,7 +147,7 @@ function TitleActions(props) {
           </Tabs.Tab>
           <Tabs.Tab
             icon={{
-              name: 'map'
+              name: 'map',
             }}
             selected={tab === 'Map'}
             onClick={() => setTab('Map')}
@@ -172,7 +172,8 @@ function TitleActions(props) {
             selected={headsOnly}
             onClick={() => setHeadsOnly(!headsOnly)}
             tooltipPosition="bottom"
-            tooltipAlign="end" />
+            tooltipAlign="end"
+          />
         </Stack.Item>
       )}
       {tab === 'List' && (
@@ -186,7 +187,9 @@ function TitleActions(props) {
           </Stack.Item>
           <Stack.Item>
             <Button
-              startIcon={sortAsc ? 'arrow-down-short-wide' : 'arrow-down-wide-short'}
+              startIcon={
+                sortAsc ? 'arrow-down-short-wide' : 'arrow-down-wide-short'
+              }
               onClick={() => setSortAsc(!sortAsc)}
             />
           </Stack.Item>

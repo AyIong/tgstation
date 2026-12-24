@@ -132,7 +132,8 @@ export function RouletteBetTable(props) {
                   maxValue={1000}
                   step={10}
                   width="40px"
-                  onChange={(value) => setCustomBet(value)} />
+                  onChange={(value) => setCustomBet(value)}
+                />
               </Stack.Item>
             </Stack>
           </Box>

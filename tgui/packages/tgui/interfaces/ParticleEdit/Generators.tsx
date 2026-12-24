@@ -76,7 +76,8 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 new_value: [type, value, B, RandToNumber[rand_type]],
               })
             }
-            maxValue={Infinity} />
+            maxValue={Infinity}
+          />
         ) : (
           <>
             <NumberInput
@@ -96,7 +97,8 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 })
               }
               minValue={-Infinity}
-              maxValue={Infinity} />
+              maxValue={Infinity}
+            />
             <NumberInput
               tickWhileDragging
               value={A[1]}
@@ -109,7 +111,8 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 })
               }
               minValue={-Infinity}
-              maxValue={Infinity} />
+              maxValue={Infinity}
+            />
             <NumberInput
               tickWhileDragging
               value={A[2]}
@@ -122,7 +125,8 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 })
               }
               minValue={-Infinity}
-              maxValue={Infinity} />
+              maxValue={Infinity}
+            />
           </>
         )}
       </Stack.Item>
@@ -141,7 +145,8 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
               })
             }
             minValue={-Infinity}
-            maxValue={Infinity} />
+            maxValue={Infinity}
+          />
         ) : (
           <>
             <NumberInput
@@ -161,7 +166,8 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 })
               }
               minValue={-Infinity}
-              maxValue={Infinity} />
+              maxValue={Infinity}
+            />
             <NumberInput
               tickWhileDragging
               value={B[1]}
@@ -179,7 +185,8 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 })
               }
               minValue={-Infinity}
-              maxValue={Infinity} />
+              maxValue={Infinity}
+            />
             <NumberInput
               tickWhileDragging
               value={B[2]}
@@ -197,7 +204,8 @@ export const GeneratorListEntry = (props: GeneratorProps) => {
                 })
               }
               minValue={-Infinity}
-              maxValue={Infinity} />
+              maxValue={Infinity}
+            />
           </>
         )}
       </Stack.Item>

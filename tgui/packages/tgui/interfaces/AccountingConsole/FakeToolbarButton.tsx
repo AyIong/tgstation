@@ -25,7 +25,8 @@ export const FakeToolbarButton = (props: FakeToolbarButtonProps) => {
       onClick={() => {
         setScreenmode(ownerScreenMode);
         act('typesound');
-      }}>
+      }}
+    >
       {name}
     </Button>
   );

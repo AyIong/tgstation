@@ -273,10 +273,11 @@ const FinalizedCanvas = (props: FinalizedCanvasProps) => {
                 <Button
                   startIcon={{
                     name: 'hand-holding-usd',
-                    color: 'black'
+                    color: 'black',
                   }}
                   variant="transparent"
-                  onClick={() => act('patronage')} />
+                  onClick={() => act('patronage')}
+                />
               </Box>
             </Stack.Item>
           ) : undefined}

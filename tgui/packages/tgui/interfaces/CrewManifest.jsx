@@ -26,7 +26,7 @@ export const CrewManifest = (props) => {
           <Section
             className={`CrewManifest--Section`}
             key={dept}
-            style={{'--department-color': positions[dept].color}}
+            style={{ '--department-color': positions[dept].color }}
             title={
               (DEPARTMENTS_RU[dept] || dept) +
               (dept !== 'Misc'

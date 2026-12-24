@@ -47,7 +47,8 @@ export const SignalerContent = (props) => {
               act('freq', {
                 freq: value,
               })
-            } />
+            }
+          />
         </Stack.Item>
         <Stack.Item>
           <Button
@@ -57,7 +58,10 @@ export const SignalerContent = (props) => {
               act('reset', {
                 reset: 'freq',
               })
-            }>Reset</Button>
+            }
+          >
+            Reset
+          </Button>
         </Stack.Item>
       </Stack>
       <Stack mt={0.6}>
@@ -76,7 +80,8 @@ export const SignalerContent = (props) => {
               act('code', {
                 code: value,
               })
-            } />
+            }
+          />
         </Stack.Item>
         <Stack.Item>
           <Button
@@ -86,7 +91,10 @@ export const SignalerContent = (props) => {
               act('reset', {
                 reset: 'code',
               })
-            }>Reset</Button>
+            }
+          >
+            Reset
+          </Button>
         </Stack.Item>
       </Stack>
       <Stack mt={0.8}>
@@ -97,7 +105,10 @@ export const SignalerContent = (props) => {
             tooltip={cooldown && `Cooldown: ${cooldown * 0.1} seconds`}
             startIcon="arrow-up"
             textAlign="center"
-            onClick={() => act('signal')}>Send Signal</Button>
+            onClick={() => act('signal')}
+          >
+            Send Signal
+          </Button>
         </Stack.Item>
       </Stack>
     </Section>

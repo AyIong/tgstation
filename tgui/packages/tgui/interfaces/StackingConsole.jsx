@@ -49,7 +49,10 @@ export const StackingConsoleContent = (props) => {
                   act('rotate', {
                     input: 1,
                   })
-                }>Rotate</Button>
+                }
+              >
+                Rotate
+              </Button>
             }
           >
             <Box style={{ textTransform: 'capitalize' }}>{input_direction}</Box>
@@ -63,7 +66,10 @@ export const StackingConsoleContent = (props) => {
                   act('rotate', {
                     input: 0,
                   })
-                }>Rotate</Button>
+                }
+              >
+                Rotate
+              </Button>
             }
           >
             <Box style={{ textTransform: 'capitalize' }}>
@@ -88,7 +94,10 @@ export const StackingConsoleContent = (props) => {
                       act('release', {
                         type: sheet.type,
                       })
-                    }>Release</Button>
+                    }
+                  >
+                    Release
+                  </Button>
                 }
               >
                 {sheet.amount || 'Unknown'}

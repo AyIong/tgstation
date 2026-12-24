@@ -192,9 +192,11 @@ export function Orders(props: {
           {availableQueues.map((key) => (
             <Button
               key={key}
-              startIcon={key === 'pending' && queues.pending.length > 0
-                ? 'clock'
-                : undefined}
+              startIcon={
+                key === 'pending' && queues.pending.length > 0
+                  ? 'clock'
+                  : undefined
+              }
               selected={queue === key}
               {...buttonState()}
               aria-pressed={queue === key}

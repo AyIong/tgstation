@@ -74,7 +74,10 @@ export const SecurityRecordTabs = (props) => {
               disabled={!higher_access || !station_z}
               startIcon="trash"
               onClick={() => act('purge_records')}
-              tooltip="Очищает всю базу данных преступников.">Очистить</Button.Confirm>
+              tooltip="Очищает всю базу данных преступников."
+            >
+              Очистить
+            </Button.Confirm>
           </Stack.Item>
         </Stack>
       </Stack.Item>

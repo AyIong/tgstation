@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { Button, Stack, Input, NoticeBox, Section } from 'tgui-modern/components';
+import {
+  Button,
+  Input,
+  NoticeBox,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -39,7 +45,10 @@ export const PortraitPicker = (props) => {
                   if (search_string) {
                     setListIndex(0);
                   }
-                }}>{search_mode}</Button>
+                }}
+              >
+                {search_mode}
+              </Button>
             </Section>
           </Stack.Item>
           <Stack.Item mb={1} grow={2}>
@@ -102,7 +111,10 @@ export const PortraitPicker = (props) => {
                           act('select', {
                             selected: paintings[listIndex].ref,
                           })
-                        }>Select Portrait</Button>
+                        }
+                      >
+                        Select Portrait
+                      </Button>
                     </Stack.Item>
                     <Stack.Item grow={1}>
                       <Button

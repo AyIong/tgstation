@@ -4,10 +4,10 @@ import {
   Collapsible,
   Divider,
   Dropdown,
+  Input,
   NumberInput,
   Section,
   Stack,
-  Input,
   Tooltip,
 } from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';

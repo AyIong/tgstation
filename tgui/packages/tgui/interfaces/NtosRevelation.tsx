@@ -30,7 +30,12 @@ export const NtosRevelation = (props) => {
             <LabeledList.Item
               label="Payload Status"
               buttons={
-                <Button color={armed ? 'bad' : 'average'} onClick={() => act('PRG_arm')}>{armed ? 'ARMED' : 'DISARMED'}</Button>
+                <Button
+                  color={armed ? 'bad' : 'average'}
+                  onClick={() => act('PRG_arm')}
+                >
+                  {armed ? 'ARMED' : 'DISARMED'}
+                </Button>
               }
             />
           </LabeledList>
@@ -40,7 +45,10 @@ export const NtosRevelation = (props) => {
             textAlign="center"
             color="bad"
             disabled={!armed}
-            onClick={() => act('PRG_activate')}>ACTIVATE</Button>
+            onClick={() => act('PRG_activate')}
+          >
+            ACTIVATE
+          </Button>
         </Section>
       </NtosWindow.Content>
     </NtosWindow>

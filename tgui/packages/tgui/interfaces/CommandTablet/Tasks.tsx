@@ -409,7 +409,8 @@ function AssigneePicker(props: {
                 <Button
                   startIcon="xmark"
                   tooltip={`Убрать ${entry.name} из исполнителей`}
-                  onClick={() => remove(entry.id)}>
+                  onClick={() => remove(entry.id)}
+                >
                   {entry.name}
                 </Button>
               </Stack.Item>

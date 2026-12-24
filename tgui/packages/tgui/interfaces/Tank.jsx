@@ -71,7 +71,8 @@ export const Tank = (props) => {
                   act('pressure', {
                     pressure: value,
                   })
-                } />
+                }
+              />
               <Button
                 startIcon="fast-forward"
                 disabled={data.ReleasePressure === data.maxReleasePressure}
@@ -88,7 +89,8 @@ export const Tank = (props) => {
                   act('pressure', {
                     pressure: 'reset',
                   })
-                }></Button>
+                }
+              />
             </LabeledControls.Item>
           </LabeledControls>
         </Section>

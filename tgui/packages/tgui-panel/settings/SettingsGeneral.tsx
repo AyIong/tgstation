@@ -59,7 +59,11 @@ export function SettingsGeneral(props) {
               </Button>
             </Stack.Item>
             <Stack.Item>
-              <Button onClick={resetPaneSplitters} startIcon="refresh" color="red">
+              <Button
+                onClick={resetPaneSplitters}
+                startIcon="refresh"
+                color="red"
+              >
                 Reset
               </Button>
             </Stack.Item>
@@ -135,7 +139,8 @@ export function SettingsGeneral(props) {
                 value={settings.fontSize}
                 unit="px"
                 format={(value) => toFixed(value)}
-                onChange={(value, e) => updateSettings({ fontSize: value })} />
+                onChange={(value, e) => updateSettings({ fontSize: value })}
+              />
             </Stack.Item>
           </Stack>
         </LabeledList.Item>
@@ -162,7 +167,8 @@ export function SettingsGeneral(props) {
                 eagerCommandBarSuggestions:
                   !settings.eagerCommandBarSuggestions,
               })
-            }>
+            }
+          >
             Show suggestions while typing
           </Button.Checkbox>
         </LabeledList.Item>

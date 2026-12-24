@@ -72,7 +72,10 @@ export const MedicalRecordTabs = (props) => {
               startIcon="trash"
               disabled={!station_z}
               onClick={() => act('purge_records')}
-              tooltip="Очищает всю базу данных.">Очистить</Button.Confirm>
+              tooltip="Очищает всю базу данных."
+            >
+              Очистить
+            </Button.Confirm>
           </Stack.Item>
         </Stack>
       </Stack.Item>

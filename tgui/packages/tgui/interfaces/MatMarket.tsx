@@ -67,13 +67,18 @@ export const MatMarket = (props) => {
           buttons={
             !!canOrderCargo && (
               <Button.Checkbox
-                startIcon={orderingPrive ? "fa-regular fa-square" : "square-check"}
+                startIcon={
+                  orderingPrive ? 'fa-regular fa-square' : 'square-check'
+                }
                 tooltip="Place order from cargo budget."
                 color={!orderingPrive && 'green'}
                 checked={orderingPrive}
-                onClick={() => act('toggle_budget')}>{orderingPrive
+                onClick={() => act('toggle_budget')}
+              >
+                {orderingPrive
                   ? 'Order via Cargo Budget?'
-                  : 'Ordering via Cargo Budget'}</Button.Checkbox>
+                  : 'Ordering via Cargo Budget'}
+              </Button.Checkbox>
             )
           }
         >
@@ -133,16 +138,18 @@ export const MatMarket = (props) => {
                       Elasticity: <b>{Math.round(material.elastic)}</b>%
                     </Stack.Item>
 
-                    <Stack.Item
-                      width="15%"
-                      pr="2%"
-                      >
+                    <Stack.Item width="15%" pr="2%">
                       <Tooltip
-                        content={rangeText({ minPrice: material.min_threshold, maxPrice: material.max_threshold })}
+                        content={rangeText({
+                          minPrice: material.min_threshold,
+                          maxPrice: material.max_threshold,
+                        })}
                       >
-                        <u>Trading at <br /><b>{formatMoney(material.price)}</b> cr.</u>
+                        <u>
+                          Trading at <br />
+                          <b>{formatMoney(material.price)}</b> cr.
+                        </u>
                       </Tooltip>
-
                     </Stack.Item>
                     {material.price < material.min_threshold ? (
                       <Stack.Item width="33%" ml={2} textColor="grey">
@@ -151,13 +158,17 @@ export const MatMarket = (props) => {
                       </Stack.Item>
                     ) : (
                       <Stack.Item width="33%" ml={2}>
-                        <Box textColor={material.quantity === 0 ? 'grey' : 'white'}>
+                        <Box
+                          textColor={material.quantity === 0 ? 'grey' : 'white'}
+                        >
                           <b>{material.quantity || 'Zero'}</b> sheets of{' '}
                           <b>{material.name}</b> trading.{' '}
                         </Box>
                         <Box
                           bold={!!material.requested}
-                          textColor={material.requested > 0 ? 'lightblue' : 'white'}
+                          textColor={
+                            material.requested > 0 ? 'lightblue' : 'white'
+                          }
                         >
                           {material.requested || 'Zero'} sheets ordered.
                         </Box>
@@ -195,7 +206,8 @@ export const MatMarket = (props) => {
                         quantity: 1,
                         material: material.name,
                       })
-                    }>
+                    }
+                  >
                     Buy 1
                   </Button>
                   <Button
@@ -213,7 +225,8 @@ export const MatMarket = (props) => {
                         quantity: 5,
                         material: material.name,
                       })
-                    }>
+                    }
+                  >
                     5
                   </Button>
                   <Button
@@ -231,7 +244,8 @@ export const MatMarket = (props) => {
                         quantity: 10,
                         material: material.name,
                       })
-                    }>
+                    }
+                  >
                     10
                   </Button>
                   <Button
@@ -249,7 +263,8 @@ export const MatMarket = (props) => {
                         quantity: 25,
                         material: material.name,
                       })
-                    }>
+                    }
+                  >
                     25
                   </Button>
                   <Button
@@ -267,7 +282,8 @@ export const MatMarket = (props) => {
                         quantity: 50,
                         material: material.name,
                       })
-                    }>
+                    }
+                  >
                     50
                   </Button>
                 </Stack.Item>
@@ -276,23 +292,23 @@ export const MatMarket = (props) => {
           ),
         )}
         <NoticeBox info>
-            <Collapsible title="Instructions" color="blue">
-              Buy orders for material sheets placed here will be ordered on the
-              next cargo shipment.
-              <br /> <br />
-              To sell materials, please insert sheets or similar stacks of
-              materials. All minerals sold on the market directly are subject to
-              a scaling value decrease per material, but this will recover over
-              time. To prevent market manipulation, all registered traders can
-              buy a total of 10 full stacks of materials at a time.
-              <br /> <br />
-              When selling materials, prices will be decreased based on the
-              elastic modifier of the material, which will recover over time.
-              <br /> <br />
-              All new purchases will include the cost of the shipped crate,
-              which may be recycled afterwards.
-            </Collapsible>
-          </NoticeBox>
+          <Collapsible title="Instructions" color="blue">
+            Buy orders for material sheets placed here will be ordered on the
+            next cargo shipment.
+            <br /> <br />
+            To sell materials, please insert sheets or similar stacks of
+            materials. All minerals sold on the market directly are subject to a
+            scaling value decrease per material, but this will recover over
+            time. To prevent market manipulation, all registered traders can buy
+            a total of 10 full stacks of materials at a time.
+            <br /> <br />
+            When selling materials, prices will be decreased based on the
+            elastic modifier of the material, which will recover over time.
+            <br /> <br />
+            All new purchases will include the cost of the shipped crate, which
+            may be recycled afterwards.
+          </Collapsible>
+        </NoticeBox>
       </Window.Content>
     </Window>
   );
@@ -300,10 +316,13 @@ export const MatMarket = (props) => {
 
 const MarketCrashModal = (props) => {
   return (
-    <Modal.Inline textAlign="center" mr={1.5}>ATTENTION! THE MARKET HAS CRASHED
-            <br /> <br />ALL MATERIALS ARE NOW WORTHLESS
-            <br /> <br />TRADING CIRCUIT BREAKER HAS BEEN ENGAGED FOR ALL TRADERS
-            <br /> <br />
+    <Modal.Inline textAlign="center" mr={1.5}>
+      ATTENTION! THE MARKET HAS CRASHED
+      <br /> <br />
+      ALL MATERIALS ARE NOW WORTHLESS
+      <br /> <br />
+      TRADING CIRCUIT BREAKER HAS BEEN ENGAGED FOR ALL TRADERS
+      <br /> <br />
       <b>DO NOT PANIC, WE ARE FIXING THIS</b>
     </Modal.Inline>
   );
@@ -312,12 +331,15 @@ const MarketCrashModal = (props) => {
 type rangeTextProps = {
   minPrice: number;
   maxPrice: number;
-}
+};
 
 function rangeText(props: rangeTextProps) {
-  const {minPrice, maxPrice} = props;
+  const { minPrice, maxPrice } = props;
   return (
-    "This material can be bought and sold between " + formatMoney(minPrice) +
-    " - " + formatMoney(maxPrice) + " cr."
-  )
+    'This material can be bought and sold between ' +
+    formatMoney(minPrice) +
+    ' - ' +
+    formatMoney(maxPrice) +
+    ' cr.'
+  );
 }

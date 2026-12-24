@@ -28,7 +28,10 @@ export const AtmosTempPump = (props) => {
               <Button
                 startIcon={on ? 'power-off' : 'times'}
                 selected={on}
-                onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
+                onClick={() => act('power')}
+              >
+                {on ? 'On' : 'Off'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Heat transfer rate">
               <NumberInput
@@ -42,7 +45,8 @@ export const AtmosTempPump = (props) => {
                   act('rate', {
                     rate: value,
                   })
-                } />
+                }
+              />
               <Button
                 ml={1}
                 startIcon="plus"
@@ -51,7 +55,10 @@ export const AtmosTempPump = (props) => {
                   act('rate', {
                     rate: 'max',
                   })
-                }>Max</Button>
+                }
+              >
+                Max
+              </Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>

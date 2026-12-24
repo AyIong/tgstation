@@ -93,8 +93,9 @@ const ComboKnob = (props: ComboProps) => {
         minValue={minValue}
         maxValue={maxValue}
         step={step}
-        onChange={v => act(parameter, { [parameter]: v })}
-        {...rest} />
+        onChange={(v) => act(parameter, { [parameter]: v })}
+        {...rest}
+      />
       <Button
         fluid
         position="absolute"
@@ -219,7 +220,10 @@ export const HypertorusWasteRemove = (props) => {
           <Button
             startIcon={waste_remove ? 'power-off' : 'times'}
             selected={waste_remove}
-            onClick={() => act('waste_remove')}>{waste_remove ? 'Вкл' : 'Выкл'}</Button>
+            onClick={() => act('waste_remove')}
+          >
+            {waste_remove ? 'Вкл' : 'Выкл'}
+          </Button>
         </LabeledList.Item>
         <LabeledList.Item
           label={
@@ -240,7 +244,8 @@ export const HypertorusWasteRemove = (props) => {
               act('mod_filtering_rate', {
                 mod_filtering_rate: value,
               })
-            } />
+            }
+          />
         </LabeledList.Item>
         <LabeledList.Item
           label={

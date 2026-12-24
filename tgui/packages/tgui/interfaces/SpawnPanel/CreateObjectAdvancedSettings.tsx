@@ -125,7 +125,8 @@ export function CreateObjectAdvancedSettings(
             onChange={(value, e) => {
               onIconSettingsChange({ iconSize: value });
               sendUpdatedSettings({ atom_icon_size: value });
-            }} />
+            }}
+          />
         </Table.Cell>
         <Table.Cell pr={1}>
           <Button

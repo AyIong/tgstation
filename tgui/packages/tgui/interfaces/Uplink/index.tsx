@@ -240,7 +240,7 @@ export class Uplink extends Component<any, UplinkState> {
                               textOverflow: 'ellipsis',
                             }}
                             icon={{
-                              name: 'star'
+                              name: 'star',
                             }}
                             selected={currentTab === 0}
                             onClick={() => this.setState({ currentTab: 0 })}
@@ -255,7 +255,7 @@ export class Uplink extends Component<any, UplinkState> {
                             textOverflow: 'ellipsis',
                           }}
                           icon={{
-                            name: 'store'
+                            name: 'store',
                           }}
                           selected={currentTab === 2}
                           onClick={() => this.setState({ currentTab: 2 })}

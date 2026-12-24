@@ -1,13 +1,13 @@
 import {
   Box,
   Button,
-  Stack,
   Input,
   LabeledControls,
   LabeledList,
   NoticeBox,
   NumberInput,
   Section,
+  Stack,
   Table,
 } from 'tgui-modern/components';
 
@@ -49,7 +49,10 @@ export const Telecomms = (props) => {
                   startIcon={toggled ? 'power-off' : 'times'}
                   color={toggled ? 'good' : 'bad'}
                   disabled={!multitool}
-                  onClick={() => act('toggle')}>{toggled ? 'On' : 'Off'}</Button>
+                  onClick={() => act('toggle')}
+                >
+                  {toggled ? 'On' : 'Off'}
+                </Button>
               }
             />
             <LabeledList.Item
@@ -79,7 +82,10 @@ export const Telecomms = (props) => {
                 <Button
                   startIcon={prefab ? 'check' : 'times'}
                   color={prefab ? 'good' : 'bad'}
-                  disabled={'True'}>{prefab ? 'True' : 'False'}</Button>
+                  disabled={'True'}
+                >
+                  {prefab ? 'True' : 'False'}
+                </Button>
               }
             />
           </LabeledList>
@@ -121,7 +127,8 @@ export const Telecomms = (props) => {
                       minValue={minfreq / 10}
                       maxValue={maxfreq / 10}
                       value={changefrequency / 10}
-                      onChange={(value) => act('change_freq', { value })} />
+                      onChange={(value) => act('change_freq', { value })}
+                    />
                     <Button
                       startIcon="times"
                       color="bad"
@@ -137,11 +144,17 @@ export const Telecomms = (props) => {
                 <Button
                   startIcon={receiving ? 'volume-up' : 'volume-mute'}
                   color={receiving ? '' : 'bad'}
-                  onClick={() => act('receive')}>Receiving</Button>
+                  onClick={() => act('receive')}
+                >
+                  Receiving
+                </Button>
                 <Button
                   startIcon={broadcasting ? 'microphone' : 'microphone-slash'}
                   color={broadcasting ? '' : 'bad'}
-                  onClick={() => act('broadcast')}>Broadcasting</Button>
+                  onClick={() => act('broadcast')}
+                >
+                  Broadcasting
+                </Button>
               </Section>
             )}
             <Section title="Linked Network Entities">
@@ -232,7 +245,8 @@ export const Telecomms = (props) => {
                         minValue={minfreq / 10}
                         maxValue={maxfreq / 10}
                         value={frequency / 10}
-                        onChange={(value) => act('tempfreq', { value })} />
+                        onChange={(value) => act('tempfreq', { value })}
+                      />
                     </Table.Cell>
                     <Button
                       startIcon="plus"
@@ -304,13 +318,28 @@ export const Telecomms = (props) => {
                   </Box>
                 )}
                 <LabeledControls m={1}>
-                  <Button startIcon="plus" disabled={!multitool} onClick={() => act('buffer')}>Add Machine</Button>
-                  <Button startIcon="link" disabled={!multibuff} onClick={() => act('link')}>Link</Button>
+                  <Button
+                    startIcon="plus"
+                    disabled={!multitool}
+                    onClick={() => act('buffer')}
+                  >
+                    Add Machine
+                  </Button>
+                  <Button
+                    startIcon="link"
+                    disabled={!multibuff}
+                    onClick={() => act('link')}
+                  >
+                    Link
+                  </Button>
                   <Button
                     startIcon="times"
                     color="bad"
                     disabled={!multibuff}
-                    onClick={() => act('flush')}>Flush</Button>
+                    onClick={() => act('flush')}
+                  >
+                    Flush
+                  </Button>
                 </LabeledControls>
               </Section>
             )}

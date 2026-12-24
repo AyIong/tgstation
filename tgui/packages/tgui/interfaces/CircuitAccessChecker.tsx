@@ -22,7 +22,10 @@ export const CircuitAccessChecker = (props) => {
           <LabeledList.Item label="Access Required">
             <Button
               startIcon={oneAccess ? 'unlock' : 'lock'}
-              onClick={() => act('one_access')}>{oneAccess ? 'One' : 'All'}</Button>
+              onClick={() => act('one_access')}
+            >
+              {oneAccess ? 'One' : 'All'}
+            </Button>
           </LabeledList.Item>
         </LabeledList>
         <AccessConfig

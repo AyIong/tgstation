@@ -93,7 +93,7 @@ export const NtosExpeditionJournal = () => {
         <Tabs>
           <Tabs.Tab
             icon={{
-              name: 'clipboard-list'
+              name: 'clipboard-list',
             }}
             selected={tab === 0}
             onClick={() => setTab(0)}
@@ -102,7 +102,7 @@ export const NtosExpeditionJournal = () => {
           </Tabs.Tab>
           <Tabs.Tab
             icon={{
-              name: 'bullseye'
+              name: 'bullseye',
             }}
             selected={tab === 1}
             onClick={() => setTab(1)}
@@ -111,7 +111,7 @@ export const NtosExpeditionJournal = () => {
           </Tabs.Tab>
           <Tabs.Tab
             icon={{
-              name: 'book'
+              name: 'book',
             }}
             selected={tab === 2}
             onClick={() => setTab(2)}
@@ -176,7 +176,10 @@ const GoalSection = (props: { goal: Goal }) => {
     <Section
       title={`${goal.id}: ${goal.text}`}
       buttons={
-        <Button startIcon="print" onClick={() => act('print', { goal: goal.id })}>
+        <Button
+          startIcon="print"
+          onClick={() => act('print', { goal: goal.id })}
+        >
           Печать отчёта
         </Button>
       }
@@ -190,9 +193,7 @@ const GoalSection = (props: { goal: Goal }) => {
             <Button
               key={key}
               selected={goal.status === key}
-              onClick={() =>
-                act('set_status', { goal: goal.id, status: key })
-              }
+              onClick={() => act('set_status', { goal: goal.id, status: key })}
             >
               {label}
             </Button>

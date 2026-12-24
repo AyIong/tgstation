@@ -62,7 +62,7 @@ export const ProcessingConsole = (props: any) => {
             <Button
               startIcon={{
                 name: 'arrows-spin',
-                animation: state ? 'spin' : undefined
+                animation: state ? 'spin' : undefined,
               }}
               color={state ? 'bad' : 'good'}
               textAlign="center"
@@ -70,7 +70,8 @@ export const ProcessingConsole = (props: any) => {
               py={1}
               fluid
               bold
-              onClick={() => act('toggle')}>
+              onClick={() => act('toggle')}
+            >
               {state ? 'Deactivate' : 'Activate'}
             </Button>
           </Stack.Item>

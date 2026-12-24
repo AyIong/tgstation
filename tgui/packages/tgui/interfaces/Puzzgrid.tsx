@@ -40,7 +40,8 @@ const PuzzgridButton = (
         verticalAlign: 'middle',
         whiteSpace: 'normal',
       }}
-      {...props}>
+      {...props}
+    >
       <FitText maxFontSize={17} maxWidth={CELL_WIDTH}>
         {props.children}
       </FitText>

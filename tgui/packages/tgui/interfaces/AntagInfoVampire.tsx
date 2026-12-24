@@ -98,7 +98,7 @@ export const AntagInfoVampire = () => {
                 <Tabs.Tab
                   key={tab.label}
                   icon={{
-                    name: tab.icon
+                    name: tab.icon,
                   }}
                   selected={currentTab === index}
                   onClick={() => setCurrentTab(index)}
@@ -149,7 +149,7 @@ const SpecializationInfo = () => {
             <Tabs.Tab
               key={subclass.id}
               icon={{
-                name: subclass.id === selected_subclass ? 'check' : 'info'
+                name: subclass.id === selected_subclass ? 'check' : 'info',
               }}
               selected={currentTab === index}
               onClick={() => setCurrentTab(index)}

@@ -83,6 +83,9 @@ export const ReplaceObjectivesButton = (props: ReplaceObjectivesProps) => {
     <Button
       color={button_colour}
       tooltip={button_tooltip}
-      onClick={() => act('change_objectives')}>{button_title}</Button>
+      onClick={() => act('change_objectives')}
+    >
+      {button_title}
+    </Button>
   );
 };

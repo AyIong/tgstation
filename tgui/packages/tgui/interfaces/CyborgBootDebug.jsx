@@ -74,7 +74,10 @@ export const CyborgBootDebug = (props) => {
               <Button
                 startIcon={locomotion ? 'unlock' : 'lock'}
                 color={locomotion ? 'good' : 'bad'}
-                onClick={() => act('locomotion')}>{locomotion ? 'Free' : 'Restricted'}</Button>
+                onClick={() => act('locomotion')}
+              >
+                {locomotion ? 'Free' : 'Restricted'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item
               label="Cover Panel"
@@ -86,7 +89,12 @@ export const CyborgBootDebug = (props) => {
                 />
               }
             >
-              <Button startIcon={panel ? 'lock' : 'unlock'} onClick={() => act('panel')}>{panel ? 'Locked' : 'Unlocked'}</Button>
+              <Button
+                startIcon={panel ? 'lock' : 'unlock'}
+                onClick={() => act('panel')}
+              >
+                {panel ? 'Locked' : 'Unlocked'}
+              </Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>
@@ -102,7 +110,12 @@ export const CyborgBootDebug = (props) => {
                 />
               }
             >
-              <Button startIcon={aisync ? 'unlock' : 'lock'} onClick={() => act('aisync')}>{aisync ? 'Open' : 'Closed'}</Button>
+              <Button
+                startIcon={aisync ? 'unlock' : 'lock'}
+                onClick={() => act('aisync')}
+              >
+                {aisync ? 'Open' : 'Closed'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item
               label="Master AI"
@@ -118,7 +131,10 @@ export const CyborgBootDebug = (props) => {
                 startIcon={!aisync ? 'times' : master ? 'edit' : 'sync'}
                 color={master ? 'primary' : 'good'}
                 disabled={!aisync}
-                onClick={() => act('set_ai')}>{!aisync ? 'None' : master || 'Automatic'}</Button>
+                onClick={() => act('set_ai')}
+              >
+                {!aisync ? 'None' : master || 'Automatic'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item
               label="LawSync Port"
@@ -127,13 +143,17 @@ export const CyborgBootDebug = (props) => {
                   startIcon="info"
                   tooltip={TOOLTIP_LAWSYNC}
                   tooltipPosition="top"
-                  tooltipAlign="start" />
+                  tooltipAlign="start"
+                />
               }
             >
               <Button
                 startIcon={!aisync ? 'lock' : lawsync ? 'unlock' : 'lock'}
                 disabled={!aisync}
-                onClick={() => act('lawsync')}>{!aisync ? 'Closed' : lawsync ? 'Open' : 'Closed'}</Button>
+                onClick={() => act('lawsync')}
+              >
+                {!aisync ? 'Closed' : lawsync ? 'Open' : 'Closed'}
+              </Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>

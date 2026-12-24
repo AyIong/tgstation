@@ -55,7 +55,10 @@ export function TechwebDiskMenu(props: Props) {
             >
               Eject
             </Button>
-            <Button startIcon="home" onClick={() => setTechwebRoute({ route: '' })}>
+            <Button
+              startIcon="home"
+              onClick={() => setTechwebRoute({ route: '' })}
+            >
               Home
             </Button>
           </Stack.Item>

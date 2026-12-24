@@ -1,4 +1,10 @@
-import { Box, Button, Icon, LabeledList, Section } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Icon,
+  LabeledList,
+  Section,
+} from 'tgui-modern/components';
 import { capitalizeFirst } from 'tgui-modern/string';
 import { useBackend } from '../../backend';
 import type { DataEntry, ForensicScannerData } from './types';

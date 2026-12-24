@@ -30,7 +30,9 @@ export const NtosSupermatter = (props) => {
           <Section
             title="Detected Supermatters"
             buttons={
-              <Button startIcon="sync" onClick={() => act('PRG_refresh')}>Обновить</Button>
+              <Button startIcon="sync" onClick={() => act('PRG_refresh')}>
+                Обновить
+              </Button>
             }
           >
             <Table>

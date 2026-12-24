@@ -50,7 +50,7 @@ export function AdminFax() {
   const [paperName, setPaperName] = useState(prefillPaperName);
   const [fromWho, setFromWho] = useState(prefillSender);
   const [rawText, setRawText] = useState(prefillText);
-  
+
   const [signerName, setSignerName] = useState(generatedName);
   const [signerJob, setSignerJob] = useState(generatedJob);
 
@@ -162,45 +162,51 @@ export function AdminFax() {
                 tooltip="What was written in fax log?"
               />
             </Stack.Item>
-            
+
             <Stack.Divider />
             <Stack.Item>
-                <Stack align="center">
-                    <Stack.Item grow>
-                            <Box mb={0.5} color="label">Auto-fill Fields:</Box>
-                    </Stack.Item>
-                    <Stack.Item>
-                        <Button 
-                            startIcon="user" 
-                            tooltip="Use my character's name"
-                            onClick={() => act('use_current_user')}
-                        >
-                            From Current
-                        </Button>
-                    </Stack.Item>
-                </Stack>
+              <Stack align="center">
+                <Stack.Item grow>
+                  <Box mb={0.5} color="label">
+                    Auto-fill Fields:
+                  </Box>
+                </Stack.Item>
+                <Stack.Item>
+                  <Button
+                    startIcon="user"
+                    tooltip="Use my character's name"
+                    onClick={() => act('use_current_user')}
+                  >
+                    From Current
+                  </Button>
+                </Stack.Item>
+              </Stack>
 
-                <Stack fill>
-                    <Stack.Item grow>
-                        <Box mb="2px" fontSize="0.9em">Name:</Box>
-                        <Input 
-                            fluid
-                            value={signerName}
-                            onChange={(value) => setSignerName(value)}
-                        />
-                    </Stack.Item>
-                    <Stack.Item grow>
-                        <Box mb="2px" fontSize="0.9em">Job:</Box>
-                        <Input 
-                            fluid
-                            value={signerJob}
-                            onChange={(value) => setSignerJob(value)}
-                        />
-                    </Stack.Item>
-                </Stack>
-                <Box fontSize="10px" color="gray" mt={0.5}>
-                    Will replace [input_field...] tags on Save.
-                </Box>
+              <Stack fill>
+                <Stack.Item grow>
+                  <Box mb="2px" fontSize="0.9em">
+                    Name:
+                  </Box>
+                  <Input
+                    fluid
+                    value={signerName}
+                    onChange={(value) => setSignerName(value)}
+                  />
+                </Stack.Item>
+                <Stack.Item grow>
+                  <Box mb="2px" fontSize="0.9em">
+                    Job:
+                  </Box>
+                  <Input
+                    fluid
+                    value={signerJob}
+                    onChange={(value) => setSignerJob(value)}
+                  />
+                </Stack.Item>
+              </Stack>
+              <Box fontSize="10px" color="gray" mt={0.5}>
+                Will replace [input_field...] tags on Save.
+              </Box>
             </Stack.Item>
             <Stack.Divider />
             <Stack.Item>
@@ -262,7 +268,8 @@ export function AdminFax() {
                       value={stampAngle}
                       minValue={0}
                       maxValue={360}
-                      onChange={value => setStampAngle(value)} />
+                      onChange={(value) => setStampAngle(value)}
+                    />
                   </Box>
                 </>
               )}
@@ -281,11 +288,7 @@ export function AdminFax() {
           >
             Send
           </Button>
-          <Button
-            startIcon="floppy-disk"
-            color="green"
-            onClick={handleSave}
-          >
+          <Button startIcon="floppy-disk" color="green" onClick={handleSave}>
             Save
           </Button>
           <Button

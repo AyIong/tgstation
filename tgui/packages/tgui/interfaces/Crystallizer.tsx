@@ -60,7 +60,10 @@ const Controls = (props) => {
           <Button
             startIcon={on ? 'power-off' : 'times'}
             selected={on}
-            onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
+            onClick={() => act('power')}
+          >
+            {on ? 'On' : 'Off'}
+          </Button>
         </LabeledList.Item>
         <LabeledList.Item label="Recipe">
           {selected_recipes.map(({ id, name }) => (
@@ -71,7 +74,10 @@ const Controls = (props) => {
                 act('recipe', {
                   mode: id,
                 })
-              }>{name}</Button>
+              }
+            >
+              {name}
+            </Button>
           ))}
         </LabeledList.Item>
         <LabeledList.Item label="Gas Input">
@@ -87,7 +93,8 @@ const Controls = (props) => {
               act('gas_input', {
                 gas_input: value,
               })
-            } />
+            }
+          />
         </LabeledList.Item>
       </LabeledList>
     </Section>

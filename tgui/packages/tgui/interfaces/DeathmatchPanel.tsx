@@ -122,7 +122,8 @@ function LobbyDisplay(props) {
                 id: lobby.name,
                 func: value,
               })
-            } />
+            }
+          />
         )}
       </Table.Cell>
       <Table.Cell>{lobby.map}</Table.Cell>

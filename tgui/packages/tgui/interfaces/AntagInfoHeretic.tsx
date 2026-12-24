@@ -561,7 +561,7 @@ const PathInfo = ({ currentPath }: { currentPath?: HereticPath }) => {
               <Tabs.Tab
                 key={index}
                 icon={{
-                  name: 'info'
+                  name: 'info',
                 }}
                 selected={currentTab === index}
                 onClick={() => setCurrentTab(index)}
@@ -791,7 +791,7 @@ export const AntagInfoHeretic = () => {
                 <Tabs.Tab
                   key={index}
                   icon={{
-                    name: tab.icon
+                    name: tab.icon,
                   }}
                   selected={currentTab === index}
                   onClick={() => setTab(index)}

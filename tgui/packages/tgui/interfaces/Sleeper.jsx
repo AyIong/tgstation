@@ -97,7 +97,10 @@ export const Sleeper = (props) => {
           buttons={
             <Button
               startIcon={open ? 'door-open' : 'door-closed'}
-              onClick={() => act('door')}>{open ? 'Open' : 'Closed'}</Button>
+              onClick={() => act('door')}
+            >
+              {open ? 'Open' : 'Closed'}
+            </Button>
           }
         >
           {chems.map((chem) => (
@@ -110,7 +113,10 @@ export const Sleeper = (props) => {
                 act('inject', {
                   chem: chem.id,
                 })
-              }>{chem.name}</Button>
+              }
+            >
+              {chem.name}
+            </Button>
           ))}
         </Section>
       </Window.Content>

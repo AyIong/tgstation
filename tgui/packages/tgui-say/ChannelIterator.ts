@@ -29,7 +29,13 @@ export class ChannelIterator {
     'Mentor',
   ];
   private readonly blacklist: Channel[] = ['Admin', 'Mentor'];
-  private readonly quiet: Channel[] = ['Pray', 'OOC', 'LOOC', 'Admin', 'Mentor'];
+  private readonly quiet: Channel[] = [
+    'Pray',
+    'OOC',
+    'LOOC',
+    'Admin',
+    'Mentor',
+  ];
 
   public next(): Channel {
     if (this.blacklist.includes(this.channels[this.index])) {

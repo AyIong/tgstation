@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { Button, DmIcon, Icon, Input, Section, Stack } from 'tgui-modern/components';
+import {
+  Button,
+  DmIcon,
+  Icon,
+  Input,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import { createSearch, toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
@@ -56,7 +63,9 @@ export const OreContainer = (props) => {
                           width="64px"
                           icon={ore.icon}
                           icon_state={ore.icon_state}
-                          fallback={<Icon name="spinner" size={2} animation="spin" />}
+                          fallback={
+                            <Icon name="spinner" size={2} animation="spin" />
+                          }
                         />
                       </Stack.Item>
                       <Stack.Item>
@@ -70,7 +79,10 @@ export const OreContainer = (props) => {
                             act('withdraw', {
                               reference: ore.id,
                             })
-                          }>Withdraw</Button>
+                          }
+                        >
+                          Withdraw
+                        </Button>
                       </Stack.Item>
                     </Stack>
                   </Stack.Item>

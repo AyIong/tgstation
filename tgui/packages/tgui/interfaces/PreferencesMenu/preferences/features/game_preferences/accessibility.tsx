@@ -1,4 +1,9 @@
-import { CheckboxInput, type Feature, type FeatureToggle, FeatureSliderInput } from '../base';
+import {
+  CheckboxInput,
+  type Feature,
+  FeatureSliderInput,
+  type FeatureToggle,
+} from '../base';
 
 export const darkened_flash: FeatureToggle = {
   name: 'Включить затемненные вспышки',

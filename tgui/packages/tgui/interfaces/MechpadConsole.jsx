@@ -2,10 +2,10 @@ import {
   Box,
   Button,
   Divider,
-  Stack,
   Input,
   NoticeBox,
   Section,
+  Stack,
 } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
@@ -30,7 +30,9 @@ export const MechpadControl = (props) => {
       }
       level={topLevel ? 1 : 2}
       buttons={
-        <Button startIcon="times" color="bad" onClick={() => act('remove')}>Remove</Button>
+        <Button startIcon="times" color="bad" onClick={() => act('remove')}>
+          Remove
+        </Button>
       }
     >
       {(!connected_mechpad && (
@@ -44,7 +46,10 @@ export const MechpadControl = (props) => {
           disabled={!pad_active}
           color={mechonly ? 'primary' : 'good'}
           textAlign="center"
-          onClick={() => act('launch')}>{mechonly ? 'Launch (Mech Only)' : 'Launch'}</Button>
+          onClick={() => act('launch')}
+        >
+          {mechonly ? 'Launch (Mech Only)' : 'Launch'}
+        </Button>
       )}
     </Section>
   );
@@ -72,7 +77,10 @@ export const MechpadConsole = (props) => {
                       act('select_pad', {
                         id: mechpad.id,
                       })
-                    }>{mechpad.name}</Button>
+                    }
+                  >
+                    {mechpad.name}
+                  </Button>
                 ))}
               </Stack.Item>
               <Stack.Item minHeight="100%">

@@ -66,7 +66,12 @@ export const ColorMatrixEditor = (props) => {
               </Stack.Item>
               <Stack.Item grow />
               <Stack.Item align="left">
-                <Button.Confirm confirmedContent="Confirm?" onClick={() => act('confirm')}>Confirm</Button.Confirm>
+                <Button.Confirm
+                  confirmedContent="Confirm?"
+                  onClick={() => act('confirm')}
+                >
+                  Confirm
+                </Button.Confirm>
               </Stack.Item>
             </Stack>
           </Stack.Item>

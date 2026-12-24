@@ -21,7 +21,8 @@ export function StylePage(props) {
             Edit pod's
             .id/desc.`}
           tooltipPosition="bottom"
-          tooltipAlign="start">
+          tooltipAlign="start"
+        >
           Name
         </Button>
       }

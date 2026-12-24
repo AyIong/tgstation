@@ -88,7 +88,7 @@ export const OreSilo = (props: Data) => {
             <Tabs fluid>
               <Tabs.Tab
                 icon={{
-                  name: 'plug'
+                  name: 'plug',
                 }}
                 selected={currentTab === Tab.Machines}
                 onClick={() => setCurrentTab(Tab.Machines)}
@@ -97,7 +97,7 @@ export const OreSilo = (props: Data) => {
               </Tabs.Tab>
               <Tabs.Tab
                 icon={{
-                  name: 'book-bookmark'
+                  name: 'book-bookmark',
                 }}
                 selected={currentTab === Tab.Logs}
                 onClick={() => setCurrentTab(Tab.Logs)}

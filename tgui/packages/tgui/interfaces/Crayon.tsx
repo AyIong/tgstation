@@ -43,11 +43,16 @@ export const Crayon = (props) => {
                 <Button
                   startIcon={is_capped ? 'power-off' : 'times'}
                   selected={is_capped}
-                  onClick={() => act('toggle_cap')}>{is_capped ? 'On' : 'Off'}</Button>
+                  onClick={() => act('toggle_cap')}
+                >
+                  {is_capped ? 'On' : 'Off'}
+                </Button>
               </LabeledList.Item>
               <ColorItem />
               <LabeledList.Item>
-                <Button onClick={() => act('custom_color')}>Custom color</Button>
+                <Button onClick={() => act('custom_color')}>
+                  Custom color
+                </Button>
               </LabeledList.Item>
             </LabeledList>
           </Section>
@@ -66,7 +71,10 @@ export const Crayon = (props) => {
                         act('select_stencil', {
                           item: item.item,
                         })
-                      }>{item.item}</Button>
+                      }
+                    >
+                      {item.item}
+                    </Button>
                   ))}
                 </LabeledList.Item>
               );

@@ -49,15 +49,22 @@ const HistorianPanel = (props) => {
   return (
     <Section align="left">
       {!historian_mode && (
-        <Button startIcon="key" onClick={() => act('insert_key')}>Insert key for historian mode</Button>
+        <Button startIcon="key" onClick={() => act('insert_key')}>
+          Insert key for historian mode
+        </Button>
       )}
       {!!historian_mode && (
         <div>
-          <Button startIcon="times" onClick={() => act('lock')}>Lock historian mode</Button>
+          <Button startIcon="times" onClick={() => act('lock')}>
+            Lock historian mode
+          </Button>
           <Button
             startIcon="pencil"
             disabled={!has_showpiece || holographic_showpiece}
-            onClick={() => act('change_message')}>Edit description</Button>
+            onClick={() => act('change_message')}
+          >
+            Edit description
+          </Button>
         </div>
       )}
       {!!historian_mode && !!holographic_showpiece && (

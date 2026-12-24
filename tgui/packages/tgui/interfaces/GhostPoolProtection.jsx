@@ -1,4 +1,4 @@
-import { Button, Stack, NoticeBox, Section } from 'tgui-modern/components';
+import { Button, NoticeBox, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -25,8 +25,20 @@ export const GhostPoolProtection = (props) => {
             title="Options"
             buttons={
               <>
-                <Button color="good" startIcon="plus-circle" onClick={() => act('all_roles')}>Enable Everything</Button>
-                <Button color="bad" startIcon="minus-circle" onClick={() => act('no_roles')}>Disable Everything</Button>
+                <Button
+                  color="good"
+                  startIcon="plus-circle"
+                  onClick={() => act('all_roles')}
+                >
+                  Enable Everything
+                </Button>
+                <Button
+                  color="bad"
+                  startIcon="minus-circle"
+                  onClick={() => act('no_roles')}
+                >
+                  Disable Everything
+                </Button>
               </>
             }
           >
@@ -41,7 +53,10 @@ export const GhostPoolProtection = (props) => {
                 textAlign="center"
                 color={events_or_midrounds ? 'good' : 'bad'}
                 startIcon="meteor"
-                onClick={() => act('toggle_events_or_midrounds')}>Events and Midround Rulesets</Button>
+                onClick={() => act('toggle_events_or_midrounds')}
+              >
+                Events and Midround Rulesets
+              </Button>
             </Stack.Item>
             <Stack.Item>
               <Button
@@ -49,7 +64,10 @@ export const GhostPoolProtection = (props) => {
                 textAlign="center"
                 color={spawners ? 'good' : 'bad'}
                 startIcon="pastafarianism"
-                onClick={() => act('toggle_spawners')}>Ghost Role Spawners</Button>
+                onClick={() => act('toggle_spawners')}
+              >
+                Ghost Role Spawners
+              </Button>
             </Stack.Item>
             <Stack.Item>
               <Button
@@ -57,7 +75,10 @@ export const GhostPoolProtection = (props) => {
                 textAlign="center"
                 color={station_sentience ? 'good' : 'bad'}
                 startIcon="user-astronaut"
-                onClick={() => act('toggle_station_sentience')}>Station Created Sentience</Button>
+                onClick={() => act('toggle_station_sentience')}
+              >
+                Station Created Sentience
+              </Button>
             </Stack.Item>
             <Stack.Item>
               <Button
@@ -65,7 +86,10 @@ export const GhostPoolProtection = (props) => {
                 textAlign="center"
                 color={silicons ? 'good' : 'bad'}
                 startIcon="robot"
-                onClick={() => act('toggle_silicons')}>Silicons</Button>
+                onClick={() => act('toggle_silicons')}
+              >
+                Silicons
+              </Button>
             </Stack.Item>
             <Stack.Item>
               <Button
@@ -73,7 +97,10 @@ export const GhostPoolProtection = (props) => {
                 textAlign="center"
                 color={minigames ? 'good' : 'bad'}
                 startIcon="gamepad"
-                onClick={() => act('toggle_minigames')}>Minigames</Button>
+                onClick={() => act('toggle_minigames')}
+              >
+                Minigames
+              </Button>
             </Stack.Item>
             <Stack.Item>
               <Button
@@ -81,7 +108,10 @@ export const GhostPoolProtection = (props) => {
                 textAlign="center"
                 color="orange"
                 startIcon="check"
-                onClick={() => act('apply_settings')}>Apply Changes</Button>
+                onClick={() => act('apply_settings')}
+              >
+                Apply Changes
+              </Button>
             </Stack.Item>
           </Section>
         </Stack>

@@ -2,9 +2,9 @@ import { sortBy } from 'es-toolkit';
 import {
   Box,
   Button,
-  Stack,
   ProgressBar,
   Section,
+  Stack,
   Table,
 } from 'tgui-modern/components';
 

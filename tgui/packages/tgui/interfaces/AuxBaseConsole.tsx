@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { Button, NoticeBox, Section, Table, Tabs } from 'tgui-modern/components';
+import {
+  Button,
+  NoticeBox,
+  Section,
+  Table,
+  Tabs,
+} from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
@@ -48,7 +54,7 @@ export const AuxBaseConsole = (props) => {
         <Tabs>
           <Tabs.Tab
             icon={{
-              name: 'list'
+              name: 'list',
             }}
             lineHeight="23px"
             selected={tab === TAB.Shuttle}
@@ -58,7 +64,7 @@ export const AuxBaseConsole = (props) => {
           </Tabs.Tab>
           <Tabs.Tab
             icon={{
-              name: 'list'
+              name: 'list',
             }}
             lineHeight="23px"
             selected={tab === TAB.Aux}

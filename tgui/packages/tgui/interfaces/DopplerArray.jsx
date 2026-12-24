@@ -1,4 +1,12 @@
-import { Box, Button, LabeledList, NoticeBox, Section, Stack, Tabs } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  LabeledList,
+  NoticeBox,
+  Section,
+  Stack,
+  Tabs,
+} from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
@@ -30,7 +38,10 @@ const DopplerArrayContent = (props) => {
         fluid
         startIcon="eject"
         disabled={!disk}
-        onClick={() => act('eject_disk')}>Eject Disk</Button>
+        onClick={() => act('eject_disk')}
+      >
+        Eject Disk
+      </Button>
     </Section>
   );
   const DopplerArrayRecords = (
@@ -41,7 +52,7 @@ const DopplerArrayContent = (props) => {
             {records.map((record) => (
               <Tabs.Tab
                 icon={{
-                  name: 'file'
+                  name: 'file',
                 }}
                 key={record.name}
                 selected={record.name === activeRecordName}
@@ -65,7 +76,10 @@ const DopplerArrayContent = (props) => {
                       act('delete_record', {
                         ref: activeRecord.ref,
                       })
-                    }>Delete</Button.Confirm>
+                    }
+                  >
+                    Delete
+                  </Button.Confirm>
                   <Button
                     startIcon="floppy-disk"
                     disabled={!disk}
@@ -75,7 +89,10 @@ const DopplerArrayContent = (props) => {
                       act('save_record', {
                         ref: activeRecord.ref,
                       })
-                    }>Save</Button>
+                    }
+                  >
+                    Save
+                  </Button>
                 </>
               }
             >

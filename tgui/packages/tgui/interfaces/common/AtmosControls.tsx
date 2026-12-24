@@ -70,7 +70,10 @@ export const Vent = (props: VentProps) => {
                 ref: refID,
                 val: Number(!power),
               })
-            }>{power ? 'On' : 'Off'}</Button>
+            }
+          >
+            {power ? 'On' : 'Off'}
+          </Button>
           <Button
             startIcon="gauge-high"
             color={overclock ? 'green' : 'yellow'}
@@ -104,7 +107,10 @@ export const Vent = (props: VentProps) => {
                 ref: refID,
                 val: Number(!direction),
               })
-            }>{direction ? 'Pressurizing' : 'Siphoning'}</Button>
+            }
+          >
+            {direction ? 'Pressurizing' : 'Siphoning'}
+          </Button>
         </LabeledList.Item>
         <LabeledList.Item label="Pressure Regulator">
           <Button
@@ -115,7 +121,10 @@ export const Vent = (props: VentProps) => {
                 ref: refID,
                 val: checks,
               })
-            }>Internal</Button>
+            }
+          >
+            Internal
+          </Button>
           <Button
             startIcon="sign-out-alt"
             selected={excheck}
@@ -124,7 +133,10 @@ export const Vent = (props: VentProps) => {
                 ref: refID,
                 val: checks,
               })
-            }>External</Button>
+            }
+          >
+            External
+          </Button>
         </LabeledList.Item>
         {!!incheck && (
           <LabeledList.Item label="Internal Target">
@@ -149,7 +161,10 @@ export const Vent = (props: VentProps) => {
                 act('reset_internal_pressure', {
                   ref: refID,
                 })
-              }>Reset</Button>
+              }
+            >
+              Reset
+            </Button>
           </LabeledList.Item>
         )}
         {!!excheck && (
@@ -175,7 +190,10 @@ export const Vent = (props: VentProps) => {
                 act('reset_external_pressure', {
                   ref: refID,
                 })
-              }>Reset</Button>
+              }
+            >
+              Reset
+            </Button>
           </LabeledList.Item>
         )}
       </LabeledList>
@@ -198,7 +216,10 @@ export const Scrubber = (props: ScrubberProps) => {
               ref: refID,
               val: Number(!power),
             })
-          }>{power ? 'On' : 'Off'}</Button>
+          }
+        >
+          {power ? 'On' : 'Off'}
+        </Button>
       }
     >
       <LabeledList>
@@ -211,7 +232,10 @@ export const Scrubber = (props: ScrubberProps) => {
                 ref: refID,
                 val: Number(!scrubbing),
               })
-            }>{scrubbing ? 'Scrubbing' : 'Siphoning'}</Button>
+            }
+          >
+            {scrubbing ? 'Scrubbing' : 'Siphoning'}
+          </Button>
           <Button
             startIcon={widenet ? 'expand' : 'compress'}
             selected={widenet}
@@ -220,7 +244,10 @@ export const Scrubber = (props: ScrubberProps) => {
                 ref: refID,
                 val: Number(!widenet),
               })
-            }>{widenet ? 'Expanded range' : 'Normal range'}</Button>
+            }
+          >
+            {widenet ? 'Expanded range' : 'Normal range'}
+          </Button>
         </LabeledList.Item>
         <LabeledList.Item label="Filters">
           {(scrubbing &&

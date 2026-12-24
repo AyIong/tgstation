@@ -50,7 +50,8 @@ export function PlantAnalyzerTrayStats(props) {
                         ? 'Autogrow active - providing light, reclaiming water and reducing weed and pest levels.'
                         : 'Autogrow inactive'
                     }
-                    disabled={1} />
+                    disabled={1}
+                  />
                 </Stack.Item>
                 <Stack.Item>
                   <Button
@@ -62,7 +63,8 @@ export function PlantAnalyzerTrayStats(props) {
                         ? 'Cross pollinating nearby plants - potentially sharing plant reagents.'
                         : 'Not cross pollinating'
                     }
-                    disabled={1} />
+                    disabled={1}
+                  />
                 </Stack.Item>
                 <Stack.Item>
                   <Button
@@ -74,7 +76,8 @@ export function PlantAnalyzerTrayStats(props) {
                         ? 'Pollinated by bees - doubling yield.'
                         : 'No yield modifier'
                     }
-                    disabled={1} />
+                    disabled={1}
+                  />
                 </Stack.Item>
               </Stack>
             </Stack.Item>

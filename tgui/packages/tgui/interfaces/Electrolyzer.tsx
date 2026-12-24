@@ -31,12 +31,18 @@ export const Electrolyzer = (props) => {
               <Button
                 startIcon="eject"
                 disabled={!hasPowercell || !open}
-                onClick={() => act('eject')}>Eject Cell</Button>
+                onClick={() => act('eject')}
+              >
+                Eject Cell
+              </Button>
               <Button
                 startIcon={on ? 'power-off' : 'times'}
                 selected={on}
                 disabled={!hasPowercell && !anchored}
-                onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
+                onClick={() => act('power')}
+              >
+                {on ? 'On' : 'Off'}
+              </Button>
             </>
           }
         >

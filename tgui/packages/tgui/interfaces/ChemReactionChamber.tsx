@@ -61,7 +61,8 @@ export const ChemReactionChamber = (props) => {
                         act('temperature', {
                           target: value,
                         })
-                      } />
+                      }
+                    />
                   </Stack.Item>
                 </Stack>
               }
@@ -121,7 +122,8 @@ export const ChemReactionChamber = (props) => {
                         indicates the concentration of hydrogen ions
                         in the solution.`}
                         tooltipPosition="bottom"
-                        tooltipAlign="start" />
+                        tooltipAlign="start"
+                      />
                     </Stack.Item>
                   </Stack>
                 </Stack.Item>
@@ -165,7 +167,8 @@ export const ChemReactionChamber = (props) => {
                           act('acidic', {
                             target: value,
                           })
-                        } />
+                        }
+                      />
                     </LabeledList.Item>
                     <LabeledList.Item label="Alkaline pH limit">
                       <NumberInput
@@ -179,7 +182,8 @@ export const ChemReactionChamber = (props) => {
                           act('alkaline', {
                             target: value,
                           })
-                        } />
+                        }
+                      />
                       <Box inline mr={1} />
                     </LabeledList.Item>
                   </LabeledList>
@@ -207,7 +211,8 @@ export const ChemReactionChamber = (props) => {
                         maxValue={100}
                         step={1}
                         width="39px"
-                        onChange={(value) => setReagentQuantity(value)} />
+                        onChange={(value) => setReagentQuantity(value)}
+                      />
                       <Box inline mr={1} />
                     </Stack.Item>
                   </Stack>
@@ -237,7 +242,8 @@ export const ChemReactionChamber = (props) => {
                                 })
                               }
                               tooltipPosition="bottom"
-                              tooltipAlign="start">
+                              tooltipAlign="start"
+                            >
                               C
                             </Button>
                           </Stack.Item>

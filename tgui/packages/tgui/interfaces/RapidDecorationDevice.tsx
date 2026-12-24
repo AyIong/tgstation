@@ -1,4 +1,9 @@
-import { ImageButton, LabeledList, Section, Stack } from 'tgui-modern/components';
+import {
+  ImageButton,
+  LabeledList,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import { capitalizeAll } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';

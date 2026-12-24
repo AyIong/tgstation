@@ -28,7 +28,9 @@ export const NtosNetDosContent = (props) => {
     return (
       <>
         <NoticeBox>{error}</NoticeBox>
-        <Button fluid textAlign="center" onClick={() => act('PRG_reset')}>Reset</Button>
+        <Button fluid textAlign="center" onClick={() => act('PRG_reset')}>
+          Reset
+        </Button>
       </>
     );
   }
@@ -76,7 +78,10 @@ export const NtosNetDosContent = (props) => {
                 act('PRG_target_relay', {
                   targid: relay.id,
                 })
-              }>{relay.id}</Button>
+              }
+            >
+              {relay.id}
+            </Button>
           ))}
         </LabeledList.Item>
       </LabeledList>
@@ -87,7 +92,10 @@ export const NtosNetDosContent = (props) => {
         textAlign="center"
         disabled={!focus}
         mt={1}
-        onClick={() => act('PRG_execute')}>EXECUTE</Button>
+        onClick={() => act('PRG_execute')}
+      >
+        EXECUTE
+      </Button>
     </Section>
   );
 };

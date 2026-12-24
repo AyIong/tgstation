@@ -567,7 +567,8 @@ export function PlaneMasterDebug() {
                     setZoomToX(position.x + (zoomToX === position.x ? 0.1 : 0));
                     setZoomToY(position.y + (zoomToY === position.y ? 0.1 : 0));
                   }
-                }} />
+                }}
+              />
             </Stack.Item>
             {!!enable_group_view && (
               <Tooltip

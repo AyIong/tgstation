@@ -26,9 +26,24 @@ export const ShowDesc = (props) => {
             <Button onClick={() => setDesc('')}>Dismiss</Button>
           ) : (
             <>
-              <Button selected={desc === 'motion'} onClick={() => setDesc('motion')}>Motion basics</Button>
-              <Button selected={desc === 'randtypes'} onClick={() => setDesc('randtypes')}>Rand types</Button>
-              <Button selected={desc === 'gentypes'} onClick={() => setDesc('gentypes')}>Generator types</Button>
+              <Button
+                selected={desc === 'motion'}
+                onClick={() => setDesc('motion')}
+              >
+                Motion basics
+              </Button>
+              <Button
+                selected={desc === 'randtypes'}
+                onClick={() => setDesc('randtypes')}
+              >
+                Rand types
+              </Button>
+              <Button
+                selected={desc === 'gentypes'}
+                onClick={() => setDesc('gentypes')}
+              >
+                Generator types
+              </Button>
               <Button
                 startIcon="x"
                 tooltip={'Dismiss'}

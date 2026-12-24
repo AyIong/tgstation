@@ -41,7 +41,8 @@ export function AwayMissionsPage() {
                     <p>{role.description}</p>
                   </div>
                   <span className="PreferencesMenu__AwayRoleSlots">
-                    {role.slots} {slotLabels[slotPluralRules.select(role.slots)]}
+                    {role.slots}{' '}
+                    {slotLabels[slotPluralRules.select(role.slots)]}
                   </span>
                   <div className="options">
                     {data.job_bans?.includes(role.title) ? (

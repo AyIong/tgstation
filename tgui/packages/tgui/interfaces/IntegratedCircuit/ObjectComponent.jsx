@@ -160,7 +160,8 @@ export class ObjectComponent extends Component {
                         component_id: index,
                         action_name: ui_buttons[icon],
                       })
-                    } />
+                    }
+                  />
                 </Stack.Item>
               ))}
             {!!ui_alerts &&
@@ -169,7 +170,8 @@ export class ObjectComponent extends Component {
                   <Button
                     className={`ObjectComponent__Category__${category}`}
                     startIcon={icon}
-                    tooltip={ui_alerts[icon]} />
+                    tooltip={ui_alerts[icon]}
+                  />
                 </Stack.Item>
               ))}
             <Stack.Item>
@@ -182,7 +184,8 @@ export class ObjectComponent extends Component {
                     x: e.pageX,
                     y: e.pageY + ABSOLUTE_Y_OFFSET,
                   })
-                } />
+                }
+              />
             </Stack.Item>
             {!!removable && (
               <Stack.Item>
@@ -191,7 +194,8 @@ export class ObjectComponent extends Component {
                   className={`ObjectComponent__Category__${category}`}
                   onClick={() =>
                     act('detach_component', { component_id: index })
-                  } />
+                  }
+                />
               </Stack.Item>
             )}
           </Stack>

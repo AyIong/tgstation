@@ -124,7 +124,11 @@ function OrbitInfo(props) {
         <Stack.Item>
           {toTitleCase(getDisplayName(full_name, name))}
           {showAFK && (
-            <Tooltip content="Away from keyboard" position="bottom" align="start">
+            <Tooltip
+              content="Away from keyboard"
+              position="bottom"
+              align="start"
+            >
               <Icon ml={1} color="grey" name="bed" />
             </Tooltip>
           )}

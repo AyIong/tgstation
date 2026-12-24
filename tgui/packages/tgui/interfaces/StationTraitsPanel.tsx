@@ -195,7 +195,10 @@ const ViewStationTraitsPage = (props) => {
                   act('revert', {
                     ref: stationTrait.ref,
                   })
-                }>Revert</Button.Confirm>
+                }
+              >
+                Revert
+              </Button.Confirm>
             </Stack.Item>
           </Stack>
         </Stack.Item>
@@ -228,7 +231,7 @@ export const StationTraitsPanel = (props) => {
         <Tabs>
           <Tabs.Tab
             icon={{
-              name: 'eye'
+              name: 'eye',
             }}
             selected={currentTab === Tab.ViewStationTraits}
             onClick={() => setCurrentTab(Tab.ViewStationTraits)}
@@ -238,7 +241,7 @@ export const StationTraitsPanel = (props) => {
 
           <Tabs.Tab
             icon={{
-              name: 'edit'
+              name: 'edit',
             }}
             selected={currentTab === Tab.SetupFutureStationTraits}
             onClick={() => setCurrentTab(Tab.SetupFutureStationTraits)}

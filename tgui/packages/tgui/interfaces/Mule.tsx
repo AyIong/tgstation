@@ -6,8 +6,8 @@ import {
   Section,
   Stack,
 } from 'tgui-modern/components';
-import { capitalize } from 'tgui-modern/string';
 import type { BooleanLike } from 'tgui-modern/react';
+import { capitalize } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -17,7 +17,7 @@ type Data = {
   powerStatus: BooleanLike;
   cellPercent: number | null;
   load: BooleanLike;
-  loadName : string | null;
+  loadName: string | null;
   locked: BooleanLike;
   siliconUser: BooleanLike;
   mode: string;
@@ -82,7 +82,8 @@ const MuleControls = (props) => {
               selected={destination || 'None'}
               options={destinationsList}
               width="188px"
-              onSelected={(value) => act('destination', { value })} />
+              onSelected={(value) => act('destination', { value })}
+            />
           </LabeledList.Item>
         </LabeledList>
       </Section>

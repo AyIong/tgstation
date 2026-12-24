@@ -37,12 +37,21 @@ export const CargoHoldTerminal = (props) => {
           title="Cargo Pad"
           buttons={
             <>
-              <Button startIcon="sync" disabled={!pad} onClick={() => act('recalc')}>Recalculate Value</Button>
+              <Button
+                startIcon="sync"
+                disabled={!pad}
+                onClick={() => act('recalc')}
+              >
+                Recalculate Value
+              </Button>
               <Button
                 startIcon={sending ? 'times' : 'arrow-up'}
                 selected={sending}
                 disabled={!pad}
-                onClick={() => act(sending ? 'stop' : 'send')}>{sending ? 'Stop Sending' : 'Send Goods'}</Button>
+                onClick={() => act(sending ? 'stop' : 'send')}
+              >
+                {sending ? 'Stop Sending' : 'Send Goods'}
+              </Button>
             </>
           }
         >

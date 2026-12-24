@@ -83,7 +83,10 @@ export const ServerControl = (props) => {
                       act('lockdown_server', {
                         selected_server: server.server_ref,
                       })
-                    }>{server.server_disabled ? 'Offline' : 'Online'}</Button>
+                    }
+                  >
+                    {server.server_disabled ? 'Offline' : 'Online'}
+                  </Button>
                 </>
               ))}
             </Table>
@@ -121,7 +124,10 @@ export const ServerControl = (props) => {
                       act('lock_console', {
                         selected_console: console.console_ref,
                       })
-                    }>{console.console_locked ? 'LOCKED' : 'UNLOCKED'}</Button>
+                    }
+                  >
+                    {console.console_locked ? 'LOCKED' : 'UNLOCKED'}
+                  </Button>
                 </>
               ))}
             </Table>

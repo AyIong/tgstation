@@ -49,7 +49,10 @@ const GeneticMakeupBufferInfo = (props) => {
                 index,
                 type: 'ue',
               })
-            }>Инъектор</Button>
+            }
+          >
+            Инъектор
+          </Button>
           <Button
             startIcon="exchange-alt"
             disabled={!hasIdentity}
@@ -77,7 +80,10 @@ const GeneticMakeupBufferInfo = (props) => {
                 index,
                 type: 'ui',
               })
-            }>Инъектор</Button>
+            }
+          >
+            Инъектор
+          </Button>
           <Button
             startIcon="exchange-alt"
             tooltip={
@@ -104,7 +110,10 @@ const GeneticMakeupBufferInfo = (props) => {
                 index,
                 type: 'uf',
               })
-            }>Инъектор</Button>
+            }
+          >
+            Инъектор
+          </Button>
           <Button
             startIcon="exchange-alt"
             tooltip={
@@ -131,7 +140,10 @@ const GeneticMakeupBufferInfo = (props) => {
                 index,
                 type: 'mixed',
               })
-            }>Инъектор</Button>
+            }
+          >
+            Инъектор
+          </Button>
           <Button
             startIcon="exchange-alt"
             disabled={!hasIdentity}
@@ -158,7 +170,10 @@ const GeneticMakeupBufferInfo = (props) => {
               act('save_makeup_disk', {
                 index,
               })
-            }>Записать на диск</Button>
+            }
+          >
+            Записать на диск
+          </Button>
         </LabeledList.Item>
       </LabeledList>
     </>
@@ -191,7 +206,10 @@ const GeneticMakeupBuffers = (props) => {
                   act('load_makeup_disk', {
                     index: i,
                   })
-                }>Загрузить с диска</Button>
+                }
+              >
+                Загрузить с диска
+              </Button>
             )}
             <Button
               disabled={!isViableSubject}
@@ -199,7 +217,10 @@ const GeneticMakeupBuffers = (props) => {
                 act('save_makeup_console', {
                   index: i,
                 })
-              }>Сохранить</Button>
+              }
+            >
+              Сохранить
+            </Button>
             <Button
               ml={1}
               startIcon="times"
@@ -267,7 +288,8 @@ const PulseSettings = () => {
             value={pulseStrength}
             minValue={1}
             maxValue={PULSE_STRENGTH_MAX}
-            onChange={(value) => act('set_pulse_strength', { val: value })} />
+            onChange={(value) => act('set_pulse_strength', { val: value })}
+          />
         </Stack.Item>
         <Stack.Item>
           <Box color="label" mb={0.5}>
@@ -281,7 +303,8 @@ const PulseSettings = () => {
             value={pulseDuration}
             minValue={1}
             maxValue={PULSE_DURATION_MAX}
-            onChange={(value) => act('set_pulse_duration', { val: value })} />
+            onChange={(value) => act('set_pulse_duration', { val: value })}
+          />
         </Stack.Item>
         <Stack.Item>
           <Box color="label" mb={0.5}>
@@ -340,7 +363,10 @@ const PulseBoard = (props) => {
                 index: start + offset + 1,
                 type,
               })
-            }>{character}</Button>
+            }
+          >
+            {character}
+          </Button>
         ))}
       </Box>,
     );

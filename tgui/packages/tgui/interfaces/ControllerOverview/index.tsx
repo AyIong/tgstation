@@ -1,5 +1,11 @@
 import { useReducer, useState } from 'react';
-import { Button, Dropdown, Input, Section, Stack } from 'tgui-modern/components';
+import {
+  Button,
+  Dropdown,
+  Input,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import { Window } from '../../layouts';
 import { SORTING_TYPES } from './contants';
 import { FilterAction, type FilterState, filterReducer } from './filters';

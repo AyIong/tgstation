@@ -170,7 +170,8 @@ export const MedicalRecordView = (props) => {
                     tooltip={PHYSICALSTATUS2DESC[button] || ''}
                     width={!isSelected ? '3.0rem' : 3.0}
                     tooltipPosition="bottom"
-                    tooltipAlign="start">
+                    tooltipAlign="start"
+                  >
                     {button[0]}
                   </Button>
                 );
@@ -217,7 +218,8 @@ export const MedicalRecordView = (props) => {
                     tooltip={MENTALSTATUS2DESC[button] || ''}
                     width={!isSelected ? '3.0rem' : 3.0}
                     tooltipPosition="bottom"
-                    tooltipAlign="start">
+                    tooltipAlign="start"
+                  >
                     {button[0]}
                   </Button>
                 );

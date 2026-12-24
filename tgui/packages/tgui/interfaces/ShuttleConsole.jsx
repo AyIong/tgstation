@@ -2,11 +2,11 @@ import {
   Box,
   Button,
   Dropdown,
-  Stack,
   Icon,
   LabeledList,
   Modal,
   Section,
+  Stack,
 } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
@@ -41,7 +41,10 @@ export const ShuttleConsole = (props) => {
               lineHeight="40px"
               startIcon="arrow-circle-right"
               color="bad"
-              onClick={() => act('request')}>Request Authorization</Button>
+              onClick={() => act('request')}
+            >
+              Request Authorization
+            </Button>
           </Box>
         </Modal.Inline>
       )}
@@ -113,7 +116,10 @@ export const ShuttleConsoleContent = (props) => {
                   color="bad"
                   startIcon="exclamation-triangle"
                   disabled={authorization_required || !blind_drop}
-                  onClick={() => act('random')}>Blind Drop</Button>
+                  onClick={() => act('random')}
+                >
+                  Blind Drop
+                </Button>
               )
             }
           >
@@ -140,7 +146,8 @@ export const ShuttleConsoleContent = (props) => {
                     act('set_destination', {
                       destination: getLocationIdByName(locations, value),
                     })
-                  } />
+                  }
+                />
               )}
           </LabeledList.Item>
         </LabeledList>
@@ -157,7 +164,10 @@ export const ShuttleConsoleContent = (props) => {
             act('move', {
               shuttle_id: destination,
             })
-          }>Depart</Button>
+          }
+        >
+          Depart
+        </Button>
       </Section>
     </Section>
   );

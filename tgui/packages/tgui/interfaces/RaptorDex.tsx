@@ -75,7 +75,9 @@ export const RaptorDexContent = (props) => {
   } = data;
 
   if (!raptor_scan) {
-    return <Modal.Inline textAlign="center">No scan data present.</Modal.Inline>;
+    return (
+      <Modal.Inline textAlign="center">No scan data present.</Modal.Inline>
+    );
   }
 
   return (

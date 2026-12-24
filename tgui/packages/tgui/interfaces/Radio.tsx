@@ -79,7 +79,8 @@ export const Radio = (props) => {
                     act('frequency', {
                       adjust: value - frequency / 10,
                     })
-                  } />
+                  }
+                />
               )}
               {tunedChannel && (
                 <Box inline color={tunedChannel.color} ml={2}>
@@ -107,14 +108,16 @@ export const Radio = (props) => {
                   ml={1}
                   startIcon="bullhorn"
                   selected={useCommand}
-                  onClick={() => act('command')}>{`High volume ${useCommand ? 'ON' : 'OFF'}`}</Button>
+                  onClick={() => act('command')}
+                >{`High volume ${useCommand ? 'ON' : 'OFF'}`}</Button>
               )}
               {!!subspaceSwitchable && (
                 <Button
                   ml={1}
                   startIcon="bullhorn"
                   selected={subspace}
-                  onClick={() => act('subspace')}>{`Subspace Tx ${subspace ? 'ON' : 'OFF'}`}</Button>
+                  onClick={() => act('subspace')}
+                >{`Subspace Tx ${subspace ? 'ON' : 'OFF'}`}</Button>
               )}
             </LabeledList.Item>
             {(!!subspace || channels.length > 0) && (
@@ -128,13 +131,18 @@ export const Radio = (props) => {
                   {channels.map((channel) => (
                     <Box key={channel.name}>
                       <Button
-                        startIcon={channel.status ? 'check-square-o' : 'square-o'}
+                        startIcon={
+                          channel.status ? 'check-square-o' : 'square-o'
+                        }
                         selected={channel.status}
                         onClick={() =>
                           act('channel', {
                             channel: channel.name,
                           })
-                        }>{channel.name}</Button>
+                        }
+                      >
+                        {channel.name}
+                      </Button>
                       {!subspace && !freqlock && (
                         <Button
                           startIcon="walkie-talkie"

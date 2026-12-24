@@ -65,7 +65,7 @@ export const MassSpec = (props) => {
       <Window.Content scrollable>
         {!!processing && (
           <Dimmer fontSize="32px">
-            <Icon name="cog" animation={1 ? 'spin' : undefined} />
+            <Icon name="cog" animation="spin" />
             {` Purifying... ${round(eta, 0)}s`}
           </Dimmer>
         )}
@@ -129,7 +129,8 @@ export const MassSpec = (props) => {
                   'You need to hold a container in your hand'
                 }
                 tooltipPosition="bottom"
-                tooltipAlign="start">
+                tooltipAlign="start"
+              >
                 Insert
               </Button>
             )
@@ -168,7 +169,8 @@ export const MassSpec = (props) => {
                   'You need to hold a container in your hand'
                 }
                 tooltipPosition="bottom"
-                tooltipAlign="start">
+                tooltipAlign="start"
+              >
                 Insert
               </Button>
             )

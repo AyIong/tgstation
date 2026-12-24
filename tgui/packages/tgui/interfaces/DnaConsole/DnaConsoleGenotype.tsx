@@ -77,7 +77,8 @@ function OriginalAppearance() {
                   startIcon="check"
                   selected
                   tooltip="Генотип сохранён"
-                >Ячейка {index}
+                >
+                  Ячейка {index}
                 </Button>
               );
             }

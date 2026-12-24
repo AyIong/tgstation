@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Stack, Modal, TextArea } from 'tgui-modern/components';
+import { Button, Modal, Stack, TextArea } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { CommsConsoleData } from './types';

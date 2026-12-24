@@ -36,7 +36,10 @@ export const NtosThemeConfigure = (props) => {
                   act('PRG_change_theme', {
                     selected_theme: theme.theme_name,
                   })
-                }>{theme.theme_name}</Button.Checkbox>
+                }
+              >
+                {theme.theme_name}
+              </Button.Checkbox>
             </Stack.Item>
           ))}
         </Stack>

@@ -81,7 +81,7 @@ export function CreateObject(props: CreateObjectProps) {
   // BANDASTATION FIX START: on search by changed
   useEffect(() => {
     updateSearchText(query);
-  }, [searchBy])
+  }, [searchBy]);
   // BANDASTATION FIX END: on search by changed
 
   useEffect(() => {
@@ -455,7 +455,8 @@ export function CreateObject(props: CreateObjectProps) {
                   }}
                   onClick={() => handleObjectSelect(obj)}
                   tooltipPosition="top"
-                  tooltipAlign="start">
+                  tooltipAlign="start"
+                >
                   {searchBy ? (
                     obj
                   ) : (

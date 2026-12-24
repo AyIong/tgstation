@@ -46,7 +46,8 @@ export function ChemDisposer() {
                   act('change_volume', {
                     volume: value,
                   })
-                } />
+                }
+              />
             </LabeledList.Item>
           </LabeledList>
         </Section>

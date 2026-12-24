@@ -1,6 +1,13 @@
 import { capitalize } from 'es-toolkit';
 import { useState } from 'react';
-import { Box, Button, DmIcon, Popup, Section, Stack } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  DmIcon,
+  Popup,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -142,7 +149,8 @@ const LawSlot = (props: { slot: SlotData; index: number }) => {
                 slot.empty ||
                 slot.security === SlotSecurity.NONE
               }
-              onClick={() => act('weld_module', { slot: index + 1 })}>
+              onClick={() => act('weld_module', { slot: index + 1 })}
+            >
               {slot.security === SlotSecurity.WELDED
                 ? 'Welded'
                 : slot.empty
@@ -156,7 +164,8 @@ const LawSlot = (props: { slot: SlotData; index: number }) => {
               textAlign="center"
               fluid
               disabled={!slot.ioned}
-              onClick={() => act('multitool_module', { slot: index + 1 })}>
+              onClick={() => act('multitool_module', { slot: index + 1 })}
+            >
               Repair Ion Damage
             </Button>
           )}
@@ -184,7 +193,8 @@ const LawSlot = (props: { slot: SlotData; index: number }) => {
                       : 'remove_module',
                     { slot: index + 1 },
                   )
-                }>
+                }
+              >
                 {slot.name || 'Empty'}
               </Button>
             )}

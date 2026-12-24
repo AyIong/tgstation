@@ -32,7 +32,9 @@ const ShippingHub = (props) => {
     <Section
       title="NTOS Shipping Hub."
       buttons={
-        <Button startIcon="eject" onClick={() => act('ejectid')}>Eject Id</Button>
+        <Button startIcon="eject" onClick={() => act('ejectid')}>
+          Eject Id
+        </Button>
       }
     >
       <LabeledList>
@@ -64,7 +66,10 @@ const ShippingOptions = (props) => {
           tooltip="The currently ID card will become the current user."
           tooltipPosition="right"
           disabled={!has_id_slot}
-          onClick={() => act('selectid')}>Set Current ID</Button>
+          onClick={() => act('selectid')}
+        >
+          Set Current ID
+        </Button>
       </Box>
       <Box>
         <Button
@@ -72,17 +77,25 @@ const ShippingOptions = (props) => {
           tooltip="Print a barcode to use on a wrapped package."
           tooltipPosition="right"
           disabled={!current_user}
-          onClick={() => act('print')}>Print Barcode</Button>
+          onClick={() => act('print')}
+        >
+          Print Barcode
+        </Button>
       </Box>
       <Box>
         <Button
           startIcon="tags"
           tooltip="Set how much profit you'd like on your package."
           tooltipPosition="right"
-          onClick={() => act('setsplit')}>Set Profit Margin</Button>
+          onClick={() => act('setsplit')}
+        >
+          Set Profit Margin
+        </Button>
       </Box>
       <Box>
-        <Button startIcon="sync-alt" onClick={() => act('resetid')}>Reset ID</Button>
+        <Button startIcon="sync-alt" onClick={() => act('resetid')}>
+          Reset ID
+        </Button>
       </Box>
     </Section>
   );

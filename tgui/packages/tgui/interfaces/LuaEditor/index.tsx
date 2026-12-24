@@ -8,7 +8,16 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Box, Button, MenuBar, ProgressBar, Section, Stack, Tabs, TextArea } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  MenuBar,
+  ProgressBar,
+  Section,
+  Stack,
+  Tabs,
+  TextArea,
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -171,9 +180,18 @@ export const LuaEditor = () => {
             <MenuBar.Item
               onClick={closeMenuAndThen(() => {
                 setModal('states');
-              })}>States</MenuBar.Item>
-            <MenuBar.Item onClick={closeMenuAndThen(() => fileInputRef.current?.click())}>Open</MenuBar.Item>
-            <MenuBar.Item onClick={closeMenuAndThen(() => act('runCodeFile'))}>Upload and Run</MenuBar.Item>
+              })}
+            >
+              States
+            </MenuBar.Item>
+            <MenuBar.Item
+              onClick={closeMenuAndThen(() => fileInputRef.current?.click())}
+            >
+              Open
+            </MenuBar.Item>
+            <MenuBar.Item onClick={closeMenuAndThen(() => act('runCodeFile'))}>
+              Upload and Run
+            </MenuBar.Item>
           </MenuBar.Dropdown>
         </MenuBar>
         {noStateYet ? (
@@ -295,7 +313,8 @@ export const LuaEditor = () => {
                           </Box>
                         )
                       }
-                      width="100%">
+                      width="100%"
+                    >
                       {tabContent}
                     </Section>
                     {activeTab === 'log' && showJumpToBottomButton && (

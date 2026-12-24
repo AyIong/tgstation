@@ -68,7 +68,8 @@ export function PlantAnalyzerSeedStats(props) {
                 tooltip={
                   'Using secateurs on the plant will produce a graft \
                   containing the listed gene.'
-                }>
+                }
+              >
                 {getTraitInfo(seed_data.graft_gene, trait_db)?.name ||
                   'No graft gene'}
               </Button>
@@ -88,7 +89,8 @@ export function PlantAnalyzerSeedStats(props) {
                           tooltip={
                             'Once sufficiently unstable the plant may mutate \
                     into the listed plant.'
-                          }>
+                          }
+                        >
                           {mutation}
                         </Button>
                       </Stack.Item>
@@ -269,7 +271,12 @@ export function PlantAnalyzerSeedStats(props) {
                 {Object.entries(collapsible.data).map(
                   ([dataText, dataTooltip]) => (
                     <Stack.Item key={dataText} width="100%">
-                      <Button fluid variant="transparent" disabled={1} tooltip={dataTooltip}>
+                      <Button
+                        fluid
+                        variant="transparent"
+                        disabled={1}
+                        tooltip={dataTooltip}
+                      >
                         {dataText}
                       </Button>
                     </Stack.Item>

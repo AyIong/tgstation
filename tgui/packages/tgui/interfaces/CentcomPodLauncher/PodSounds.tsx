@@ -18,7 +18,8 @@ export function PodSounds(props) {
           selected={soundVolume !== defaultSoundVolume}
           tooltip={`Sound Volume:${soundVolume}`}
           tooltipPosition="top"
-          tooltipAlign="start" />
+          tooltipAlign="start"
+        />
       }
       fill
       title="Sounds"
@@ -30,7 +31,8 @@ export function PodSounds(props) {
           selected={data[sound.act]}
           tooltip={sound.tooltip}
           tooltipPosition="top"
-          tooltipAlign="start">
+          tooltipAlign="start"
+        >
           {sound.title}
         </Button>
       ))}

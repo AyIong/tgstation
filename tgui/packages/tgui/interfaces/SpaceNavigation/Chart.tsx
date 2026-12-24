@@ -238,7 +238,8 @@ export function Chart({
           startIcon="crosshairs"
           tooltip={centreLabel}
           aria-label={centreLabel}
-          onClick={() => setPan({ x: 0, y: 0 })} />
+          onClick={() => setPan({ x: 0, y: 0 })}
+        />
       </div>
       <svg
         ref={svg}

@@ -5,9 +5,9 @@ import {
   Button,
   ColorBox,
   Dropdown,
-  Popup,
   Icon,
   Image,
+  Popup,
   Section,
   Stack,
 } from 'tgui-modern/components';

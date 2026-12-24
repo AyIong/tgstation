@@ -61,7 +61,12 @@ export class VariableMenu extends Component {
         {...rest}
         fill
         buttons={
-          <Button startIcon="times" variant="transparent" mr={2} onClick={onClose} />
+          <Button
+            startIcon="times"
+            variant="transparent"
+            mr={2}
+            onClick={onClose}
+          />
         }
         onMouseUp={(event) => {
           event.preventDefault();
@@ -152,7 +157,8 @@ export class VariableMenu extends Component {
                       this.setState({
                         variable_type: selectedVal,
                       })
-                    } />
+                    }
+                  />
                 </Stack.Item>
                 <Stack.Item>
                   <Stack fill>

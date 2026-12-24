@@ -107,13 +107,14 @@ export const NtosNetDownloader = (props) => {
                   <Button
                     startIcon={{
                       name: 'spinner',
-                      animation: 1 ? 'spin' : undefined
+                      animation: 'spin',
                     }}
                     tooltipPosition="left"
                     tooltip={
                       !!downloading &&
                       `Download: ${downloadname}.prg (${downloadpercentage}%)`
-                    } />
+                    }
+                  />
                 )) ||
                 (!!downloadname && (
                   <Button
@@ -218,14 +219,17 @@ const Program = (props) => {
                 <Button
                   bold
                   startIcon="download"
-                  disabled={downloading}
+                  disabled={!!downloading}
                   tooltipPosition="left"
                   tooltip={!!downloading && 'Awaiting download completion...'}
                   onClick={() =>
                     act('PRG_downloadfile', {
                       filename: program.filename,
                     })
-                  }>Загрузить</Button>
+                  }
+                >
+                  Загрузить
+                </Button>
               )) || (
               <Button
                 bold
@@ -236,13 +240,16 @@ const Program = (props) => {
                     : !program.compatible
                       ? 'bad'
                       : 'grey'
-                }>{program.installed
+                }
+              >
+                {program.installed
                   ? 'Установлено'
                   : !program.compatible
                     ? 'Несовместимо'
                     : !program.access
                       ? 'Нет доступа'
-                      : 'Нет места'}</Button>
+                      : 'Нет места'}
+              </Button>
             )}
         </Stack.Item>
       </Stack>

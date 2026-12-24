@@ -85,7 +85,8 @@ const RecordList = (props) => {
           onClick={() => act('refresh')}
           tooltip="Refresh"
           tooltipPosition="bottom"
-          tooltipAlign="start" />
+          tooltipAlign="start"
+        />
       }
       fill
       scrollable

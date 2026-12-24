@@ -62,7 +62,8 @@ export const Electropack = (props) => {
                   act('freq', {
                     freq: value,
                   })
-                } />
+                }
+              />
             </LabeledList.Item>
             <LabeledList.Item
               label="Code"
@@ -90,7 +91,8 @@ export const Electropack = (props) => {
                   act('code', {
                     code: value,
                   })
-                } />
+                }
+              />
             </LabeledList.Item>
           </LabeledList>
         </Section>

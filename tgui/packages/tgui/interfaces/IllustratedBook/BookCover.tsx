@@ -245,7 +245,10 @@ export function BookCover(props: {
             </button>
             <div className="IllustratedBook__tools">
               {(bookmarkedSpread > 0 || (bookmarkedSpread === 0 && pinned)) && (
-                <Button startIcon="bookmark" onClick={() => open(bookmarkedSpread)}>
+                <Button
+                  startIcon="bookmark"
+                  onClick={() => open(bookmarkedSpread)}
+                >
                   {pinned ? 'К закладке' : 'Продолжить чтение'}
                   {' · разворот '}
                   {bookmarkedSpread + 1}

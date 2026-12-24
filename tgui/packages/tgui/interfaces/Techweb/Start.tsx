@@ -16,7 +16,11 @@ export function TechwebStart(props) {
 
   if (locked) {
     return (
-      <Modal.Inline width="15em" align="center" className="Techweb__LockedModal">
+      <Modal.Inline
+        width="15em"
+        align="center"
+        className="Techweb__LockedModal"
+      >
         <div>
           <b>Console Locked</b>
         </div>
@@ -29,7 +33,11 @@ export function TechwebStart(props) {
 
   if (!stored_research) {
     return (
-      <Modal.Inline width="25em" align="center" className="Techweb__LockedModal">
+      <Modal.Inline
+        width="25em"
+        align="center"
+        className="Techweb__LockedModal"
+      >
         <div>
           <b>No research techweb found, please synchronize the console.</b>
         </div>

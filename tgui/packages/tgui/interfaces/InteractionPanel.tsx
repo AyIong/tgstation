@@ -60,15 +60,14 @@ const CATEGORY_ORDER: ActionCategory[] = [
   'species',
 ];
 
-const CATEGORY_META: Record<FilterCategory, { label: string; icon: string }> =
-  {
-    all: { label: 'Все', icon: 'sliders' },
-    friendly: { label: 'Дружба', icon: 'heart' },
-    gesture: { label: 'Жесты', icon: 'hand-peace' },
-    contact: { label: 'Контакт', icon: 'handshake' },
-    aggressive: { label: 'Агрессия', icon: 'bolt' },
-    species: { label: 'Видовые', icon: 'paw' },
-  };
+const CATEGORY_META: Record<FilterCategory, { label: string; icon: string }> = {
+  all: { label: 'Все', icon: 'sliders' },
+  friendly: { label: 'Дружба', icon: 'heart' },
+  gesture: { label: 'Жесты', icon: 'hand-peace' },
+  contact: { label: 'Контакт', icon: 'handshake' },
+  aggressive: { label: 'Агрессия', icon: 'bolt' },
+  species: { label: 'Видовые', icon: 'paw' },
+};
 
 const matchesCategory = (
   action: InteractionAction,
@@ -163,13 +162,14 @@ const ActionCard = (props: {
           variant="transparent"
           startIcon={{
             name: 'star',
-            color: isFavorite ? 'yellow' : undefined
+            color: isFavorite ? 'yellow' : undefined,
           }}
           className={classes([
             'InteractionPanel__favBtn',
             isFavorite && 'InteractionPanel__favBtn--active',
           ])}
-          onClick={() => onToggleFavorite(action.id)} />
+          onClick={() => onToggleFavorite(action.id)}
+        />
       </Stack.Item>
     </Stack>
   );
@@ -425,7 +425,7 @@ export const InteractionPanel = () => {
                   <Tabs.Tab
                     key={tabId}
                     icon={{
-                      name: meta.icon
+                      name: meta.icon,
                     }}
                     selected={category === tabId}
                     rightSlot={
@@ -486,7 +486,7 @@ export const InteractionPanel = () => {
                   <Button
                     startIcon={{
                       name: 'star',
-                      color: onlyFavorites ? 'yellow' : undefined
+                      color: onlyFavorites ? 'yellow' : undefined,
                     }}
                     selected={onlyFavorites}
                     px={0.75}
@@ -495,7 +495,8 @@ export const InteractionPanel = () => {
                         ? 'Показать все действия'
                         : 'Только избранные'
                     }
-                    onClick={() => setOnlyFavorites(!onlyFavorites)} />
+                    onClick={() => setOnlyFavorites(!onlyFavorites)}
+                  />
                 </Stack.Item>
               </Stack>
             </Section>

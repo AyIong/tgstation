@@ -51,7 +51,8 @@ export function ReverseMenu(props) {
                 Where reverse pods
                 go after landing`}
               tooltipPosition="bottom"
-              tooltipAlign="end">
+              tooltipAlign="end"
+            >
               Dropoff Turf
             </Button>
             <Button

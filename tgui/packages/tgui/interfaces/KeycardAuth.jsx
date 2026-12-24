@@ -24,7 +24,10 @@ export const KeycardAuth = (props) => {
                     textAlign="center"
                     lineHeight="60px"
                     fluid
-                    onClick={() => act('auth_swipe')}>Authorize</Button>
+                    onClick={() => act('auth_swipe')}
+                  >
+                    Authorize
+                  </Button>
                 )}
                 {data.auth_required === 0 && (
                   <>
@@ -33,10 +36,31 @@ export const KeycardAuth = (props) => {
                       fluid
                       onClick={() => {
                         return act('red_alert');
-                      }}>Red Alert</Button>
-                    <Button startIcon="wrench" fluid onClick={() => act('emergency_maint')}>Emergency Maintenance Access</Button>
-                    <Button startIcon="meteor" fluid onClick={() => act('bsa_unlock')}>Bluespace Artillery Unlock</Button>
-                    <Button startIcon="key" fluid onClick={() => act('give_janitor_access')}>Grant Janitor Access</Button>
+                      }}
+                    >
+                      Red Alert
+                    </Button>
+                    <Button
+                      startIcon="wrench"
+                      fluid
+                      onClick={() => act('emergency_maint')}
+                    >
+                      Emergency Maintenance Access
+                    </Button>
+                    <Button
+                      startIcon="meteor"
+                      fluid
+                      onClick={() => act('bsa_unlock')}
+                    >
+                      Bluespace Artillery Unlock
+                    </Button>
+                    <Button
+                      startIcon="key"
+                      fluid
+                      onClick={() => act('give_janitor_access')}
+                    >
+                      Grant Janitor Access
+                    </Button>
                   </>
                 )}
               </>

@@ -119,7 +119,10 @@ const GeneratorTableEntry = (props: GeneratorTableEntryProps) => {
           disabled={recovering}
           selected={active}
           startIcon="power-off"
-          onClick={() => act('toggle_shields', { id })}>{active ? 'On' : 'Off'}</Button>
+          onClick={() => act('toggle_shields', { id })}
+        >
+          {active ? 'On' : 'Off'}
+        </Button>
       </Table.Cell>
     </Table.Row>
   );

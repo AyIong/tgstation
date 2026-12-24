@@ -25,7 +25,7 @@ export function PaiInterface(props) {
             <Tabs fluid>
               <Tabs.Tab
                 icon={{
-                  name: 'list'
+                  name: 'list',
                 }}
                 onClick={() => setTab(PAI_TAB.System)}
                 selected={tab === PAI_TAB.System}
@@ -34,7 +34,7 @@ export function PaiInterface(props) {
               </Tabs.Tab>
               <Tabs.Tab
                 icon={{
-                  name: 'list'
+                  name: 'list',
                 }}
                 onClick={() => setTab(PAI_TAB.Directive)}
                 selected={tab === PAI_TAB.Directive}
@@ -43,7 +43,7 @@ export function PaiInterface(props) {
               </Tabs.Tab>
               <Tabs.Tab
                 icon={{
-                  name: 'list'
+                  name: 'list',
                 }}
                 onClick={() => setTab(PAI_TAB.Installed)}
                 selected={tab === PAI_TAB.Installed}
@@ -52,7 +52,7 @@ export function PaiInterface(props) {
               </Tabs.Tab>
               <Tabs.Tab
                 icon={{
-                  name: 'list'
+                  name: 'list',
                 }}
                 onClick={() => setTab(PAI_TAB.Available)}
                 selected={tab === PAI_TAB.Available}

@@ -1,5 +1,14 @@
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Dimmer, DmIcon, Icon, LabeledList, Section, Stack } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Dimmer,
+  DmIcon,
+  Icon,
+  LabeledList,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 
 import type {
   FAIcon,
@@ -112,7 +121,13 @@ function LoadoutModifyButtons(props: ButtonsProps) {
                     >
                       {modifyItemDimmer.icon ? (
                         <DmIcon
-                          fallback={<Icon name="spinner" animation="spin" color="gray" />}
+                          fallback={
+                            <Icon
+                              name="spinner"
+                              animation="spin"
+                              color="gray"
+                            />
+                          }
                           icon={reskin.skin_icon || modifyItemDimmer.icon}
                           icon_state={reskin.skin_icon_state}
                           style={{

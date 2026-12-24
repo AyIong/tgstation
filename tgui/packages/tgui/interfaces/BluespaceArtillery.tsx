@@ -52,7 +52,10 @@ export const BluespaceArtillery = (props) => {
                     fontSize="30px"
                     textAlign="center"
                     lineHeight="46px"
-                    onClick={() => act('fire')}>FIRE</Button>
+                    onClick={() => act('fire')}
+                  >
+                    FIRE
+                  </Button>
                 </Box>
               ) : (
                 <>
@@ -71,7 +74,7 @@ export const BluespaceArtillery = (props) => {
           <Section>
             <LabeledList>
               <LabeledList.Item label="Maintenance">
-                {(visualizing) ? (
+                {visualizing ? (
                   <>
                     <Button color="good" onClick={() => act('build')}>
                       Confirm Position

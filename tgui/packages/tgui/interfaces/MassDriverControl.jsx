@@ -19,7 +19,13 @@ export const MassDriverControl = (props) => {
           <Section
             title="Auto Launch"
             buttons={
-              <Button startIcon="clock-o" selected={timing} onClick={() => act('time')}>{timing ? 'Stop' : 'Start'}</Button>
+              <Button
+                startIcon="clock-o"
+                selected={timing}
+                onClick={() => act('time')}
+              >
+                {timing ? 'Stop' : 'Start'}
+              </Button>
             }
           >
             <Button
@@ -52,7 +58,10 @@ export const MassDriverControl = (props) => {
             <Button
               startIcon="toggle-on"
               disabled={timing || !poddoor}
-              onClick={() => act('door')}>Toggle Outer Door</Button>
+              onClick={() => act('door')}
+            >
+              Toggle Outer Door
+            </Button>
           }
         >
           {(!!connected && (
@@ -61,7 +70,13 @@ export const MassDriverControl = (props) => {
                 <LabeledList.Item
                   label="Power Level"
                   buttons={
-                    <Button startIcon="bomb" disabled={timing} onClick={() => act('driver_test')}>Test Fire</Button>
+                    <Button
+                      startIcon="bomb"
+                      disabled={timing}
+                      onClick={() => act('driver_test')}
+                    >
+                      Test Fire
+                    </Button>
                   }
                 >
                   <NumberInput
@@ -84,7 +99,10 @@ export const MassDriverControl = (props) => {
                 mt={1.5}
                 startIcon="arrow-up"
                 textAlign="center"
-                onClick={() => act('launch')}>Launch</Button>
+                onClick={() => act('launch')}
+              >
+                Launch
+              </Button>
             </>
           )) || <Box color="bad">No connected mass driver</Box>}
         </Section>

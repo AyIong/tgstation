@@ -6,10 +6,10 @@ import {
   ColorBox,
   Divider,
   Dropdown,
-  Popup,
   Icon,
   Input,
   Knob,
+  Popup,
   Section,
   Stack,
   TextArea,
@@ -197,7 +197,8 @@ function TextHighlightSetting(props) {
               })
             }
             tooltipPosition="bottom"
-            tooltipAlign="start">
+            tooltipAlign="start"
+          >
             Exact
           </Button.Checkbox>
         </Stack.Item>
@@ -269,7 +270,7 @@ function TextHighlightSetting(props) {
               pointerEvents: playSound ? 'auto' : 'none',
             }}
             format={(value) => `${toFixed(value * 100)}%`}
-            onChange={value => {
+            onChange={(value) => {
               if (!playSound) {
                 return;
               }
@@ -277,7 +278,8 @@ function TextHighlightSetting(props) {
                 id,
                 soundVolume: value,
               });
-            }} />
+            }}
+          />
         </Stack.Item>
 
         <Stack.Item>
@@ -322,7 +324,8 @@ function TextHighlightSetting(props) {
               </div>
             }
             position="bottom"
-            align="start">
+            align="start"
+          >
             <Box inline>
               <Button variant="transparent" startIcon="user">
                 {characterFilter.length
@@ -358,7 +361,8 @@ function TextHighlightSetting(props) {
               </div>
             }
             position="bottom"
-            align="start">
+            align="start"
+          >
             <Box inline>
               <Button variant="transparent" startIcon="user-tag">
                 {jobCount ? `Jobs: ${jobCount}` : 'Jobs: all'}

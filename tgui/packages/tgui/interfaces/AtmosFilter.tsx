@@ -34,7 +34,10 @@ export const AtmosFilter = (props) => {
             <Button
               startIcon={on ? 'power-off' : 'times'}
               selected={on}
-              onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
+              onClick={() => act('power')}
+            >
+              {on ? 'On' : 'Off'}
+            </Button>
           }
           fill
           title="Gas Filter"
@@ -53,7 +56,8 @@ export const AtmosFilter = (props) => {
                   act('rate', {
                     rate: value,
                   })
-                } />
+                }
+              />
               <Button
                 ml={1}
                 startIcon="plus"
@@ -62,7 +66,10 @@ export const AtmosFilter = (props) => {
                   act('rate', {
                     rate: 'max',
                   })
-                }>Max</Button>
+                }
+              >
+                Max
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Filter Types">
               {filter_types.map(({ enabled, gas_id }, index) => (

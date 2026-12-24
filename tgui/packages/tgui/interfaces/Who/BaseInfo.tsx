@@ -39,7 +39,8 @@ export function UserInfo(props) {
             tooltip={'Обновить'}
             onClick={() => act('update')}
             tooltipPosition="top"
-            tooltipAlign="end" />
+            tooltipAlign="end"
+          />
         </Stack.Item>
       </Stack>
     </Section>
@@ -74,14 +75,16 @@ export function Clients(props) {
                 startIcon="question"
                 tooltip={'ПКМ позволяет обсёрвить моба клиента.'}
                 tooltipPosition="bottom"
-                tooltipAlign="end" />
+                tooltipAlign="end"
+              />
             )}
             <Button
               startIcon={moreInfo ? 'compress' : 'expand'}
               tooltip={moreInfo ? 'Меньше информации' : 'Больше информации'}
               onClick={() => setMoreInfo(!moreInfo)}
               tooltipPosition="bottom"
-              tooltipAlign="end" />
+              tooltipAlign="end"
+            />
           </>
         )
       }
@@ -97,7 +100,7 @@ export function Clients(props) {
         </Stack.Item>
         <Stack.Divider />
         <Stack.Item grow overflowY="auto">
-          {moreInfo && !!user.admin ? (
+          {moreInfo && user.admin ? (
             <ClientsTable
               sortType={sortType}
               clients={sortedClients}
@@ -183,7 +186,8 @@ function ClientsTable(props) {
                   act('show_more_info', { ref: client.mobRef });
                 }}
                 tooltipPosition="bottom"
-                tooltipAlign="end" />
+                tooltipAlign="end"
+              />
             </Table.Cell>
           </Table.Row>
         );
@@ -234,7 +238,8 @@ function ClientsCompact(props) {
               act('follow', { ref: client.mobRef });
             }}
             tooltipPosition="bottom"
-            tooltipAlign="start">
+            tooltipAlign="start"
+          >
             <Stack align="center">
               {client.accountAge < NEW_ACCOUNT_AGE && <Icon name="baby" />}
               <Stack.Item>{client.key}</Stack.Item>

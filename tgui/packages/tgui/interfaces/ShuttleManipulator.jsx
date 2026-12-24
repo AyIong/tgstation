@@ -2,9 +2,9 @@ import { map } from 'es-toolkit/compat';
 import { useState } from 'react';
 import {
   Button,
-  Stack,
   LabeledList,
   Section,
+  Stack,
   Table,
   Tabs,
 } from 'tgui-modern/components';
@@ -53,7 +53,10 @@ export const ShuttleManipulatorStatus = (props) => {
                     type: 'mobile',
                     id: shuttle.id,
                   })
-                }>JMP</Button>
+                }
+              >
+                JMP
+              </Button>
             </Table.Cell>
             <Table.Cell>
               <Button
@@ -63,7 +66,10 @@ export const ShuttleManipulatorStatus = (props) => {
                   act('fly', {
                     id: shuttle.id,
                   })
-                }>Fly</Button>
+                }
+              >
+                Fly
+              </Button>
             </Table.Cell>
             <Table.Cell>{shuttle.name}</Table.Cell>
             <Table.Cell>{shuttle.id}</Table.Cell>
@@ -80,7 +86,10 @@ export const ShuttleManipulatorStatus = (props) => {
                       act('fast_travel', {
                         id: shuttle.id,
                       })
-                    }>Fast Travel</Button>
+                    }
+                  >
+                    Fast Travel
+                  </Button>
                 </>
               )}
             </Table.Cell>
@@ -134,7 +143,10 @@ export const ShuttleManipulatorTemplates = (props) => {
                 buttons={
                   <Button
                     tooltip="Load into the overmap or reuse a ship already in the round"
-                    onClick={() => act('load_overmap_ship', { template })}>Load</Button>
+                    onClick={() => act('load_overmap_ship', { template })}
+                  >
+                    Load
+                  </Button>
                 }
               />
             ))}
@@ -154,7 +166,10 @@ export const ShuttleManipulatorTemplates = (props) => {
                       act('select_template', {
                         shuttle_id: actualTemplate.shuttle_id,
                       })
-                    }>{isSelected ? 'Selected' : 'Select'}</Button>
+                    }
+                  >
+                    {isSelected ? 'Selected' : 'Select'}
+                  </Button>
                 }
               >
                 {(!!actualTemplate.description ||
@@ -220,7 +235,10 @@ export const ShuttleManipulatorModification = (props) => {
                           type: 'mobile',
                           id: existingShuttle.id,
                         })
-                      }>Jump To</Button>
+                      }
+                    >
+                      Jump To
+                    </Button>
                   }
                 >
                   {existingShuttle.status}
@@ -238,20 +256,29 @@ export const ShuttleManipulatorModification = (props) => {
                 act('load', {
                   shuttle_id: selected.shuttle_id,
                 })
-              }>Load</Button>
+              }
+            >
+              Load
+            </Button>
             <Button
               onClick={() =>
                 act('preview', {
                   shuttle_id: selected.shuttle_id,
                 })
-              }>Preview</Button>
+              }
+            >
+              Preview
+            </Button>
             <Button
               color="bad"
               onClick={() =>
                 act('replace', {
                   shuttle_id: selected.shuttle_id,
                 })
-              }>Replace</Button>
+              }
+            >
+              Replace
+            </Button>
           </Section>
         </>
       ) : (

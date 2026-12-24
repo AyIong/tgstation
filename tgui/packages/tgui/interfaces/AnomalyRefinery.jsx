@@ -92,7 +92,11 @@ const CoreCompressorContent = (props) => {
             </Button>
           }
         >
-          {!core && <Modal.Inline textAlign="center">{'No Core Inserted!'}</Modal.Inline>}
+          {!core && (
+            <Modal.Inline textAlign="center">
+              {'No Core Inserted!'}
+            </Modal.Inline>
+          )}
           <LabeledList>
             <LabeledList.Item label={'Name'}>
               {core ? core : '-'}
@@ -120,7 +124,9 @@ const CoreCompressorContent = (props) => {
           }
         >
           {!valvePresent && (
-            <Modal.Inline textAlign="center">{'No Bomb Inserted!'}</Modal.Inline>
+            <Modal.Inline textAlign="center">
+              {'No Bomb Inserted!'}
+            </Modal.Inline>
           )}
           <Stack align="center">
             <Stack.Item grow textAlign="center">
@@ -202,7 +208,10 @@ const BombProcessorContent = (props) => {
               tooltipPosition="left"
               onClick={() => act('react')}
               textAlign="center"
-              disabled={!gasList[0].total_moles || !gasList[1].total_moles}>{reactionIncrement === 0 ? 'Open Valve' : 'React'}</Button>
+              disabled={!gasList[0].total_moles || !gasList[1].total_moles}
+            >
+              {reactionIncrement === 0 ? 'Open Valve' : 'React'}
+            </Button>
           }
         >
           {!gasList[2].total_moles && (
@@ -225,7 +234,9 @@ const BombProcessorContent = (props) => {
                 }
               >
                 {!individualGasmix.total_moles && (
-                  <Modal.Inline textAlign="center">{'No Gas Present'}</Modal.Inline>
+                  <Modal.Inline textAlign="center">
+                    {'No Gas Present'}
+                  </Modal.Inline>
                 )}
                 <GasmixParser gasmix={individualGasmix} />
               </Section>

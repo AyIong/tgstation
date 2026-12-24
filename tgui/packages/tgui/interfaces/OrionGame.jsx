@@ -126,7 +126,10 @@ const AdventureStatus = (props) => {
             textAlign="center"
             startIcon="skull"
             disabled={eventname}
-            onClick={() => act('random_kill')}>RANDOM KILL</Button>
+            onClick={() => act('random_kill')}
+          >
+            RANDOM KILL
+          </Button>
         )
       }
     >
@@ -146,7 +149,10 @@ const AdventureStatus = (props) => {
                     act('target_kill', {
                       who: settler,
                     })
-                  }>KILL</Button>
+                  }
+                >
+                  KILL
+                </Button>
               </Stack.Item>
               <Stack.Item
                 className={`moods32x32 mood${settlermoods[settler] + 1}`}
@@ -158,19 +164,39 @@ const AdventureStatus = (props) => {
         <Stack.Item>
           <Stack vertical fill justify="center">
             <Stack.Item>
-              <Button fluid startIcon="hamburger" color="green">{`Food Left: ${food}`}</Button>
+              <Button
+                fluid
+                startIcon="hamburger"
+                color="green"
+              >{`Food Left: ${food}`}</Button>
             </Stack.Item>
             <Stack.Item>
-              <Button fluid startIcon="gas-pump" color="olive">{`Fuel Left: ${fuel}`}</Button>
+              <Button
+                fluid
+                startIcon="gas-pump"
+                color="olive"
+              >{`Fuel Left: ${fuel}`}</Button>
             </Stack.Item>
             <Stack.Item>
-              <Button fluid startIcon="wrench" color="average">{`Hull Parts: ${hull}`}</Button>
+              <Button
+                fluid
+                startIcon="wrench"
+                color="average"
+              >{`Hull Parts: ${hull}`}</Button>
             </Stack.Item>
             <Stack.Item>
-              <Button fluid startIcon="server" color="blue">{`Electronics: ${electronics}`}</Button>
+              <Button
+                fluid
+                startIcon="server"
+                color="blue"
+              >{`Electronics: ${electronics}`}</Button>
             </Stack.Item>
             <Stack.Item>
-              <Button fluid startIcon="rocket" color="violet">{`Engine Parts: ${engine}`}</Button>
+              <Button
+                fluid
+                startIcon="rocket"
+                color="violet"
+              >{`Engine Parts: ${engine}`}</Button>
             </Stack.Item>
           </Stack>
         </Stack.Item>
@@ -191,10 +217,24 @@ const ORION_STATUS_START = (props) => {
           {'"Experience the journey of your ancestors!"'}
         </Stack.Item>
         <Stack.Item fontSize="15px">
-          <Button lineHeight={2} fluid startIcon="play" onClick={() => act('start_game')}>Begin Game</Button>
+          <Button
+            lineHeight={2}
+            fluid
+            startIcon="play"
+            onClick={() => act('start_game')}
+          >
+            Begin Game
+          </Button>
         </Stack.Item>
         <Stack.Item fontSize="15px">
-          <Button lineHeight={2} fluid startIcon="info" onClick={() => act('instructions')}>Instructions</Button>
+          <Button
+            lineHeight={2}
+            fluid
+            startIcon="info"
+            onClick={() => act('instructions')}
+          >
+            Instructions
+          </Button>
         </Stack.Item>
         <Stack.Item grow={3} />
       </Stack>
@@ -228,7 +268,14 @@ const ORION_STATUS_INSTRUCTIONS = (props) => {
               <Stack key={settler} align="center">
                 <Stack.Item grow>{settler}</Stack.Item>
                 <Stack.Item>
-                  <Button fluid color="red" textAlign="center" startIcon="skull">KILL</Button>
+                  <Button
+                    fluid
+                    color="red"
+                    textAlign="center"
+                    startIcon="skull"
+                  >
+                    KILL
+                  </Button>
                 </Stack.Item>
                 <Stack.Item className={'moods32x32 mood5'} />
               </Stack>
@@ -266,19 +313,29 @@ const ORION_STATUS_INSTRUCTIONS = (props) => {
           <Stack.Item>
             <Stack vertical fill justify="center">
               <Stack.Item>
-                <Button fluid startIcon="hamburger" color="green">Food Left: 80</Button>
+                <Button fluid startIcon="hamburger" color="green">
+                  Food Left: 80
+                </Button>
               </Stack.Item>
               <Stack.Item>
-                <Button fluid startIcon="gas-pump" color="olive">Fuel Left: 60</Button>
+                <Button fluid startIcon="gas-pump" color="olive">
+                  Fuel Left: 60
+                </Button>
               </Stack.Item>
               <Stack.Item>
-                <Button fluid startIcon="wrench" color="average">Hull Parts: 1</Button>
+                <Button fluid startIcon="wrench" color="average">
+                  Hull Parts: 1
+                </Button>
               </Stack.Item>
               <Stack.Item>
-                <Button fluid startIcon="server" color="blue">Electronics: 1</Button>
+                <Button fluid startIcon="server" color="blue">
+                  Electronics: 1
+                </Button>
               </Stack.Item>
               <Stack.Item mb={-0.3}>
-                <Button fluid startIcon="rocket" color="violet">Engine Parts: 1</Button>
+                <Button fluid startIcon="rocket" color="violet">
+                  Engine Parts: 1
+                </Button>
               </Stack.Item>
             </Stack>
           </Stack.Item>
@@ -326,7 +383,10 @@ const ORION_STATUS_NORMAL = (props) => {
                       lineHeight={3}
                       width={16}
                       startIcon={variousButtonIcons[button]}
-                      onClick={() => act(button)}>{button}</Button>
+                      onClick={() => act(button)}
+                    >
+                      {button}
+                    </Button>
                   </Stack.Item>
                 ))) || (
                 <Button
@@ -334,7 +394,10 @@ const ORION_STATUS_NORMAL = (props) => {
                   lineHeight={3}
                   width={16}
                   startIcon="arrow-right"
-                  onClick={() => act('continue')}>Continue</Button>
+                  onClick={() => act('continue')}
+                >
+                  Continue
+                </Button>
               )}
             </Stack.Item>
           </Stack>
@@ -365,7 +428,10 @@ const ORION_STATUS_GAMEOVER = (props) => {
             lineHeight={2}
             fluid
             startIcon="arrow-left"
-            onClick={() => act('back_to_menu')}>Main Menu</Button>
+            onClick={() => act('back_to_menu')}
+          >
+            Main Menu
+          </Button>
         </Stack.Item>
         <Stack.Item grow={3} />
       </Stack>
@@ -390,8 +456,16 @@ const ORION_STATUS_MARKET = (props) => {
                 startIcon="skull"
                 color="black"
                 disabled={spaceport_raided}
-                onClick={() => act('raid_spaceport')}>Raid</Button>
-              <Button startIcon="arrow-right" onClick={() => act('leave_spaceport')}>Leave</Button>
+                onClick={() => act('raid_spaceport')}
+              >
+                Raid
+              </Button>
+              <Button
+                startIcon="arrow-right"
+                onClick={() => act('leave_spaceport')}
+              >
+                Leave
+              </Button>
             </>
           }
         >
@@ -436,7 +510,10 @@ const ORION_STATUS_MARKET = (props) => {
                               act('trade', {
                                 what: 2,
                               })
-                            }>{'5 Food -> 5 Fuel'}</Button>
+                            }
+                          >
+                            {'5 Food -> 5 Fuel'}
+                          </Button>
                         </Stack.Item>
                         <Divider />
                         <Stack.Item mt={0}>Port Hangar Bay:</Stack.Item>
@@ -449,7 +526,10 @@ const ORION_STATUS_MARKET = (props) => {
                               act('buyparts', {
                                 part: 2,
                               })
-                            }>5 Fuel for Hull Plates</Button>
+                            }
+                          >
+                            5 Fuel for Hull Plates
+                          </Button>
                         </Stack.Item>
                         <Stack.Item mb={marketButtonSpacing}>
                           <Button
@@ -460,7 +540,10 @@ const ORION_STATUS_MARKET = (props) => {
                               act('buyparts', {
                                 part: 3,
                               })
-                            }>5 Fuel for Electronics</Button>
+                            }
+                          >
+                            5 Fuel for Electronics
+                          </Button>
                         </Stack.Item>
                         <Stack.Item mb={marketButtonSpacing}>
                           <Button
@@ -471,7 +554,10 @@ const ORION_STATUS_MARKET = (props) => {
                               act('buyparts', {
                                 part: 1,
                               })
-                            }>5 Fuel for Engine Parts</Button>
+                            }
+                          >
+                            5 Fuel for Engine Parts
+                          </Button>
                         </Stack.Item>
                       </Stack>
                     </Stack.Item>
@@ -486,19 +572,32 @@ const ORION_STATUS_MARKET = (props) => {
                               act('trade', {
                                 what: 1,
                               })
-                            }>{'5 Fuel -> 5 Food'}</Button>
+                            }
+                          >
+                            {'5 Fuel -> 5 Food'}
+                          </Button>
                         </Stack.Item>
                         <Divider />
                         <Stack.Item mt={0}>Port Bar:</Stack.Item>
                         <Stack.Item mb={marketButtonSpacing}>
-                          <Button fluid startIcon="user-plus" color="white" onClick={() => act('buycrew')}>10 Food, 10 Fuel for Crew</Button>
+                          <Button
+                            fluid
+                            startIcon="user-plus"
+                            color="white"
+                            onClick={() => act('buycrew')}
+                          >
+                            10 Food, 10 Fuel for Crew
+                          </Button>
                         </Stack.Item>
                         <Stack.Item mb={marketButtonSpacing}>
                           <Button
                             fluid
                             startIcon="user-minus"
                             color="black"
-                            onClick={() => act('sellcrew')}>Crew for 7 Food, 7 Fuel</Button>
+                            onClick={() => act('sellcrew')}
+                          >
+                            Crew for 7 Food, 7 Fuel
+                          </Button>
                         </Stack.Item>
                         <Stack.Item mb={marketButtonSpacing}>
                           <Button
@@ -509,7 +608,10 @@ const ORION_STATUS_MARKET = (props) => {
                               act('buycrew', {
                                 odd: 1,
                               })
-                            }>Odd Crew (Same Price)</Button>
+                            }
+                          >
+                            Odd Crew (Same Price)
+                          </Button>
                         </Stack.Item>
                       </Stack>
                     </Stack.Item>

@@ -4,9 +4,9 @@ import {
   Box,
   Button,
   Dimmer,
-  Popup,
   LabeledList,
   NumberInput,
+  Popup,
   Section,
   Stack,
 } from 'tgui-modern/components';
@@ -80,10 +80,12 @@ export const NanopaintNewDialog = (props: NanopaintNewDialogProps) => {
                   )}
                 </Box>
               }
-              position="right">
+              position="right"
+            >
               <Button
                 endIcon={templatesOpen ? 'chevron-left' : 'chevron-right'}
-                onClick={() => setTemplatesOpen(!templatesOpen)}>
+                onClick={() => setTemplatesOpen(!templatesOpen)}
+              >
                 Template Sizes
               </Button>
             </Popup>

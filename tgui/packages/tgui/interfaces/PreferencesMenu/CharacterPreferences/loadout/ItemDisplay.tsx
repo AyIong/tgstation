@@ -116,10 +116,14 @@ export function ItemDisplay(props: DisplayProps) {
       imageSize={90}
       tooltip={tooltipInfo()}
       tooltipPosition={'bottom-start'}
-      dmIcon={item.icon && item.icon_state ? {
-        icon: item.icon,
-        icon_state: item.icon_state
-      } : undefined}
+      dmIcon={
+        item.icon && item.icon_state
+          ? {
+              icon: item.icon,
+              icon_state: item.icon_state,
+            }
+          : undefined
+      }
       buttons={item.information.map((info) => (
         <Button
           key={info.icon}
@@ -129,7 +133,8 @@ export function ItemDisplay(props: DisplayProps) {
           textColor="lightgray"
           fontSize={1.2}
           tooltipPosition="top"
-          tooltipAlign="start" />
+          tooltipAlign="start"
+        />
       ))}
       buttonsAlt={textInfo}
       selected={active}
@@ -141,7 +146,8 @@ export function ItemDisplay(props: DisplayProps) {
           path: item.path,
           deselect: active,
         })
-      }>
+      }
+    >
       <span style={{ textTransform: 'capitalize' }}>{item.name}</span>
     </ImageButton>
   );

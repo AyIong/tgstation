@@ -52,7 +52,8 @@ function CharacterProfiles(props: ProfileProps) {
                 selected={slot === activeSlot}
                 onClick={() => {
                   onClick(slot);
-                }}>
+                }}
+              >
                 {profile ?? 'Новый персонаж'}
               </Button>
             </Stack.Item>
@@ -105,7 +106,7 @@ export function CharacterPreferenceWindow(props) {
                       key={page}
                       selected={selected}
                       icon={{
-                        name: icon
+                        name: icon,
                       }}
                       onClick={openPage}
                       {...accessibility}
@@ -181,7 +182,8 @@ export function CharacterPreferenceWindow(props) {
           />
         }
         position="bottom"
-        align="end">
+        align="end"
+      >
         <Button startIcon="user">Выбрать персонажа</Button>
       </Popup>
     );

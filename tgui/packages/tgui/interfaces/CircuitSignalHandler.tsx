@@ -79,7 +79,12 @@ export class CircuitSignalHandler extends Component<
                   />
                 </Stack.Item>
                 <Stack.Item>
-                  <Button.Checkbox checked={global} onClick={(e) => this.setState({ global: !global })}>Global</Button.Checkbox>
+                  <Button.Checkbox
+                    checked={global}
+                    onClick={(e) => this.setState({ global: !global })}
+                  >
+                    Global
+                  </Button.Checkbox>
                 </Stack.Item>
               </Stack>
             </Stack.Item>
@@ -121,7 +126,10 @@ export class CircuitSignalHandler extends Component<
                               bitflag: bitflag_keys[responseList.length],
                             });
                             this.setState({ parameterList });
-                          }}>Add Response</Button>
+                          }}
+                        >
+                          Add Response
+                        </Button>
                       </Stack.Item>
                     </Stack>
                   </Section>
@@ -162,7 +170,10 @@ export class CircuitSignalHandler extends Component<
                               datatype: global_port_types[0],
                             });
                             this.setState({ parameterList });
-                          }}>Add Parameter</Button>
+                          }}
+                        >
+                          Add Parameter
+                        </Button>
                       </Stack.Item>
                     </Stack>
                   </Section>
@@ -180,7 +191,10 @@ export class CircuitSignalHandler extends Component<
                     parameters: parameterList,
                     global: global,
                   })
-                }>Submit</Button>
+                }
+              >
+                Submit
+              </Button>
             </Stack.Item>
           </Stack>
         </Window.Content>

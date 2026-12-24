@@ -1,13 +1,13 @@
 import {
   Box,
   Button,
-  Stack,
   Icon,
   Knob,
   LabeledControls,
   LabeledList,
   RoundGauge,
   Section,
+  Stack,
   Tooltip,
 } from 'tgui-modern/components';
 import { formatSiUnit } from 'tgui-modern/format';
@@ -79,8 +79,13 @@ export const Canister = (props) => {
                   <Button
                     startIcon={shielding ? 'power-off' : 'times'}
                     selected={shielding}
-                    onClick={() => act('shielding')}>{shielding ? 'Shielding-ON' : 'Shielding-OFF'}</Button>
-                  <Button startIcon="pencil-alt" onClick={() => act('relabel')}>Relabel</Button>
+                    onClick={() => act('shielding')}
+                  >
+                    {shielding ? 'Shielding-ON' : 'Shielding-OFF'}
+                  </Button>
+                  <Button startIcon="pencil-alt" onClick={() => act('relabel')}>
+                    Relabel
+                  </Button>
                   <Button startIcon="palette" onClick={() => act('recolor')} />
                 </>
               }
@@ -115,7 +120,8 @@ export const Canister = (props) => {
                         act('pressure', {
                           pressure: value,
                         })
-                      } />
+                      }
+                    />
                     <Button
                       fluid
                       position="absolute"
@@ -153,7 +159,10 @@ export const Canister = (props) => {
                     color={
                       valveOpen ? (holdingTank ? 'caution' : 'danger') : null
                     }
-                    onClick={() => act('valve')}>{valveOpen ? 'Open' : 'Closed'}</Button>
+                    onClick={() => act('valve')}
+                  >
+                    {valveOpen ? 'Open' : 'Closed'}
+                  </Button>
                 </LabeledControls.Item>
                 <LabeledControls.Item mr={1} label="Port">
                   <Tooltip
@@ -179,9 +188,14 @@ export const Canister = (props) => {
                 {!!hasHypernobCrystal && (
                   <LabeledList.Item label="Reaction Suppression">
                     <Button
-                      startIcon={reactionSuppressionEnabled ? 'snowflake' : 'times'}
+                      startIcon={
+                        reactionSuppressionEnabled ? 'snowflake' : 'times'
+                      }
                       selected={reactionSuppressionEnabled}
-                      onClick={() => act('reaction_suppression')}>{reactionSuppressionEnabled ? 'Enabled' : 'Disabled'}</Button>
+                      onClick={() => act('reaction_suppression')}
+                    >
+                      {reactionSuppressionEnabled ? 'Enabled' : 'Disabled'}
+                    </Button>
                   </LabeledList.Item>
                 )}
               </LabeledList>
@@ -196,7 +210,10 @@ export const Canister = (props) => {
                   <Button
                     startIcon="eject"
                     color={valveOpen && 'danger'}
-                    onClick={() => act('eject')}>Eject</Button>
+                    onClick={() => act('eject')}
+                  >
+                    Eject
+                  </Button>
                 )
               }
             >

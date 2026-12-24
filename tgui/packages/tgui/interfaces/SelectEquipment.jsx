@@ -141,7 +141,7 @@ function OutfitDisplay(props) {
           fluid
           startIcon={{
             name: entry.favorite && 'star',
-            color: 'gold'
+            color: 'gold',
           }}
           title={entry.path || entry.name}
           selected={getOutfitKey(entry) === current_outfit}
@@ -154,7 +154,10 @@ function OutfitDisplay(props) {
             act('applyoutfit', {
               path: getOutfitKey(entry),
             })
-          }>{entry.name}</Button>
+          }
+        >
+          {entry.name}
+        </Button>
       ))}
       {currentTab === 'Custom' && (
         <Button

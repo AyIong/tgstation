@@ -36,7 +36,10 @@ const EmergencyBox = (props) => {
                 act('set_emergency', {
                   emergency: 'Security',
                 })
-              }>Call Security</Button>
+              }
+            >
+              Call Security
+            </Button>
           </Stack.Item>
           <Stack.Item grow>
             <Button
@@ -47,7 +50,10 @@ const EmergencyBox = (props) => {
                 act('set_emergency', {
                   emergency: 'Engineering',
                 })
-              }>Call Engineering</Button>
+              }
+            >
+              Call Engineering
+            </Button>
           </Stack.Item>
           <Stack.Item grow>
             <Button
@@ -58,7 +64,10 @@ const EmergencyBox = (props) => {
                 act('set_emergency', {
                   emergency: 'Medical',
                 })
-              }>Call Medical</Button>
+              }
+            >
+              Call Medical
+            </Button>
           </Stack.Item>
         </Stack>
       )}

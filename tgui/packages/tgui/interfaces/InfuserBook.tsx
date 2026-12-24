@@ -150,7 +150,7 @@ export const InfuserBook = (props) => {
                   return (
                     <Tabs.Tab
                       icon={{
-                        name: tabIcon
+                        name: tabIcon,
                       }}
                       key={tabIndex}
                       selected={chapter === tabIndex}

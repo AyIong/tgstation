@@ -46,12 +46,18 @@ export const Jukebox = () => {
               <Button
                 startIcon={active ? 'pause' : 'play'}
                 selected={active}
-                onClick={() => act('toggle')}>{active ? 'Stop' : 'Play'}</Button>
+                onClick={() => act('toggle')}
+              >
+                {active ? 'Stop' : 'Play'}
+              </Button>
               <Button.Checkbox
                 startIcon="arrow-rotate-left"
                 disabled={active}
                 checked={looping}
-                onClick={() => act('loop', { looping: !looping })}>Repeat</Button.Checkbox>
+                onClick={() => act('loop', { looping: !looping })}
+              >
+                Repeat
+              </Button.Checkbox>
             </>
           }
         >
@@ -94,7 +100,8 @@ export const Jukebox = () => {
                     act('set_volume', {
                       volume: value,
                     })
-                  } />
+                  }
+                />
                 <Button
                   fluid
                   position="absolute"

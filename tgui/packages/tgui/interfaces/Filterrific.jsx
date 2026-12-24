@@ -35,7 +35,8 @@ const FilterIntegerEntry = (props) => {
             [name]: value,
           },
         })
-      } />
+      }
+    />
   );
 };
 
@@ -60,7 +61,8 @@ const FilterFloatEntry = (props) => {
               [name]: value,
             },
           })
-        } />
+        }
+      />
       <Box inline ml={2} mr={1}>
         Step:
       </Box>
@@ -215,7 +217,8 @@ const FilterTransformEntry = (props) => {
                   transform_key: letter_key,
                   transform_value: value,
                 })
-              } />
+              }
+            />
           </Stack.Item>
         ))}
       </Stack>
@@ -238,7 +241,8 @@ const FilterTransformEntry = (props) => {
                   transform_key: letter_key,
                   transform_value: value,
                 })
-              } />
+              }
+            />
           </Stack.Item>
         ))}
       </Stack>
@@ -329,7 +333,8 @@ const FilterMatrixEntry = (props) => {
                           [name]: matrix,
                         },
                       });
-                    }} />
+                    }}
+                  />
                 </Stack.Item>
               ))}
             </Stack>
@@ -421,7 +426,8 @@ const FilterEntry = (props) => {
                 name: name,
                 new_priority: value,
               })
-            } />
+            }
+          />
           <Button.Input
             buttonText="Rename"
             onCommit={(value) =>
@@ -492,7 +498,10 @@ export const Filterrific = (props) => {
                 />
                 <Button.Confirm
                   confirmedContent="ARE YOU SURE?"
-                  onClick={() => act('mass_apply', { path: massApplyPath })}>Apply</Button.Confirm>
+                  onClick={() => act('mass_apply', { path: massApplyPath })}
+                >
+                  Apply
+                </Button.Confirm>
               </>
             ) : (
               <Box inline onDoubleClick={() => setHiddenSecret(true)}>
@@ -503,7 +512,7 @@ export const Filterrific = (props) => {
           buttons={
             <Dropdown
               icon={{
-                name: 'plus'
+                name: 'plus',
               }}
               displayText="Add Filter"
               options={Object.keys(filterDefaults)}
@@ -513,7 +522,8 @@ export const Filterrific = (props) => {
                   priority: 10,
                   type: value,
                 })
-              } />
+              }
+            />
           }
         >
           {!hasFilters ? (

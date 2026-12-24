@@ -30,7 +30,10 @@ export const GulagItemReclaimer = (props) => {
                         act('release_items', {
                           mobref: mob.mob,
                         })
-                      }>Retrieve Items</Button>
+                      }
+                    >
+                      Retrieve Items
+                    </Button>
                   </Table.Cell>
                 </Table.Row>
               ))}

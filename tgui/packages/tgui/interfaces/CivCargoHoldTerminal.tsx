@@ -1,4 +1,4 @@
-
+import { useState } from 'react';
 import {
   Box,
   Button,
@@ -11,11 +11,8 @@ import {
   Tooltip,
 } from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
-
-import { useState } from 'react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-
 
 // Main window content.
 
@@ -47,8 +44,7 @@ type singleBounty = {
   maximum: number;
   priority: BooleanLike;
   unique: BooleanLike;
-}
-
+};
 
 export const CivCargoHoldTerminal = (props) => {
   const { act, data } = useBackend<Data>();
@@ -65,25 +61,24 @@ export const CivCargoHoldTerminal = (props) => {
         <Stack>
           <Stack.Item grow>
             <Section>
-
               <Tabs fluid>
                 <Tabs.Tab
                   icon={{
-                    name: 'user'
+                    name: 'user',
                   }}
                   onClick={() => setTab('personal')}
                   selected={tab === 'personal'}
-                  backgroundColor={tab === 'personal' ? "green" : "default"}
+                  backgroundColor={tab === 'personal' ? 'green' : 'default'}
                 >
                   Личные заказы
                 </Tabs.Tab>
                 <Tabs.Tab
                   icon={{
-                    name: 'space-shuttle'
+                    name: 'space-shuttle',
                   }}
                   onClick={() => setTab('station')}
                   selected={tab === 'station'}
-                  backgroundColor={tab === 'station' ? "brown" : "default"}
+                  backgroundColor={tab === 'station' ? 'brown' : 'default'}
                 >
                   Станционные заказы
                 </Tabs.Tab>
@@ -94,11 +89,11 @@ export const CivCargoHoldTerminal = (props) => {
               {id_inserted ? in_text : out_text}
             </NoticeBox>
 
-            {tab === 'personal' ?
+            {tab === 'personal' ? (
               <PersonalBountyBlock />
-            :
+            ) : (
               <GlobalBountyBlock />
-            }
+            )}
           </Stack.Item>
         </Stack>
       </Window.Content>
@@ -109,7 +104,8 @@ export const CivCargoHoldTerminal = (props) => {
 // Block for the personal bounty information.
 const PersonalBountyBlock = (props) => {
   const { act, data } = useBackend<Data>();
-  const { pad, sending, status_report, id_inserted, id_bounty_info, picking } = data;
+  const { pad, sending, status_report, id_inserted, id_bounty_info, picking } =
+    data;
   return (
     <>
       <Section
@@ -120,22 +116,32 @@ const PersonalBountyBlock = (props) => {
               startIcon="sync"
               tooltip={'Проверить содержимое'}
               disabled={!pad || !id_inserted}
-              onClick={() => act('recalc')} />
+              onClick={() => act('recalc')}
+            />
             <Button
               startIcon={sending ? 'times' : 'arrow-up'}
               tooltip={sending ? 'Остановить отправку' : 'Отправить товары'}
               selected={sending}
               disabled={!pad || !id_inserted}
-              onClick={() => act(sending ? 'stop' : 'send')} />
+              onClick={() => act(sending ? 'stop' : 'send')}
+            />
             <Button
               startIcon={id_bounty_info ? 'recycle' : 'pen'}
               color={id_bounty_info ? 'green' : 'primary'}
               tooltip={id_bounty_info ? 'Заменить заказ' : 'Новый заказ'}
               disabled={!id_inserted}
-              onClick={() => act('bounty')} />
-            <Button startIcon="download" disabled={!id_inserted} onClick={() => act('eject')}>Извлечь ID карту</Button>
-          </>}
-        >
+              onClick={() => act('bounty')}
+            />
+            <Button
+              startIcon="download"
+              disabled={!id_inserted}
+              onClick={() => act('eject')}
+            >
+              Извлечь ID карту
+            </Button>
+          </>
+        }
+      >
         <LabeledList>
           <LabeledList.Item label="Статус" color={pad ? 'good' : 'bad'}>
             {pad ? 'Функционирует' : 'Не обнаружен'}
@@ -149,7 +155,6 @@ const PersonalBountyBlock = (props) => {
     </>
   );
 };
-
 
 const BountyTextBox = (props) => {
   const { data } = useBackend<Data>();
@@ -171,7 +176,6 @@ const BountyTextBox = (props) => {
     </Section>
   );
 };
-
 
 const BountyPickBox = (props) => {
   const { act, data } = useBackend<Data>();
@@ -242,12 +246,7 @@ const BountyPickButton = (props) => {
 
 const GlobalBountyBlock = (props) => {
   const { act, data } = useBackend<Data>();
-  const {
-    listBounty = [],
-    sending,
-    pad,
-    id_inserted,
-  } = data;
+  const { listBounty = [], sending, pad, id_inserted } = data;
 
   const [localBounty, setBountyData] = useState<singleBounty>({
     name: 'n/a',
@@ -265,31 +264,26 @@ const GlobalBountyBlock = (props) => {
   const safeListBounty = Array.isArray(listBounty) ? listBounty : [];
   return (
     <Stack fill scrollable>
-      <Stack.Item
-        width="30%"
-        >
-        <Tabs
-          vertical
-          fluid
-        >
+      <Stack.Item width="30%">
+        <Tabs vertical fluid>
           {safeListBounty.length < 1 ? (
             <Tabs.Tab
-            onClick={() => { act('update_list'); setBountyTab(0); }}
-            backgroundColor="blue"
-            textColor="white"
-            width="100%"
-            bold
-            icon={{
-              name: 'refresh'
-            }}
-          >
-            Update List
-          </Tabs.Tab>
+              onClick={() => {
+                act('update_list');
+                setBountyTab(0);
+              }}
+              backgroundColor="blue"
+              textColor="white"
+              width="100%"
+              bold
+              icon={{
+                name: 'refresh',
+              }}
+            >
+              Update List
+            </Tabs.Tab>
           ) : (
-            <Tabs.Tab
-              textColor="#ffffffe5"
-              align="center"
-              >
+            <Tabs.Tab textColor="#ffffffe5" align="center">
               <Tooltip content="Общее количество глобальных заказов будет увеличиваться на 1 за каждые 3 выполненных заказа!">
                 <Box className="Marquee">
                   Заказов выполнено: {data.claimed_bounties}.
@@ -306,7 +300,7 @@ const GlobalBountyBlock = (props) => {
             width="100%"
             bold
             icon={{
-              name: 'print'
+              name: 'print',
             }}
           >
             Печать
@@ -318,13 +312,22 @@ const GlobalBountyBlock = (props) => {
               pb={0.75}
               mt={0.5}
               width="100%"
-              backgroundColor={bounty.priority ? "#cec328a8" : (bounty.unique ? "#00fff270" : "#d1d1d170")}
+              backgroundColor={
+                bounty.priority
+                  ? '#cec328a8'
+                  : bounty.unique
+                    ? '#00fff270'
+                    : '#d1d1d170'
+              }
               textColor="white"
-              onClick={() => { setBountyData(bounty); setBountyTab(safeListBounty.indexOf(bounty)); }}
+              onClick={() => {
+                setBountyData(bounty);
+                setBountyTab(safeListBounty.indexOf(bounty));
+              }}
               className="Tab_Flash"
               bold={bountyTab === safeListBounty.indexOf(bounty)}
               icon={{
-                name: bounty.priority ? 'star' : (bounty.unique ? 'gem' : '')
+                name: bounty.priority ? 'star' : bounty.unique ? 'gem' : '',
               }}
               selected={bountyTab === safeListBounty.indexOf(bounty)}
             >
@@ -343,54 +346,58 @@ const GlobalBountyBlock = (props) => {
               paddingLeft: '0',
               paddingRight: '0',
             }}
-            >
-          <ProgressBar
-            value={localBounty.shipped}
-            maxValue={localBounty.maximum}
-            p={1}
-            >
-          {localBounty.shipped} / {localBounty.maximum} отправлено.
-          </ProgressBar>
-              <Box
-                dangerouslySetInnerHTML={{__html:localBounty.description }}
-                p={1}
-              />
-              <br />
-              <Box
-                py={1.25}
-                pl={2}
-                my={0.75}
-                style={{
-                  borderRadius: '5px',
-                  textDecoration: 'underline dotted',
-                  textDecorationColor: '#ffffff8e',
-                  textDecorationThickness: '2px',
-                }}
-                backgroundColor="green"
-                color="white"
-              >
-                <Tooltip content={`Вы получите долю в ${Math.round(localBounty.reward * 0.3)}¢.`}>
-                  <b>Награда:</b> {localBounty.reward}¢
-                </Tooltip>
-            </Box>
-          <Button
-            width="100%"
-            startIcon={sending ? 'times' : 'arrow-up'}
-            tooltip={sending ? 'Остановить отправку' : 'Отправить товары'}
-            selected={sending}
-            disabled={!pad || !id_inserted}
-            onClick={() => { act(sending ? 'stop' : 'send', { global: true}); setBountyTab(0); }}
           >
-            Отправка
-          </Button>
-        </Section>
+            <ProgressBar
+              value={localBounty.shipped}
+              maxValue={localBounty.maximum}
+              p={1}
+            >
+              {localBounty.shipped} / {localBounty.maximum} отправлено.
+            </ProgressBar>
+            <Box
+              dangerouslySetInnerHTML={{ __html: localBounty.description }}
+              p={1}
+            />
+            <br />
+            <Box
+              py={1.25}
+              pl={2}
+              my={0.75}
+              style={{
+                borderRadius: '5px',
+                textDecoration: 'underline dotted',
+                textDecorationColor: '#ffffff8e',
+                textDecorationThickness: '2px',
+              }}
+              backgroundColor="green"
+              color="white"
+            >
+              <Tooltip
+                content={`Вы получите долю в ${Math.round(localBounty.reward * 0.3)}¢.`}
+              >
+                <b>Награда:</b> {localBounty.reward}¢
+              </Tooltip>
+            </Box>
+            <Button
+              width="100%"
+              startIcon={sending ? 'times' : 'arrow-up'}
+              tooltip={sending ? 'Остановить отправку' : 'Отправить товары'}
+              selected={sending}
+              disabled={!pad || !id_inserted}
+              onClick={() => {
+                act(sending ? 'stop' : 'send', { global: true });
+                setBountyTab(0);
+              }}
+            >
+              Отправка
+            </Button>
+          </Section>
         ) : (
-          <NoticeBox
-            width="100%">
+          <NoticeBox width="100%">
             Пожалуйста, выберите заказ из списка.
           </NoticeBox>
         )}
       </Stack.Item>
     </Stack>
   );
-}
+};

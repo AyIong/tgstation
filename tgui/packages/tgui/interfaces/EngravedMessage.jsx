@@ -1,4 +1,10 @@
-import { Box, Button, LabeledList, Section, Stack } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  LabeledList,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
@@ -35,7 +41,8 @@ export const EngravedMessage = (props) => {
                 textAlign="center"
                 fontSize="16px"
                 lineHeight="24px"
-                onClick={() => act('like')}>{` ${num_likes}`}</Button>
+                onClick={() => act('like')}
+              >{` ${num_likes}`}</Button>
             </Stack.Item>
             <Stack.Item grow={1}>
               <Button
@@ -58,7 +65,8 @@ export const EngravedMessage = (props) => {
                 textAlign="center"
                 fontSize="16px"
                 lineHeight="24px"
-                onClick={() => act('dislike')}>{` ${num_dislikes}`}</Button>
+                onClick={() => act('dislike')}
+              >{` ${num_dislikes}`}</Button>
             </Stack.Item>
           </Stack>
         </Section>
@@ -71,7 +79,13 @@ export const EngravedMessage = (props) => {
           <Section
             title="Admin Panel"
             buttons={
-              <Button startIcon="times" color="bad" onClick={() => act('delete')}>Delete</Button>
+              <Button
+                startIcon="times"
+                color="bad"
+                onClick={() => act('delete')}
+              >
+                Delete
+              </Button>
             }
           >
             <LabeledList>

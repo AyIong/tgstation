@@ -11,7 +11,14 @@ import {
   hsvaToRgba,
   rgbaToHsva,
 } from 'tgui-modern/color';
-import { Box, Button, type Interaction, Interactive, Pointer, Stack } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  type Interaction,
+  Interactive,
+  Pointer,
+  Stack,
+} from 'tgui-modern/components';
 import { clamp } from 'tgui-modern/math';
 import { classes } from 'tgui-modern/react';
 import { colorList } from './ColorPresets';

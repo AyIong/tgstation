@@ -266,13 +266,15 @@ const RecipeBox = (props: RecipeBoxProps) => {
   return (
     <ImageButton
       fluid
-      base64={
-        image
+      base64={image}
+      dmIcon={
+        icon && icon_state
+          ? {
+              icon: icon,
+              icon_state: icon_state,
+            }
+          : undefined
       }
-      dmIcon={icon && icon_state ? {
-        icon: icon,
-        icon_state: icon_state
-      } : undefined}
       imageSize={32}
       disabled={!maxMultiplier}
       buttons={
@@ -286,7 +288,8 @@ const RecipeBox = (props: RecipeBoxProps) => {
           ref: ref,
           multiplier: 1,
         })
-      }>
+      }
+    >
       <Stack textAlign={'left'}>
         <Stack.Item grow>{toTitleCase(buttonName)}</Stack.Item>
         <Stack.Item align={'center'} fontSize={0.8} color={'gray'}>

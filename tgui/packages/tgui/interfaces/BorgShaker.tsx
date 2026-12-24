@@ -51,7 +51,10 @@ export const BorgShaker = (props) => {
                 }
                 onClick={() => act('reaction_lookup')}
                 tooltipPosition="bottom"
-                tooltipAlign="start">Reaction search</Button>
+                tooltipAlign="start"
+              >
+                Reaction search
+              </Button>
               <Button
                 startIcon="flask"
                 width="23px"
@@ -119,6 +122,9 @@ const ReagentDisplay = (props) => {
       lineHeight={1.75}
       color={reagent.name === selected ? 'green' : 'primary'}
       disabled={reagent.volume < minimum}
-      onClick={() => act(reagent.name)}>{reagent.name}</Button>
+      onClick={() => act(reagent.name)}
+    >
+      {reagent.name}
+    </Button>
   ));
 };

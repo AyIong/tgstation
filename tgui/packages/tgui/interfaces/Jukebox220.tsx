@@ -204,7 +204,8 @@ export const Jukebox220 = () => {
                       act('set_volume', {
                         volume: value,
                       })
-                    } />
+                    }
+                  />
                   <Box mt={0.75}>Громкость</Box>
                 </Stack.Item>
               </Section>
@@ -227,7 +228,8 @@ export const Jukebox220 = () => {
                     act('select_track', { track: randomTrack.name });
                   }}
                   tooltipPosition="top"
-                  tooltipAlign="end">
+                  tooltipAlign="end"
+                >
                   {selectedTrackNumber}/{totalTracks}
                 </Button>
               }
@@ -295,7 +297,8 @@ export const Jukebox220 = () => {
                               minValue={0}
                               value={trackMinutes}
                               maxValue={10}
-                              onChange={(value) => setTrackMinutes(value)} />
+                              onChange={(value) => setTrackMinutes(value)}
+                            />
                           </Stack.Item>
                           <Stack.Item textAlign="center">:</Stack.Item>
                           <Stack.Item grow>
@@ -306,7 +309,8 @@ export const Jukebox220 = () => {
                               minValue={1}
                               value={trackSeconds}
                               maxValue={59}
-                              onChange={(value) => setTrackSeconds(value)} />
+                              onChange={(value) => setTrackSeconds(value)}
+                            />
                           </Stack.Item>
                         </Stack>
                       </LabeledList.Item>

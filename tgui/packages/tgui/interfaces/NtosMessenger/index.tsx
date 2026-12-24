@@ -213,16 +213,31 @@ const ContactsScreen = (props: any) => {
               <Button
                 startIcon="bell"
                 disabled={!alert_able}
-                onClick={() => act('PDA_toggleAlerts')}>{alert_able && !alert_silenced ? 'Ringer: On' : 'Ringer: Off'}</Button>
+                onClick={() => act('PDA_toggleAlerts')}
+              >
+                {alert_able && !alert_silenced ? 'Ringer: On' : 'Ringer: Off'}
+              </Button>
               <Button
                 startIcon="address-card"
-                onClick={() => act('PDA_toggleSendingAndReceiving')}>{sending_and_receiving
+                onClick={() => act('PDA_toggleSendingAndReceiving')}
+              >
+                {sending_and_receiving
                   ? 'Send / Receive: On'
-                  : 'Send / Receive: Off'}</Button>
-              <Button startIcon="bell" onClick={() => act('PDA_ringSet')}>Set Ringtone</Button>
-              <Button startIcon="sort" onClick={() => act('PDA_changeSortStyle')}>{`Sort by: ${sort_by_job ? 'Job' : 'Name'}`}</Button>
+                  : 'Send / Receive: Off'}
+              </Button>
+              <Button startIcon="bell" onClick={() => act('PDA_ringSet')}>
+                Set Ringtone
+              </Button>
+              <Button
+                startIcon="sort"
+                onClick={() => act('PDA_changeSortStyle')}
+              >{`Sort by: ${sort_by_job ? 'Job' : 'Name'}`}</Button>
               {!!virus_attach && (
-                <Button startIcon="bug" color="bad" onClick={() => act('PDA_toggleVirus')}>{`Attach Virus: ${sending_virus ? 'Yes' : 'No'}`}</Button>
+                <Button
+                  startIcon="bug"
+                  color="bad"
+                  onClick={() => act('PDA_toggleVirus')}
+                >{`Attach Virus: ${sending_virus ? 'Yes' : 'No'}`}</Button>
               )}
             </Box>
           </Stack>

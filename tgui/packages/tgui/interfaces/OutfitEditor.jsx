@@ -56,7 +56,8 @@ export const OutfitEditor = () => {
                       startIcon="info"
                       tooltip="Ctrl-click an equipment slot to search all items."
                       tooltipPosition="bottom"
-                      tooltipAlign="start" />
+                      tooltipAlign="start"
+                    />
                     <Button
                       color={outfit.mental_conditioning ? 'good' : undefined}
                       startIcon="brain"
@@ -70,13 +71,15 @@ export const OutfitEditor = () => {
                       }
                       onClick={() => act('toggle_mental_conditioning')}
                       tooltipPosition="bottom"
-                      tooltipAlign="start" />
+                      tooltipAlign="start"
+                    />
                     <Button
                       startIcon="code"
                       tooltip="Edit this outfit on a VV window"
                       onClick={() => act('vv')}
                       tooltipPosition="bottom"
-                      tooltipAlign="start" />
+                      tooltipAlign="start"
+                    />
                     <Button
                       color={!saveable && 'bad'}
                       startIcon={saveable ? 'save' : 'trash-alt'}
@@ -87,7 +90,8 @@ export const OutfitEditor = () => {
                       }
                       onClick={() => act(saveable ? 'save' : 'delete')}
                       tooltipPosition="bottom"
-                      tooltipAlign="start" />
+                      tooltipAlign="start"
+                    />
                   </Stack.Item>
                 </Stack>
               }
@@ -97,7 +101,7 @@ export const OutfitEditor = () => {
                   <Tabs.Tab
                     key={id}
                     icon={{
-                      name: icon
+                      name: icon,
                     }}
                     role="button"
                     tabIndex={0}
@@ -325,7 +329,12 @@ const getDestinationLabel = (destination, cybernetics) => {
   );
 };
 
-const additionalEquipmentSlots = ['accessory', 'undershirt', 'underwear', 'socks'];
+const additionalEquipmentSlots = [
+  'accessory',
+  'undershirt',
+  'underwear',
+  'socks',
+];
 
 const AdditionalEquipment = () => {
   const { act, data } = useBackend();
@@ -338,7 +347,9 @@ const AdditionalEquipment = () => {
           label={destinationLabels[slot]}
           item={outfit[slot]}
           empty={slot === 'accessory' ? 'Без аксессуара' : 'Как у персонажа'}
-          issue={outfit_check?.issues.find((entry) => entry.destination === slot)}
+          issue={outfit_check?.issues.find(
+            (entry) => entry.destination === slot,
+          )}
           onChoose={() => act('click', { slot })}
           onClear={() => act('clear', { slot })}
         />
@@ -407,7 +418,10 @@ const SlotChoiceRow = ({ label, item, empty, issue, onChoose, onClear }) => (
         aria-label={`Выбрать для слота «${label}»`}
         tooltip={issue?.reason}
         title={issue?.reason || item?.name || empty}
-        onClick={onChoose}>{item?.name || empty}</Button>
+        onClick={onChoose}
+      >
+        {item?.name || empty}
+      </Button>
     </Stack.Item>
     <Stack.Item basis="22px" shrink={0} ml={0.5}>
       {item && (
@@ -417,7 +431,8 @@ const SlotChoiceRow = ({ label, item, empty, issue, onChoose, onClear }) => (
           role="button"
           aria-label={`Сбросить слот «${label}»`}
           title={`Сбросить слот «${label}»`}
-          onClick={onClear} />
+          onClick={onClear}
+        />
       )}
     </Stack.Item>
   </Stack>
@@ -448,7 +463,10 @@ const Containers = () => {
         emptyContainer="Choose a box to carry these items."
         controls={
           <>
-            <Button startIcon="box" onClick={() => act('click', { slot: 'box' })}>
+            <Button
+              startIcon="box"
+              onClick={() => act('click', { slot: 'box' })}
+            >
               {outfit.box ? 'Change box' : 'Choose box'}
             </Button>
             {!!outfit.box && (
@@ -590,13 +608,14 @@ const OutfitSlot = (props) => {
         bold
         startIcon={{
           name: icon,
-          rotation: iconRot
+          rotation: iconRot,
         }}
         color={failed && 'bad'}
         tooltip={failed?.reason || name}
         role="button"
         aria-label={name}
-        onClick={(e) => act(e.ctrlKey ? 'ctrlClick' : 'click', { slot })}>
+        onClick={(e) => act(e.ctrlKey ? 'ctrlClick' : 'click', { slot })}
+      >
         {name}
       </Button>
       <Box height="32px" position="relative">
@@ -616,7 +635,8 @@ const OutfitSlot = (props) => {
             aria-label={`Clear ${name}`}
             tooltip={`Clear ${name}`}
             variant="transparent"
-            onClick={() => act('clear', { slot })} />
+            onClick={() => act('clear', { slot })}
+          />
         )}
       </Box>
       <Box

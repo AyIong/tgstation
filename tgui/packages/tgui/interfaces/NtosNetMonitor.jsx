@@ -30,7 +30,7 @@ export const NtosNetMonitor = (props) => {
           <Tabs>
             <Tabs.Tab
               icon={{
-                name: 'network-wired'
+                name: 'network-wired',
               }}
               lineHeight="23px"
               selected={tab_main === 1}
@@ -40,7 +40,7 @@ export const NtosNetMonitor = (props) => {
             </Tabs.Tab>
             <Tabs.Tab
               icon={{
-                name: 'tablet'
+                name: 'tablet',
               }}
               lineHeight="23px"
               selected={tab_main === 2}
@@ -92,7 +92,10 @@ const MainPage = (props) => {
                   act('toggle_relay', {
                     ref: relay.ref,
                   })
-                }>{relay.is_operational ? 'ENABLED' : 'DISABLED'}</Button.Confirm>
+                }
+              >
+                {relay.is_operational ? 'ENABLED' : 'DISABLED'}
+              </Button.Confirm>
             }
           />
         ))}
@@ -115,8 +118,17 @@ const MainPage = (props) => {
                 <Button
                   startIcon={idsstatus ? 'power-off' : 'times'}
                   selected={idsstatus}
-                  onClick={() => act('toggleIDS')}>{idsstatus ? 'ENABLED' : 'DISABLED'}</Button>
-                <Button startIcon="sync" color="bad" onClick={() => act('resetIDS')}>Reset</Button>
+                  onClick={() => act('toggleIDS')}
+                >
+                  {idsstatus ? 'ENABLED' : 'DISABLED'}
+                </Button>
+                <Button
+                  startIcon="sync"
+                  color="bad"
+                  onClick={() => act('resetIDS')}
+                >
+                  Reset
+                </Button>
               </>
             }
           />
@@ -124,7 +136,9 @@ const MainPage = (props) => {
         <Section
           title="System Log"
           buttons={
-            <Button.Confirm startIcon="trash" onClick={() => act('purgelogs')}>Clear Logs</Button.Confirm>
+            <Button.Confirm startIcon="trash" onClick={() => act('purgelogs')}>
+              Clear Logs
+            </Button.Confirm>
           }
         >
           {ntnetlogs.map((log) => (
@@ -167,9 +181,12 @@ const TabletPage = (props) => {
                       act('toggle_mass_pda', {
                         ref: tablet.ref,
                       })
-                    }>{tablet.enabled_spam
+                    }
+                  >
+                    {tablet.enabled_spam
                       ? 'Restrict Mass PDA'
-                      : 'Allow Mass PDA'}</Button.Confirm>
+                      : 'Allow Mass PDA'}
+                  </Button.Confirm>
                 }
               />
             ))}

@@ -36,7 +36,10 @@ export const AtmosMixer = (props) => {
               <Button
                 startIcon={on ? 'power-off' : 'times'}
                 selected={on}
-                onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
+                onClick={() => act('power')}
+              >
+                {on ? 'On' : 'Off'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Output Pressure">
               <NumberInput
@@ -50,7 +53,8 @@ export const AtmosMixer = (props) => {
                   act('pressure', {
                     pressure: value,
                   })
-                } />
+                }
+              />
               <Button
                 ml={1}
                 startIcon="plus"
@@ -59,7 +63,10 @@ export const AtmosMixer = (props) => {
                   act('pressure', {
                     pressure: 'max',
                   })
-                }>Max</Button>
+                }
+              >
+                Max
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Main Node" labelColor="green">
               <NumberInput
@@ -74,7 +81,8 @@ export const AtmosMixer = (props) => {
                   act('node1', {
                     concentration: value,
                   })
-                } />
+                }
+              />
             </LabeledList.Item>
             <LabeledList.Item label="Side Node" labelColor="blue">
               <NumberInput
@@ -89,7 +97,8 @@ export const AtmosMixer = (props) => {
                   act('node2', {
                     concentration: value,
                   })
-                } />
+                }
+              />
             </LabeledList.Item>
           </LabeledList>
         </Section>

@@ -4,12 +4,12 @@ import {
   Button,
   Collapsible,
   Dimmer,
+  Divider,
   Icon,
   LabeledList,
   NoticeBox,
   Section,
   Stack,
-  Divider,
 } from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 
@@ -162,7 +162,10 @@ export const LawPrintout = (props: { cyborg_ref: string; lawset: Law[] }) => {
         <Button
           startIcon="plus"
           color={'green'}
-          onClick={() => act('add_law', { ref: cyborg_ref })}>Add Law</Button>
+          onClick={() => act('add_law', { ref: cyborg_ref })}
+        >
+          Add Law
+        </Button>
       </LabeledList.Item>
       <Divider />
     </LabeledList>
@@ -188,7 +191,8 @@ export const SiliconReadout = (props: { cyborg: Silicon }) => {
                     fluid
                     textAlign="center"
                     color="danger"
-                    onClick={() => act('give_law_datum', { ref: cyborg.ref })}>{`This silicon has a null law datum. This isn't
+                    onClick={() => act('give_law_datum', { ref: cyborg.ref })}
+                  >{`This silicon has a null law datum. This isn't
                       supposed to ever happen! Issue report
                       and then click this this give them one.`}</Button>
                 ) : (
@@ -204,7 +208,10 @@ export const SiliconReadout = (props: { cyborg: Silicon }) => {
                         Only states inherent / core laws.`}
                       onClick={() =>
                         act('force_state_laws', { ref: cyborg.ref })
-                      }>Force State Laws</Button>
+                      }
+                    >
+                      Force State Laws
+                    </Button>
                   </Stack.Item>
                   <Stack.Item>
                     <Button
@@ -214,7 +221,10 @@ export const SiliconReadout = (props: { cyborg: Silicon }) => {
                         linked cyborgs for AIs.`}
                       onClick={() =>
                         act('announce_law_changes', { ref: cyborg.ref })
-                      }>Privately Announce Laws</Button>
+                      }
+                    >
+                      Privately Announce Laws
+                    </Button>
                   </Stack.Item>
                   <Stack.Item>
                     <Button
@@ -224,7 +234,10 @@ export const SiliconReadout = (props: { cyborg: Silicon }) => {
                         and alerts deadchat.`}
                       onClick={() =>
                         act('laws_updated_alert', { ref: cyborg.ref })
-                      }>"Laws Updated" Alert</Button>
+                      }
+                    >
+                      "Laws Updated" Alert
+                    </Button>
                   </Stack.Item>
                 </Stack>
               </Stack.Item>
@@ -248,7 +261,9 @@ export const Lawpanel = (props) => {
           title="All Silicon Laws"
           scrollable
           buttons={
-            <Button startIcon="robot" onClick={() => act('lawchange_logs')}>Logs</Button>
+            <Button startIcon="robot" onClick={() => act('lawchange_logs')}>
+              Logs
+            </Button>
           }
         >
           <Stack vertical>

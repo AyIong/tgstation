@@ -46,7 +46,8 @@ export const DisplayName = (props) => {
                   component_id: componentId,
                   port_id: portIndex,
                 })
-              }>
+              }
+            >
               <Box color="white">{port.name}</Box>
             </Button>
           ) : (

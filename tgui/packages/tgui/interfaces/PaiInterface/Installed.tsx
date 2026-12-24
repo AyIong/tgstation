@@ -160,8 +160,9 @@ function SoftwareButtons(props: SoftwareButtonsProps) {
           startIcon="power-off"
           onClick={() => act(currentSelection)}
           tooltip="Attempts to enable the module."
-        >Toggle
-                  </Button>
+        >
+          Toggle
+        </Button>
       );
   }
 }

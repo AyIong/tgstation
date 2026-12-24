@@ -11,12 +11,10 @@ import {
   Section,
   Stack,
 } from 'tgui-modern/components';
-import { useSharedState } from '../../backend';
 import { formatPower } from 'tgui-modern/format';
 import { toFixed } from 'tgui-modern/math';
 import { classes } from 'tgui-modern/react';
-
-import { useBackend } from '../../backend';
+import { useBackend, useSharedState } from '../../backend';
 import type { MainData, MechModule } from './data';
 
 const moduleSlotIcon = (param) => {
@@ -62,27 +60,33 @@ export const ModulesPane = (props) => {
   const { modules, selected_module_index, weapons_safety } = data;
   return (
     <Section
-      title= {
-        showModuleList ? "Equipment" :
-        <Icon name="screwdriver-wrench" />}
+      title={showModuleList ? 'Equipment' : <Icon name="screwdriver-wrench" />}
       fill
       style={{ overflowY: 'auto' }}
       buttons={
         <>
-        <Button
-          startIcon={!weapons_safety ? 'triangle-exclamation' : 'helmet-safety'}
-          color={!weapons_safety ? 'red' : 'primary'}
-          onClick={() => act('toggle_safety')}>{showModuleList ? <> {
-            !weapons_safety
-              ? 'Safety Protocols Disabled'
-              : 'Safety Protocols Enabled'
-          }
-              </> :
-           null}</Button>
-        <Button
-          startIcon={showModuleList ? 'arrow-left' : 'arrow-right'}
-          onClick={() => setShowModuleList(!showModuleList)}>{showModuleList ?
-            'Minimize' : 'Max'}</Button>
+          <Button
+            startIcon={
+              !weapons_safety ? 'triangle-exclamation' : 'helmet-safety'
+            }
+            color={!weapons_safety ? 'red' : 'primary'}
+            onClick={() => act('toggle_safety')}
+          >
+            {showModuleList ? (
+              <>
+                {' '}
+                {!weapons_safety
+                  ? 'Safety Protocols Disabled'
+                  : 'Safety Protocols Enabled'}
+              </>
+            ) : null}
+          </Button>
+          <Button
+            startIcon={showModuleList ? 'arrow-left' : 'arrow-right'}
+            onClick={() => setShowModuleList(!showModuleList)}
+          >
+            {showModuleList ? 'Minimize' : 'Max'}
+          </Button>
         </>
       }
     >
@@ -107,7 +111,7 @@ export const ModulesPane = (props) => {
                       name={moduleSlotIcon(module.slot)}
                     />
                   </Stack.Item>
-                  {showModuleList?
+                  {showModuleList ? (
                     <Stack.Item
                       lineHeight="32px"
                       style={{
@@ -118,9 +122,7 @@ export const ModulesPane = (props) => {
                     >
                       {`${moduleSlotLabel(module.slot)} Slot`}
                     </Stack.Item>
-                    :
-                    null
-                  }
+                  ) : null}
                 </Stack>
               </Button>
             ) : (
@@ -143,7 +145,7 @@ export const ModulesPane = (props) => {
                       className={classes(['mecha_equipment32x32', module.icon])}
                     />
                   </Stack.Item>
-                  {showModuleList?
+                  {showModuleList ? (
                     <Stack.Item
                       lineHeight="32px"
                       style={{
@@ -154,18 +156,18 @@ export const ModulesPane = (props) => {
                     >
                       {module.name}
                     </Stack.Item>
-                    :
-                    null
-                  }
+                  ) : null}
                 </Stack>
               </Button>
             ),
           )}
         </Stack.Item>
         <Stack.Item grow pl={1}>
-          {selected_module_index !== null && modules[selected_module_index] && showModuleList && (
-            <ModuleDetails module={modules[selected_module_index]} />
-          )}
+          {selected_module_index !== null &&
+            modules[selected_module_index] &&
+            showModuleList && (
+              <ModuleDetails module={modules[selected_module_index]} />
+            )}
         </Stack.Item>
       </Stack>
     </Section>
@@ -255,7 +257,10 @@ const ModuleDetailsBasic = (props) => {
                   ref: ref,
                   gear_action: 'repair',
                 })
-              }>Repair</Button>
+              }
+            >
+              Repair
+            </Button>
           }
         >
           <ProgressBar
@@ -293,7 +298,10 @@ const ModuleDetailsBasic = (props) => {
                 gear_action: 'toggle',
               })
             }
-            selected={active}>{active ? 'Enabled' : 'Disabled'}</Button>
+            selected={active}
+          >
+            {active ? 'Enabled' : 'Disabled'}
+          </Button>
         </LabeledList.Item>
       )}
       {!!can_be_triggered && (
@@ -306,7 +314,10 @@ const ModuleDetailsBasic = (props) => {
                 ref: ref,
                 gear_action: 'toggle',
               })
-            }>Activate</Button>
+            }
+          >
+            Activate
+          </Button>
         </LabeledList.Item>
       )}
     </>
@@ -559,7 +570,10 @@ const SnowflakeSyringe = (props) => {
               ref: ref,
               gear_action: 'change_mode',
             })
-          }>{mode}</Button>
+          }
+        >
+          {mode}
+        </Button>
       </LabeledList.Item>
       <LabeledList.Item label="Synthesizing">
         {analyzed_reagents.map((reagent) => (
@@ -620,7 +634,10 @@ const SnowflakeMode = (props) => {
             ref: ref,
             gear_action: 'change_mode',
           })
-        }>{mode}</Button>
+        }
+      >
+        {mode}
+      </Button>
     </LabeledList.Item>
   );
 };
@@ -675,7 +692,8 @@ const SnowflakeRadio = (props) => {
               gear_action: 'set_frequency',
               new_frequency: value * 10,
             })
-          } />
+          }
+        />
       </LabeledList.Item>
     </>
   );
@@ -713,7 +731,10 @@ const SnowflakeAirTank = (props) => {
                     ref: ref,
                     gear_action: 'repair',
                   })
-                }>Repair</Button>
+                }
+              >
+                Repair
+              </Button>
             }
           >
             <ProgressBar
@@ -738,11 +759,14 @@ const SnowflakeAirTank = (props) => {
                 gear_action: 'toggle',
               })
             }
-            selected={active}>{active
+            selected={active}
+          >
+            {active
               ? !cabin_sealed
                 ? 'Release Paused'
                 : 'Pressurizing Cabin'
-              : 'Release Off'}</Button>
+              : 'Release Off'}
+          </Button>
         }
       >
         <LabeledList>
@@ -754,7 +778,10 @@ const SnowflakeAirTank = (props) => {
                   ref: ref,
                   gear_action: 'toggle_auto_pressurize',
                 })
-              }>{auto_pressurize_on_seal ? 'Pressurize on Seal' : 'Manual'}</Button>
+              }
+            >
+              {auto_pressurize_on_seal ? 'Pressurize on Seal' : 'Manual'}
+            </Button>
           </LabeledList.Item>
           <LabeledList.Item label="Cabin Pressure">
             <NumberInput
@@ -819,7 +846,10 @@ const SnowflakeAirTank = (props) => {
                 ref: ref,
                 gear_action: 'toggle_tank_pump',
               })
-            }>{tank_pump_active ? 'On' : 'Off'}</Button>
+            }
+          >
+            {tank_pump_active ? 'On' : 'Off'}
+          </Button>
         }
       >
         <LabeledList.Item label="Direction">
@@ -829,7 +859,10 @@ const SnowflakeAirTank = (props) => {
                 ref: ref,
                 gear_action: 'toggle_tank_pump_direction',
               })
-            }>{tank_pump_direction ? 'Area → Tank' : 'Tank → Area'}</Button>
+            }
+          >
+            {tank_pump_direction ? 'Area → Tank' : 'Tank → Area'}
+          </Button>
         </LabeledList.Item>
         <LabeledList.Item label="Target Pressure">
           <NumberInput
@@ -896,7 +929,10 @@ const SnowflakeOrebox = (props) => {
               gear_action: 'dump',
             })
           }
-          disabled={!Object.keys(contents).length}>Dump</Button>
+          disabled={!Object.keys(contents).length}
+        >
+          Dump
+        </Button>
       }
     >
       {Object.keys(contents).length ? (
@@ -986,7 +1022,10 @@ const SnowflakeExtinguisher = (props) => {
                 ref: ref,
                 gear_action: 'refill',
               })
-            }>Refill</Button>
+            }
+          >
+            Refill
+          </Button>
         }
       >
         <ProgressBar value={reagents} minValue={0} maxValue={total_reagents}>
@@ -1003,7 +1042,10 @@ const SnowflakeExtinguisher = (props) => {
               ref: ref,
               gear_action: 'activate',
             })
-          }>Activate</Button>
+          }
+        >
+          Activate
+        </Button>
       </LabeledList.Item>
     </>
   );
@@ -1043,7 +1085,8 @@ const SnowflakeOreScanner = (props) => {
               gear_action: 'area_scan',
             })
           }
-          disabled={!(cooldown <= 0)}>
+          disabled={!(cooldown <= 0)}
+        >
           Scan all nearby vents
         </Button>
       </NoticeBox>
@@ -1067,7 +1110,10 @@ const SnowflakeLawClaw = (props) => {
               ref: ref,
               gear_action: 'togglecuff',
             })
-          }>Toggle</Button>
+          }
+        >
+          Toggle
+        </Button>
       }
     />
   );
@@ -1089,7 +1135,8 @@ const SnowflakeRCD = (props) => {
               ref: ref,
               gear_action: 'rcd_scan',
             })
-          } />
+          }
+        />
       </LabeledList.Item>
       <LabeledList.Item label="Deconstructing">
         <Button
@@ -1100,7 +1147,10 @@ const SnowflakeRCD = (props) => {
               ref: ref,
               gear_action: 'toggle_deconstruct',
             })
-          }>{deconstructing ? 'On' : 'Off'}</Button>
+          }
+        >
+          {deconstructing ? 'On' : 'Off'}
+        </Button>
       </LabeledList.Item>
       <LabeledList.Item label="Construction Mode">
         <Button
@@ -1109,7 +1159,10 @@ const SnowflakeRCD = (props) => {
               ref: ref,
               gear_action: 'change_mode',
             })
-          }>{mode}</Button>
+          }
+        >
+          {mode}
+        </Button>
       </LabeledList.Item>
     </>
   );

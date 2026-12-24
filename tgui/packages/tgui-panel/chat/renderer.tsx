@@ -130,8 +130,8 @@ function isRadioChannelName(node: Text): boolean {
   const match = RADIO_CHANNEL_LABEL.exec(text);
   return Boolean(
     node.parentElement?.classList.contains('name') &&
-    match &&
-    match[0].length === text.length,
+      match &&
+      match[0].length === text.length,
   );
 }
 

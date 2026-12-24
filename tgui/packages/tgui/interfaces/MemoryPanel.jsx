@@ -149,7 +149,8 @@ export const MemoryPanel = (props) => {
               `}
               startIcon="info"
               tooltipPosition="bottom"
-              tooltipAlign="start" />
+              tooltipAlign="start"
+            />
           }
         />
         {(!memories && (

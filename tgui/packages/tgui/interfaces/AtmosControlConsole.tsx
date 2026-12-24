@@ -79,7 +79,9 @@ export const AtmosControlConsole = (props) => {
               title={selectedChamber ? selectedChamber.name : 'Chamber Reading'}
               buttons={
                 !!reconnecting && (
-                  <Button startIcon="undo" onClick={() => act('reconnect')}>Reconnect</Button>
+                  <Button startIcon="undo" onClick={() => act('reconnect')}>
+                    Reconnect
+                  </Button>
                 )
               }
             >
@@ -101,17 +103,22 @@ export const AtmosControlConsole = (props) => {
                       <LabeledList>
                         <LabeledList.Item label="Input Injector">
                           <Button
-                            startIcon={selectedChamber.input_info.active
-                              ? 'power-off'
-                              : 'times'}
+                            startIcon={
+                              selectedChamber.input_info.active
+                                ? 'power-off'
+                                : 'times'
+                            }
                             selected={selectedChamber.input_info.active}
                             onClick={() =>
                               act('toggle_input', {
                                 chamber: selectedChamber.id,
                               })
-                            }>{selectedChamber.input_info.active
+                            }
+                          >
+                            {selectedChamber.input_info.active
                               ? 'Injecting'
-                              : 'Off'}</Button>
+                              : 'Off'}
+                          </Button>
                         </LabeledList.Item>
                         <LabeledList.Item label="Input Rate">
                           <NumberInput
@@ -139,17 +146,22 @@ export const AtmosControlConsole = (props) => {
                       <LabeledList>
                         <LabeledList.Item label="Output Regulator">
                           <Button
-                            startIcon={selectedChamber.output_info.active
-                              ? 'power-off'
-                              : 'times'}
+                            startIcon={
+                              selectedChamber.output_info.active
+                                ? 'power-off'
+                                : 'times'
+                            }
                             selected={selectedChamber.output_info.active}
                             onClick={() =>
                               act('toggle_output', {
                                 chamber: selectedChamber.id,
                               })
-                            }>{selectedChamber.output_info.active
+                            }
+                          >
+                            {selectedChamber.output_info.active
                               ? 'Open'
-                              : 'Closed'}</Button>
+                              : 'Closed'}
+                          </Button>
                         </LabeledList.Item>
                         <LabeledList.Item label="Output Pressure">
                           <NumberInput

@@ -79,7 +79,9 @@ export const GasmixParser = (props: GasmixParserProps) => {
               <LabeledList.Item
                 label={
                   temperatureOnClick ? (
-                    <Button onClick={() => temperatureOnClick()}>Temperature</Button>
+                    <Button onClick={() => temperatureOnClick()}>
+                      Temperature
+                    </Button>
                   ) : (
                     'Temperature'
                   )

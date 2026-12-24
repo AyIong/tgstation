@@ -77,15 +77,21 @@ const ApcContent = (props) => {
       <NoticeBox info textAlign="center" mb={0}>
         <b>
           <h3>SYSTEM FAILURE</h3>
-        </b>I/O regulators have malfunctioned! <br />Awaiting system reboot.
-                <br />Executing software reboot in {data.failTime}seconds...
-                <br />
+        </b>
+        I/O regulators have malfunctioned! <br />
+        Awaiting system reboot.
+        <br />
+        Executing software reboot in {data.failTime}seconds...
+        <br />
         <br />
         <Button
           startIcon="sync"
           tooltip="Принудительный сброс."
           tooltipPosition="bottom"
-          onClick={() => act('reboot')}>Перезагрузить</Button>
+          onClick={() => act('reboot')}
+        >
+          Перезагрузить
+        </Button>
       </NoticeBox>
     );
   }
@@ -105,7 +111,10 @@ const ApcContent = (props) => {
                 startIcon={data.isOperating ? 'power-off' : 'times'}
                 selected={data.isOperating && !locked}
                 disabled={locked}
-                onClick={() => act('breaker')}>{data.isOperating ? 'Вкл' : 'Выкл'}</Button>
+                onClick={() => act('breaker')}
+              >
+                {data.isOperating ? 'Вкл' : 'Выкл'}
+              </Button>
             }
           >
             [ {externalPowerStatus.externalPowerText} ]
@@ -120,7 +129,10 @@ const ApcContent = (props) => {
               <Button
                 startIcon={data.chargeMode ? 'sync' : 'times'}
                 disabled={locked}
-                onClick={() => act('charge')}>{data.chargeMode ? 'Авто' : 'Выкл'}</Button>
+                onClick={() => act('charge')}
+              >
+                {data.chargeMode ? 'Авто' : 'Выкл'}
+              </Button>
             }
           >
             [{' '}
@@ -154,17 +166,26 @@ const ApcContent = (props) => {
                         (channel.status === 1 || channel.status === 3)
                       }
                       disabled={locked}
-                      onClick={() => act('channel', topicParams.auto)}>Авто</Button>
+                      onClick={() => act('channel', topicParams.auto)}
+                    >
+                      Авто
+                    </Button>
                     <Button
                       startIcon="power-off"
                       selected={!locked && channel.status === 2}
                       disabled={locked}
-                      onClick={() => act('channel', topicParams.on)}>Вкл</Button>
+                      onClick={() => act('channel', topicParams.on)}
+                    >
+                      Вкл
+                    </Button>
                     <Button
                       startIcon="times"
                       selected={!locked && channel.status === 0}
                       disabled={locked}
-                      onClick={() => act('channel', topicParams.off)}>Выкл</Button>
+                      onClick={() => act('channel', topicParams.off)}
+                    >
+                      Выкл
+                    </Button>
                   </>
                 }
               >
@@ -186,9 +207,14 @@ const ApcContent = (props) => {
                 <Button
                   startIcon={malfStatus.icon}
                   color="bad"
-                  onClick={() => act(malfStatus.action)}>{malfStatus.content}</Button>
+                  onClick={() => act(malfStatus.action)}
+                >
+                  {malfStatus.content}
+                </Button>
               )}
-              <Button startIcon="lightbulb-o" onClick={() => act('overload')}>Перегрузка</Button>
+              <Button startIcon="lightbulb-o" onClick={() => act('overload')}>
+                Перегрузка
+              </Button>
             </>
           )
         }
@@ -201,7 +227,10 @@ const ApcContent = (props) => {
                 tooltip="Панель ЛКП может быть открыта с помощью лома."
                 startIcon={data.coverLocked ? 'lock' : 'unlock'}
                 disabled={locked}
-                onClick={() => act('cover')}>{data.coverLocked ? 'Включён' : 'Выключен'}</Button>
+                onClick={() => act('cover')}
+              >
+                {data.coverLocked ? 'Включён' : 'Выключен'}
+              </Button>
             }
           />
           <LabeledList.Item
@@ -211,7 +240,10 @@ const ApcContent = (props) => {
                 tooltip="При отсутствии источника питания в лампах используется внутренний источник питания."
                 startIcon="lightbulb-o"
                 disabled={locked}
-                onClick={() => act('emergency_lighting')}>{data.emergencyLights ? 'Включён' : 'Выключен'}</Button>
+                onClick={() => act('emergency_lighting')}
+              >
+                {data.emergencyLights ? 'Включён' : 'Выключен'}
+              </Button>
             }
           />
           <LabeledList.Item
@@ -221,7 +253,10 @@ const ApcContent = (props) => {
                 tooltip="Приглушенный свет для снижения энергопотребления."
                 startIcon="lightbulb-o"
                 disabled={data.disable_nightshift_toggle}
-                onClick={() => act('toggle_nightshift')}>{data.nightshiftLights ? 'Включён' : 'Выключен'}</Button>
+                onClick={() => act('toggle_nightshift')}
+              >
+                {data.nightshiftLights ? 'Включён' : 'Выключен'}
+              </Button>
             }
           />
         </LabeledList>

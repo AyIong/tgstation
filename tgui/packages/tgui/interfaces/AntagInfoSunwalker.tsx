@@ -1,4 +1,9 @@
-import { BlockQuote, LabeledList, Section, Stack } from 'tgui-modern/components';
+import {
+  BlockQuote,
+  LabeledList,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 
 import { Window } from '../layouts';
 
@@ -21,12 +26,12 @@ export const AntagInfoSunwalker = (props) => {
                 <Stack.Item fontSize="25px">Вы - Санволкер</Stack.Item>
                 <Stack.Item>
                   <BlockQuote>
-                    Вы древний войдволкер, попавший в ловушку
-                    сверхновой. Вы изменились и полны ненависти.
+                    Вы древний войдволкер, попавший в ловушку сверхновой. Вы
+                    изменились и полны ненависти.
                   </BlockQuote>
                   <BlockQuote>
-                    Не будет ни уроков, ни просветления, они не выживут
-                    чтобы извлечь из этого урок.
+                    Не будет ни уроков, ни просветления, они не выживут чтобы
+                    извлечь из этого урок.
                   </BlockQuote>
                 </Stack.Item>
                 <Stack.Divider />
@@ -41,8 +46,8 @@ export const AntagInfoSunwalker = (props) => {
                   это для охоты и проникновения в изолированные участки космоса.
                 </LabeledList.Item>
                 <LabeledList.Item label="Burning Slash">
-                  Ваши атаки наносят большой ожоговый урон
-                  и поджигают пораженных.
+                  Ваши атаки наносят большой ожоговый урон и поджигают
+                  пораженных.
                 </LabeledList.Item>
                 <LabeledList.Item label="Burning Physiology">
                   Сама ваша кожа нагревает воздух вокруг вас, в то время как

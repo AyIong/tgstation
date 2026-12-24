@@ -58,14 +58,16 @@ export const AlertPane = (props) => {
                     : 'good')
               }
             >
-              {overclock_mode ? "Overclocking " : "Overclock "}
-              ({Math.round(Math.max(overclock_temp_percentage * 100, 0))}%)
+              {overclock_mode ? 'Overclocking ' : 'Overclock '}(
+              {Math.round(Math.max(overclock_temp_percentage * 100, 0))}%)
             </Button>
             {!!overclock_safety_available && (
               <Button
-                startIcon={overclock_safety
-                  ? 'temperature-arrow-down'
-                  : 'temperature-arrow-up'}
+                startIcon={
+                  overclock_safety
+                    ? 'temperature-arrow-down'
+                    : 'temperature-arrow-up'
+                }
                 onClick={() => act('toggle_overclock_safety')}
                 color={overclock_safety ? 'good' : 'bad'}
                 tooltip={

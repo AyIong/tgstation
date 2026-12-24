@@ -20,7 +20,9 @@ export function AirAlarmControlModes(props) {
       {modes.map((mode) => (
         <Stack.Item key={mode.path}>
           <Button
-            startIcon={mode.path === selectedModePath ? 'check-square-o' : 'square-o'}
+            startIcon={
+              mode.path === selectedModePath ? 'check-square-o' : 'square-o'
+            }
             color={
               mode.path === selectedModePath && (mode.danger ? 'red' : 'green')
             }

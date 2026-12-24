@@ -110,7 +110,8 @@ export function RecipeLibrary(props: ReagentsProps) {
             value={page}
             minValue={1}
             maxValue={pageIndexMax}
-            onChange={(value) => setPage(value)} />
+            onChange={(value) => setPage(value)}
+          />
           <Button
             startIcon="plus"
             disabled={page === pageIndexMax}

@@ -1,4 +1,4 @@
-import { Button, Stack, NoticeBox } from 'tgui-modern/components';
+import { Button, NoticeBox, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 
@@ -42,7 +42,10 @@ export const InterfaceLockNoticeBox = (props) => {
                 if (onLockStatusChange) {
                   onLockStatusChange(!locked);
                 }
-              }}>{locked ? 'Заблокирован' : 'Разблокирован'}</Button>
+              }}
+            >
+              {locked ? 'Заблокирован' : 'Разблокирован'}
+            </Button>
           </Stack.Item>
         </Stack>
       </NoticeBox>
@@ -51,7 +54,8 @@ export const InterfaceLockNoticeBox = (props) => {
   // For everyone else
   return (
     <NoticeBox>
-      Проведите {accessText}, чтобы {locked ? 'разблокировать' : 'заблокировать'} интерфейс.
+      Проведите {accessText}, чтобы{' '}
+      {locked ? 'разблокировать' : 'заблокировать'} интерфейс.
     </NoticeBox>
   );
 };

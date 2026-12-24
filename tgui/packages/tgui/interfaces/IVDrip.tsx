@@ -115,7 +115,10 @@ export const IVDrip = (props) => {
                   disabled={!canDraw}
                   color={!mode && 'bad'}
                   startIcon={mode ? 'syringe' : 'droplet'}
-                  onClick={() => act('changeMode')}>{mode ? 'Injecting' : 'Draining'}</Button>
+                  onClick={() => act('changeMode')}
+                >
+                  {mode ? 'Injecting' : 'Draining'}
+                </Button>
               }
             >
               {mode
@@ -136,7 +139,10 @@ export const IVDrip = (props) => {
                       lineHeight={2}
                       align="center"
                       startIcon="eject"
-                      onClick={() => act('eject')}>Eject</Button>
+                      onClick={() => act('eject')}
+                    >
+                      Eject
+                    </Button>
                   )
                 }
               >
@@ -173,7 +179,10 @@ export const IVDrip = (props) => {
                     lineHeight={2}
                     align="center"
                     startIcon="ban"
-                    onClick={() => act('detach')}>Disconnect</Button>
+                    onClick={() => act('detach')}
+                  >
+                    Disconnect
+                  </Button>
                 }
               >
                 <Box maxHeight={'45px'} overflow={'hidden'}>

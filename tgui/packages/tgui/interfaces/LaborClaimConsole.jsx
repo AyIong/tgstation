@@ -21,14 +21,24 @@ export const LaborClaimConsole = (props) => {
             <LabeledList.Item label="Status">{status_info}</LabeledList.Item>
             {!!shuttle_exists && (
               <LabeledList.Item label="Shuttle controls">
-                <Button disabled={!can_go_home} onClick={() => act('move_shuttle')}>Move shuttle</Button>
+                <Button
+                  disabled={!can_go_home}
+                  onClick={() => act('move_shuttle')}
+                >
+                  Move shuttle
+                </Button>
               </LabeledList.Item>
             )}
             <LabeledList.Item label="Points">{id_points}</LabeledList.Item>
             <LabeledList.Item
               label="Unclaimed points"
               buttons={
-                <Button disabled={!unclaimed_points} onClick={() => act('claim_points')}>Claim points</Button>
+                <Button
+                  disabled={!unclaimed_points}
+                  onClick={() => act('claim_points')}
+                >
+                  Claim points
+                </Button>
               }
             >
               {unclaimed_points}

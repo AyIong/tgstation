@@ -140,8 +140,14 @@ class KeybindingButton extends Component<{
           }
         }}
         textColor={keyText === 'Пусто' ? 'grey' : undefined}
-        color={can_edit && (keyText === 'Пусто' || !defaults || defaults.includes(keyText) ? undefined : 'green')}
-        variant="transparent">
+        color={
+          can_edit &&
+          (keyText === 'Пусто' || !defaults || defaults.includes(keyText)
+            ? undefined
+            : 'green')
+        }
+        variant="transparent"
+      >
         {keyText}
       </Button>
     );

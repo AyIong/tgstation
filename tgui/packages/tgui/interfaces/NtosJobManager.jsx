@@ -55,7 +55,10 @@ export const NtosJobManagerContent = (props) => {
                   act('PRG_priority', {
                     target: slot.title,
                   })
-                }>{slot.title}</Button.Checkbox>
+                }
+              >
+                {slot.title}
+              </Button.Checkbox>
             </Table.Cell>
             <Table.Cell collapsing>
               {slot.current} / {slot.total}
@@ -67,14 +70,20 @@ export const NtosJobManagerContent = (props) => {
                   act('PRG_open_job', {
                     target: slot.title,
                   })
-                }>Открыть</Button>
+                }
+              >
+                Открыть
+              </Button>
               <Button
                 disabled={!slot.status_close}
                 onClick={() =>
                   act('PRG_close_job', {
                     target: slot.title,
                   })
-                }>Закрыть</Button>
+                }
+              >
+                Закрыть
+              </Button>
             </Table.Cell>
           </Table.Row>
         ))}

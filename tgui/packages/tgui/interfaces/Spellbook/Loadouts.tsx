@@ -98,7 +98,8 @@ function SingleLoadout(props: Props) {
             act('purchase_loadout', {
               id: loadoutId,
             })
-          }>
+          }
+        >
           Приобрести набор
         </Button.Confirm>
         <Divider />

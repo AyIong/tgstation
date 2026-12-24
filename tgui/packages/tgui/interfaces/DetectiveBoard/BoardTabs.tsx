@@ -47,22 +47,28 @@ export function BoardTabs(props) {
                 className="BoardTab__Button"
                 startIcon={{
                   name: 'times',
-                  color: 'black'
+                  color: 'black',
                 }}
-                onClick={() => act('remove_case', { case_ref: item.ref })} />
+                onClick={() => act('remove_case', { case_ref: item.ref })}
+              />
               <Button
                 variant="transparent"
                 className="BoardTab__Button"
                 startIcon={{
                   name: 'pen',
-                  color: 'black'
+                  color: 'black',
                 }}
-                onClick={() => act('rename_case', { case_ref: item.ref })} />
+                onClick={() => act('rename_case', { case_ref: item.ref })}
+              />
             </>
           )}
         </BoardTab>
       ))}
-      <Button variant="transparent" startIcon="plus" onClick={() => act('add_case')} />
+      <Button
+        variant="transparent"
+        startIcon="plus"
+        onClick={() => act('add_case')}
+      />
     </Box>
   );
 }

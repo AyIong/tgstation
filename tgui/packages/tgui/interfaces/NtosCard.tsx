@@ -1,4 +1,12 @@
-import { Button, Dropdown, Input, NoticeBox, NumberInput, Section, Stack } from 'tgui-modern/components';
+import {
+  Button,
+  Dropdown,
+  Input,
+  NoticeBox,
+  NumberInput,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
@@ -122,7 +130,10 @@ export const NtosCardContent = (props) => {
                   <Button.Confirm
                     confirmedContent="Fire Employee?"
                     color="bad"
-                    onClick={() => act('PRG_terminate')}>Terminate Employment</Button.Confirm>
+                    onClick={() => act('PRG_terminate')}
+                  >
+                    Terminate Employment
+                  </Button.Confirm>
                 }
                 accessMod={(ref, wildcard) =>
                   act('PRG_access', {
@@ -162,7 +173,8 @@ const LoginPage = () => {
                 onClick={() =>
                   act(auth_card ? 'PRG_remove_main_id' : 'PRG_insert_main_id')
                 }
-                disabled={!auth_card && !is_holding_id}>
+                disabled={!auth_card && !is_holding_id}
+              >
                 {auth_card
                   ? `${auth_card.id_owner} (${auth_card.id_rank})`
                   : 'Insert ID'}
@@ -202,7 +214,8 @@ const IdCardPage = (props) => {
                 onClick={() =>
                   act(modified_card ? 'PRG_remove_alt_id' : 'PRG_insert_alt_id')
                 }
-                disabled={!modified_card && !is_holding_id}>
+                disabled={!modified_card && !is_holding_id}
+              >
                 {modified_card
                   ? `${modified_card.id_owner} (${modified_card.id_rank})`
                   : 'Вставить ID'}

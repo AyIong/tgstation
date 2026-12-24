@@ -59,7 +59,10 @@ export const ProcCallMenu = (props) => {
                     textAlign="center"
                     checked={resolve_weakref}
                     onClick={() => act('resolve_weakref')}
-                    fluid>Resolve Weakref</Button.Checkbox>
+                    fluid
+                  >
+                    Resolve Weakref
+                  </Button.Checkbox>
                 </Stack.Item>
                 <Stack.Item>
                   <NoticeBox info width="100%">
@@ -100,7 +103,14 @@ export const ProcCallMenu = (props) => {
                   />
                 ))}
                 <Stack.Item>
-                  <Button fluid color="good" startIcon="plus" onClick={() => act('add_argument')}>Add Argument</Button>
+                  <Button
+                    fluid
+                    color="good"
+                    startIcon="plus"
+                    onClick={() => act('add_argument')}
+                  >
+                    Add Argument
+                  </Button>
                 </Stack.Item>
               </Stack>
             </Section>

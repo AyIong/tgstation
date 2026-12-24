@@ -25,7 +25,10 @@ export const AtmosAlertConsole = (props) => {
                 <Button
                   startIcon="times"
                   color="bad"
-                  onClick={() => act('clear', { zone: alert })}>{alert}</Button>
+                  onClick={() => act('clear', { zone: alert })}
+                >
+                  {alert}
+                </Button>
               </li>
             ))}
             {minor.length === 0 && (
@@ -36,7 +39,10 @@ export const AtmosAlertConsole = (props) => {
                 <Button
                   startIcon="times"
                   color="average"
-                  onClick={() => act('clear', { zone: alert })}>{alert}</Button>
+                  onClick={() => act('clear', { zone: alert })}
+                >
+                  {alert}
+                </Button>
               </li>
             ))}
           </ul>

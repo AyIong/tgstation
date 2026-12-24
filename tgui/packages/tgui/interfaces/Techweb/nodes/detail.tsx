@@ -2,8 +2,8 @@ import { useState } from 'react';
 import {
   Button,
   Divider,
-  Stack,
   Section,
+  Stack,
   Tabs,
   VirtualList,
 } from 'tgui-modern/components';
@@ -82,7 +82,10 @@ export function TechNodeDetail(props: TechNodeDetailProps) {
             </Tabs>
           </Stack.Item>
           <Stack.Item align="center">
-            <Button startIcon="home" onClick={() => setTechwebRoute({ route: '' })}>
+            <Button
+              startIcon="home"
+              onClick={() => setTechwebRoute({ route: '' })}
+            >
               Home
             </Button>
           </Stack.Item>

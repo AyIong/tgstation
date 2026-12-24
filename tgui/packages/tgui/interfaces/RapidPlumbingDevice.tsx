@@ -100,7 +100,10 @@ export const LayerSelect = (props) => {
             act('piping_layer', {
               piping_layer: layer,
             })
-          }>{layer}</Button.Checkbox>
+          }
+        >
+          {layer}
+        </Button.Checkbox>
       ))}
     </LabeledList.Item>
   );

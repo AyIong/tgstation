@@ -85,7 +85,10 @@ export const LTSRBT = (props) => {
             <Button.Confirm
               fluid
               startIcon="truck-arrow-right"
-              onClick={() => act('place_on_market')}>Place on Market</Button.Confirm>
+              onClick={() => act('place_on_market')}
+            >
+              Place on Market
+            </Button.Confirm>
           </Stack.Item>
         </Stack>
       </Window.Content>

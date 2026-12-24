@@ -120,8 +120,9 @@ const TicketHistory = (props: any) => {
   });
 
   return (
-    <Section>Tickets in order of most recent to oldest:
-            <hr />
+    <Section>
+      Tickets in order of most recent to oldest:
+      <hr />
       <Section>
         <Stack>
           {data.ticket_cache.map((ticket, index) => (

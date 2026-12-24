@@ -29,10 +29,10 @@ const sortDestinations = (locations: string[]): DestinationInfo[] => {
     map(
       locations,
       (name, index) =>
-        (({
+        ({
           name: name.toUpperCase(),
-          sorting_id: index + 1
-        }) as DestinationInfo),
+          sorting_id: index + 1,
+        }) as DestinationInfo,
     ),
     [(dest) => dest.name],
   );

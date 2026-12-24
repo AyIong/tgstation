@@ -147,7 +147,11 @@ function LightInfo(props: LightInfoProps) {
               </Box>
             </Stack.Item>
             <Stack.Item>
-              <Button fontSize="16px" startIcon="brush" textColor={light_info.color}>
+              <Button
+                fontSize="16px"
+                startIcon="brush"
+                textColor={light_info.color}
+              >
                 {light_info.color}
               </Button>
               <Button
@@ -241,7 +245,16 @@ function AngleSelect(props: AngleSelectProps) {
   const { angle } = props;
 
   // TODO(tgui-modern): Knob has no inline onChange; if it comes from spread props, its signature changed from (event, value) to (value, event?).
-  return (<Knob mt={0.5} value={angle} minValue={0} maxValue={360} size={2.2} step={5} />);
+  return (
+    <Knob
+      mt={0.5}
+      value={angle}
+      minValue={0}
+      maxValue={360}
+      size={2.2}
+      step={5}
+    />
+  );
 }
 
 // It doesn't seem to realize directions are bitflags, so:

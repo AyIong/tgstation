@@ -15,14 +15,23 @@ export const TransferValve = (props) => {
               <Button
                 startIcon={valve ? 'unlock' : 'lock'}
                 disabled={!tank_one || !tank_two}
-                onClick={() => act('toggle')}>{valve ? 'Open' : 'Closed'}</Button>
+                onClick={() => act('toggle')}
+              >
+                {valve ? 'Open' : 'Closed'}
+              </Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>
         <Section
           title="Valve Attachment"
           buttons={
-            <Button startIcon="cog" disabled={!attached_device} onClick={() => act('device')}>Configure</Button>
+            <Button
+              startIcon="cog"
+              disabled={!attached_device}
+              onClick={() => act('device')}
+            >
+              Configure
+            </Button>
           }
         >
           <LabeledList>
@@ -31,7 +40,10 @@ export const TransferValve = (props) => {
                 <Button
                   startIcon="eject"
                   disabled={!attached_device}
-                  onClick={() => act('remove_device')}>{attached_device}</Button>
+                  onClick={() => act('remove_device')}
+                >
+                  {attached_device}
+                </Button>
               ) : (
                 <Box color="average">No Assembly</Box>
               )}
@@ -42,7 +54,13 @@ export const TransferValve = (props) => {
           <LabeledList>
             <LabeledList.Item label="Attachment">
               {tank_one ? (
-                <Button startIcon="eject" disabled={!tank_one} onClick={() => act('tankone')}>{tank_one}</Button>
+                <Button
+                  startIcon="eject"
+                  disabled={!tank_one}
+                  onClick={() => act('tankone')}
+                >
+                  {tank_one}
+                </Button>
               ) : (
                 <Box color="average">No Tank</Box>
               )}
@@ -53,7 +71,13 @@ export const TransferValve = (props) => {
           <LabeledList>
             <LabeledList.Item label="Attachment">
               {tank_two ? (
-                <Button startIcon="eject" disabled={!tank_two} onClick={() => act('tanktwo')}>{tank_two}</Button>
+                <Button
+                  startIcon="eject"
+                  disabled={!tank_two}
+                  onClick={() => act('tanktwo')}
+                >
+                  {tank_two}
+                </Button>
               ) : (
                 <Box color="average">No Tank</Box>
               )}

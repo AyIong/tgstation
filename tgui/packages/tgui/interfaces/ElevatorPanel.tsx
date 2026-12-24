@@ -85,7 +85,8 @@ export const ElevatorPanel = (props) => {
                       textAlign="left"
                       startIcon="circle"
                       disabled={floor.z_level === current_floor}
-                      onClick={() => act('move_lift', { z: floor.z_level })}>
+                      onClick={() => act('move_lift', { z: floor.z_level })}
+                    >
                       {floor.name}
                     </Button>
                   </Stack.Item>

@@ -34,7 +34,13 @@ export const NtnetRelay = (props) => {
         <Section
           title="Network Buffer"
           buttons={
-            <Button startIcon="power-off" selected={enabled} onClick={() => act('toggle')}>{enabled ? 'ENABLED' : 'DISABLED'}</Button>
+            <Button
+              startIcon="power-off"
+              selected={enabled}
+              onClick={() => act('toggle')}
+            >
+              {enabled ? 'ENABLED' : 'DISABLED'}
+            </Button>
           }
         >
           {!dos_crashed ? (
@@ -58,7 +64,14 @@ export const NtnetRelay = (props) => {
               <Box fontSize="16px" color="bad">
                 CAUTION - DATA LOSS MAY OCCUR
               </Box>
-              <Button startIcon="signal" mt={1} color="bad" onClick={() => act('restart')}>PURGE BUFFER</Button>
+              <Button
+                startIcon="signal"
+                mt={1}
+                color="bad"
+                onClick={() => act('restart')}
+              >
+                PURGE BUFFER
+              </Button>
             </Box>
           )}
         </Section>

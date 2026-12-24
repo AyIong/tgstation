@@ -1,4 +1,11 @@
-import { Box, Button, ByondUi, Section, Slider, Stack } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  ByondUi,
+  Section,
+  Slider,
+  Stack,
+} from 'tgui-modern/components';
 import { capitalize } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
@@ -82,7 +89,8 @@ export const MODpaint = (props) => {
                           const retColor = currentColor;
                           retColor[row * 4 + col] = value / 100;
                           act('transition_color', { color: retColor });
-                        }} />
+                        }}
+                      />
                     </Stack.Item>
                   </Stack>
                 ))}

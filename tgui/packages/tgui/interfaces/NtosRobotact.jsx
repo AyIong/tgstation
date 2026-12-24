@@ -11,8 +11,7 @@ import {
   Stack,
   Tabs,
 } from 'tgui-modern/components';
-import { formatEnergy } from 'tgui-modern/format';
-import { formatPower } from 'tgui-modern/format';
+import { formatEnergy, formatPower } from 'tgui-modern/format';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -68,7 +67,7 @@ export const NtosRobotactContent = (props) => {
         <Tabs>
           <Tabs.Tab
             icon={{
-              name: 'list'
+              name: 'list',
             }}
             lineHeight="23px"
             selected={tab_main === 1}
@@ -78,7 +77,7 @@ export const NtosRobotactContent = (props) => {
           </Tabs.Tab>
           <Tabs.Tab
             icon={{
-              name: 'list'
+              name: 'list',
             }}
             lineHeight="23px"
             selected={tab_main === 2}
@@ -88,7 +87,7 @@ export const NtosRobotactContent = (props) => {
           </Tabs.Tab>
           <Tabs.Tab
             icon={{
-              name: 'list'
+              name: 'list',
             }}
             lineHeight="23px"
             selected={tab_main === 3}
@@ -117,7 +116,9 @@ export const NtosRobotactContent = (props) => {
             <Stack.Item grow={1} basis="content" ml={1}>
               <Section title="Status">
                 Charge:
-                <Button disabled={charge} onClick={() => act('alertPower')}>Power Alert</Button>
+                <Button disabled={charge} onClick={() => act('alertPower')}>
+                  Power Alert
+                </Button>
                 <ProgressBar
                   value={charge / maxcharge}
                   ranges={{
@@ -153,7 +154,8 @@ export const NtosRobotactContent = (props) => {
                     act('lampIntensity', {
                       ref: value,
                     })
-                  } />
+                  }
+                />
                 Lamp power usage: {formatPower(lampIntensity * lampConsumption)}
               </Section>
             </Stack.Item>
@@ -162,7 +164,7 @@ export const NtosRobotactContent = (props) => {
                 <Tabs fluid={1} textAlign="center">
                   <Tabs.Tab
                     icon={{
-                      name: ''
+                      name: '',
                     }}
                     lineHeight="23px"
                     selected={tab_sub === 1}
@@ -172,7 +174,7 @@ export const NtosRobotactContent = (props) => {
                   </Tabs.Tab>
                   <Tabs.Tab
                     icon={{
-                      name: ''
+                      name: '',
                     }}
                     lineHeight="23px"
                     selected={tab_sub === 2}
@@ -182,7 +184,7 @@ export const NtosRobotactContent = (props) => {
                   </Tabs.Tab>
                   <Tabs.Tab
                     icon={{
-                      name: ''
+                      name: '',
                     }}
                     lineHeight="23px"
                     selected={tab_sub === 3}
@@ -196,10 +198,17 @@ export const NtosRobotactContent = (props) => {
                 <Section>
                   <LabeledList>
                     <LabeledList.Item label="Maintenance Cover">
-                      <Button.Confirm disabled={cover === 'UNLOCKED'} onClick={() => act('coverunlock')}>Unlock</Button.Confirm>
+                      <Button.Confirm
+                        disabled={cover === 'UNLOCKED'}
+                        onClick={() => act('coverunlock')}
+                      >
+                        Unlock
+                      </Button.Confirm>
                     </LabeledList.Item>
                     <LabeledList.Item label="Sensor Overlay">
-                      <Button onClick={() => act('toggleSensors')}>{sensors}</Button>
+                      <Button onClick={() => act('toggleSensors')}>
+                        {sensors}
+                      </Button>
                     </LabeledList.Item>
                     <LabeledList.Item label="Подсветка глаз">
                       <Button.Checkbox
@@ -212,20 +221,37 @@ export const NtosRobotactContent = (props) => {
                     <LabeledList.Item
                       label={`Stored Photos (${printerPictures})`}
                     >
-                      <Button disabled={!printerPictures} onClick={() => act('viewImage')}>View</Button>
-                      <Button disabled={!printerPictures} onClick={() => act('printImage')}>Print</Button>
+                      <Button
+                        disabled={!printerPictures}
+                        onClick={() => act('viewImage')}
+                      >
+                        View
+                      </Button>
+                      <Button
+                        disabled={!printerPictures}
+                        onClick={() => act('printImage')}
+                      >
+                        Print
+                      </Button>
                     </LabeledList.Item>
                     <LabeledList.Item label="Printer Toner">
                       <ProgressBar value={printerToner / printerTonerMax} />
                     </LabeledList.Item>
                     {!!thrustersInstalled && (
                       <LabeledList.Item label="Toggle Thrusters">
-                        <Button onClick={() => act('toggleThrusters')}>{thrustersStatus}</Button>
+                        <Button onClick={() => act('toggleThrusters')}>
+                          {thrustersStatus}
+                        </Button>
                       </LabeledList.Item>
                     )}
                     {!!selfDestructAble && (
                       <LabeledList.Item label="Self Destruct">
-                        <Button.Confirm color="red" onClick={() => act('selfDestruct')}>ACTIVATE</Button.Confirm>
+                        <Button.Confirm
+                          color="red"
+                          onClick={() => act('selfDestruct')}
+                        >
+                          ACTIVATE
+                        </Button.Confirm>
                       </LabeledList.Item>
                     )}
                   </LabeledList>
@@ -310,7 +336,10 @@ export const NtosRobotactContent = (props) => {
               buttons={
                 <>
                   <Button onClick={() => act('lawstate')}>State Laws</Button>
-                  <Button startIcon="volume-off" onClick={() => act('lawchannel')} />
+                  <Button
+                    startIcon="volume-off"
+                    onClick={() => act('lawchannel')}
+                  />
                 </>
               }
             >

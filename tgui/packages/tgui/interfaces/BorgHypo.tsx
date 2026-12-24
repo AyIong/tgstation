@@ -1,9 +1,9 @@
 import {
   Button,
-  Stack,
   NoticeBox,
   ProgressBar,
   Section,
+  Stack,
 } from 'tgui-modern/components';
 import { toFixed } from 'tgui-modern/math';
 
@@ -74,7 +74,10 @@ const ReagentDisplay = (props) => {
           startIcon="syringe"
           color={reagent.name === selected ? 'green' : 'primary'}
           textAlign={'center'}
-          onClick={() => act(reagent.name)}>Select</Button>
+          onClick={() => act(reagent.name)}
+        >
+          Select
+        </Button>
       </Stack.Item>
     </Stack>
   ));

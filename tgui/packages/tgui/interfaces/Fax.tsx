@@ -1,5 +1,11 @@
 import { sortBy } from 'es-toolkit';
-import { Box, Button, LabeledList, Section, Table } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  LabeledList,
+  Section,
+  Table,
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

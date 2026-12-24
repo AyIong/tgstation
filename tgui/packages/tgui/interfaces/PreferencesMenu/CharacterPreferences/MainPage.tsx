@@ -5,9 +5,9 @@ import { useBackend } from 'tgui/backend';
 import { sendAct } from 'tgui/events/act';
 import {
   Button,
-  Popup,
   Icon,
   ImageButton,
+  Popup,
   Section,
   Stack,
 } from 'tgui-modern/components';

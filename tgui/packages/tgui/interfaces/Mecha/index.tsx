@@ -8,9 +8,7 @@ import {
   Stack,
 } from 'tgui-modern/components';
 import { formatSiUnit } from 'tgui-modern/format';
-
-import { useBackend } from '../../backend';
-import { useSharedState } from '../../backend';
+import { useBackend, useSharedState } from '../../backend';
 import { Window } from '../../layouts';
 import { logger } from '../../logging';
 import { AccessConfig } from '../common/AccessConfig';
@@ -55,7 +53,7 @@ export const Content = (props) => {
   return (
     <Stack fill>
       <Stack.Item grow={1}>
-        <Stack vertical fill minWidth='270px'>
+        <Stack vertical fill minWidth="270px">
           <Stack.Item grow overflow="hidden">
             <Section
               fill
@@ -106,7 +104,10 @@ export const Content = (props) => {
                           editAccess(false);
                           act('toggle_id_lock');
                         }}
-                        selected={id_lock}>{id_lock ? 'Enabled' : 'Disabled'}</Button>
+                        selected={id_lock}
+                      >
+                        {id_lock ? 'Enabled' : 'Disabled'}
+                      </Button>
                       {!!id_lock && (
                         <>
                           <Button
@@ -229,7 +230,10 @@ const LightsBar = (props) => {
         startIcon="lightbulb"
         selected={lights_on}
         disabled={!has_lights || !power_max || !power_level}
-        onClick={() => act('toggle_lights')}>{lights_on ? 'On' : 'Off'}</Button>
+        onClick={() => act('toggle_lights')}
+      >
+        {lights_on ? 'On' : 'Off'}
+      </Button>
     </LabeledList.Item>
   );
 };
@@ -299,7 +303,10 @@ const CabinSeal = (props) => {
         startIcon={cabin_sealed ? 'mask-ventilator' : 'wind'}
         disabled={!enclosed}
         onClick={() => act('toggle_cabin_seal')}
-        selected={cabin_sealed}>{cabin_sealed ? 'Sealed' : 'Exposed'}</Button>
+        selected={cabin_sealed}
+      >
+        {cabin_sealed ? 'Sealed' : 'Exposed'}
+      </Button>
     </LabeledList.Item>
   );
 };
@@ -314,7 +321,10 @@ const DNALock = (props) => {
         startIcon="syringe"
         tooltip="Set new DNA key"
         selected={!!dna_lock}
-        tooltipPosition="top">{dna_lock ? 'Enabled' : 'Unset'}</Button>
+        tooltipPosition="top"
+      >
+        {dna_lock ? 'Enabled' : 'Unset'}
+      </Button>
       {!!dna_lock && (
         <>
           <Button

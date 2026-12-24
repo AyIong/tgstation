@@ -1,6 +1,14 @@
 import { type ReactNode, useCallback, useRef, useState } from 'react';
 import transparency_checkerboard from 'tgui/assets/transparency_checkerboard.svg';
-import { Box, Input, LabeledList, NumberInput, Section, Stack, Divider } from 'tgui-modern/components';
+import {
+  Box,
+  Divider,
+  Input,
+  LabeledList,
+  NumberInput,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import { clamp01 } from 'tgui-modern/math';
 import type { BooleanLike } from 'tgui-modern/react';
 import {

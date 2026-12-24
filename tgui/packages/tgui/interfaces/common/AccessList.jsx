@@ -208,7 +208,7 @@ const RegionTabList = (props) => {
           <Tabs.Tab
             key={access.name}
             icon={{
-              name: icon
+              name: icon,
             }}
             minWidth={'100%'}
             altSelection
@@ -295,7 +295,10 @@ const RegionAccessList = (props) => {
                   entry.ref,
                   selWildcard === 'None' ? null : selWildcard,
                 )
-              }>{entryName}</Button.Checkbox>
+              }
+            >
+              {entryName}
+            </Button.Checkbox>
           </Stack.Item>
         );
       })}

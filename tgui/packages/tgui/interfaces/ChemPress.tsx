@@ -79,7 +79,8 @@ export const ChemPress = () => {
                   act('change_current_volume', {
                     volume: value,
                   })
-                } />
+                }
+              />
             </LabeledList.Item>
             {shownCategory.cat_name === 'pills' && (
               <LabeledList.Item label="Duration">
@@ -94,7 +95,8 @@ export const ChemPress = () => {
                     act('change_pill_duraton', {
                       duration: value,
                     })
-                  } />
+                  }
+                />
               </LabeledList.Item>
             )}
             <LabeledList.Item label="Name">

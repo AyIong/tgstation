@@ -186,10 +186,14 @@ const Status = (props: StatusProps) => {
               <Stack.Item grow key={paper.type}>
                 <ImageButton
                   fluid
-                  dmIcon={paper.icon && paper.icon_state ? {
-                    icon: paper.icon,
-                    icon_state: paper.icon_state
-                  } : undefined}
+                  dmIcon={
+                    paper.icon && paper.icon_state
+                      ? {
+                          icon: paper.icon,
+                          icon_state: paper.icon_state,
+                        }
+                      : undefined
+                  }
                   tooltip={`${paper.name} amount is ${paper.amount}`}
                   imageSize={32}
                   disabled={!paper.amount}
@@ -198,7 +202,8 @@ const Status = (props: StatusProps) => {
                     act('select_paper_type', {
                       created_paper: paper.type,
                     })
-                  } />
+                  }
+                />
               </Stack.Item>
             ))}
           </Stack>
@@ -242,7 +247,8 @@ const Actions = (props: ActionsProps) => {
                   act('set_copies', {
                     num_copies: value,
                   })
-                } />
+                }
+              />
             </Stack.Item>
           </Stack>
         </Stack.Item>
@@ -431,7 +437,8 @@ const Blanks = (props: BlanksProps) => {
               fluid
               variant="transparent"
               selected={blank.code === selectedBlank}
-              onClick={() => setSelectedBlank(blank.code)}>
+              onClick={() => setSelectedBlank(blank.code)}
+            >
               {blank.name}
             </Button>
           </Stack.Item>

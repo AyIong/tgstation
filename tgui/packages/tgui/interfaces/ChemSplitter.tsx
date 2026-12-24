@@ -34,7 +34,8 @@ export const ChemSplitter = (props) => {
                     target: 'straight',
                     amount: value,
                   })
-                } />
+                }
+              />
             </LabeledList.Item>
             <LabeledList.Item label="Left">
               <NumberInput
@@ -50,7 +51,8 @@ export const ChemSplitter = (props) => {
                     target: 'left',
                     amount: value,
                   })
-                } />
+                }
+              />
             </LabeledList.Item>
             <LabeledList.Item label="Right">
               <NumberInput
@@ -66,7 +68,8 @@ export const ChemSplitter = (props) => {
                     target: 'right',
                     amount: value,
                   })
-                } />
+                }
+              />
             </LabeledList.Item>
           </LabeledList>
         </Section>

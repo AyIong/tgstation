@@ -50,7 +50,10 @@ export const DnaConsoleStorage = (props) => {
               startIcon="times"
               color="red"
               disabled={!diskHasMakeup}
-              onClick={() => act('del_makeup_disk')}>Удалить</Button>
+              onClick={() => act('del_makeup_disk')}
+            >
+              Удалить
+            </Button>
           </>
         )}
       {storageMode === STORAGE_MODE_ADVINJ && <DnaConsoleAdvancedInjectors />}
@@ -78,7 +81,10 @@ const DnaConsoleAdvancedInjectors = (props) => {
                   act('print_adv_inj', {
                     name: injector.name,
                   })
-                }>Изготовить</Button>
+                }
+              >
+                Изготовить
+              </Button>
               <Button
                 ml={1}
                 color="red"
@@ -131,14 +137,20 @@ const StorageButtons = (props) => {
               act('set_view', {
                 storageConsSubMode: STORAGE_CONS_SUBMODE_MUTATIONS,
               })
-            }>Мутации</Button>
+            }
+          >
+            Мутации
+          </Button>
           <Button
             selected={storageConsSubMode === STORAGE_CONS_SUBMODE_CHROMOSOMES}
             onClick={() =>
               act('set_view', {
                 storageConsSubMode: STORAGE_CONS_SUBMODE_CHROMOSOMES,
               })
-            }>Хромосомы</Button>
+            }
+          >
+            Хромосомы
+          </Button>
         </>
       )}
       {storageMode === STORAGE_MODE_DISK && (
@@ -149,14 +161,20 @@ const StorageButtons = (props) => {
               act('set_view', {
                 storageDiskSubMode: STORAGE_CONS_SUBMODE_MUTATIONS,
               })
-            }>Мутации</Button>
+            }
+          >
+            Мутации
+          </Button>
           <Button
             selected={storageDiskSubMode === STORAGE_DISK_SUBMODE_ENZYMES}
             onClick={() =>
               act('set_view', {
                 storageDiskSubMode: STORAGE_DISK_SUBMODE_ENZYMES,
               })
-            }>Образец ДНК</Button>
+            }
+          >
+            Образец ДНК
+          </Button>
         </>
       )}
       <Box inline mr={1} />
@@ -168,7 +186,10 @@ const StorageButtons = (props) => {
             storageConsSubMode:
               STORAGE_CONS_SUBMODE_MUTATIONS ?? storageConsSubMode,
           })
-        }>Консоль</Button>
+        }
+      >
+        Консоль
+      </Button>
       <Button
         disabled={!hasDisk}
         selected={storageMode === STORAGE_MODE_DISK}
@@ -178,14 +199,20 @@ const StorageButtons = (props) => {
             storageDiskSubMode:
               STORAGE_DISK_SUBMODE_MUTATIONS ?? storageDiskSubMode,
           })
-        }>Диск</Button>
+        }
+      >
+        Диск
+      </Button>
       <Button
         selected={storageMode === STORAGE_MODE_ADVINJ}
         onClick={() =>
           act('set_view', {
             storageMode: STORAGE_MODE_ADVINJ,
           })
-        }>Инъекторы</Button>
+        }
+      >
+        Инъекторы
+      </Button>
     </>
   );
 };
@@ -247,7 +274,10 @@ const StorageChromosomes = (props) => {
                   act('eject_chromo', {
                     chromo: chromo.Name,
                   })
-                }>Извлечь хромосому</Button>
+                }
+              >
+                Извлечь хромосому
+              </Button>
             </>
           )}
         </Section>

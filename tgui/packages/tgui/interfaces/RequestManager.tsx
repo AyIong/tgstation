@@ -6,8 +6,8 @@
 import { useState } from 'react';
 import {
   Button,
-  Popup,
   Input,
+  Popup,
   Section,
   Stack,
   Table,
@@ -218,7 +218,8 @@ const FilterPanel = (props) => {
           </Table>
         }
         position="bottom"
-        align="end">
+        align="end"
+      >
         <Button startIcon="cog" selected={filterVisible}>
           Type Filter
         </Button>

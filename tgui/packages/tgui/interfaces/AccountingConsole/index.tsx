@@ -118,11 +118,12 @@ export const AccountingConsole = () => {
                   textColor="black"
                   startIcon={{
                     name: 'user',
-                    size: 1.25
+                    size: 1.25,
                   }}
                   p={0.75}
                   pl={1}
-                  pr={1} />
+                  pr={1}
+                />
               </Stack.Item>
               <Stack.Item mr={1}>
                 <FakeToolbarButton

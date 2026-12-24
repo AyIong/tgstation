@@ -15,7 +15,10 @@ export const ProximitySensor = (props) => {
               <Button
                 startIcon={scanning ? 'lock' : 'unlock'}
                 selected={scanning}
-                onClick={() => act('scanning')}>{scanning ? 'Armed' : 'Not Armed'}</Button>
+                onClick={() => act('scanning')}
+              >
+                {scanning ? 'Armed' : 'Not Armed'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Detection Range">
               <Button
@@ -39,7 +42,10 @@ export const ProximitySensor = (props) => {
               startIcon="clock-o"
               selected={timing}
               disabled={scanning}
-              onClick={() => act('time')}>{timing ? 'Stop' : 'Start'}</Button>
+              onClick={() => act('time')}
+            >
+              {timing ? 'Stop' : 'Start'}
+            </Button>
           }
         >
           <Button

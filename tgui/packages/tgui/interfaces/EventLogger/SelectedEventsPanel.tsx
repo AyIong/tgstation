@@ -91,7 +91,8 @@ export function SelectedEventsPanel(props: SelectedEventsPanelProps) {
                   <Button
                     startIcon="location-arrow"
                     tooltip={`TP to (${coord.x},${coord.y},${coord.z})`}
-                    onClick={() => act('teleport_to_event', { id: evt.id })} />
+                    onClick={() => act('teleport_to_event', { id: evt.id })}
+                  />
                 )}
                 <Box inline color="label" mr={0.5}>
                   #{evt.id}

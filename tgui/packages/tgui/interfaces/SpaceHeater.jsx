@@ -1,4 +1,12 @@
-import { Box, Button, LabeledList, NumberInput, ProgressBar, Section, Divider } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Divider,
+  LabeledList,
+  NumberInput,
+  ProgressBar,
+  Section,
+} from 'tgui-modern/components';
 import { capitalize } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
@@ -17,17 +25,26 @@ export const SpaceHeater = (props) => {
                 <Button
                   startIcon="eject"
                   disabled={!data.beaker}
-                  onClick={() => act('ejectBeaker')}>Eject beaker</Button>
+                  onClick={() => act('ejectBeaker')}
+                >
+                  Eject beaker
+                </Button>
               )}
               <Button
                 startIcon="eject"
                 disabled={!data.hasPowercell || !data.open}
-                onClick={() => act('eject')}>Eject Cell</Button>
+                onClick={() => act('eject')}
+              >
+                Eject Cell
+              </Button>
               <Button
                 startIcon={data.on ? 'power-off' : 'times'}
                 selected={data.on}
                 disabled={!data.hasPowercell}
-                onClick={() => act('power')}>{data.on ? 'On' : 'Off'}</Button>
+                onClick={() => act('power')}
+              >
+                {data.on ? 'On' : 'Off'}
+              </Button>
             </>
           }
         >
@@ -78,7 +95,8 @@ export const SpaceHeater = (props) => {
                     act('target', {
                       target: value,
                     })
-                  } />
+                  }
+                />
               )) ||
                 `${data.targetTemp}°C`}
             </LabeledList.Item>
@@ -92,7 +110,10 @@ export const SpaceHeater = (props) => {
                       act('mode', {
                         mode: 'auto',
                       })
-                    }>Auto</Button>
+                    }
+                  >
+                    Auto
+                  </Button>
                   <Button
                     startIcon="fire-alt"
                     selected={data.mode === 'heat'}
@@ -100,7 +121,10 @@ export const SpaceHeater = (props) => {
                       act('mode', {
                         mode: 'heat',
                       })
-                    }>Heat</Button>
+                    }
+                  >
+                    Heat
+                  </Button>
                   <Button
                     startIcon="fan"
                     selected={data.mode === 'cool'}
@@ -108,7 +132,10 @@ export const SpaceHeater = (props) => {
                       act('mode', {
                         mode: 'cool',
                       })
-                    }>Cool</Button>
+                    }
+                  >
+                    Cool
+                  </Button>
                 </>
               )}
             </LabeledList.Item>

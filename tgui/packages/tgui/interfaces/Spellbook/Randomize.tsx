@@ -11,8 +11,9 @@ export function Randomize(props) {
     <Stack fill vertical>
       {points < 10 && <PointLocked />}
       <Stack.Item>
-        Частичная рандомизация гарантирует получение хотя бы некоторой мобильности и смертоносности.
-        Гарантировано получение заклинаний на {semi_random_bonus} очков.
+        Частичная рандомизация гарантирует получение хотя бы некоторой
+        мобильности и смертоносности. Гарантировано получение заклинаний на{' '}
+        {semi_random_bonus} очков.
       </Stack.Item>
       <Stack.Item>
         <Button.Confirm
@@ -28,8 +29,8 @@ export function Randomize(props) {
         <Divider />
       </Stack.Item>
       <Stack.Item>
-        Полная рандомизация даст что угодно. И назад дороги нет!
-        Гарантировано получение заклинаний на {full_random_bonus} очков.
+        Полная рандомизация даст что угодно. И назад дороги нет! Гарантировано
+        получение заклинаний на {full_random_bonus} очков.
       </Stack.Item>
       <Stack.Item>
         <NoticeBox danger>

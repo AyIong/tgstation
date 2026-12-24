@@ -174,7 +174,8 @@ const TankCompressorControls = (props) => {
                   act('change_rate', {
                     target: value,
                   })
-                } />
+                }
+              />
               <Button
                 fluid
                 position="absolute"
@@ -248,7 +249,7 @@ const TankCompressorRecords = (props) => {
             {records.map((record) => (
               <Tabs.Tab
                 icon={{
-                  name: 'file'
+                  name: 'file',
                 }}
                 key={record.name}
                 selected={record.ref === activeRecordRef}
@@ -294,7 +295,10 @@ const TankCompressorRecords = (props) => {
                     act('save_record', {
                       ref: activeRecord.ref,
                     });
-                  }}>Save to Disk</Button>
+                  }}
+                >
+                  Save to Disk
+                </Button>
                 <Button.Confirm
                   startIcon="trash"
                   color="bad"

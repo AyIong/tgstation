@@ -1,4 +1,13 @@
-import { Box, Button, Icon, LabeledList, NoticeBox, Section, Stack, Table } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Icon,
+  LabeledList,
+  NoticeBox,
+  Section,
+  Stack,
+  Table,
+} from 'tgui-modern/components';
 import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
@@ -35,8 +44,17 @@ export const InsertedSkillchip = (props) => {
             disabled={!implantable || !!working}
             color={implantable ? 'good' : 'primary'}
             onClick={() => act('implant')}
-            tooltip={implantable_reason}>Implant</Button>
-          <Button startIcon="eject" disabled={!!working} onClick={() => act('eject')}>Eject</Button>
+            tooltip={implantable_reason}
+          >
+            Implant
+          </Button>
+          <Button
+            startIcon="eject"
+            disabled={!!working}
+            onClick={() => act('eject')}
+          >
+            Eject
+          </Button>
         </>
       }
     >
@@ -95,14 +113,16 @@ export const ImplantedSkillchips = (props) => {
                 variant="transparent"
                 startIcon="brain"
                 tooltip="Complexity"
-                tooltipPosition="top">{`${complexity_used}/${complexity_max}`}</Button>
+                tooltipPosition="top"
+              >{`${complexity_used}/${complexity_max}`}</Button>
             </Table.Cell>
             <Table.Cell textAlign="center">
               <Button
                 variant="transparent"
                 startIcon="save"
                 tooltip="Slot Size"
-                tooltipPosition="top">{`${slots_used}/${slots_max}`}</Button>
+                tooltipPosition="top"
+              >{`${slots_used}/${slots_max}`}</Button>
             </Table.Cell>
             <Table.Cell textAlign="center">
               <Button

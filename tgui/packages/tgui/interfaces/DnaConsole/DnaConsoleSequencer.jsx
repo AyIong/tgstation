@@ -283,7 +283,10 @@ export const DnaConsoleSequencer = (props) => {
                         act('set_view', {
                           jokerActive: '',
                         })
-                      }>Отмена</Button>
+                      }
+                    >
+                      Отмена
+                    </Button>
                   </>
                 )) || (
                   <Button
@@ -293,7 +296,10 @@ export const DnaConsoleSequencer = (props) => {
                       act('set_view', {
                         jokerActive: '1',
                       })
-                    }>Раскрыть ген</Button>
+                    }
+                  >
+                    Раскрыть ген
+                  </Button>
                 )
               }
             >

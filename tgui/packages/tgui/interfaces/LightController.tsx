@@ -191,7 +191,8 @@ const LightControl = (props: LightControlProps) => {
                 value: value,
               })
             }
-            step={0.1} />
+            step={0.1}
+          />
           <Slider
             unit="intensity"
             value={info.power}
@@ -204,7 +205,8 @@ const LightControl = (props: LightControlProps) => {
                 value: value,
               })
             }
-            step={0.1} />
+            step={0.1}
+          />
         </Stack.Item>
       </Stack>
     </Section>
@@ -234,7 +236,11 @@ const LightInfo = (props: LightInfoProps) => {
               </Box>
             </Stack.Item>
             <Stack.Item>
-              <Button fontSize="16px" startIcon="brush" textColor={light_info.color}>
+              <Button
+                fontSize="16px"
+                startIcon="brush"
+                textColor={light_info.color}
+              >
                 {light_info.color}
               </Button>
               <Button
@@ -338,6 +344,7 @@ const AngleSelect = (props) => {
         act('set_angle', {
           value: value,
         })
-      } />
+      }
+    />
   );
 };

@@ -174,7 +174,8 @@ export class ChangelogContent extends Component<any, ChangelogState> {
               return this.getData(dates[index]);
             }}
             selected={selectedDate}
-            width="150px" />
+            width="150px"
+          />
         </Stack.Item>
         <Stack.Item>
           <Button

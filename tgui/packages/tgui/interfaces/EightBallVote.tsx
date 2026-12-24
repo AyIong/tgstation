@@ -1,4 +1,11 @@
-import { Box, Button, Divider, NoticeBox, Section, Stack } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Divider,
+  NoticeBox,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 import { toTitleCase } from 'tgui-modern/string';
 

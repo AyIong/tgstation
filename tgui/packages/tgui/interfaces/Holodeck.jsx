@@ -19,7 +19,10 @@ export const Holodeck = (props) => {
               color="bad"
               disabled={!can_toggle_safety}
               selected={!emagged}
-              onClick={() => act('safety')}>Safeties</Button>
+              onClick={() => act('safety')}
+            >
+              Safeties
+            </Button>
           }
         >
           {default_programs.map((def_program) => (
@@ -32,7 +35,10 @@ export const Holodeck = (props) => {
                 act('load_program', {
                   id: def_program.id,
                 })
-              }>{def_program.name.substring(11)}</Button>
+              }
+            >
+              {def_program.name.substring(11)}
+            </Button>
           ))}
         </Section>
         {!!emagged && (
@@ -48,7 +54,10 @@ export const Holodeck = (props) => {
                   act('load_program', {
                     id: emag_program.id,
                   })
-                }>{emag_program.name.substring(11)}</Button>
+                }
+              >
+                {emag_program.name.substring(11)}
+              </Button>
             ))}
           </Section>
         )}

@@ -130,7 +130,10 @@ export function DockController() {
               </Stack.Item>
               {!!can_configure && (
                 <Stack.Item>
-                  <Button startIcon="rotate-right" onClick={() => command('rotate')}>
+                  <Button
+                    startIcon="rotate-right"
+                    onClick={() => command('rotate')}
+                  >
                     Повернуть
                   </Button>
                 </Stack.Item>
@@ -176,12 +179,18 @@ export function DockController() {
         <Section>
           <Stack align="center" wrap="wrap">
             <Stack.Item>
-              <Button startIcon="layer-group" onClick={() => command('preview')}>
+              <Button
+                startIcon="layer-group"
+                onClick={() => command('preview')}
+              >
                 Подсветить на карте
               </Button>
             </Stack.Item>
             <Stack.Item grow>
-              <Button startIcon="clipboard-check" onClick={() => command('check')}>
+              <Button
+                startIcon="clipboard-check"
+                onClick={() => command('check')}
+              >
                 Проверить площадку
               </Button>
             </Stack.Item>

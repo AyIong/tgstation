@@ -77,7 +77,7 @@ const PipeTypeSection = (props) => {
           <Tabs.Tab
             key={category.cat_name}
             icon={{
-              name: ICON_BY_CATEGORY_NAME[category.cat_name]
+              name: ICON_BY_CATEGORY_NAME[category.cat_name],
             }}
             selected={category.cat_name === shownCategory.cat_name}
             onClick={() => setCategoryName(category.cat_name)}
@@ -97,7 +97,8 @@ const PipeTypeSection = (props) => {
               pipe_dir: recipe.dir,
               category: shownCategory.cat_name,
             })
-          }>
+          }
+        >
           {recipe.pipe_name}
         </Button>
       ))}

@@ -1,4 +1,10 @@
-import { Button, DmIcon, ProgressBar, Section, Stack } from 'tgui-modern/components';
+import {
+  Button,
+  DmIcon,
+  ProgressBar,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

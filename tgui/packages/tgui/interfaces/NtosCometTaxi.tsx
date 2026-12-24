@@ -342,7 +342,8 @@ const TaxiOrder = ({ order }: { order: Order }) => {
               <Button.Confirm
                 startIcon="flag-checkered"
                 confirmedContent="Завершить?"
-                onClick={() => act('complete', { id })}>
+                onClick={() => act('complete', { id })}
+              >
                 Завершить
               </Button.Confirm>
             </Stack.Item>

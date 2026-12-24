@@ -39,7 +39,10 @@ const RequestsConsoleFooter = (props) => {
         checked={!silent}
         onClick={() => {
           act('toggle_silent');
-        }}>Speaker</Button.Checkbox>
+        }}
+      >
+        Speaker
+      </Button.Checkbox>
     </Stack.Item>
   );
 };

@@ -159,7 +159,7 @@ export function InstrumentEditor220() {
         <Tabs>
           <Tabs.Tab
             icon={{
-              name: 'music'
+              name: 'music',
             }}
             selected={tab === 'main'}
             onClick={() => selectTab('main')}
@@ -168,7 +168,7 @@ export function InstrumentEditor220() {
           </Tabs.Tab>
           <Tabs.Tab
             icon={{
-              name: 'keyboard'
+              name: 'keyboard',
             }}
             selected={tab === 'midi'}
             onClick={() => selectTab('midi')}
@@ -180,7 +180,7 @@ export function InstrumentEditor220() {
           </Tabs.Tab>
           <Tabs.Tab
             icon={{
-              name: 'compact-disc'
+              name: 'compact-disc',
             }}
             selected={tab === 'library'}
             onClick={() => selectTab('library')}
@@ -269,7 +269,8 @@ export function MidiVolume() {
         maxValue={data.max_volume}
         step={1}
         format={musicInteger}
-        onChange={amount => act('set_volume', { amount })} />
+        onChange={(amount) => act('set_volume', { amount })}
+      />
       <Box mt={0.3}>Volume ({musicInteger(data.volume)}%)</Box>
     </Box>
   );
@@ -367,7 +368,10 @@ export function TopBar(props: TopBarProps) {
             </Stack.Item>
             {mode === 'midi' && (
               <Stack.Item ml={1}>
-                <Button startIcon="question" onClick={() => setShowHelp(!showHelp)}>
+                <Button
+                  startIcon="question"
+                  onClick={() => setShowHelp(!showHelp)}
+                >
                   Help
                 </Button>
               </Stack.Item>
@@ -571,7 +575,9 @@ const LibraryPanel = () => {
                   <ProgressBar
                     mt={0.5}
                     value={data.file_transfer_percent / 100}
-                    color={data.file_preparation === 'ready' ? 'good' : 'average'}
+                    color={
+                      data.file_preparation === 'ready' ? 'good' : 'average'
+                    }
                   >
                     Musician download: {data.file_transfer_percent}%
                   </ProgressBar>
@@ -611,7 +617,8 @@ const LibraryPanel = () => {
                   step={1}
                   format={musicInteger}
                   onChange={handleVolume}
-                  onDrag={handleVolume} />
+                  onDrag={handleVolume}
+                />
                 <Box mt={0.3}>
                   Volume{' '}
                   <Box as="span" color="label">
@@ -766,7 +773,8 @@ const RightKnobs = () => {
             )}
             onDrag={asKnobHandler((v) =>
               act('set_volume', { amount: clamp(r0(v), 0, max_volume) }),
-            )} />
+            )}
+          />
           <Box mt={0.3}>
             Volume{' '}
             <Box as="span" color="label">
@@ -788,7 +796,8 @@ const RightKnobs = () => {
             )}
             onDrag={asKnobHandler((v) =>
               act('set_dropoff_volume', { amount: r0(v) }),
-            )} />
+            )}
+          />
           <Box mt={0.3}>
             Dropoff{' '}
             <Box as="span" color="label">
@@ -812,7 +821,8 @@ const RightKnobs = () => {
             )}
             onDrag={asKnobHandler((v) =>
               act('set_note_shift', { amount: r0(v) }),
-            )} />
+            )}
+          />
           <Box mt={0.3}>
             Pitch{' '}
             <Box as="span" color="label">
@@ -834,7 +844,8 @@ const RightKnobs = () => {
             )}
             onDrag={asKnobHandler((v) =>
               act('edit_sustain_mode', { amount: r1(v) }),
-            )} />
+            )}
+          />
           <Box mt={0.3}>
             Sustain{' '}
             <Box as="span" color="label">

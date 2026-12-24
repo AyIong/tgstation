@@ -110,7 +110,10 @@ const DnaConsoleCommands = (props) => {
               act('set_view', {
                 consoleMode: CONSOLE_MODE_STORAGE,
               })
-            }>Хранилище</Button>
+            }
+          >
+            Хранилище
+          </Button>
           <Button
             disabled={!data.isViableSubject}
             selected={consoleMode === CONSOLE_MODE_SEQUENCER}
@@ -118,7 +121,10 @@ const DnaConsoleCommands = (props) => {
               act('set_view', {
                 consoleMode: CONSOLE_MODE_SEQUENCER,
               })
-            }>Мутации</Button>
+            }
+          >
+            Мутации
+          </Button>
           <Button
             selected={
               consoleMode === CONSOLE_MODE_ENZYMES ||
@@ -131,13 +137,19 @@ const DnaConsoleCommands = (props) => {
                     ? CONSOLE_MODE_FEATURES
                     : CONSOLE_MODE_ENZYMES,
               })
-            }>Внешность</Button>
+            }
+          >
+            Внешность
+          </Button>
           <Button
             startIcon="dna"
             selected={consoleMode === CONSOLE_MODE_GENOTYPE}
             onClick={() =>
               act('set_view', { consoleMode: CONSOLE_MODE_GENOTYPE })
-            }>Генотип</Button>
+            }
+          >
+            Генотип
+          </Button>
         </LabeledList.Item>
         {!!hasDisk && (
           <LabeledList.Item label="Диск">
@@ -148,7 +160,10 @@ const DnaConsoleCommands = (props) => {
                 act('set_view', {
                   storageMode: STORAGE_MODE_CONSOLE,
                 });
-              }}>Извлечь</Button>
+              }}
+            >
+              Извлечь
+            </Button>
           </LabeledList.Item>
         )}
       </LabeledList>

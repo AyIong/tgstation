@@ -237,7 +237,8 @@ const PatientStateNextOperationsView = (
               allTools[(allTools.indexOf(filterByTool) + 1) % allTools.length],
             )
           }
-          onContextMenu={() => setFilterByTool(allTools[0])}>
+          onContextMenu={() => setFilterByTool(allTools[0])}
+        >
           {capitalizeFirst(filterByTool)}
         </Button>
       }

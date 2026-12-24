@@ -130,7 +130,8 @@ export const NtosWindow = (props) => {
                 tooltip="Закрыть"
                 onClick={() => act('PC_exit')}
                 tooltipPosition="bottom"
-                tooltipAlign="start" />
+                tooltipAlign="start"
+              />
             )}
             {!PC_showexitprogram && (
               <Button
@@ -140,7 +141,8 @@ export const NtosWindow = (props) => {
                 tooltip="Выключить"
                 onClick={() => act('PC_shutdown')}
                 tooltipPosition="bottom"
-                tooltipAlign="start" />
+                tooltipAlign="start"
+              />
             )}
           </div>
         </div>

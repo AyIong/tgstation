@@ -76,7 +76,8 @@ type JobEntryProps = {
 
 function JobEntry(props: JobEntryProps) {
   const { jobName, job, details, color, disabled, onClick } = props;
-  const jobIcon = job.jobIcon || JOB2ICON[ReverseJobsRu(jobName)] || 'briefcase';
+  const jobIcon =
+    job.jobIcon || JOB2ICON[ReverseJobsRu(jobName)] || 'briefcase';
   const title = job.public_title || JOBS_RU[jobName] || jobName;
   const unavailable = disabled || !!job.unavailable_reason;
   const departmentColor = Color.fromHex(color);

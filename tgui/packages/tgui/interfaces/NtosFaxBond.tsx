@@ -1,4 +1,10 @@
-import { Button, NoticeBox, Section, Stack, Table } from 'tgui-modern/components';
+import {
+  Button,
+  NoticeBox,
+  Section,
+  Stack,
+  Table,
+} from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';

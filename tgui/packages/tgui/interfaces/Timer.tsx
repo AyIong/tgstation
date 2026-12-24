@@ -22,8 +22,20 @@ export const Timer = (props) => {
           title="Timing Unit"
           buttons={
             <>
-              <Button startIcon="sync" selected={loop} onClick={() => act('repeat')}>{loop ? 'Repeating' : 'Repeat'}</Button>
-              <Button startIcon="clock-o" selected={timing} onClick={() => act('time')}>{timing ? 'Stop' : 'Start'}</Button>
+              <Button
+                startIcon="sync"
+                selected={loop}
+                onClick={() => act('repeat')}
+              >
+                {loop ? 'Repeating' : 'Repeat'}
+              </Button>
+              <Button
+                startIcon="clock-o"
+                selected={timing}
+                onClick={() => act('time')}
+              >
+                {timing ? 'Stop' : 'Start'}
+              </Button>
             </>
           }
         >

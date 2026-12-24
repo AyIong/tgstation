@@ -1,6 +1,12 @@
 import type { ReactNode } from 'react';
 import { useState } from 'react';
-import { Box, ImageButton, Input, Section, Stack } from 'tgui-modern/components';
+import {
+  Box,
+  ImageButton,
+  Input,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import { capitalize, createSearch } from 'tgui-modern/string';
 
 type SelectionImage = { asset?: string[]; base64?: string };

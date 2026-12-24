@@ -1,4 +1,9 @@
-import { Button, LabeledList, NoticeBox, Section } from 'tgui-modern/components';
+import {
+  Button,
+  LabeledList,
+  NoticeBox,
+  Section,
+} from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

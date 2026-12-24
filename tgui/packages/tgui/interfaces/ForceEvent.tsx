@@ -204,7 +204,8 @@ function EventSection(props) {
                             type: event.type,
                             announce: announce,
                           })
-                        }>
+                        }
+                      >
                         {event.name}
                       </Button>
                     </Stack.Item>
@@ -236,7 +237,7 @@ function EventTabs(props) {
             <Tabs.Tab
               selected={category === cat}
               icon={{
-                name: cat.icon
+                name: cat.icon,
               }}
               key={cat.icon}
               onClick={() => setCategory(cat)}

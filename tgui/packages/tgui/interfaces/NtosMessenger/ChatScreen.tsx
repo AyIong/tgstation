@@ -238,7 +238,10 @@ export class ChatScreen extends Component<ChatScreenProps, ChatScreenState> {
         <Section fill>
           <Button
             startIcon="arrow-left"
-            onClick={() => this.setState({ selectingPhoto: false })}>Back</Button>
+            onClick={() => this.setState({ selectingPhoto: false })}
+          >
+            Back
+          </Button>
           {photos.length > 0 ? (
             <Section>
               <Stack fill>{photos}</Stack>
@@ -339,15 +342,24 @@ export class ChatScreen extends Component<ChatScreenProps, ChatScreenState> {
         <Section>
           <Button
             startIcon="arrow-left"
-            onClick={() => act('PDA_viewMessages', { ref: null })}>Back</Button>
+            onClick={() => act('PDA_viewMessages', { ref: null })}
+          >
+            Back
+          </Button>
           {chatRef && (
             <>
               <Button
                 startIcon="box-archive"
-                onClick={() => act('PDA_closeMessages', { ref: chatRef })}>Close chat</Button>
+                onClick={() => act('PDA_closeMessages', { ref: chatRef })}
+              >
+                Close chat
+              </Button>
               <Button.Confirm
                 startIcon="trash-can"
-                onClick={() => act('PDA_clearMessages', { ref: chatRef })}>Delete chat</Button.Confirm>
+                onClick={() => act('PDA_clearMessages', { ref: chatRef })}
+              >
+                Delete chat
+              </Button.Confirm>
             </>
           )}
         </Section>
@@ -384,7 +396,10 @@ export class ChatScreen extends Component<ChatScreenProps, ChatScreenState> {
                 <Button
                   startIcon="arrow-left"
                   tooltipPosition="left"
-                  onClick={() => this.setState({ previewingImage: undefined })}>Back</Button>
+                  onClick={() => this.setState({ previewingImage: undefined })}
+                >
+                  Back
+                </Button>
               }
             >
               <Image src={previewingImage} />

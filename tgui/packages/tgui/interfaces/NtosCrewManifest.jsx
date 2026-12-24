@@ -14,7 +14,9 @@ export const NtosCrewManifest = (props) => {
         <Section
           title="Список экипажа"
           buttons={
-            <Button startIcon="print" onClick={() => act('PRG_print')}>Распечатать</Button>
+            <Button startIcon="print" onClick={() => act('PRG_print')}>
+              Распечатать
+            </Button>
           }
         >
           {map(manifest, (entries, department) => (

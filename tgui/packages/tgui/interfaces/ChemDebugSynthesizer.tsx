@@ -33,7 +33,8 @@ export const ChemDebugSynthesizer = (props) => {
                     act('amount', {
                       amount: value,
                     })
-                  } />
+                  }
+                />
                 <NumberInput
                   value={temp}
                   unit="K"
@@ -44,7 +45,8 @@ export const ChemDebugSynthesizer = (props) => {
                     act('temp', {
                       amount: value,
                     })
-                  } />
+                  }
+                />
                 <NumberInput
                   value={purity}
                   unit="%"
@@ -55,11 +57,16 @@ export const ChemDebugSynthesizer = (props) => {
                     act('purity', {
                       amount: value,
                     })
-                  } />
-                <Button startIcon="plus" onClick={() => act('input')}>Input</Button>
+                  }
+                />
+                <Button startIcon="plus" onClick={() => act('input')}>
+                  Input
+                </Button>
               </>
             ) : (
-              <Button startIcon="plus" onClick={() => act('makecup')}>Create Beaker</Button>
+              <Button startIcon="plus" onClick={() => act('makecup')}>
+                Create Beaker
+              </Button>
             )
           }
         >

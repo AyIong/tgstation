@@ -29,7 +29,13 @@ export const Intellicard = (props) => {
           title={name || 'Empty Card'}
           buttons={
             !!name && (
-              <Button startIcon="trash" disabled={isDead} onClick={() => act('wipe')}>{wiping ? 'Stop Wiping' : 'Wipe'}</Button>
+              <Button
+                startIcon="trash"
+                disabled={isDead}
+                onClick={() => act('wipe')}
+              >
+                {wiping ? 'Stop Wiping' : 'Wipe'}
+              </Button>
             )
           }
         >
@@ -51,8 +57,20 @@ export const Intellicard = (props) => {
                 />
               </LabeledList.Item>
               <LabeledList.Item label="Settings">
-                <Button startIcon="signal" selected={wireless} onClick={() => act('wireless')}>Wireless Activity</Button>
-                <Button startIcon="microphone" selected={radio} onClick={() => act('radio')}>Subspace Radio</Button>
+                <Button
+                  startIcon="signal"
+                  selected={wireless}
+                  onClick={() => act('wireless')}
+                >
+                  Wireless Activity
+                </Button>
+                <Button
+                  startIcon="microphone"
+                  selected={radio}
+                  onClick={() => act('radio')}
+                >
+                  Subspace Radio
+                </Button>
               </LabeledList.Item>
               <LabeledList.Item label="Laws">
                 {laws.map((law) => (

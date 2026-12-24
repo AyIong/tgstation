@@ -249,7 +249,7 @@ function JobRow(props: JobRowProps) {
               <Dropdown
                 iconOnly
                 icon={{
-                  name: 'id-badge'
+                  name: 'id-badge',
                 }}
                 width="auto"
                 selected={chosenTitle || standardTitle}
@@ -262,7 +262,8 @@ function JobRow(props: JobRowProps) {
                 ]}
                 onSelected={(title) =>
                   act('set_alt_job_title', { job: name, title })
-                } />
+                }
+              />
             </div>
           </Tooltip>
         )}
@@ -270,13 +271,14 @@ function JobRow(props: JobRowProps) {
           <Dropdown
             iconOnly
             icon={{
-              name: 'tag'
+              name: 'tag',
             }}
             options={job.variant_titles}
             selected={publicTitle}
             onSelected={(title) =>
               act('set_donor_job_title', { job: name, title })
-            } />
+            }
+          />
         )}
         <JobSlotDropdown name={name} />
         <PriorityButtons
@@ -298,7 +300,8 @@ function JobRow(props: JobRowProps) {
               : job.description
           }
           position="bottom"
-          align="start">
+          align="start"
+        >
           <Stack.Item grow className="job-name">
             {!!job.job_icon && (
               <img

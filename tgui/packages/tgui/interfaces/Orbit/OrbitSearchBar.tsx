@@ -86,7 +86,8 @@ export function OrbitSearchBar(props) {
             onClick={swapViewMode}
             tooltip={`Color scheme: ${viewModeTitle}`}
             tooltipPosition="bottom"
-            tooltipAlign="start" />
+            tooltipAlign="start"
+          />
         </Stack.Item>
         {!!data.can_observe && (
           <Stack.Item>
@@ -98,7 +99,8 @@ export function OrbitSearchBar(props) {
               tooltip={`Toggle Auto-Observe. When active, you'll
             see the UI / full inventory of whoever you're orbiting. Neat!`}
               tooltipPosition="bottom"
-              tooltipAlign="start" />
+              tooltipAlign="start"
+            />
           </Stack.Item>
         )}
         <Stack.Item>
@@ -108,7 +110,8 @@ export function OrbitSearchBar(props) {
             onClick={() => act('refresh')}
             tooltip="Refresh"
             tooltipPosition="bottom"
-            tooltipAlign="start" />
+            tooltipAlign="start"
+          />
         </Stack.Item>
         <Stack.Item>
           <Button
@@ -119,7 +122,8 @@ export function OrbitSearchBar(props) {
             tooltip="Toggle real name display. When active, you'll see real
             names instead of disguises in orbit menu."
             tooltipPosition="bottom"
-            tooltipAlign="start" />
+            tooltipAlign="start"
+          />
         </Stack.Item>
         <Stack.Item>
           <Button
@@ -129,7 +133,8 @@ export function OrbitSearchBar(props) {
             selected={bladeOpen}
             tooltip="Toggle settings blade"
             tooltipPosition="left"
-            tooltipAlign="end" />
+            tooltipAlign="end"
+          />
         </Stack.Item>
       </Stack>
     </Section>

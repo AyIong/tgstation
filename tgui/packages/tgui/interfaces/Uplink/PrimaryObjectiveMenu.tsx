@@ -36,7 +36,10 @@ export const PrimaryObjectiveMenu = (props: PrimaryObjectiveMenuProps) => {
             tooltip={
               'Замените свои текущие основные задачи на пользовательские. Это действие можно совершить лишь единожды.'
             }
-            onClick={() => act('renegotiate_objectives')}>Перезаключить контракт</Button>
+            onClick={() => act('renegotiate_objectives')}
+          >
+            Перезаключить контракт
+          </Button>
         </Box>
       )}
       <Box my={4} fontSize={0.8}>

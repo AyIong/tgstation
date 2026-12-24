@@ -114,7 +114,10 @@ export const MessageWriteTab = (props) => {
             key={RequestPriority.NORMAL}
             fluid
             selected={priority === RequestPriority.NORMAL}
-            onClick={() => setPriority(RequestPriority.NORMAL)}>Normal Priority</Button>
+            onClick={() => setPriority(RequestPriority.NORMAL)}
+          >
+            Normal Priority
+          </Button>
         </Stack.Item>
         <Stack.Item grow>
           <Button
@@ -122,7 +125,10 @@ export const MessageWriteTab = (props) => {
             key={RequestPriority.HIGH}
             fluid
             selected={priority === RequestPriority.HIGH}
-            onClick={() => setPriority(RequestPriority.HIGH)}>High Priority</Button>
+            onClick={() => setPriority(RequestPriority.HIGH)}
+          >
+            High Priority
+          </Button>
         </Stack.Item>
         {!!hack_state && (
           <Stack.Item grow>
@@ -131,7 +137,10 @@ export const MessageWriteTab = (props) => {
               key={RequestPriority.EXTREME}
               fluid
               selected={priority === RequestPriority.EXTREME}
-              onClick={() => setPriority(RequestPriority.EXTREME)}>EXTREME PRIORITY</Button>
+              onClick={() => setPriority(RequestPriority.EXTREME)}
+            >
+              EXTREME PRIORITY
+            </Button>
           </Stack.Item>
         )}
       </Stack>

@@ -123,7 +123,10 @@ export const ModularShieldGen = (props) => {
                     disabled={recovering || initiating_field}
                     selected={active}
                     startIcon="power-off"
-                    onClick={() => act('toggle_shields')}>{active ? 'On' : 'Off'}</Button>
+                    onClick={() => act('toggle_shields')}
+                  >
+                    {active ? 'On' : 'Off'}
+                  </Button>
                 </LabeledList.Item>
               </LabeledList>
             </Section>

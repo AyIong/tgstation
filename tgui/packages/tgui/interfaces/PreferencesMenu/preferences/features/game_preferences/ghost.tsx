@@ -89,7 +89,8 @@ function GhostFormInput(
       placeholder={displayTexts[props.value]}
       onSelected={props.handleSetValue}
       width="100%"
-      options={options} />
+      options={options}
+    />
   );
 }
 

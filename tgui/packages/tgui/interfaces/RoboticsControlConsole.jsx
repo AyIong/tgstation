@@ -21,7 +21,7 @@ export const RoboticsControlConsole = (props) => {
         <Tabs>
           <Tabs.Tab
             icon={{
-              name: 'list'
+              name: 'list',
             }}
             lineHeight="23px"
             selected={tab === 1}
@@ -31,7 +31,7 @@ export const RoboticsControlConsole = (props) => {
           </Tabs.Tab>
           <Tabs.Tab
             icon={{
-              name: 'list'
+              name: 'list',
             }}
             lineHeight="23px"
             selected={tab === 2}
@@ -76,7 +76,10 @@ const Cyborgs = (props) => {
                   act('magbot', {
                     ref: cyborg.ref,
                   })
-                }>Hack</Button>
+                }
+              >
+                Hack
+              </Button>
             )}
             <Button.Confirm
               startIcon={cyborg.locked_down ? 'unlock' : 'lock'}
@@ -85,7 +88,10 @@ const Cyborgs = (props) => {
                 act('stopbot', {
                   ref: cyborg.ref,
                 })
-              }>{cyborg.locked_down ? 'Release' : 'Lockdown'}</Button.Confirm>
+              }
+            >
+              {cyborg.locked_down ? 'Release' : 'Lockdown'}
+            </Button.Confirm>
             {!!can_detonate && (
               <Button.Confirm
                 startIcon="bomb"
@@ -94,7 +100,10 @@ const Cyborgs = (props) => {
                   act('killbot', {
                     ref: cyborg.ref,
                   })
-                }>Detonate</Button.Confirm>
+                }
+              >
+                Detonate
+              </Button.Confirm>
             )}
           </>
         }
@@ -163,7 +172,10 @@ const Drones = (props) => {
               act('killdrone', {
                 ref: drone.ref,
               })
-            }>Detonate</Button.Confirm>
+            }
+          >
+            Detonate
+          </Button.Confirm>
         }
       >
         <LabeledList>

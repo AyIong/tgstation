@@ -17,7 +17,10 @@ export const MinigamesMenu = (props) => {
                 fontSize={3}
                 textAlign="center"
                 lineHeight="3"
-                onClick={() => act('ctf')}>CTF</Button>
+                onClick={() => act('ctf')}
+              >
+                CTF
+              </Button>
             </Stack.Item>
             <Stack.Item grow>
               <Button
@@ -25,7 +28,10 @@ export const MinigamesMenu = (props) => {
                 fontSize={3}
                 textAlign="center"
                 lineHeight="3"
-                onClick={() => act('mafia')}>Mafia</Button>
+                onClick={() => act('mafia')}
+              >
+                Mafia
+              </Button>
             </Stack.Item>
           </Stack>
           <Divider />
@@ -36,7 +42,10 @@ export const MinigamesMenu = (props) => {
                 fontSize={3}
                 textAlign="center"
                 lineHeight="3"
-                onClick={() => act('basketball')}>Basketball</Button>
+                onClick={() => act('basketball')}
+              >
+                Basketball
+              </Button>
             </Stack.Item>
             <Stack.Item grow>
               <Button
@@ -44,7 +53,10 @@ export const MinigamesMenu = (props) => {
                 fontSize={3}
                 textAlign="center"
                 lineHeight="3"
-                onClick={() => act('deathmatch')}>Deathmatch</Button>
+                onClick={() => act('deathmatch')}
+              >
+                Deathmatch
+              </Button>
             </Stack.Item>
           </Stack>
         </Section>

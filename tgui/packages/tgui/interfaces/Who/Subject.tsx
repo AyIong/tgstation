@@ -157,7 +157,8 @@ function SubjectInfoList(props) {
                 tooltip="Скопировать IP"
                 onClick={() => copyToClipboard(subject.accountIp || localHost)}
                 tooltipPosition="top"
-                tooltipAlign="end" />
+                tooltipAlign="end"
+              />
             }
           >
             <span

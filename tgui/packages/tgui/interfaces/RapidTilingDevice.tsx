@@ -62,7 +62,10 @@ const DirectionSelect = (props) => {
                 act('set_dir', {
                   dir: dir,
                 })
-              }>{dir}</Button.Checkbox>
+              }
+            >
+              {dir}
+            </Button.Checkbox>
           </Stack.Item>
         ))}
       </Stack>

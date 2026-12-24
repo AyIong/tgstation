@@ -171,7 +171,8 @@ const Destination = (props) => {
           color={getDestColor(dest)}
           tooltipPosition="top"
           tooltip={COLOR2BLURB[getDestColor(dest)]}
-          onClick={() => setTransitIndex(destinations.indexOf(dest))}>
+          onClick={() => setTransitIndex(destinations.indexOf(dest))}
+        >
           <Icon ml={-0.75} fontSize="59px" name="circle-o" />
         </Button>
         {destinations.length - 1 !== destinations.indexOf(dest) ? (

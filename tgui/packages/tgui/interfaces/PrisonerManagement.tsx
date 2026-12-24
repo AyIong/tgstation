@@ -1,4 +1,14 @@
-import { Box, Button, Icon, LabeledList, NoticeBox, Section, Stack, Tabs, Divider } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Divider,
+  Icon,
+  LabeledList,
+  NoticeBox,
+  Section,
+  Stack,
+  Tabs,
+} from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend, useSharedState } from '../backend';
@@ -145,7 +155,11 @@ const IdShowcase = (props: { id: IDInfo | null }) => {
           {id ? (
             <>
               <LabeledList.Item label="ID">
-                <Button onClick={() => act('eject_id')} startIcon="eject" mr={1} />
+                <Button
+                  onClick={() => act('eject_id')}
+                  startIcon="eject"
+                  mr={1}
+                />
                 {id.name}
               </LabeledList.Item>
               <LabeledList.Item label="Points">

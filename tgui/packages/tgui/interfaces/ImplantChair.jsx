@@ -39,15 +39,24 @@ export const ImplantChair = (props) => {
               <Button
                 startIcon={data.open ? 'unlock' : 'lock'}
                 color={data.open ? 'primary' : 'red'}
-                onClick={() => act('door')}>{data.open ? 'Open' : 'Closed'}</Button>
+                onClick={() => act('door')}
+              >
+                {data.open ? 'Open' : 'Closed'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Implant Occupant">
-              <Button startIcon="code-branch" onClick={() => act('implant')}>{data.ready ? data.special_name || 'Implant' : 'Recharging'}</Button>
-              {data.ready === 0 && <Icon name="cog" color="orange" animation="spin" />}
+              <Button startIcon="code-branch" onClick={() => act('implant')}>
+                {data.ready ? data.special_name || 'Implant' : 'Recharging'}
+              </Button>
+              {data.ready === 0 && (
+                <Icon name="cog" color="orange" animation="spin" />
+              )}
             </LabeledList.Item>
             <LabeledList.Item label="Implants Remaining">
               {data.ready_implants}
-              {data.replenishing === 1 && <Icon name="sync" color="red" animation="spin" />}
+              {data.replenishing === 1 && (
+                <Icon name="sync" color="red" animation="spin" />
+              )}
             </LabeledList.Item>
           </LabeledList>
         </Section>

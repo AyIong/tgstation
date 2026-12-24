@@ -1,4 +1,11 @@
-import { Box, Button, Icon, Section, Stack, Table } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Icon,
+  Section,
+  Stack,
+  Table,
+} from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend, useSharedState } from '../backend';
@@ -130,15 +137,17 @@ export const MineSweeperGame = (props) => {
                     : 'Minesweeper__closed'
                 }
                 bold
-                startIcon={matrix[i][j].open
-                  ? matrix[i][j].bomb
-                    ? matrix[i][j].final
-                      ? 'burst'
-                      : 'bomb'
-                    : ''
-                  : matrix[i][j].flag
-                    ? 'flag'
-                    : ''}
+                startIcon={
+                  matrix[i][j].open
+                    ? matrix[i][j].bomb
+                      ? matrix[i][j].final
+                        ? 'burst'
+                        : 'bomb'
+                      : ''
+                    : matrix[i][j].flag
+                      ? 'flag'
+                      : ''
+                }
                 textColor={
                   matrix[i][j].open
                     ? matrix[i][j].bomb
@@ -156,9 +165,7 @@ export const MineSweeperGame = (props) => {
                   handleClick(i, j, 'flag');
                 }}
               >
-                {!!matrix[i][j].open &&
-                !matrix[i][j].bomb &&
-                matrix[i][j].around
+                {matrix[i][j].open && !matrix[i][j].bomb && matrix[i][j].around
                   ? matrix[i][j].around
                   : ' '}
               </Button>

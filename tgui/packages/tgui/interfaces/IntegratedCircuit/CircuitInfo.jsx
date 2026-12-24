@@ -10,7 +10,9 @@ export const CircuitInfo = (props) => {
           <Stack vertical>
             {notices.map((val, index) => (
               <Stack.Item key={index}>
-                <Button color={val.color} startIcon={val.icon} fluid>{val.content}</Button>
+                <Button color={val.color} startIcon={val.icon} fluid>
+                  {val.content}
+                </Button>
               </Stack.Item>
             ))}
           </Stack>

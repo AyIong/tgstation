@@ -1,4 +1,9 @@
-import { type KeyboardEvent, type RefObject, type SetStateAction, useCallback } from 'react';
+import {
+  type KeyboardEvent,
+  type RefObject,
+  type SetStateAction,
+  useCallback,
+} from 'react';
 import { Box, Button, Section, TextArea } from 'tgui-modern/components';
 import { KEY } from 'tgui-modern/keys';
 import { debounce } from 'tgui-modern/timer';
@@ -83,7 +88,9 @@ export function TextAreaSection(props: TextAreaSectionProps) {
 
     const textAreaTextWithReplacements = parseReplacements(
       `${textAreaText}${!activeWriteButtonId ? '<br>' : ''}`,
-      Array.isArray(usedReplacementsRef.current) ? usedReplacementsRef.current : [],
+      Array.isArray(usedReplacementsRef.current)
+        ? usedReplacementsRef.current
+        : [],
     );
     const addTextData = activeWriteButtonId
       ? (() => {
@@ -138,7 +145,9 @@ export function TextAreaSection(props: TextAreaSectionProps) {
     }
 
     if (match[0] === '[') {
-      return (replacements ?? []).slice().sort((a, b) => a.key.length - b.key.length);
+      return (replacements ?? [])
+        .slice()
+        .sort((a, b) => a.key.length - b.key.length);
     }
 
     const tokenKey = match[1];
@@ -168,7 +177,8 @@ export function TextAreaSection(props: TextAreaSectionProps) {
           <Button
             color={'red'}
             endIcon="down-long"
-            onClick={() => setTextAreaActive(false)}>
+            onClick={() => setTextAreaActive(false)}
+          >
             Скрыть
           </Button>
         </>

@@ -51,7 +51,10 @@ export const NtosPortraitPrinter = (props) => {
                       if (search_string) {
                         setListIndex(0);
                       }
-                    }}>{search_mode}</Button>
+                    }}
+                  >
+                    {search_mode}
+                  </Button>
                 </Stack.Item>
               </Stack>
             </Section>
@@ -119,7 +122,10 @@ export const NtosPortraitPrinter = (props) => {
                                 act('print', {
                                   selected: paintings[listIndex].ref,
                                 })
-                              }>Print Portrait</Button>
+                              }
+                            >
+                              Print Portrait
+                            </Button>
                           </Stack.Item>
                         )}
                         <Stack.Item>
@@ -130,7 +136,10 @@ export const NtosPortraitPrinter = (props) => {
                               act('download', {
                                 selected: paintings[listIndex].ref,
                               })
-                            }>Download</Button>
+                            }
+                          >
+                            Download
+                          </Button>
                         </Stack.Item>
                       </Stack>
                     </Stack.Item>

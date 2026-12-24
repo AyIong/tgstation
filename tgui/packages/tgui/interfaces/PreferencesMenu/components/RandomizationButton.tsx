@@ -45,12 +45,13 @@ export function RandomizationButton(props: Props) {
     <Dropdown
       iconOnly
       icon={{
-        name: 'dice'
+        name: 'dice',
       }}
       color={color}
       width="auto"
       selected="NONE"
       options={options}
-      onSelected={setValue} />
+      onSelected={setValue}
+    />
   );
 }

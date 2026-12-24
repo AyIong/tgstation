@@ -113,7 +113,8 @@ export const BotAnnouncement = (props) => {
                     variant="transparent"
                     fluid
                     onClick={() => setSelectedLine(val.index)}
-                    minHeight="32px">
+                    minHeight="32px"
+                  >
                     <Stack>
                       <Stack.Item>
                         <Icon name="volume-high" />
@@ -135,7 +136,8 @@ export const BotAnnouncement = (props) => {
                     variant="transparent"
                     fluid
                     onClick={() => setSelectedButton(val.index)}
-                    minHeight="32px">
+                    minHeight="32px"
+                  >
                     <Stack>
                       <Stack.Item>
                         <Icon name="volume-high" />

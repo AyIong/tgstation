@@ -5,7 +5,17 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { Box, Button, Modal, Divider, Dropdown, Input, MenuBar, Section, Stack } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Divider,
+  Dropdown,
+  Input,
+  MenuBar,
+  Modal,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -155,31 +165,30 @@ const NtosNotepadMenuBar = (props: MenuBarProps) => {
       <MenuBar.Dropdown
         openWidth="22rem"
         display={<PartiallyUnderlined str="Файл" indexStart={0} />}
-        {...itemProps}>
+        {...itemProps}
+      >
         <MenuBar.Item {...getMenuItemProps('new', 'Новый')} />
         <MenuBar.Item {...getMenuItemProps('open', 'Открыть')} />
         <MenuBar.Item {...getMenuItemProps('save', 'Сохранить')} />
-        <MenuBar.Item
-          {...getMenuItemProps('save_as', 'Сохранить как')}
-        />
+        <MenuBar.Item {...getMenuItemProps('save_as', 'Сохранить как')} />
         <MenuBar.Dropdown.Separator key="firstSep" />
         <MenuBar.Item {...getMenuItemProps('exit', 'Выйти...')} />
       </MenuBar.Dropdown>
       <MenuBar.Dropdown
         openWidth="22rem"
         display={<PartiallyUnderlined str="Правка" indexStart={0} />}
-        {...itemProps}>
+        {...itemProps}
+      >
         <MenuBar.Item {...getMenuItemProps('cut', 'Вырезать')} />
-        <MenuBar.Item
-          {...getMenuItemProps('copy', 'Копировать')}
-        />
+        <MenuBar.Item {...getMenuItemProps('copy', 'Копировать')} />
         <MenuBar.Item {...getMenuItemProps('paste', 'Вставить')} />
         <MenuBar.Item {...getMenuItemProps('delete', 'Удалить')} />
       </MenuBar.Dropdown>
       <MenuBar.Dropdown
         openWidth="15rem"
         display={<PartiallyUnderlined str="Формат" indexStart={1} />}
-        {...itemProps}>
+        {...itemProps}
+      >
         <MenuBar.Item
           checked={wordWrap}
           {...getMenuItemProps('wordWrap', 'Перенос слов')}
@@ -188,7 +197,8 @@ const NtosNotepadMenuBar = (props: MenuBarProps) => {
       <MenuBar.Dropdown
         openWidth="15rem"
         display={<PartiallyUnderlined str="Вид" indexStart={0} />}
-        {...itemProps}>
+        {...itemProps}
+      >
         <MenuBar.Item
           checked={showStatusBar}
           {...getMenuItemProps('statusBar', 'Строка состояния')}
@@ -197,10 +207,9 @@ const NtosNotepadMenuBar = (props: MenuBarProps) => {
       <MenuBar.Dropdown
         openWidth="17rem"
         display={<PartiallyUnderlined str="Справка" indexStart={0} />}
-        {...itemProps}>
-        <MenuBar.Item
-          {...getMenuItemProps('aboutNotepad', 'О программе')}
-        />
+        {...itemProps}
+      >
+        <MenuBar.Item {...getMenuItemProps('aboutNotepad', 'О программе')} />
       </MenuBar.Dropdown>
     </MenuBar>
   );
@@ -570,9 +579,7 @@ export const NtosNotepad = (props) => {
             >
               Save
             </Button>
-            <Button onClick={handleCloseDialog}>
-              Don&apos;t Save
-            </Button>
+            <Button onClick={handleCloseDialog}>Don&apos;t Save</Button>
             <Button onClick={handleCloseDialog}>Cancel</Button>
           </div>
         </Modal.Inline>

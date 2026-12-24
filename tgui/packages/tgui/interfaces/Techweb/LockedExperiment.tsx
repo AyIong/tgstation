@@ -1,4 +1,4 @@
-import { Box, Button, Stack, Icon } from 'tgui-modern/components';
+import { Box, Button, Icon, Stack } from 'tgui-modern/components';
 
 export function LockedExperiment(props) {
   return (

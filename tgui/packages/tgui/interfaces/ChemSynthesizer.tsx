@@ -34,7 +34,10 @@ export const ChemSynthesizer = (props) => {
                   act('amount', {
                     target: possible_amount,
                   })
-                }>{toFixed(possible_amount, 0)}</Button>
+                }
+              >
+                {toFixed(possible_amount, 0)}
+              </Button>
             ))}
           </Box>
           <Box mt={1}>
@@ -48,7 +51,10 @@ export const ChemSynthesizer = (props) => {
                   act('select', {
                     reagent: chemical.id,
                   })
-                }>{chemical.title}</Button>
+                }
+              >
+                {chemical.title}
+              </Button>
             ))}
           </Box>
         </Section>

@@ -1,5 +1,11 @@
 import { useBackend } from 'tgui/backend';
-import { Box, Button, LabeledList, Section, Stack } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  LabeledList,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 
 import type { PaiData } from './types';
 

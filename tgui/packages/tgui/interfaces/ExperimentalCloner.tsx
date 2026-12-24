@@ -54,7 +54,8 @@ export const ExperimentalCloner = (props: any) => {
               onClick={() => act('clear_record')}
               disabled={!record_name}
               tooltipPosition="bottom"
-              tooltipAlign="start">
+              tooltipAlign="start"
+            >
               Clear
             </Button>
           }
@@ -80,7 +81,13 @@ export const ExperimentalCloner = (props: any) => {
                         <Stack.Item bold>Occupant Species:</Stack.Item>
                         <Stack.Item>{scanner_species ?? 'Unknown'}</Stack.Item>
                         <Divider />
-                        <Button color="good" onClick={() => act('start_scan')} disabled={is_scanning}>{is_scanning ? 'Scanning...' : 'Scan Now'}</Button>
+                        <Button
+                          color="good"
+                          onClick={() => act('start_scan')}
+                          disabled={is_scanning}
+                        >
+                          {is_scanning ? 'Scanning...' : 'Scan Now'}
+                        </Button>
                       </Stack>
                     )}
                   </Stack>
@@ -120,7 +127,10 @@ export const ExperimentalCloner = (props: any) => {
                         color="good"
                         onClick={() => act('start_clone')}
                         disabled={is_cloning || !record_name}
-                        tooltip={!record_name && 'No DNA on record.'}>{is_cloning ? 'Cloning...' : 'Begin Cloning'}</Button>
+                        tooltip={!record_name && 'No DNA on record.'}
+                      >
+                        {is_cloning ? 'Cloning...' : 'Begin Cloning'}
+                      </Button>
                     </Stack>
                   )}
                 </Stack.Item>

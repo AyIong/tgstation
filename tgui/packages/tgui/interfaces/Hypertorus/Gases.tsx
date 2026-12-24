@@ -113,7 +113,10 @@ const GasList = (props: GasListProps) => {
           disabled={start_power === 0 || start_cooling === 0}
           startIcon={data[input_switch] ? 'power-off' : 'times'}
           selected={data[input_switch]}
-          onClick={() => act(input_switch)}>{data[input_switch] ? 'Вкл' : 'Выкл'}</Button>
+          onClick={() => act(input_switch)}
+        >
+          {data[input_switch] ? 'Вкл' : 'Выкл'}
+        </Button>
         <NumberInput
           tickWhileDragging
           step={1}
@@ -121,7 +124,8 @@ const GasList = (props: GasListProps) => {
           unit="mol/s"
           minValue={input_min}
           maxValue={input_max}
-          onChange={(v) => act(input_rate, { [input_rate]: v })} />
+          onChange={(v) => act(input_rate, { [input_rate]: v })}
+        />
       </LabeledList.Item>
       {gases.map((gas) => {
         let labelPrefix;

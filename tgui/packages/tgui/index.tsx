@@ -10,10 +10,10 @@ import './styles/themes/national-pda.scss';
 import './styles/themes/paper220.scss';
 import './styles/themes/ss220.scss';
 
+import { setupHotReloading } from 'tgui-dev-server/link/client';
 import { setupGlobalEvents } from 'tgui-modern/events';
 import { setupHotKeys } from 'tgui-modern/hotkeys';
 import { captureExternalLinks } from 'tgui-modern/links';
-import { setupHotReloading } from 'tgui-dev-server/link/client';
 import { App } from './App';
 import { setDebugHotKeys } from './debug/use-debug';
 import { bus } from './events/listeners';

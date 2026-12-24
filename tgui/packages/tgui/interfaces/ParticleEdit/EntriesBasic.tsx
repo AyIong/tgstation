@@ -55,7 +55,8 @@ export const EntryFloat = (props: EntryFloatProps) => {
             var: var_name,
             new_value: value,
           })
-        } />
+        }
+      />
     </LabeledList.Item>
   );
 };
@@ -82,7 +83,8 @@ export const EntryCoord = (props: EntryCoordProps) => {
             var: var_name,
             new_value: [value, coord?.[1], coord?.[2]],
           })
-        } />
+        }
+      />
       <NumberInput
         tickWhileDragging
         minValue={-Infinity}
@@ -94,7 +96,8 @@ export const EntryCoord = (props: EntryCoordProps) => {
             var: var_name,
             new_value: [coord?.[0], value, coord?.[2]],
           })
-        } />
+        }
+      />
       <NumberInput
         tickWhileDragging
         minValue={-Infinity}
@@ -106,7 +109,8 @@ export const EntryCoord = (props: EntryCoordProps) => {
             var: var_name,
             new_value: [coord?.[0], coord?.[1], value],
           })
-        } />
+        }
+      />
     </LabeledList.Item>
   );
 };
@@ -266,7 +270,8 @@ export const EntryTransform = (props: EntryTransformProps) => {
                     i === index ? value : x,
                   ),
                 })
-              } />
+              }
+            />
           ))}
         </Stack.Item>
       </Stack>
@@ -308,7 +313,8 @@ export const EntryIcon = (props: EntryIconStateProps) => {
                       var_mod: P_DATA_ICON_WEIGHT,
                       new_value: [icon_name, value],
                     })
-                  } />
+                  }
+                />
               </Stack.Item>
               <Button
                 startIcon="minus"
@@ -397,7 +403,8 @@ export const EntryIconState = (props: EntryIconStateProps) => {
                       var: var_name,
                       new_value: editWeightOf(icon_state, iconstate, value),
                     })
-                  } />
+                  }
+                />
               </Stack.Item>
               <Stack.Item>
                 <Button

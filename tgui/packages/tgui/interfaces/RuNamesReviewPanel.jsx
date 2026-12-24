@@ -1,6 +1,11 @@
 /** biome-ignore-all lint/complexity/useLiteralKeys: <explanation> */
 /** biome-ignore-all lint/style/useTemplate: <explanation> */
-import { Button, Collapsible, LabeledList, Stack } from 'tgui-modern/components';
+import {
+  Button,
+  Collapsible,
+  LabeledList,
+  Stack,
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

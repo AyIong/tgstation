@@ -62,11 +62,14 @@ export const StationAlertConsoleContent = (props) => {
                         act('select_camera', {
                           alert: alert.ref,
                         })
-                      }>{alert.cameras === 1
+                      }
+                    >
+                      {alert.cameras === 1
                         ? `${alert.cameras} Camera`
                         : alert.cameras > 1
                           ? `${alert.cameras} Cameras`
-                          : 'No Camera'}</Button>
+                          : 'No Camera'}
+                    </Button>
                   </Stack.Item>
                 )}
               </Stack>

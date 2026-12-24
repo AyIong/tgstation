@@ -267,7 +267,10 @@ export const MutationInfo = (props) => {
                       mutref: mutation.ByondRef,
                       source: mutation.Source,
                     })
-                  }>Сохранить в консоль</Button>
+                  }
+                >
+                  Сохранить в консоль
+                </Button>
               </Stack.Item>
             )}
             {['console', 'occupant'].includes(mutation.Source) && (
@@ -287,7 +290,10 @@ export const MutationInfo = (props) => {
                       mutref: mutation.ByondRef,
                       source: mutation.Source,
                     })
-                  }>Записать на диск</Button>
+                  }
+                >
+                  Записать на диск
+                </Button>
               </Stack.Item>
             )}
             {['console', 'disk', 'injector'].includes(mutation.Source) && (
@@ -299,11 +305,16 @@ export const MutationInfo = (props) => {
                     act(`delete_${mutation.Source}_mut`, {
                       mutref: mutation.ByondRef,
                     })
-                  }>{{
-                    console: 'Удалить из консоли',
-                    disk: 'Удалить с диска',
-                    injector: 'Удалить из инъектора',
-                  }[mutation.Source]}</Button>
+                  }
+                >
+                  {
+                    {
+                      console: 'Удалить из консоли',
+                      disk: 'Удалить с диска',
+                      injector: 'Удалить из инъектора',
+                    }[mutation.Source]
+                  }
+                </Button>
               </Stack.Item>
             )}
             {(mutation.Class === MUT_EXTRA ||
@@ -314,7 +325,10 @@ export const MutationInfo = (props) => {
                     act('nullify', {
                       mutref: mutation.ByondRef,
                     })
-                  }>Подавить</Button>
+                  }
+                >
+                  Подавить
+                </Button>
               </Stack.Item>
             )}
           </Stack>

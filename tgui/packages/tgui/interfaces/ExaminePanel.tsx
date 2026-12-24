@@ -70,7 +70,8 @@ export const ExaminePanel = () => {
                           setSelectedIndex(
                             (index + portraits.length - 1) % portraits.length,
                           )
-                        } />
+                        }
+                      />
                     </Stack.Item>
                     <Stack.Item aria-live="polite">
                       {index + 1} / {portraits.length}
@@ -82,7 +83,8 @@ export const ExaminePanel = () => {
                         aria-label="Следующий портрет"
                         onClick={() =>
                           setSelectedIndex((index + 1) % portraits.length)
-                        } />
+                        }
+                      />
                     </Stack.Item>
                   </Stack>
                 )

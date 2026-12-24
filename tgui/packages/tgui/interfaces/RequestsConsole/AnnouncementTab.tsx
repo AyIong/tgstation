@@ -40,13 +40,19 @@ export const AnnouncementTab = (props) => {
             }
             act('send_announcement', { message: messageText });
             setMessageText('');
-          }}>Send announcement</Button>
+          }}
+        >
+          Send announcement
+        </Button>
         <Button
           startIcon="trash-can"
           onClick={() => {
             act('clear_authentication');
             setMessageText('');
-          }}>Discard announcement</Button>
+          }}
+        >
+          Discard announcement
+        </Button>
       </Section>
     </Section>
   );

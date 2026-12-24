@@ -158,7 +158,8 @@ const EjectButton = (props: EjectButtonProps) => {
         amount > sheets && 'Fabricator__PrintAmount--disabled',
       ])}
       onClick={() => onEject(amount)}
-    >×{amount}
+    >
+      ×{amount}
     </Button>
   );
 };

@@ -29,7 +29,10 @@ export const BodyEntry = (props) => {
         <Button
           selected={body.occupied === 'owner'}
           color={body.occupied === 'stranger' && 'bad'}
-          onClick={() => swapFunc()}>{occupiedMap[body.occupied]}</Button>
+          onClick={() => swapFunc()}
+        >
+          {occupiedMap[body.occupied]}
+        </Button>
       }
     >
       <LabeledList>

@@ -59,7 +59,7 @@ export const ErtManager = (props) => {
                   setTabIndex(0);
                 }}
                 icon={{
-                  name: 'ambulance'
+                  name: 'ambulance',
                 }}
               >
                 Send ERT
@@ -71,7 +71,7 @@ export const ErtManager = (props) => {
                   setTabIndex(1);
                 }}
                 icon={{
-                  name: 'book'
+                  name: 'book',
                 }}
               >
                 Read ERT Requests
@@ -83,7 +83,7 @@ export const ErtManager = (props) => {
                   setTabIndex(2);
                 }}
                 icon={{
-                  name: 'times'
+                  name: 'times',
                 }}
               >
                 Deny ERT

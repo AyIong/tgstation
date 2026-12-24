@@ -37,8 +37,7 @@ export function AtomContent(props: Props) {
 
   // add a tooltip to recursively show the recipe for this atom
   return (
-    <// `|| undefined` is used to avoid passing `false`.
-    Popup
+    <Popup
       // The component treats `false` as `closed`,
       // whereas `undefined` means "not controlled",
       // allowing it to open and close normally.
@@ -112,7 +111,8 @@ export function AtomContent(props: Props) {
           />
         </Box>
       }
-      position="bottom">
+      position="bottom"
+    >
       {/* hover doesn't work without this box wrapper */}
       <Box>
         <AtomContentInner

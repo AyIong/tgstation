@@ -304,9 +304,11 @@ export function IllustratedBook() {
                               !data.readingPage &&
                               !!(page.text.trim() || page.caption?.trim()) && (
                                 <Button
-                                  startIcon={data.readAloudVoiceEnabled
-                                    ? 'volume-high'
-                                    : 'comment'}
+                                  startIcon={
+                                    data.readAloudVoiceEnabled
+                                      ? 'volume-high'
+                                      : 'comment'
+                                  }
                                   aria-label={`${readLabel} · страница ${number}`}
                                   tooltip={
                                     data.readAloudVoiceEnabled
@@ -416,7 +418,8 @@ export function IllustratedBook() {
               <Button
                 endIcon="chevron-right"
                 disabled={!!draft || current === lastSpread}
-                onClick={() => turn(current + 1)}>
+                onClick={() => turn(current + 1)}
+              >
                 Вперёд
               </Button>
             </nav>

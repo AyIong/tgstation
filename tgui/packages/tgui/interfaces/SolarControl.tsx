@@ -121,7 +121,9 @@ export const SolarControl = (props) => {
         <Section
           title="Controls"
           buttons={
-            <Button startIcon="sync" onClick={() => act('refresh')}>Scan for new hardware</Button>
+            <Button startIcon="sync" onClick={() => act('refresh')}>
+              Scan for new hardware
+            </Button>
           }
         >
           <LabeledList>
@@ -129,16 +131,25 @@ export const SolarControl = (props) => {
               <Button
                 startIcon="times"
                 selected={tracking_state === 0}
-                onClick={() => act('tracking', { mode: 0 })}>Off</Button>
+                onClick={() => act('tracking', { mode: 0 })}
+              >
+                Off
+              </Button>
               <Button
                 startIcon="clock-o"
                 selected={tracking_state === 1}
-                onClick={() => act('tracking', { mode: 1 })}>Timed</Button>
+                onClick={() => act('tracking', { mode: 1 })}
+              >
+                Timed
+              </Button>
               <Button
                 startIcon="sync"
                 selected={tracking_state === 2}
                 disabled={!connected_tracker}
-                onClick={() => act('tracking', { mode: 2 })}>Auto</Button>
+                onClick={() => act('tracking', { mode: 2 })}
+              >
+                Auto
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Azimuth">
               <Icon mr={1} name="arrow-up" rotation={azimuth_current} />
@@ -151,7 +162,8 @@ export const SolarControl = (props) => {
                   minValue={-360}
                   maxValue={+720}
                   value={azimuth_current}
-                  onChange={(value) => act('azimuth', { value })} />
+                  onChange={(value) => act('azimuth', { value })}
+                />
               )}
               {tracking_state === 1 && (
                 <NumberInput
@@ -166,7 +178,8 @@ export const SolarControl = (props) => {
                     const sign = Math.sign(rate) > 0 ? '+' : '-';
                     return sign + Math.abs(rate);
                   }}
-                  onChange={(value) => act('azimuth_rate', { value })} />
+                  onChange={(value) => act('azimuth_rate', { value })}
+                />
               )}
               {tracking_state === 2 && (
                 <Box inline color="label" mt="3px">

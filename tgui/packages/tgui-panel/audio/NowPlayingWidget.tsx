@@ -5,7 +5,13 @@
  */
 
 import { useAtomValue } from 'jotai';
-import { Button, Collapsible, Stack, Knob, Section } from 'tgui-modern/components';
+import {
+  Button,
+  Collapsible,
+  Knob,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import { toFixed } from 'tgui-modern/math';
 import { useSettings } from '../settings/use-settings';
 import { metaAtom, playingAtom } from './atoms';
@@ -84,7 +90,11 @@ export function NowPlayingWidget(props) {
       )}
       {playing && (
         <Stack.Item mx={0.5} fontSize="0.9em">
-          <Button tooltip="Stop" startIcon="stop" onClick={() => player.stop()} />
+          <Button
+            tooltip="Stop"
+            startIcon="stop"
+            onClick={() => player.stop()}
+          />
         </Stack.Item>
       )}
       <Stack.Item mx={0.5} fontSize="0.9em">
@@ -99,7 +109,8 @@ export function NowPlayingWidget(props) {
               adminMusicVolume: value,
             });
             player.setVolume(value);
-          }} />
+          }}
+        />
       </Stack.Item>
     </Stack>
   );

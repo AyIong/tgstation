@@ -226,7 +226,11 @@ function ControlPanel(props: ControlProps) {
             </Button>
           </>
         )}
-        <Button startIcon="sign-out-alt" color="bad" onClick={() => act('log-out')}>
+        <Button
+          startIcon="sign-out-alt"
+          color="bad"
+          onClick={() => act('log-out')}
+        >
           Log Out
         </Button>
       </Stack.Item>

@@ -2,12 +2,12 @@ import {
   AnimatedNumber,
   Box,
   Button,
+  Divider,
   Icon,
   LabeledList,
   ProgressBar,
   Section,
   Stack,
-  Divider,
 } from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../backend';
@@ -98,7 +98,10 @@ const MedicalKioskScanButton = (props) => {
               act(`beginScan_${index}`);
             }
             setScanIndex(index);
-          }}>{name}</Button>
+          }}
+        >
+          {name}
+        </Button>
       </Stack.Item>
     </Stack>
   );
@@ -126,7 +129,10 @@ const MedicalKioskInstructions = (props) => {
         `}
         startIcon="sync"
         color="average"
-        onClick={() => act('clearTarget')}>Reset Scanner</Button>
+        onClick={() => act('clearTarget')}
+      >
+        Reset Scanner
+      </Button>
     </Section>
   );
 };

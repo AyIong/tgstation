@@ -51,7 +51,10 @@ export const HypnoChair = (props) => {
               <Button
                 startIcon={data.open ? 'unlock' : 'lock'}
                 color={data.open ? 'primary' : 'red'}
-                onClick={() => act('door')}>{data.open ? 'Open' : 'Closed'}</Button>
+                onClick={() => act('door')}
+              >
+                {data.open ? 'Open' : 'Closed'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Trigger Phrase">
               <Input
@@ -64,9 +67,14 @@ export const HypnoChair = (props) => {
               />
             </LabeledList.Item>
             <LabeledList.Item label="Interrogate Occupant">
-              <Button startIcon="code-branch" onClick={() => act('interrogate')}>{data.interrogating
+              <Button
+                startIcon="code-branch"
+                onClick={() => act('interrogate')}
+              >
+                {data.interrogating
                   ? 'Interrupt Interrogation'
-                  : 'Begin Enhanced Interrogation'}</Button>
+                  : 'Begin Enhanced Interrogation'}
+              </Button>
               {data.interrogating === 1 && (
                 <Icon name="cog" color="orange" animation="spin" />
               )}

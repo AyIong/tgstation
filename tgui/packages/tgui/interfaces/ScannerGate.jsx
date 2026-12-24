@@ -82,7 +82,10 @@ const ScannerGateControl = (props) => {
         scan_mode !== 'Off' && (
           <Button
             startIcon="arrow-left"
-            onClick={() => act('set_mode', { new_mode: 'Off' })}>back</Button>
+            onClick={() => act('set_mode', { new_mode: 'Off' })}
+          >
+            back
+          </Button>
         )
       }
     >
@@ -97,12 +100,24 @@ const ScannerGateOff = (props) => {
     <>
       <Box mb={2}>Select a scanning mode below.</Box>
       <Box>
-        <Button onClick={() => act('set_mode', { new_mode: 'Wanted' })}>Wanted</Button>
-        <Button onClick={() => act('set_mode', { new_mode: 'Guns' })}>Guns</Button>
-        <Button onClick={() => act('set_mode', { new_mode: 'Mindshield' })}>Mindshield</Button>
-        <Button onClick={() => act('set_mode', { new_mode: 'Disease' })}>Disease</Button>
-        <Button onClick={() => act('set_mode', { new_mode: 'Species' })}>Species</Button>
-        <Button onClick={() => act('set_mode', { new_mode: 'Nutrition' })}>Nutrition</Button>
+        <Button onClick={() => act('set_mode', { new_mode: 'Wanted' })}>
+          Wanted
+        </Button>
+        <Button onClick={() => act('set_mode', { new_mode: 'Guns' })}>
+          Guns
+        </Button>
+        <Button onClick={() => act('set_mode', { new_mode: 'Mindshield' })}>
+          Mindshield
+        </Button>
+        <Button onClick={() => act('set_mode', { new_mode: 'Disease' })}>
+          Disease
+        </Button>
+        <Button onClick={() => act('set_mode', { new_mode: 'Species' })}>
+          Species
+        </Button>
+        <Button onClick={() => act('set_mode', { new_mode: 'Nutrition' })}>
+          Nutrition
+        </Button>
       </Box>
     </>
   );
@@ -168,7 +183,10 @@ const ScannerGateDisease = (props) => {
               act('set_disease_threshold', {
                 new_threshold: threshold,
               })
-            }>{threshold}</Button.Checkbox>
+            }
+          >
+            {threshold}
+          </Button.Checkbox>
         ))}
       </Box>
       <ScannerGateMode />
@@ -232,7 +250,10 @@ const ScannerGateNutrition = (props) => {
               act('set_target_nutrition', {
                 new_nutrition: nutrition.name,
               })
-            }>{nutrition.name}</Button.Checkbox>
+            }
+          >
+            {nutrition.name}
+          </Button.Checkbox>
         ))}
       </Box>
       <ScannerGateMode />
@@ -249,7 +270,10 @@ const ScannerGateMode = (props) => {
         <Button
           startIcon={reverse ? 'random' : 'long-arrow-alt-right'}
           onClick={() => act('toggle_reverse')}
-          color={reverse ? 'bad' : 'good'}>{reverse ? 'Inverted' : 'Default'}</Button>
+          color={reverse ? 'bad' : 'good'}
+        >
+          {reverse ? 'Inverted' : 'Default'}
+        </Button>
       </LabeledList.Item>
     </LabeledList>
   );

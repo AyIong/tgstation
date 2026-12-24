@@ -55,7 +55,10 @@ export const CTFPanel = (props) => {
                       act('jump', {
                         refs: team.refs,
                       })
-                    }>Jump</Button>
+                    }
+                  >
+                    Jump
+                  </Button>
 
                   <Button
                     fontSize="18px"
@@ -65,7 +68,10 @@ export const CTFPanel = (props) => {
                       act('join', {
                         refs: team.refs,
                       })
-                    }>Join</Button>
+                    }
+                  >
+                    Join
+                  </Button>
                 </Section>
               </Stack.Item>
             ))}

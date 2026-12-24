@@ -22,7 +22,9 @@ export const MechBayPowerConsole = (props) => {
           title="Mech status"
           textAlign="center"
           buttons={
-            <Button startIcon="sync" onClick={() => act('reconnect')}>Sync</Button>
+            <Button startIcon="sync" onClick={() => act('reconnect')}>
+              Sync
+            </Button>
           }
         >
           <LabeledList>

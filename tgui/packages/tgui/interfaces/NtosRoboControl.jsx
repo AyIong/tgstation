@@ -35,7 +35,7 @@ export const NtosRoboControl = (props) => {
           <Tabs>
             <Tabs.Tab
               icon={{
-                name: 'robot'
+                name: 'robot',
               }}
               lineHeight="23px"
               selected={tab_main === 1}
@@ -45,7 +45,7 @@ export const NtosRoboControl = (props) => {
             </Tabs.Tab>
             <Tabs.Tab
               icon={{
-                name: 'hammer'
+                name: 'hammer',
               }}
               lineHeight="23px"
               selected={tab_main === 2}
@@ -147,7 +147,8 @@ export const RobotInfo = (props) => {
                 })
               }
               tooltipPosition="bottom"
-              tooltipAlign="start" />
+              tooltipAlign="start"
+            />
           </>
         )
       }
@@ -193,28 +194,40 @@ export const RobotInfo = (props) => {
                   act('destination', {
                     robot: mule.mule_ref,
                   })
-                }>Set Destination</Button>
+                }
+              >
+                Set Destination
+              </Button>
               <Button
                 fluid
                 onClick={() =>
                   act('setid', {
                     robot: mule.mule_ref,
                   })
-                }>Set ID</Button>
+                }
+              >
+                Set ID
+              </Button>
               <Button
                 fluid
                 onClick={() =>
                   act('sethome', {
                     robot: mule.mule_ref,
                   })
-                }>Set Home</Button>
+                }
+              >
+                Set Home
+              </Button>
               <Button
                 fluid
                 onClick={() =>
                   act('unload', {
                     robot: mule.mule_ref,
                   })
-                }>Unload Cargo</Button>
+                }
+              >
+                Unload Cargo
+              </Button>
               <Button.Checkbox
                 fluid
                 checked={mule.autoReturn}
@@ -222,7 +235,10 @@ export const RobotInfo = (props) => {
                   act('autoret', {
                     robot: mule.mule_ref,
                   })
-                }>Auto Return</Button.Checkbox>
+                }
+              >
+                Auto Return
+              </Button.Checkbox>
               <Button.Checkbox
                 fluid
                 checked={mule.autoPickup}
@@ -230,7 +246,10 @@ export const RobotInfo = (props) => {
                   act('autopick', {
                     robot: mule.mule_ref,
                   })
-                }>Auto Pickup</Button.Checkbox>
+                }
+              >
+                Auto Pickup
+              </Button.Checkbox>
               <Button.Checkbox
                 fluid
                 checked={mule.reportDelivery}
@@ -238,7 +257,10 @@ export const RobotInfo = (props) => {
                   act('report', {
                     robot: mule.mule_ref,
                   })
-                }>Delivery Report</Button.Checkbox>
+                }
+              >
+                Delivery Report
+              </Button.Checkbox>
             </>
           )}
           {!mule && (
@@ -249,28 +271,40 @@ export const RobotInfo = (props) => {
                   act('patroloff', {
                     robot: robot.bot_ref,
                   })
-                }>Stop Patrol</Button>
+                }
+              >
+                Stop Patrol
+              </Button>
               <Button
                 fluid
                 onClick={() =>
                   act('patrolon', {
                     robot: robot.bot_ref,
                   })
-                }>Start Patrol</Button>
+                }
+              >
+                Start Patrol
+              </Button>
               <Button
                 fluid
                 onClick={() =>
                   act('summon', {
                     robot: robot.bot_ref,
                   })
-                }>Summon</Button>
+                }
+              >
+                Summon
+              </Button>
               <Button
                 fluid
                 onClick={() =>
                   act('ejectpai', {
                     robot: robot.bot_ref,
                   })
-                }>Eject PAi</Button>
+                }
+              >
+                Eject PAi
+              </Button>
             </>
           )}
         </Stack.Item>

@@ -68,7 +68,9 @@ export const BountyBoardContent = (props) => {
       <Section
         title={'User Details'}
         buttons={
-          <Button startIcon="power-off" onClick={() => act('clear')}>Reset Account</Button>
+          <Button startIcon="power-off" onClick={() => act('clear')}>
+            Reset Account
+          </Button>
         }
       >
         <UserDetails />
@@ -94,7 +96,10 @@ export const BountyBoardContent = (props) => {
                         act('apply', {
                           request: request.acc_number,
                         })
-                      }>Apply</Button>
+                      }
+                    >
+                      Apply
+                    </Button>
                     <Button
                       fluid
                       startIcon="trash-alt"
@@ -103,7 +108,10 @@ export const BountyBoardContent = (props) => {
                         act('deleteRequest', {
                           request: request.acc_number,
                         })
-                      }>Delete</Button>
+                      }
+                    >
+                      Delete
+                    </Button>
                   </Stack.Item>
                 </Stack>
                 <BlockQuote pt={1} align="center">
@@ -172,11 +180,15 @@ export const BountyBoardContent = (props) => {
                     act('bountyVal', {
                       bountyval: value,
                     })
-                  } />
+                  }
+                />
                 <Button
                   startIcon="print"
                   disabled={user.name === 'Unknown'}
-                  onClick={() => act('createBounty')}>Submit bounty</Button>
+                  onClick={() => act('createBounty')}
+                >
+                  Submit bounty
+                </Button>
               </Box>
             </Section>
           </Collapsible>

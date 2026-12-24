@@ -316,7 +316,8 @@ export function CreateObjectSettings(props: CreateObjectSettingsProps) {
                       value={direction}
                       format={(value) => dirValues[value].toString()}
                       onChange={(value, e) => updateDirection(value)}
-                      disabled={isAnyPreciseModeActive} />
+                      disabled={isAnyPreciseModeActive}
+                    />
                   </Stack.Item>
                 </Stack>
               </Table.Cell>
@@ -418,10 +419,12 @@ export function CreateObjectSettings(props: CreateObjectSettingsProps) {
                       width: '22px',
                       lineHeight: '22px',
                     }}
-                    startIcon={spawnLocation === 'At a marked object' ||
-                    spawnLocation === 'In the marked object'
-                      ? 'thumbtack'
-                      : 'eye-dropper'}
+                    startIcon={
+                      spawnLocation === 'At a marked object' ||
+                      spawnLocation === 'In the marked object'
+                        ? 'thumbtack'
+                        : 'eye-dropper'
+                    }
                     onClick={() => {
                       act('toggle-precise-mode', {
                         newPreciseType:

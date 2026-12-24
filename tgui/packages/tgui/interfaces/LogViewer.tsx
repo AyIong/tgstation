@@ -100,7 +100,8 @@ const CategoryBar = (props: CategoryBarProps) => {
           value={categorySearch}
           onChange={setCategorySearch}
         />
-      }>
+      }
+    >
       <Stack>
         {/** these are not in stack items to have them directly next to eachother */}
         <Button

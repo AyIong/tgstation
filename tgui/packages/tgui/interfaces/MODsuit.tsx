@@ -185,7 +185,8 @@ const ConfigureNumberEntry = (props) => {
           value: value,
           ref: module_ref,
         })
-      } />
+      }
+    />
   );
 };
 
@@ -395,7 +396,10 @@ const SuitStatusSection = (props) => {
         <Button
           startIcon="power-off"
           color={active ? 'good' : 'primary'}
-          onClick={() => act('activate')}>{status}</Button>
+          onClick={() => act('activate')}
+        >
+          {status}
+        </Button>
       }
     >
       <LabeledList>
@@ -414,7 +418,10 @@ const SuitStatusSection = (props) => {
           <Button
             startIcon={locked ? 'lock' : 'lock-open'}
             color={locked ? 'good' : 'primary'}
-            onClick={() => act('lock')}>{locked ? 'Locked' : 'Unlocked'}</Button>
+            onClick={() => act('lock')}
+          >
+            {locked ? 'Locked' : 'Unlocked'}
+          </Button>
         </LabeledList.Item>
         <LabeledList.Item label="MODLink">
           <Button
@@ -422,11 +429,14 @@ const SuitStatusSection = (props) => {
             color={link_call ? 'good' : 'primary'}
             disabled={!link_freq}
             tooltip={link_freq ? '' : 'Set a frequency with a multitool!'}
-            onClick={() => act('call')}>{link_freq
+            onClick={() => act('call')}
+          >
+            {link_freq
               ? link_call
                 ? `Calling (${link_call})`
                 : `Call (${link_id})`
-              : 'Frequency Unset'}</Button>
+              : 'Frequency Unset'}
+          </Button>
         </LabeledList.Item>
         {!!open && (
           <LabeledList.Item label="Cover">
@@ -441,7 +451,13 @@ const SuitStatusSection = (props) => {
         {!!ai_name && (
           <LabeledList.Item label="pAI Control">
             {has_pai && (
-              <Button startIcon="eject" disabled={is_ai} onClick={() => act('eject_pai')}>Eject pAI</Button>
+              <Button
+                startIcon="eject"
+                disabled={is_ai}
+                onClick={() => act('eject_pai')}
+              >
+                Eject pAI
+              </Button>
             )}
           </LabeledList.Item>
         )}
@@ -495,7 +511,10 @@ const ModParts = (props) => {
               <Button
                 selected={part.deployed}
                 startIcon={part.deployed ? 'arrow-down' : 'arrow-up'}
-                onClick={() => act('deploy', { ref: part.ref })}>{part.deployed ? 'Retract' : 'Deploy'}</Button>
+                onClick={() => act('deploy', { ref: part.ref })}
+              >
+                {part.deployed ? 'Retract' : 'Deploy'}
+              </Button>
             }
           >
             {part.name}
@@ -734,11 +753,13 @@ const ModuleSection = (props) => {
                 <Table.Cell width={1}>
                   <Button
                     onClick={() => act('select', { ref: module.ref })}
-                    startIcon={module.module_type === 3
-                      ? module.module_active
-                        ? 'check-square-o'
-                        : 'square-o'
-                      : 'power-off'}
+                    startIcon={
+                      module.module_type === 3
+                        ? module.module_active
+                          ? 'check-square-o'
+                          : 'square-o'
+                        : 'power-off'
+                    }
                     selected={module.module_active}
                     tooltip={moduleTypeAction(module.module_type)}
                     tooltipPosition="left"

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import {
   Box,
   Button,
@@ -7,7 +8,6 @@ import {
   Stack,
   Table,
 } from 'tgui-modern/components';
-import { useMemo } from 'react';
 import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
@@ -113,7 +113,11 @@ export function RoundstartRoster() {
             </Section>
           </Stack.Item>
           <Stack.Item textAlign="center">
-            <Button startIcon="plus" disabled={!editable} onClick={() => act('add')}>
+            <Button
+              startIcon="plus"
+              disabled={!editable}
+              onClick={() => act('add')}
+            >
               Добавить участника
             </Button>
           </Stack.Item>

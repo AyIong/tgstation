@@ -39,7 +39,10 @@ export const ThermoMachine = (props) => {
             <Button
               startIcon={data.on ? 'power-off' : 'times'}
               selected={data.on}
-              onClick={() => act('power')}>{data.on ? 'On' : 'Off'}</Button>
+              onClick={() => act('power')}
+            >
+              {data.on ? 'On' : 'Off'}
+            </Button>
           }
         >
           <LabeledList>
@@ -56,7 +59,8 @@ export const ThermoMachine = (props) => {
                   act('target', {
                     target: value,
                   })
-                } />
+                }
+              />
             </LabeledList.Item>
             <LabeledList.Item label="Presets">
               <Button

@@ -34,7 +34,10 @@ const GravityGeneratorContent = (props) => {
             startIcon={breaker ? 'power-off' : 'times'}
             selected={breaker}
             disabled={!operational}
-            onClick={() => act('gentoggle')}>{breaker ? 'On' : 'Off'}</Button>
+            onClick={() => act('gentoggle')}
+          >
+            {breaker ? 'On' : 'Off'}
+          </Button>
         </LabeledList.Item>
         <LabeledList.Item label="Gravity Charge">
           <ProgressBar

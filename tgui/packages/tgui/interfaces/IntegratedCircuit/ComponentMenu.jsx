@@ -101,7 +101,12 @@ export class ComponentMenu extends Component {
         {...rest}
         fill
         buttons={
-          <Button startIcon="times" variant="transparent" mr={2} onClick={onClose} />
+          <Button
+            startIcon="times"
+            variant="transparent"
+            mr={2}
+            onClick={onClose}
+          />
         }
         onMouseUp={(event) => {
           event.preventDefault();
@@ -172,7 +177,10 @@ export class ComponentMenu extends Component {
                         currentLimit: currentLimit + 5,
                       })
                     }
-                    fluid>Show More</Button>
+                    fluid
+                  >
+                    Show More
+                  </Button>
                 </Stack.Item>
               )}
             </Stack>

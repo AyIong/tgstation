@@ -42,13 +42,17 @@ export const SentienceFunBalloon = (props) => {
                     act('effect_range', {
                       updated_range: value,
                     })
-                  } />
+                  }
+                />
               </LabeledList.Item>
               <LabeledList.Item label="Make group into antagonists?">
                 <Button.Checkbox
                   startIcon={data.antag ? 'user-secret' : 'times'}
                   selected={data.antag}
-                  onClick={() => act('select_antag')}>{data.antag ? 'Yes' : 'No'}</Button.Checkbox>
+                  onClick={() => act('select_antag')}
+                >
+                  {data.antag ? 'Yes' : 'No'}
+                </Button.Checkbox>
               </LabeledList.Item>
             </LabeledList>
           </Section>
@@ -58,7 +62,10 @@ export const SentienceFunBalloon = (props) => {
               startIcon="magic"
               color="good"
               textAlign="center"
-              onClick={() => act('pop')}>Pop Balloon</Button.Confirm>
+              onClick={() => act('pop')}
+            >
+              Pop Balloon
+            </Button.Confirm>
           </Section>
         </Stack>
       </Window.Content>

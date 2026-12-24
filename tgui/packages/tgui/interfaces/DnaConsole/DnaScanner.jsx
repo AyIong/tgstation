@@ -31,7 +31,9 @@ const DnaScannerButtons = (props) => {
     scrambleSeconds,
   } = data;
   if (!isScannerConnected) {
-    return (<Button onClick={() => act('connect_scanner')}>Подключить сканер</Button>);
+    return (
+      <Button onClick={() => act('connect_scanner')}>Подключить сканер</Button>
+    );
   }
   return (
     <>
@@ -58,8 +60,13 @@ const DnaScannerButtons = (props) => {
         }
         color={scannerLocked && 'bad'}
         disabled={scannerOpen}
-        onClick={() => act('toggle_lock')}>{scannerLocked ? 'Отпереть' : 'Запереть'}</Button>
-      <Button disabled={scannerLocked} onClick={() => act('toggle_door')}>{scannerOpen ? 'Закрыть' : 'Открыть'}</Button>
+        onClick={() => act('toggle_lock')}
+      >
+        {scannerLocked ? 'Отпереть' : 'Запереть'}
+      </Button>
+      <Button disabled={scannerLocked} onClick={() => act('toggle_door')}>
+        {scannerOpen ? 'Закрыть' : 'Открыть'}
+      </Button>
     </>
   );
 };

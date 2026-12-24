@@ -316,13 +316,14 @@ function CraftButton(props: CraftProps) {
                 ? 'utensils'
                 : 'hammer',
 
-            animation: !!busy ? 'spin' : undefined
+            animation: busy ? 'spin' : undefined,
           }}
           onClick={() =>
             act('make', {
               recipe: item.ref,
             })
-          }>
+          }
+        >
           {buttonText ?? 'Make'}
         </Button>
       </Stack.Item>
@@ -337,13 +338,14 @@ function CraftButton(props: CraftProps) {
             disabled={!craftable || busy}
             startIcon={{
               name: 'repeat',
-              animation: !!busy ? 'spin' : undefined
+              animation: busy ? 'spin' : undefined,
             }}
             onClick={() =>
               act('make_mass', {
                 recipe: item.ref,
               })
-            } />
+            }
+          />
         )}
       </Stack.Item>
     </Stack>

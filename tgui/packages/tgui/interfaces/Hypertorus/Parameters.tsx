@@ -1,9 +1,9 @@
 import { useBackend } from 'tgui/backend';
 import {
-  Stack,
   LabeledControls,
   RoundGauge,
   Section,
+  Stack,
 } from 'tgui-modern/components';
 import { formatSiUnit } from 'tgui-modern/format';
 import { toFixed } from 'tgui-modern/math';

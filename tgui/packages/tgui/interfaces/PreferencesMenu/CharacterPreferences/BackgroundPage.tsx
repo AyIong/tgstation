@@ -166,7 +166,8 @@ function BackgroundCategory(props: {
           className="Background__current"
           endIcon="chevron-right"
           aria-label={`Выбор: ${preference.label}`}
-          onClick={() => setChoosing(true)}>
+          onClick={() => setChoosing(true)}
+        >
           {childName ? `${name} · ${childName}` : name || 'Не выбрано'}
         </Button>
         {preference.notes_preference && (
@@ -400,12 +401,14 @@ function BackgroundPicker(props: {
                           preview === root &&
                           (hasChild ? child === id : id === root)
                         }
-                        startIcon={preference.value === root &&
-                        (subfaction && subfaction.value !== 'none'
-                          ? subfaction.value === id
-                          : id === root)
-                          ? 'check'
-                          : undefined}
+                        startIcon={
+                          preference.value === root &&
+                          (subfaction && subfaction.value !== 'none'
+                            ? subfaction.value === id
+                            : id === root)
+                            ? 'check'
+                            : undefined
+                        }
                         aria-label={`Просмотреть: ${nameFor(id, root)}`}
                         onClick={() => {
                           setPreview(root);

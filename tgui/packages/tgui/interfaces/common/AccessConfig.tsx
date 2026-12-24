@@ -121,7 +121,7 @@ export function AccessConfig(props: ConfigProps) {
                   key={access.name}
                   color={color as string}
                   icon={{
-                    name: icon
+                    name: icon,
                   }}
                   selected={access.name === selectedAccessName}
                   onClick={() => setSelectedAccessName(access.name)}

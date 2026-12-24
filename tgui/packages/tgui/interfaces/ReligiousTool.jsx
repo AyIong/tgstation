@@ -182,13 +182,14 @@ const RiteTab = (props) => {
                   variant="transparent"
                   startIcon={{
                     name: 'arrow-right',
-                    color: ALIGNMENT2COLOR[alignment]
+                    color: ALIGNMENT2COLOR[alignment],
                   }}
                   onClick={() =>
                     act('perform_rite', {
                       path: rite.path,
                     })
-                  }>
+                  }
+                >
                   Invoke
                 </Button>
               }

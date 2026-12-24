@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { Box, DmIcon, ImageButton, Input, Section, Stack } from 'tgui-modern/components';
+import {
+  Box,
+  DmIcon,
+  ImageButton,
+  Input,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -113,13 +120,18 @@ const OptionsList = ({ options }: { options: CoreDisplayOption[] }) => {
       {options.map((option) => (
         <ImageButton
           key={option.name}
-          dmIcon={option.icon && option.icon_state ? {
-            icon: option.icon,
-            icon_state: option.icon_state
-          } : undefined}
+          dmIcon={
+            option.icon && option.icon_state
+              ? {
+                  icon: option.icon,
+                  icon_state: option.icon_state,
+                }
+              : undefined
+          }
           onClick={() => act('select_option', { option: option.name })}
           imageSize={64}
-          tooltip={option.name}>
+          tooltip={option.name}
+        >
           {option.name}
         </ImageButton>
       ))}

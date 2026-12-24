@@ -1,6 +1,12 @@
 import { sortBy } from 'es-toolkit';
 import { useState } from 'react';
-import { Stack, Input, Section, Tabs, VirtualList } from 'tgui-modern/components';
+import {
+  Input,
+  Section,
+  Stack,
+  Tabs,
+  VirtualList,
+} from 'tgui-modern/components';
 
 import { useRemappedBackend } from './helpers';
 import { TechNode } from './nodes/TechNode';

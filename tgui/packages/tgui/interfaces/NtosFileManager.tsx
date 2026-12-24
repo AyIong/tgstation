@@ -162,7 +162,8 @@ const PrintDialog = (props: PrintDialogProps) => {
                       minValue={image_width > width ? -maxOffsetX : minOffsetX}
                       maxValue={image_width > width ? -minOffsetX : maxOffsetX}
                       value={image_width > width ? -offsetX : offsetX}
-                      onChange={value => setOffsetX(image_width > width ? -value : value)
+                      onChange={(value) =>
+                        setOffsetX(image_width > width ? -value : value)
                       }
                     />
                   </LabeledList.Item>
@@ -176,7 +177,8 @@ const PrintDialog = (props: PrintDialogProps) => {
                         image_height > height ? -minOffsetY : maxOffsetY
                       }
                       value={image_height > height ? -offsetY : offsetY}
-                      onChange={value => setOffsetY(image_height > height ? -value : value)
+                      onChange={(value) =>
+                        setOffsetY(image_height > height ? -value : value)
                       }
                     />
                   </LabeledList.Item>

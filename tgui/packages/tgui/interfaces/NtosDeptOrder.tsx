@@ -193,10 +193,15 @@ const DepartmentCatalog = () => {
         <Section fill scrollable>
           <Stack vertical>
             {tabCategory.packs.map((pack) => (
-                      <Stack.Item className="candystripe" key={pack.name}
-              style={{
-    backgroundColor: pack.highlight ? 'rgba(255, 255, 0, 0.15)' : undefined,
-  }}>
+              <Stack.Item
+                className="candystripe"
+                key={pack.name}
+                style={{
+                  backgroundColor: pack.highlight
+                    ? 'rgba(255, 255, 0, 0.15)'
+                    : undefined,
+                }}
+              >
                 <Stack fill>
                   <Stack.Item grow>
                     <Tooltip content={pack.desc}>

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
   Button,
-  Popup,
   ImageButton,
+  Popup,
   Section,
   Stack,
 } from 'tgui-modern/components';
@@ -30,14 +30,16 @@ export function TicketPanelEmoji(props) {
                     key={emoji}
                     asset={['chat16x16', `emoji-${emoji}`]}
                     imageSize={24}
-                    onClick={() => insertEmoji(`:${emoji}:`)} />
+                    onClick={() => insertEmoji(`:${emoji}:`)}
+                  />
                 ))}
             </Section>
           </Stack.Item>
         </Stack>
       }
       position="top"
-      align="end">
+      align="end"
+    >
       <div style={{ display: 'inline-flex' }}>
         <Button
           startIcon="smile"
@@ -45,7 +47,8 @@ export function TicketPanelEmoji(props) {
           tooltip="Эмодзи"
           selected={open}
           tooltipPosition="top"
-          tooltipAlign="end" />
+          tooltipAlign="end"
+        />
       </div>
     </Popup>
   );

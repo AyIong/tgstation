@@ -59,7 +59,10 @@ export const ReagentLookup = (props) => {
                   act('reagent_click', {
                     id: reagent.impureId,
                   })
-                }>{reagent.impureReagent}</Button>
+                }
+              >
+                {reagent.impureReagent}
+              </Button>
             </LabeledList.Item>
           )}
           {reagent.inverseReagent && (
@@ -72,7 +75,10 @@ export const ReagentLookup = (props) => {
                   act('reagent_click', {
                     id: reagent.inverseId,
                   })
-                }>{reagent.inverseReagent}</Button>
+                }
+              >
+                {reagent.inverseReagent}
+              </Button>
             </LabeledList.Item>
           )}
           {reagent.failedReagent && (
@@ -85,7 +91,10 @@ export const ReagentLookup = (props) => {
                   act('reagent_click', {
                     id: reagent.failedId,
                   })
-                }>{reagent.failedReagent}</Button>
+                }
+              >
+                {reagent.failedReagent}
+              </Button>
             </LabeledList.Item>
           )}
         </LabeledList>
@@ -106,7 +115,10 @@ export const ReagentLookup = (props) => {
             act('find_reagent_reaction', {
               id: reagent.id,
             })
-          }>Find associated reaction</Button>
+          }
+        >
+          Find associated reaction
+        </Button>
       </LabeledList.Item>
     </LabeledList>
   );

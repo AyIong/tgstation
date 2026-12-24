@@ -169,7 +169,10 @@ const CrimeDisplay = ({ item }: { item: Crime }) => {
                   crew_ref: crew_ref,
                   crime_ref: crime_ref,
                 })
-              }>Аннулировать</Button.Confirm>
+              }
+            >
+              Аннулировать
+            </Button.Confirm>
           </Box>
         ) : (
           <>

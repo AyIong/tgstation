@@ -42,7 +42,8 @@ export function LayoutToggle(props: Props) {
         tooltip={state === LAYOUT.Grid ? 'View as List' : 'View as Grid'}
         onClick={handleClick}
         tooltipPosition="bottom"
-        tooltipAlign="end" />
+        tooltipAlign="end"
+      />
     </Stack.Item>
   );
 }

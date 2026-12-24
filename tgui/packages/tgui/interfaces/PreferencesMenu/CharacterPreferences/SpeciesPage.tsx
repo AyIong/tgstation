@@ -112,7 +112,8 @@ function FoodList(props: FoodListProps) {
         </Box>
       }
       position="bottom"
-      align="end">
+      align="end"
+    >
       <Stack.Item>
         <Stack>
           {food.map((food) => {
@@ -182,7 +183,8 @@ function SpeciesPerk(props: SpeciesPerkProps) {
     <Tooltip
       content={<Section title={perk.name}>{perk.description}</Section>}
       position="right"
-      align="start">
+      align="start"
+    >
       <Stack className={classes([color, 'PreferencesMenu__Species__Perk'])}>
         <Icon name={perk.ui_icon} size={1.5} />
       </Stack>
@@ -271,7 +273,10 @@ function SpeciesPageInner(props: SpeciesPageInnerProps) {
                 title={
                   <Stack fill align="center">
                     <Stack.Item>
-                      <Button startIcon="arrow-left" onClick={props.onHandleClose} />
+                      <Button
+                        startIcon="arrow-left"
+                        onClick={props.onHandleClose}
+                      />
                     </Stack.Item>
                     <Stack.Item grow>{currentSpecies.name}</Stack.Item>
                     {currentSpecies.diet && (
@@ -381,7 +386,8 @@ function SpeciesPageInner(props: SpeciesPageInnerProps) {
                       </Box>
                     )
                   }
-                  onClick={() => setSpecies(speciesKey)}>
+                  onClick={() => setSpecies(speciesKey)}
+                >
                   {species.name}
                 </ImageButton>
               </Stack.Item>
@@ -423,7 +429,7 @@ function SpeciesPageInner(props: SpeciesPageInnerProps) {
             </Tabs.Tab>
             <Tabs.Tab
               icon={{
-                name: 'star'
+                name: 'star',
               }}
               selected={showPremium}
               onClick={() => setShowPremium(true)}

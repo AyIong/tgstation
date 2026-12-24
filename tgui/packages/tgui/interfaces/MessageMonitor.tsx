@@ -61,7 +61,9 @@ const RequestLogsScreen = (props) => {
           scrollable
           title="Requests"
           buttons={
-            <Button startIcon="home" onClick={() => act('return_home')}>Main Menu</Button>
+            <Button startIcon="home" onClick={() => act('return_home')}>
+              Main Menu
+            </Button>
           }
         >
           <Table>
@@ -105,7 +107,9 @@ const MessageLogsScreen = (props) => {
           scrollable
           title="Stored Messages"
           buttons={
-            <Button startIcon="home" onClick={() => act('return_home')}>Main Menu</Button>
+            <Button startIcon="home" onClick={() => act('return_home')}>
+              Main Menu
+            </Button>
           }
         >
           <Table>
@@ -174,13 +178,25 @@ const MainScreenAuth = (props: AuthScreenProps) => {
             onChange={setPassword}
             placeholder="Password"
           />
-          <Button onClick={() => act('auth', { auth_password: auth_password })}>Logout</Button>
+          <Button onClick={() => act('auth', { auth_password: auth_password })}>
+            Logout
+          </Button>
           <Button
             startIcon={status ? 'power-off' : 'times'}
             color={status ? 'green' : 'red'}
-            onClick={() => act('turn_server')}>{status ? 'ON' : 'OFF'}</Button>
+            onClick={() => act('turn_server')}
+          >
+            {status ? 'ON' : 'OFF'}
+          </Button>
           {is_malf === 1 && (
-            <Button startIcon="terminal" color="red" disabled onClick={() => act('hack')}>Hack</Button>
+            <Button
+              startIcon="terminal"
+              color="red"
+              disabled
+              onClick={() => act('hack')}
+            >
+              Hack
+            </Button>
           )}
         </Section>
       </Stack.Item>
@@ -191,13 +207,17 @@ const MainScreenAuth = (props: AuthScreenProps) => {
         </Table.Row>
         <Table.Row>
           <Table.Cell>
-            <Button onClick={() => act('view_message_logs')}>View Message Logs</Button>
+            <Button onClick={() => act('view_message_logs')}>
+              View Message Logs
+            </Button>
           </Table.Cell>
           <Table.Cell>Shows all messages that have been sent</Table.Cell>
         </Table.Row>
         <Table.Row>
           <Table.Cell>
-            <Button onClick={() => act('view_request_logs')}>View Request Console Logs</Button>
+            <Button onClick={() => act('view_request_logs')}>
+              View Request Console Logs
+            </Button>
           </Table.Cell>
           <Table.Cell>
             Shows all orders that were made in the cargo department
@@ -205,13 +225,17 @@ const MainScreenAuth = (props: AuthScreenProps) => {
         </Table.Row>
         <Table.Row>
           <Table.Cell>
-            <Button.Confirm onClick={() => act('clear_message_logs')}>Clear Message Logs</Button.Confirm>
+            <Button.Confirm onClick={() => act('clear_message_logs')}>
+              Clear Message Logs
+            </Button.Confirm>
           </Table.Cell>
           <Table.Cell>Clears message logs</Table.Cell>
         </Table.Row>
         <Table.Row>
           <Table.Cell>
-            <Button.Confirm onClick={() => act('clear_request_logs')}>Clear Request Console Logs</Button.Confirm>
+            <Button.Confirm onClick={() => act('clear_request_logs')}>
+              Clear Request Console Logs
+            </Button.Confirm>
           </Table.Cell>
           <Table.Cell>Clears request console logs</Table.Cell>
         </Table.Row>
@@ -225,7 +249,9 @@ const MainScreenAuth = (props: AuthScreenProps) => {
         )}
         <Table.Row>
           <Table.Cell>
-            <Button onClick={() => act('send_fake_message')}>Send Admin Message</Button>
+            <Button onClick={() => act('send_fake_message')}>
+              Send Admin Message
+            </Button>
           </Table.Cell>
           <Table.Cell>Sends a custom message to the user&apos;s PDA</Table.Cell>
         </Table.Row>
@@ -363,7 +389,9 @@ export const MessageMonitor = (props) => {
                 </NoticeBox>
               </Stack.Item>
               <Stack.Item>
-                <Button onClick={() => act('connect_server')}>Connect to server</Button>
+                <Button onClick={() => act('connect_server')}>
+                  Connect to server
+                </Button>
               </Stack.Item>
             </>
           )}

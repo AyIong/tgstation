@@ -21,7 +21,8 @@ export function Timing(props) {
             Reset all pod
             timings/delays`}
             tooltipPosition="bottom"
-            tooltipAlign="start" />
+            tooltipAlign="start"
+          />
           <Button
             variant="transparent"
             disabled={!effectReverse}

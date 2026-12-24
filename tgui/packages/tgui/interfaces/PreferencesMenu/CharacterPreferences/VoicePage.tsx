@@ -323,7 +323,8 @@ const SeedRow = (props: {
             onClick={(e) => {
               e.stopPropagation();
               act('listen', { seed: seed.name, phrase: selected_phrase });
-            }} />
+            }}
+          />
         </Stack.Item>
         <Stack.Item
           bold

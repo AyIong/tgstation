@@ -1,7 +1,7 @@
 import { Button } from 'tgui-modern/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { SeedTable, type SeedData, type TraitData } from './SeedTable';
+import { type SeedData, SeedTable, type TraitData } from './SeedTable';
 
 type SeedExtractorData = {
   seeds: SeedData[];
@@ -19,15 +19,24 @@ export const SeedExtractor = (props) => {
           seeds={data.seeds}
           trait_db={data.trait_db}
           cycle_seconds={data.cycle_seconds}
-          renderActions={(item) =>
+          renderActions={(item) => (
             <>
               <Button
                 startIcon="trash"
                 color="bad"
-                onClick={() => act('scrap', { item: item.key })}>Scrap</Button>
-              <Button startIcon="eject" ml={1} onClick={() => act('take', { item: item.key })}>Take</Button>
+                onClick={() => act('scrap', { item: item.key })}
+              >
+                Scrap
+              </Button>
+              <Button
+                startIcon="eject"
+                ml={1}
+                onClick={() => act('take', { item: item.key })}
+              >
+                Take
+              </Button>
             </>
-          }
+          )}
         />
       </Window.Content>
     </Window>

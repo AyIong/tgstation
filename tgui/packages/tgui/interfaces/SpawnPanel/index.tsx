@@ -3,12 +3,12 @@ import { Button, Modal, Section, Stack } from 'tgui-modern/components';
 import { fetchRetry } from 'tgui-modern/http';
 
 import { resolveAsset } from '../../assets';
+import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
 import { logger } from '../../logging';
 import { CreateObject } from './CreateObject';
 import { CreateObjectAdvancedSettings } from './CreateObjectAdvancedSettings';
 import type { CreateObjectData } from './types';
-import { useBackend } from '../../backend';
 
 export interface IconSettings {
   icon: string | null;
@@ -48,14 +48,23 @@ export function SpawnPanel() {
   };
 
   return (
-    <Window height={550} title="Spawn Panel" width={500} theme="admin"
+    <Window
+      height={550}
+      title="Spawn Panel"
+      width={500}
+      theme="admin"
       // BANDASTATION EDIT START: More handy verb
       buttons={
-        <Button fluid onClick={() => act('game-mode-panel')} startIcon="gamepad">
+        <Button
+          fluid
+          onClick={() => act('game-mode-panel')}
+          startIcon="gamepad"
+        >
           Game Mode Panel
         </Button>
-      // BANDASTATION EDIT END: More handy verb
-      }>
+        // BANDASTATION EDIT END: More handy verb
+      }
+    >
       <Window.Content>
         {advancedSettings && (
           <Modal.Inline

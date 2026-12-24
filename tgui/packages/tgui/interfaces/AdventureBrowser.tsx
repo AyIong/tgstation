@@ -41,7 +41,12 @@ const AdventureList = (props) => {
           <Table.Cell>{adventure.name}</Table.Cell>
           <Table.Cell>{adventure.uploader}</Table.Cell>
           <Table.Cell>
-            <Button color="good" onClick={() => act('play', { ref: adventure.ref })}>Play</Button>
+            <Button
+              color="good"
+              onClick={() => act('play', { ref: adventure.ref })}
+            >
+              Play
+            </Button>
           </Table.Cell>
         </Table.Row>
       ))}

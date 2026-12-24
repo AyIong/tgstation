@@ -66,7 +66,7 @@ export function CargoContent(props) {
           <Tabs fluid m={-1}>
             <Tabs.Tab
               icon={{
-                name: 'list'
+                name: 'list',
               }}
               selected={tab === TAB.Catalog}
               onClick={() => setTab(TAB.Catalog)}
@@ -75,7 +75,7 @@ export function CargoContent(props) {
             </Tabs.Tab>
             <Tabs.Tab
               icon={{
-                name: 'envelope'
+                name: 'envelope',
               }}
               textColor={
                 tab !== TAB.Requests && requests.length > 0 && 'yellow'
@@ -89,7 +89,7 @@ export function CargoContent(props) {
               <>
                 <Tabs.Tab
                   icon={{
-                    name: 'shopping-cart'
+                    name: 'shopping-cart',
                   }}
                   textColor={tab !== TAB.Cart && amount > 0 && 'yellow'}
                   selected={tab === TAB.Cart}
@@ -99,7 +99,7 @@ export function CargoContent(props) {
                 </Tabs.Tab>
                 <Tabs.Tab
                   icon={{
-                    name: 'question'
+                    name: 'question',
                   }}
                   selected={tab === TAB.Help}
                   onClick={() => setTab(TAB.Help)}

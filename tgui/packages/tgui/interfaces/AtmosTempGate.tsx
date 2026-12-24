@@ -29,7 +29,10 @@ export const AtmosTempGate = (props) => {
               <Button
                 startIcon={on ? 'power-off' : 'times'}
                 selected={on}
-                onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
+                onClick={() => act('power')}
+              >
+                {on ? 'On' : 'Off'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Heat settings">
               <NumberInput
@@ -43,7 +46,8 @@ export const AtmosTempGate = (props) => {
                   act('temperature', {
                     temperature: value,
                   })
-                } />
+                }
+              />
               <Button
                 ml={1}
                 startIcon="plus"
@@ -52,7 +56,10 @@ export const AtmosTempGate = (props) => {
                   act('temperature', {
                     temperature: 'max',
                   })
-                }>Max</Button>
+                }
+              >
+                Max
+              </Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>

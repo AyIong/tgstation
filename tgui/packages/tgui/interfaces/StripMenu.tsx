@@ -147,13 +147,13 @@ const SLOTS: Record<string, StripSlot> = {
     gridSpot: getGridSpotKey([0, 1]),
     image: 'inventory-head.png',
   },
-// BANDASTATION ADD BEGIN: Skrell Headpocket
+  // BANDASTATION ADD BEGIN: Skrell Headpocket
   headpocket: {
     displayName: 'headpocket',
     gridSpot: getGridSpotKey([0, 3]),
     image: 'inventory-pocket.png',
   },
-// BANDASTATION ADD END: Skrell Headpocket
+  // BANDASTATION ADD END: Skrell Headpocket
 
   neck: {
     displayName: 'neckwear',
@@ -432,8 +432,7 @@ export const StripMenu = (props) => {
                   if (item && 'alternate' in item && item.alternate?.length) {
                     alternateActions = item.alternate.map(
                       (alternateKey, idx) => {
-                        const alternateAction =
-                          ALTERNATE_ACTIONS[alternateKey];
+                        const alternateAction = ALTERNATE_ACTIONS[alternateKey];
                         const alternateIcon =
                           item.alternate_icons?.[alternateKey];
 

@@ -26,12 +26,21 @@ export const InterviewManager = (props) => {
             <Button
               key={id}
               color={queued ? 'primary' : colorMap(status)}
-              onClick={() => act('open', { id: id })}>{ckey + (disconnected ? ' (DC)' : '')}</Button>
+              onClick={() => act('open', { id: id })}
+            >
+              {ckey + (disconnected ? ' (DC)' : '')}
+            </Button>
           ))}
         </Section>
         <Section title="Closed Interviews">
           {closed_interviews.map(({ id, ckey, status, disconnected }) => (
-            <Button key={id} color={colorMap(status)} onClick={() => act('open', { id: id })}>{ckey + (disconnected ? ' (DC)' : '')}</Button>
+            <Button
+              key={id}
+              color={colorMap(status)}
+              onClick={() => act('open', { id: id })}
+            >
+              {ckey + (disconnected ? ' (DC)' : '')}
+            </Button>
           ))}
         </Section>
       </Window.Content>

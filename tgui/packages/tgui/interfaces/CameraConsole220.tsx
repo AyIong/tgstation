@@ -142,7 +142,7 @@ export const CameraContent = (props) => {
               <Tabs.Tab
                 key="Map"
                 icon={{
-                  name: 'map-marked-alt'
+                  name: 'map-marked-alt',
                 }}
                 selected={tab === 'Map'}
                 onClick={() => setTab('Map')}
@@ -152,7 +152,7 @@ export const CameraContent = (props) => {
               <Tabs.Tab
                 key="List"
                 icon={{
-                  name: 'table'
+                  name: 'table',
                 }}
                 selected={tab === 'List'}
                 onClick={() => setTab('List')}

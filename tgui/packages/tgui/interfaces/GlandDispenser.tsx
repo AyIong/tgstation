@@ -36,7 +36,10 @@ export const GlandDispenser = (props) => {
                 act('dispense', {
                   gland_id: gland.id,
                 })
-              }>{gland.amount || '0'}</Button>
+              }
+            >
+              {gland.amount || '0'}
+            </Button>
           ))}
         </Section>
       </Window.Content>

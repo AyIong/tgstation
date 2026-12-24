@@ -59,7 +59,8 @@ export class DisplayComponent extends Component {
                     <Button
                       startIcon={icon}
                       className={categoryClass}
-                      tooltip={component.ui_alerts[icon]} />
+                      tooltip={component.ui_alerts[icon]}
+                    />
                   </Stack.Item>
                 ))}
               <Stack.Item>
@@ -67,7 +68,8 @@ export class DisplayComponent extends Component {
                   startIcon="info"
                   className={categoryClass}
                   tooltip={component.description}
-                  tooltipPosition="top" />
+                  tooltipPosition="top"
+                />
               </Stack.Item>
             </Stack>
           </Box>

@@ -103,7 +103,8 @@ export function History(props: {
         <Button
           endIcon="chevron-right"
           disabled={currentPage === lastPage}
-          onClick={() => changePage(currentPage + 1)}>
+          onClick={() => changePage(currentPage + 1)}
+        >
           Далее
         </Button>
       </Stack.Item>
@@ -281,7 +282,10 @@ export function History(props: {
                     <strong>{typeNames[entry.type] ?? entry.type}</strong>
                     {entryReference &&
                       (link ? (
-                        <Button variant="transparent" onClick={() => link(entryReference)}>
+                        <Button
+                          variant="transparent"
+                          onClick={() => link(entryReference)}
+                        >
                           {links.orders.has(entryReference)
                             ? 'Заявка'
                             : 'Поручение'}{' '}

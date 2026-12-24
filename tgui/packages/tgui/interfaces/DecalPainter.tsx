@@ -203,7 +203,8 @@ const IconButton = (props: IconButtonParams) => {
           decal: props.icon_state,
           dir: props.dir,
         })
-      }>
+      }
+    >
       <div className={icon} style={{ display: 'block' }} />
     </Button>
   );

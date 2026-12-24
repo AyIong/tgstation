@@ -1,4 +1,4 @@
-import { Button, Stack, LabeledList } from 'tgui-modern/components';
+import { Button, LabeledList, Stack } from 'tgui-modern/components';
 
 import { useRemappedBackend } from './helpers';
 import { useTechWebRoute } from './hooks';

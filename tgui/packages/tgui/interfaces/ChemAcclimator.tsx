@@ -35,7 +35,8 @@ export const ChemAcclimator = (props) => {
                 act('set_target_temperature', {
                   temperature: value,
                 })
-              } />
+              }
+            />
           </LabeledList.Item>
           <LabeledList.Item label="Buffer">
             <NumberInput
@@ -49,7 +50,8 @@ export const ChemAcclimator = (props) => {
                 act('change_volume', {
                   volume: value,
                 })
-              } />
+              }
+            />
           </LabeledList.Item>
           <LabeledList.Item label="Current State">
             {States[acclimate_state]}

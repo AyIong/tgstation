@@ -187,7 +187,8 @@ const MachineList = (props: MachineListProps) => {
                   <Button
                     fluid
                     tooltip={toTitleCase(machine.name)}
-                    onClick={() => onSelect(machine)}>
+                    onClick={() => onSelect(machine)}
+                  >
                     <Stack fill align="center">
                       <Stack.Item>
                         <Box

@@ -45,7 +45,10 @@ export const OutfitManager = (props) => {
                     <Button
                       fluid
                       title={outfit.name.trim()}
-                      onClick={() => act('edit', { outfit: outfit.ref })}>{outfit.name}</Button>
+                      onClick={() => act('edit', { outfit: outfit.ref })}
+                    >
+                      {outfit.name}
+                    </Button>
                   </Stack.Item>
                   <Stack.Item ml={0.5} shrink={0}>
                     <Button

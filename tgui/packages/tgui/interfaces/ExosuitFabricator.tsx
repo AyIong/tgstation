@@ -223,17 +223,26 @@ const Queue = (props: QueueProps) => {
                   disabled={!queue.length}
                   color="bad"
                   startIcon="minus-circle"
-                  onClick={() => act('clear_queue')}>Очистить очередь</Button.Confirm>
+                  onClick={() => act('clear_queue')}
+                >
+                  Очистить очередь
+                </Button.Confirm>
                 {(!!processing && (
                   <Button
                     disabled={!queue.length}
                     startIcon="stop"
-                    onClick={() => act('stop_queue')}>Остановить</Button>
+                    onClick={() => act('stop_queue')}
+                  >
+                    Остановить
+                  </Button>
                 )) || (
                   <Button
                     disabled={!queue.length}
                     startIcon="play"
-                    onClick={() => act('build_queue')}>Начать сборку</Button>
+                    onClick={() => act('build_queue')}
+                  >
+                    Начать сборку
+                  </Button>
                 )}
               </>
             }

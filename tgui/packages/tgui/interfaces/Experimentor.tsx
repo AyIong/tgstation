@@ -140,7 +140,8 @@ const ItemPreview = (props: ItemPreviewProps) => {
               fontSize={1.5}
               tooltip="Eject"
               textAlign="center"
-              onClick={() => onEject()} />
+              onClick={() => onEject()}
+            />
           </Stack.Item>
           <Stack.Item grow>
             <Section fill bold textAlign="center">
@@ -209,7 +210,8 @@ type ExperimentButtonsProps = {
 };
 
 const ExperimentButtons = (props: ExperimentButtonsProps) => {
-  const { isRelic, disabled, experiments, discoverExperiment, onExperiment } = props;
+  const { isRelic, disabled, experiments, discoverExperiment, onExperiment } =
+    props;
 
   return (
     <Section fill>
@@ -224,7 +226,8 @@ const ExperimentButtons = (props: ExperimentButtonsProps) => {
               disabled={disabled || !exp.isAvailable}
               tooltip={exp.name}
               startIcon={exp.fa_icon}
-              onClick={() => onExperiment(exp.id)} />
+              onClick={() => onExperiment(exp.id)}
+            />
           </Stack.Item>
         ))}
         <Stack.Item grow>
@@ -237,7 +240,8 @@ const ExperimentButtons = (props: ExperimentButtonsProps) => {
               textAlign="center"
               startIcon={discoverExperiment.fa_icon}
               disabled={!isRelic || disabled || !discoverExperiment.isAvailable}
-              onClick={() => onExperiment(discoverExperiment.id)}>
+              onClick={() => onExperiment(discoverExperiment.id)}
+            >
               Discover!
             </Button>
           )}

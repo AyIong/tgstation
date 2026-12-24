@@ -52,19 +52,28 @@ export const SkillPanel = (props) => {
                     act('adj_exp', {
                       skill: skill.path,
                     })
-                  }>Adjust Exp</Button>
+                  }
+                >
+                  Adjust Exp
+                </Button>
                 <Button
                   onClick={() =>
                     act('set_exp', {
                       skill: skill.path,
                     })
-                  }>Set Exp</Button>
+                  }
+                >
+                  Set Exp
+                </Button>
                 <Button
                   onClick={() =>
                     act('set_lvl', {
                       skill: skill.path,
                     })
-                  }>Set Level</Button>
+                  }
+                >
+                  Set Level
+                </Button>
                 <br />
                 <br />
               </LabeledList.Item>

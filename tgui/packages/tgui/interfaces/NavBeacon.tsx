@@ -72,28 +72,40 @@ export const NavBeaconControlSection = (props: DisabledProps) => {
             fluid
             startIcon="pencil-alt"
             disabled={props.disabled}
-            onClick={() => act('set_location')}>{controls.location ?? 'None set'}</Button>
+            onClick={() => act('set_location')}
+          >
+            {controls.location ?? 'None set'}
+          </Button>
         </LabeledList.Item>
         <LabeledList.Item label="Enable as Patrol Beacon">
           <Button.Checkbox
             fluid
             checked={controls.patrol_enabled}
             disabled={props.disabled}
-            onClick={() => act('toggle_patrol')}>{controls.patrol_enabled ? 'Enabled' : 'Disabled'}</Button.Checkbox>
+            onClick={() => act('toggle_patrol')}
+          >
+            {controls.patrol_enabled ? 'Enabled' : 'Disabled'}
+          </Button.Checkbox>
         </LabeledList.Item>
         <LabeledList.Item label="Next patrol">
           <Button
             fluid
             startIcon="pencil-alt"
             disabled={props.disabled}
-            onClick={() => act('set_patrol_next')}>{controls.patrol_next ?? 'No next patrol location'}</Button>
+            onClick={() => act('set_patrol_next')}
+          >
+            {controls.patrol_next ?? 'No next patrol location'}
+          </Button>
         </LabeledList.Item>
         <LabeledList.Item label="Enable as Delivery Beacon">
           <Button.Checkbox
             fluid
             checked={controls.delivery_enabled}
             disabled={props.disabled}
-            onClick={() => act('toggle_delivery')}>{controls.delivery_enabled ? 'Enabled' : 'Disabled'}</Button.Checkbox>
+            onClick={() => act('toggle_delivery')}
+          >
+            {controls.delivery_enabled ? 'Enabled' : 'Disabled'}
+          </Button.Checkbox>
         </LabeledList.Item>
         <LabeledList.Item label="Delivery Direction">
           <Dropdown
@@ -124,7 +136,10 @@ export const NavBeaconMaintenanceSection = (props: DisabledProps) => {
               fluid
               startIcon="power-off"
               disabled={props.disabled}
-              onClick={() => act('reset_codes')}>Reset</Button>
+              onClick={() => act('reset_codes')}
+            >
+              Reset
+            </Button>
           )}
           {!static_controls.has_codes && <Box>No backup codes found</Box>}
         </LabeledList.Item>
@@ -133,7 +148,10 @@ export const NavBeaconMaintenanceSection = (props: DisabledProps) => {
             fluid
             checked={controls.cover_locked}
             disabled={props.disabled}
-            onClick={() => act('toggle_cover')}>{controls.cover_locked ? 'Locked' : 'Unlocked'}</Button.Checkbox>
+            onClick={() => act('toggle_cover')}
+          >
+            {controls.cover_locked ? 'Locked' : 'Unlocked'}
+          </Button.Checkbox>
         </LabeledList.Item>
       </LabeledList>
     </Section>

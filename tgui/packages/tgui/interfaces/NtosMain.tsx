@@ -1,4 +1,10 @@
-import { Button, ColorBox, Section, Stack, Table } from 'tgui-modern/components';
+import {
+  Button,
+  ColorBox,
+  Section,
+  Stack,
+  Table,
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -56,7 +62,10 @@ export const NtosMain = (props) => {
                       act('PC_runprogram', {
                         name: app.name,
                       })
-                    }>{app.desc}</Button>
+                    }
+                  >
+                    {app.desc}
+                  </Button>
                 </Stack.Item>
               ))}
               <Stack.Item right={0}>
@@ -89,7 +98,10 @@ export const NtosMain = (props) => {
                     fluid
                     startIcon="eject"
                     onClick={() => act('PC_Eject_Disk', { name: device })}
-                    disabled={!device}>{device}</Button>
+                    disabled={!device}
+                  >
+                    {device}
+                  </Button>
                 </Stack.Item>
               ))}
             </Stack>
@@ -115,7 +127,10 @@ export const NtosMain = (props) => {
               <Button
                 startIcon="eject"
                 disabled={!proposed_login.IDInserted}
-                onClick={() => act('PC_Eject_Disk', { name: 'ID' })}>Вытащить ID</Button>
+                onClick={() => act('PC_Eject_Disk', { name: 'ID' })}
+              >
+                Вытащить ID
+              </Button>
               {!!show_imprint && (
                 <Button
                   startIcon="dna"
@@ -124,7 +139,10 @@ export const NtosMain = (props) => {
                     (proposed_login.IDName === login.IDName &&
                       proposed_login.IDJob === login.IDJob)
                   }
-                  onClick={() => act('PC_Imprint_ID', { name: 'ID' })}>Привязать ID</Button>
+                  onClick={() => act('PC_Imprint_ID', { name: 'ID' })}
+                >
+                  Привязать ID
+                </Button>
               )}
             </>
           }
@@ -161,7 +179,10 @@ export const NtosMain = (props) => {
                       act('PC_Pai_Interact', {
                         option: 'eject',
                       })
-                    }>Вытащить пИИ</Button>
+                    }
+                  >
+                    Вытащить пИИ
+                  </Button>
                 </Table.Cell>
               </Table.Row>
               <Table.Row>
@@ -174,7 +195,10 @@ export const NtosMain = (props) => {
                       act('PC_Pai_Interact', {
                         option: 'interact',
                       })
-                    }>Настроить пИИ</Button>
+                    }
+                  >
+                    Настроить пИИ
+                  </Button>
                 </Table.Cell>
               </Table.Row>
             </Table>
@@ -209,7 +233,10 @@ const ProgramsTable = (props) => {
                   act('PC_runprogram', {
                     name: program.name,
                   })
-                }>{program.desc}</Button>
+                }
+              >
+                {program.desc}
+              </Button>
             </Table.Cell>
             <Table.Cell collapsing width="18px">
               {!!program.running && (

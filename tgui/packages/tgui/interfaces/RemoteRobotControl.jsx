@@ -43,14 +43,20 @@ export const RemoteRobotControlContent = (props) => {
                 act('interface', {
                   ref: robot.ref,
                 })
-              }>Interface</Button>
+              }
+            >
+              Interface
+            </Button>
             <Button
               startIcon="phone-alt"
               onClick={() =>
                 act('callbot', {
                   ref: robot.ref,
                 })
-              }>Call</Button>
+              }
+            >
+              Call
+            </Button>
           </>
         }
       >

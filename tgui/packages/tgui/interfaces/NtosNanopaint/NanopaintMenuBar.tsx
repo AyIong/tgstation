@@ -70,7 +70,8 @@ export const NanopaintMenuBar = (props: NanopaintMenuBarProps) => {
         openWidth="22rem"
         display="Edit"
         disabled={!workspaceOpen}
-        {...dropdownProps}>
+        {...dropdownProps}
+      >
         <MenuBar.Item
           {...getMenuItemProps(
             'undo',

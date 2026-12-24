@@ -48,7 +48,10 @@ export const FUNDAMENTAL_DATA_TYPES = {
       <Button
         variant="transparent"
         startIcon="upload"
-        onClick={() => setValue(null, { marked_atom: true })}>{name}</Button>
+        onClick={() => setValue(null, { marked_atom: true })}
+      >
+        {name}
+      </Button>
     );
   },
   datum: (props) => {
@@ -57,12 +60,19 @@ export const FUNDAMENTAL_DATA_TYPES = {
       <Button
         variant="transparent"
         startIcon="upload"
-        onClick={() => setValue(null, { marked_atom: true })}>{name}</Button>
+        onClick={() => setValue(null, { marked_atom: true })}
+      >
+        {name}
+      </Button>
     );
   },
   signal: (props) => {
     const { name, setValue } = props;
-    return (<Button variant="transparent" onClick={() => setValue()}>{name}</Button>);
+    return (
+      <Button variant="transparent" onClick={() => setValue()}>
+        {name}
+      </Button>
+    );
   },
   option: (props) => {
     const { value, setValue } = props;

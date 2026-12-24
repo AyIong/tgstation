@@ -14,7 +14,13 @@ type ChunkViewModalProps = {
 export const ChunkViewModal = (props: ChunkViewModalProps) => {
   const { setModal, viewedChunk, setViewedChunk } = props;
   return (
-    <Modal.Inline position="absolute" width="50%" height="80%" top="10%" left="25%">
+    <Modal.Inline
+      position="absolute"
+      width="50%"
+      height="80%"
+      top="10%"
+      left="25%"
+    >
       <Section
         fill
         scrollable
@@ -30,7 +36,8 @@ export const ChunkViewModal = (props: ChunkViewModalProps) => {
           >
             Close
           </Button>
-        }>
+        }
+      >
         <Box
           as="pre"
           dangerouslySetInnerHTML={{

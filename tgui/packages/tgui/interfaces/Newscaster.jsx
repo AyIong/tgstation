@@ -166,7 +166,8 @@ const NewscasterChannelCreation = (props) => {
             }}
             tooltip="Cross-sector newscaster messaging will require Central Command approval for each article. Cross-sector channels are automatically locked."
             tooltipPosition="bottom"
-            tooltipAlign="start">
+            tooltipAlign="start"
+          >
             Make cross-sector?
           </Button.Checkbox>
         </Stack.Item>
@@ -495,7 +496,7 @@ const NewscasterChannelSelector = (props) => {
             mr={1}
             key={activeWanted.index}
             icon={{
-              name: activeWanted.active ? 'skull-crossbones' : null
+              name: activeWanted.active ? 'skull-crossbones' : null,
             }}
             textColor={activeWanted.active ? 'red' : 'grey'}
             onClick={() => act('toggleWanted')}
@@ -511,7 +512,7 @@ const NewscasterChannelSelector = (props) => {
             mr={1}
             selected={viewing_channel === channel.ID}
             icon={{
-              name: channel.censored ? 'ban' : null
+              name: channel.censored ? 'ban' : null,
             }}
             textColor={channel.censored ? 'red' : 'white'}
             onClick={() =>

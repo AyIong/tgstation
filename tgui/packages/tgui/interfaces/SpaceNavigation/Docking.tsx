@@ -51,18 +51,8 @@ function Cargo() {
           transform={`rotate(${box.angle} ${box.x + 32} ${box.y + 16})`}
         >
           <rect x={box.x} y={box.y} width={64} height={32} />
-          <line
-            x1={box.x + 21}
-            y1={box.y}
-            x2={box.x + 21}
-            y2={box.y + 32}
-          />
-          <line
-            x1={box.x + 43}
-            y1={box.y}
-            x2={box.x + 43}
-            y2={box.y + 32}
-          />
+          <line x1={box.x + 21} y1={box.y} x2={box.x + 21} y2={box.y + 32} />
+          <line x1={box.x + 43} y1={box.y} x2={box.x + 43} y2={box.y + 32} />
         </g>
       ))}
     </g>

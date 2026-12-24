@@ -1,4 +1,4 @@
-import { Button, Stack, Input, Section } from 'tgui-modern/components';
+import { Button, Input, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../../backend';
 

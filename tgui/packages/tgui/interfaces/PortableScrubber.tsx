@@ -35,7 +35,10 @@ export const PortableScrubber = (props) => {
                 act('toggle_filter', {
                   val: filter.gasId,
                 })
-              }>{getGasLabel(filter.gasId, filter.gasName)}</Button>
+              }
+            >
+              {getGasLabel(filter.gasId, filter.gasName)}
+            </Button>
           ))}
         </Section>
       </Window.Content>

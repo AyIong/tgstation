@@ -1,6 +1,6 @@
 import { sortBy } from 'es-toolkit';
 import { map } from 'es-toolkit/compat';
-import { Box, Button, Stack, Section, Table } from 'tgui-modern/components';
+import { Box, Button, Section, Stack, Table } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -72,7 +72,10 @@ export const AtmosControlPanel = (props) => {
                         act('move-to-target', {
                           spot: group.jump_to,
                         })
-                      }>{group.area}</Button>
+                      }
+                    >
+                      {group.area}
+                    </Button>
                   </td>
                   <td>{group.breakdown}</td>
                   <td>{group.dismantle}</td>

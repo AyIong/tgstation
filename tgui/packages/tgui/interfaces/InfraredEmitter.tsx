@@ -22,13 +22,19 @@ export const InfraredEmitter = (props) => {
               <Button
                 startIcon={on ? 'power-off' : 'times'}
                 selected={on}
-                onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
+                onClick={() => act('power')}
+              >
+                {on ? 'On' : 'Off'}
+              </Button>
             </LabeledList.Item>
             <LabeledList.Item label="Visibility">
               <Button
                 startIcon={visible ? 'eye' : 'eye-slash'}
                 selected={visible}
-                onClick={() => act('visibility')}>{visible ? 'Visible' : 'Invisible'}</Button>
+                onClick={() => act('visibility')}
+              >
+                {visible ? 'Visible' : 'Invisible'}
+              </Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>

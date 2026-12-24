@@ -67,7 +67,10 @@ const ColorBlindCategory = (props: Props) => {
               act('set_matrix', {
                 name: category,
               })
-            }>Select</Button>
+            }
+          >
+            Select
+          </Button>
         }
       >
         {details[category]}
@@ -79,7 +82,13 @@ const ColorBlindCategory = (props: Props) => {
       key={category}
       title={category}
       buttons={
-        <Button startIcon="times" color="bad" onClick={() => act('clear_matrix')}>Clear</Button>
+        <Button
+          startIcon="times"
+          color="bad"
+          onClick={() => act('clear_matrix')}
+        >
+          Clear
+        </Button>
       }
     >
       {details[category]}

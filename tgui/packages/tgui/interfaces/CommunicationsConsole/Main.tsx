@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Box, Button, Stack, Modal, Section } from 'tgui-modern/components';
+import { Box, Button, Modal, Section, Stack } from 'tgui-modern/components';
 import { capitalize } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
@@ -203,7 +203,10 @@ export function PageMain(props) {
           {/** BANDASTATION ADDITION - END */}
 
           {!!emagged && !syndicate && (
-            <Button startIcon="undo" onClick={() => act('restoreBackupRoutingData')}>
+            <Button
+              startIcon="undo"
+              onClick={() => act('restoreBackupRoutingData')}
+            >
               Restore Backup Routing Data
             </Button>
           )}

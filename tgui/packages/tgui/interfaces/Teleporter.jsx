@@ -32,12 +32,16 @@ export const Teleporter = (props) => {
                   <Button onClick={() => act('regimeset')}>{regime_set}</Button>
                 </LabeledList.Item>
                 <LabeledList.Item label="Target">
-                  <Button startIcon="edit" onClick={() => act('settarget')}>{target}</Button>
+                  <Button startIcon="edit" onClick={() => act('settarget')}>
+                    {target}
+                  </Button>
                 </LabeledList.Item>
                 <LabeledList.Item
                   label="Calibration"
                   buttons={
-                    <Button startIcon="tools" onClick={() => act('calibrate')}>Calibrate</Button>
+                    <Button startIcon="tools" onClick={() => act('calibrate')}>
+                      Calibrate
+                    </Button>
                   }
                 >
                   {(calibrating && <Box color="average">In Progress</Box>) ||

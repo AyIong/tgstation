@@ -82,19 +82,28 @@ const WireMap = (props) => {
                   act('cut', {
                     wire: wire.color,
                   })
-                }>{wire.cut ? 'Mend' : 'Cut'}</Button>
+                }
+              >
+                {wire.cut ? 'Mend' : 'Cut'}
+              </Button>
               <Button
                 onClick={() =>
                   act('pulse', {
                     wire: wire.color,
                   })
-                }>Pulse</Button>
+                }
+              >
+                Pulse
+              </Button>
               <Button
                 onClick={() =>
                   act('attach', {
                     wire: wire.color,
                   })
-                }>{wire.attached ? 'Detach' : 'Attach'}</Button>
+                }
+              >
+                {wire.attached ? 'Detach' : 'Attach'}
+              </Button>
             </>
           }
         >

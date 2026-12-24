@@ -193,7 +193,8 @@ function CatalogTabs(props: CatalogTabsProps & Props) {
             startIcon={self_paid ? 'check-square-o' : 'square-o'}
             onClick={() => act('toggleprivate')}
             tooltip="Use your own funds to purchase items."
-            tooltipPosition="top">
+            tooltipPosition="top"
+          >
             Buy Privately
           </Button>
         )}
@@ -257,10 +258,14 @@ function CatalogList(props: CatalogListProps) {
           <ImageButton
             key={pack.id}
             fluid
-            dmIcon={pack.first_item_icon && pack.first_item_icon_state ? {
-              icon: pack.first_item_icon,
-              icon_state: pack.first_item_icon_state
-            } : undefined}
+            dmIcon={
+              pack.first_item_icon && pack.first_item_icon_state
+                ? {
+                    icon: pack.first_item_icon,
+                    icon_state: pack.first_item_icon_state,
+                  }
+                : undefined
+            }
             imageSize={32}
             color={color}
             disabled={amount >= max_order}
@@ -275,7 +280,8 @@ function CatalogList(props: CatalogListProps) {
               act('add', {
                 id: pack.id,
               })
-            }>
+            }
+          >
             <Stack fill textAlign="right">
               <Stack.Item grow textAlign="left">
                 {pack.name}
@@ -357,10 +363,14 @@ function CatalogPackInfo(props: CatalogContentsProps) {
                 <ImageButton
                   key={item.name}
                   fluid
-                  dmIcon={item.icon && item.icon_state ? {
-                    icon: item.icon,
-                    icon_state: item.icon_state
-                  } : undefined}
+                  dmIcon={
+                    item.icon && item.icon_state
+                      ? {
+                          icon: item.icon,
+                          icon_state: item.icon_state,
+                        }
+                      : undefined
+                  }
                   buttonsAlt={
                     !!item.amount && (
                       <Stack.Item backgroundColor="rgba(255, 255, 255, 0.1">
@@ -368,7 +378,8 @@ function CatalogPackInfo(props: CatalogContentsProps) {
                       </Stack.Item>
                     )
                   }
-                  imageSize={32}>
+                  imageSize={32}
+                >
                   <Stack fill>
                     <Stack.Item textAlign="left">{item.name}</Stack.Item>
                   </Stack>

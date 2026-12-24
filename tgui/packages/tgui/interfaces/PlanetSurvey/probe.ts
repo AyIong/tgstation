@@ -51,11 +51,7 @@ export function simulateFlight(
   const reach = Math.hypot(aimX, aimY);
   let end: Vector;
   if (reach > physics.miss_reach) {
-    end = [
-      (aimX * physics.escape) / reach,
-      (aimY * physics.escape) / reach,
-      0,
-    ];
+    end = [(aimX * physics.escape) / reach, (aimY * physics.escape) / reach, 0];
   } else {
     const aim: Vector =
       reach > 1

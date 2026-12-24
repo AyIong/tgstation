@@ -79,7 +79,11 @@ export const EmotePanel = (props, context) => {
             );
           })}
         <Stack.Item>
-          <Button startIcon="plus" color="green" onClick={() => emoteCreate()} />
+          <Button
+            startIcon="plus"
+            color="green"
+            onClick={() => emoteCreate()}
+          />
         </Stack.Item>
       </Stack>
     </Section>

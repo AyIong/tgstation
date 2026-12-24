@@ -62,7 +62,9 @@ export const NoteKeeper = (props) => {
           <LabeledList>
             <LabeledList.Item
               label="Автор"
-              buttons={<Button color="bad" startIcon="trash" onClick={deleteNote} />}
+              buttons={
+                <Button color="bad" startIcon="trash" onClick={deleteNote} />
+              }
             >
               {selectedNote.author}
             </LabeledList.Item>

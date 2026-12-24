@@ -112,7 +112,10 @@ export const NtosNetChat = (props) => {
                         act('PRG_joinchannel', {
                           id: channel.id,
                         })
-                      }>{channel.chan}</Button>
+                      }
+                    >
+                      {channel.chan}
+                    </Button>
                   ))}
                 </Stack.Item>
                 <Stack.Item>
@@ -133,7 +136,8 @@ export const NtosNetChat = (props) => {
                       fluid
                       bold
                       color={adminmode ? 'bad' : 'good'}
-                      onClick={() => act('PRG_toggleadmin')}>{`АДМИНКА: ${adminmode ? 'ВКЛ' : 'ВЫКЛ'}`}</Button>
+                      onClick={() => act('PRG_toggleadmin')}
+                    >{`АДМИНКА: ${adminmode ? 'ВКЛ' : 'ВЫКЛ'}`}</Button>
                   )}
                 </Stack.Item>
               </Stack>
@@ -217,13 +221,16 @@ export const NtosNetChat = (props) => {
                                       act('PRG_ping_user', {
                                         ref: client.ref,
                                       })
-                                    } />
+                                    }
+                                  />
                                 </Stack.Item>
                                 {!!is_operator && (
                                   <Stack.Item>
                                     <Button
-                                      startIcon={(!client.muted && 'volume-up') ||
-                                      'volume-mute'}
+                                      startIcon={
+                                        (!client.muted && 'volume-up') ||
+                                        'volume-mute'
+                                      }
                                       color={
                                         (!client.muted && 'green') || 'red'
                                       }
@@ -236,7 +243,8 @@ export const NtosNetChat = (props) => {
                                         act('PRG_mute_user', {
                                           ref: client.ref,
                                         })
-                                      } />
+                                      }
+                                    />
                                   </Stack.Item>
                                 )}
                               </>
@@ -260,12 +268,23 @@ export const NtosNetChat = (props) => {
                               })
                             }
                           />
-                          <Button.Confirm fluid onClick={() => act('PRG_leavechannel')}>Покинуть канал</Button.Confirm>
+                          <Button.Confirm
+                            fluid
+                            onClick={() => act('PRG_leavechannel')}
+                          >
+                            Покинуть канал
+                          </Button.Confirm>
                         </>
                       )}
                       {!!(is_operator && authed) && (
                         <>
-                          <Button.Confirm fluid disabled={strong} onClick={() => act('PRG_deletechannel')}>Удалить канал</Button.Confirm>
+                          <Button.Confirm
+                            fluid
+                            disabled={strong}
+                            onClick={() => act('PRG_deletechannel')}
+                          >
+                            Удалить канал
+                          </Button.Confirm>
                           <Button.Input
                             fluid
                             disabled={strong}

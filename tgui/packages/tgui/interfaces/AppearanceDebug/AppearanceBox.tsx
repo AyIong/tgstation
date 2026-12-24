@@ -93,7 +93,8 @@ export function AppearanceBox(props: AppearanceProps) {
               <Button
                 startIcon="pager"
                 tooltip="View Variables (Mirror)"
-                onClick={() => act('vvAppearance', { id: appearance.data.id })} />
+                onClick={() => act('vvAppearance', { id: appearance.data.id })}
+              />
             </Stack.Item>
           </Stack>
         </Box>

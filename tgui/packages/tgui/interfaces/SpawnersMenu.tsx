@@ -50,13 +50,19 @@ export const SpawnersMenu = (props) => {
                           act('jump', {
                             name: spawner.name,
                           })
-                        }>Jump</Button>
+                        }
+                      >
+                        Jump
+                      </Button>
                       <Button
                         onClick={() =>
                           act('spawn', {
                             name: spawner.name,
                           })
-                        }>Spawn</Button>
+                        }
+                      >
+                        Spawn
+                      </Button>
                     </Stack.Item>
                   </Stack>
                 }

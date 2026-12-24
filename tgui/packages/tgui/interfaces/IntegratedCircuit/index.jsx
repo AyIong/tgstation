@@ -1,5 +1,11 @@
 import { Component } from 'react';
-import { Box, Button, InfinitePlane, Input, Stack } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  InfinitePlane,
+  Input,
+  Stack,
+} from 'tgui-modern/components';
 
 import { resolveAsset } from '../../assets';
 import { useBackend } from '../../backend';

@@ -36,7 +36,10 @@ export const BasketballPanel = (props) => {
                   `}
                     onClick={() => act('basketball_signup')}
                     tooltipPosition="bottom"
-                    tooltipAlign="start">Sign Up</Button>
+                    tooltipAlign="start"
+                  >
+                    Sign Up
+                  </Button>
                   <Button
                     startIcon="basketball"
                     disabled={data.total_votes < data.players_min}

@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { Autofocus, Button, Input, Section, Stack } from 'tgui-modern/components';
+import {
+  Autofocus,
+  Button,
+  Input,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import {
   KEY_A,
   KEY_DOWN,
@@ -135,7 +141,8 @@ export const ListInputModal = (props: ListInputModalProps) => {
               : 'Hotkey Mode. Type a letter to jump to the first match. Enter to select.'
           }
           tooltipPosition="left"
-          onClick={() => onSearchBarToggle()} />
+          onClick={() => onSearchBarToggle()}
+        />
       }
       className="ListInput__Section"
       fill

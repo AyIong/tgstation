@@ -1,7 +1,13 @@
 import { useBackend } from 'tgui/backend';
 import { BotControl, BotSettings } from 'tgui/interfaces/SimpleBot';
 import { Window } from 'tgui/layouts';
-import { Button, DmIcon, NoticeBox, Section, Stack } from 'tgui-modern/components';
+import {
+  Button,
+  DmIcon,
+  NoticeBox,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 
 type Data = {

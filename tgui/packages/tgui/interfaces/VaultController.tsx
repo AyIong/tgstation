@@ -29,7 +29,10 @@ export const VaultController = (props) => {
             <Button
               startIcon={doorstatus ? 'lock' : 'unlock'}
               disabled={stored < max}
-              onClick={() => act('togglelock')}>{doorstatus ? 'Locked' : 'Unlocked'}</Button>
+              onClick={() => act('togglelock')}
+            >
+              {doorstatus ? 'Locked' : 'Unlocked'}
+            </Button>
           }
         >
           <VaultList />

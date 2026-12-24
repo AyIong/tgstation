@@ -356,7 +356,7 @@ function Reaction({ data, act }: { data: ReactorData; act: ReactorAct }) {
                 color={data.level > 100 ? 'average' : undefined}
                 step={5}
                 unit="%"
-                onChange={value => act('level', { value })}
+                onChange={(value) => act('level', { value })}
               />
             </Stack.Item>
             <Stack.Item>
@@ -615,7 +615,9 @@ function Safety({ data, act }: { data: ReactorData; act: ReactorAct }) {
           key={Number(!!data.interlock)}
           startIcon="shield-halved"
           color={data.interlock ? 'good' : 'bad'}
-          confirmedContent={data.interlock ? 'Снять защиту?' : 'Включить защиту?'}
+          confirmedContent={
+            data.interlock ? 'Снять защиту?' : 'Включить защиту?'
+          }
           onClick={() => act('interlock')}
         >
           {data.interlock ? 'Блокировка включена' : 'Блокировка выключена'}

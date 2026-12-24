@@ -194,7 +194,10 @@ const IconStatesDisplay = (props) => {
             <Button
               mx={0.5}
               disabled={item === data.icon_state}
-              onClick={() => act('select_icon_state', { new_icon_state: item })}>{item ? item : 'Blank State'}</Button>
+              onClick={() => act('select_icon_state', { new_icon_state: item })}
+            >
+              {item ? item : 'Blank State'}
+            </Button>
           </Stack.Item>
         ))}
       </Stack>
@@ -291,25 +294,45 @@ export const GreyscaleModifyMenu = (props) => {
                 selected={data.monitoring_files}
                 onClick={() => act('toggle_mass_refresh')}
                 width={1.9}
-                mr={-0.2}>{<Icon name="file-image-o" animation={data.monitoring_files ? 'spin' : undefined} />}</Button>
+                mr={-0.2}
+              >
+                {
+                  <Icon
+                    name="file-image-o"
+                    animation={data.monitoring_files ? 'spin' : undefined}
+                  />
+                }
+              </Button>
               <Button
                 tooltip="Loads the json configuration and icon file fresh from disk. This is useful to avoid restarting the server to see changes. WARNING: Expensive"
-                onClick={() => act('refresh_file')}>Refresh Icon File</Button>
+                onClick={() => act('refresh_file')}
+              >
+                Refresh Icon File
+              </Button>
               <Button
                 tooltip="Saves the icon to a temp file in tmp/. This is useful if you want to use a generated icon elsewhere or just view a more accurate representation"
-                onClick={() => act('save_dmi')}>Save Icon File</Button>
+                onClick={() => act('save_dmi')}
+              >
+                Save Icon File
+              </Button>
             </Stack.Item>
           )}
           <Stack.Item>
             <Button
               tooltip="Applies changes made to the object this menu was created from."
               color="red"
-              onClick={() => act('apply')}>Apply</Button>
+              onClick={() => act('apply')}
+            >
+              Apply
+            </Button>
             <Button.Checkbox
               tooltip="Generates and displays the full sprite generation process instead of just the final output."
               disabled={!data.generate_full_preview && !data.unlocked}
               checked={data.generate_full_preview}
-              onClick={() => act('toggle_full_preview')}>Full Preview</Button.Checkbox>
+              onClick={() => act('toggle_full_preview')}
+            >
+              Full Preview
+            </Button.Checkbox>
           </Stack.Item>
         </Stack>
         <PreviewDisplay />

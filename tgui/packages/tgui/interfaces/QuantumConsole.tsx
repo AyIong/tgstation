@@ -188,7 +188,7 @@ function AccessView(props) {
               selected={tab === 0}
               onClick={() => setTab(0)}
               icon={{
-                name: 'chevron-down'
+                name: 'chevron-down',
               }}
             >
               Мирные
@@ -199,7 +199,7 @@ function AccessView(props) {
               selected={tab === 1}
               onClick={() => setTab(1)}
               icon={{
-                name: 'chevron-down'
+                name: 'chevron-down',
               }}
             >
               Легкие
@@ -210,7 +210,7 @@ function AccessView(props) {
               selected={tab === 2}
               onClick={() => setTab(2)}
               icon={{
-                name: 'chevron-down'
+                name: 'chevron-down',
               }}
             >
               Средние
@@ -221,7 +221,7 @@ function AccessView(props) {
               selected={tab === 3}
               onClick={() => setTab(3)}
               icon={{
-                name: 'chevron-down'
+                name: 'chevron-down',
               }}
             >
               Сложные <Icon name="skull" ml={1} />{' '}

@@ -241,7 +241,8 @@ export const TramController = (props) => {
                 lineHeight={2}
                 width="16%"
                 minHeight={2}
-                textAlign="center">
+                textAlign="center"
+              >
                 ESTOP
               </Button>
               <Button
@@ -251,7 +252,8 @@ export const TramController = (props) => {
                 lineHeight={2}
                 width="16%"
                 minHeight={2}
-                textAlign="center">
+                textAlign="center"
+              >
                 FAULT
               </Button>
               <Button
@@ -261,7 +263,8 @@ export const TramController = (props) => {
                 lineHeight={2}
                 width="16%"
                 minHeight={2}
-                textAlign="center">
+                textAlign="center"
+              >
                 COMMS
               </Button>
               <Button
@@ -271,7 +274,8 @@ export const TramController = (props) => {
                 lineHeight={2}
                 width="16%"
                 minHeight={2}
-                textAlign="center">
+                textAlign="center"
+              >
                 RQST
               </Button>
               <Button
@@ -281,7 +285,8 @@ export const TramController = (props) => {
                 lineHeight={2}
                 width="16%"
                 minHeight={2}
-                textAlign="center">
+                textAlign="center"
+              >
                 DOORS
               </Button>
               <Button
@@ -291,7 +296,8 @@ export const TramController = (props) => {
                 lineHeight={2}
                 width="16%"
                 minHeight={2}
-                textAlign="center">
+                textAlign="center"
+              >
                 BUSY
               </Button>
             </Section>

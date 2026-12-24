@@ -62,7 +62,8 @@ export function Panel(props) {
                   tooltip="Панель эмоций"
                   onClick={toggleEmotes}
                   tooltipPosition="bottom"
-                  tooltipAlign="start" />
+                  tooltipAlign="start"
+                />
               </Stack.Item>
               {/* BANDASTATION ADD END - Emote Panel */}
               <Stack.Item>
@@ -73,7 +74,8 @@ export function Panel(props) {
                   tooltip="Проигрыватель музыки"
                   onClick={() => setAudioVisible((v) => !v)}
                   tooltipPosition="bottom"
-                  tooltipAlign="start" />
+                  tooltipAlign="start"
+                />
               </Stack.Item>
               <Stack.Item>
                 <Button
@@ -84,7 +86,8 @@ export function Panel(props) {
                   }
                   onClick={() => setSettingsVisible((v) => !v)}
                   tooltipPosition="bottom"
-                  tooltipAlign="start" />
+                  tooltipAlign="start"
+                />
               </Stack.Item>
             </Stack>
           </Section>

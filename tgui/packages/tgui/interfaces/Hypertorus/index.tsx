@@ -64,7 +64,10 @@ const HypertorusMainControls = (props) => {
             disabled={power_level > 0}
             startIcon={start_power ? 'power-off' : 'times'}
             selected={start_power}
-            onClick={() => act('start_power')}>{start_power ? 'Вкл' : 'Выкл'}</Button>
+            onClick={() => act('start_power')}
+          >
+            {start_power ? 'Вкл' : 'Выкл'}
+          </Button>
         </Stack.Item>
         <Stack.Item color="label">
           {'Запуск охлаждения: '}
@@ -77,7 +80,10 @@ const HypertorusMainControls = (props) => {
             }
             startIcon={start_cooling ? 'power-off' : 'times'}
             selected={start_cooling}
-            onClick={() => act('start_cooling')}>{start_cooling ? 'Вкл' : 'Выкл'}</Button>
+            onClick={() => act('start_cooling')}
+          >
+            {start_cooling ? 'Вкл' : 'Выкл'}
+          </Button>
         </Stack.Item>
       </Stack>
       <Collapsible title="Выбор рецепта">

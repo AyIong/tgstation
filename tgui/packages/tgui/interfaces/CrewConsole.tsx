@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { Box, Button, Icon, Input, Section, Table } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Icon,
+  Input,
+  Section,
+  Table,
+} from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 import { createSearch } from 'tgui-modern/string';
 

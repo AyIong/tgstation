@@ -1,4 +1,12 @@
-import { Box, Button, LabeledList, Section, Slider, Tooltip, Divider } from 'tgui-modern/components';
+import {
+  Box,
+  Button,
+  Divider,
+  LabeledList,
+  Section,
+  Slider,
+  Tooltip,
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { Plane } from './types';
@@ -122,8 +130,10 @@ export function PlaneEditor() {
             minValue={0}
             maxValue={255}
             step={1}
-            onChange={value => act('set_alpha', { edit: currentPlane.plane, alpha: value })
-            }>
+            onChange={(value) =>
+              act('set_alpha', { edit: currentPlane.plane, alpha: value })
+            }
+          >
             Alpha ({currentPlane.alpha})
           </Slider>
         </Section>

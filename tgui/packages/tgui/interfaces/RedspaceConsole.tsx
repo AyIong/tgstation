@@ -468,7 +468,11 @@ const SensorHistory = (props: {
                     Отвязать
                   </Button>
                 ) : (
-                  <Button startIcon="trash" color="bad" onClick={props.onForget}>
+                  <Button
+                    startIcon="trash"
+                    color="bad"
+                    onClick={props.onForget}
+                  >
                     Удалить запись
                   </Button>
                 )}

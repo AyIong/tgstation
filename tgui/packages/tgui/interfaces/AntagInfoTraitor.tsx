@@ -1,4 +1,10 @@
-import { BlockQuote, Box, Button, Section, Stack } from 'tgui-modern/components';
+import {
+  BlockQuote,
+  Box,
+  Button,
+  Section,
+  Stack,
+} from 'tgui-modern/components';
 import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
@@ -97,7 +103,8 @@ const EmployerSection = (props) => {
             Вы не обязаны следовать ему, если только вы не хотите
             использовать это для генерации идей для раунда.`}
           tooltipPosition="bottom"
-          tooltipAlign="start">
+          tooltipAlign="start"
+        >
           Политика
         </Button>
       }

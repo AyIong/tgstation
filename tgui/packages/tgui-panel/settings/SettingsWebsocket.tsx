@@ -29,7 +29,8 @@ export function SettingsWebsocket(props) {
                   const websocketEnabled = !settings.websocketEnabled;
                   updateSettings({ websocketEnabled });
                   wsUpdate(websocketEnabled);
-                }}>
+                }}
+              >
                 Enabled
               </Button.Checkbox>
               <Button

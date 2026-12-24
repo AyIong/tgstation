@@ -299,10 +299,12 @@ const Settings = (props) => {
             minValue={minTemperature}
             maxValue={maxTemperature}
             step={1}
-            onChange={value => act('temperature', {
-              temperature: value,
-            })
-            } />
+            onChange={(value) =>
+              act('temperature', {
+                temperature: value,
+              })
+            }
+          />
         </Section>
       </Stack.Item>
       <Stack.Item ml={1} grow>
@@ -316,7 +318,10 @@ const Settings = (props) => {
                   fluid
                   variant="transparent"
                   selected={fluidType === f}
-                  onClick={() => act('fluid', { fluid: f })}>{f}</Button>
+                  onClick={() => act('fluid', { fluid: f })}
+                >
+                  {f}
+                </Button>
               </Stack.Item>
             ))}
           </Stack>

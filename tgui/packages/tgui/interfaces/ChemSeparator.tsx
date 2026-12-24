@@ -165,10 +165,12 @@ export const ChemSeparator = (props) => {
               maxValue={max_burner_knob_settings}
               step={1}
               value={knob}
-              onChange={value => act('knob', {
-                amount: value,
-              })
-              } />
+              onChange={(value) =>
+                act('knob', {
+                  amount: value,
+                })
+              }
+            />
           </LabeledList.Item>
           {fuel && (
             <LabeledList.Item

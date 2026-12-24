@@ -69,7 +69,8 @@ export function SpellTabDisplay(props: Props) {
                         : 'Можно произносить без одежды волшебника.'
                     }
                     tooltipPosition="bottom"
-                    tooltipAlign="start" />
+                    tooltipAlign="start"
+                  />
                 </Stack.Item>
               )}
             </Stack>

@@ -1,4 +1,4 @@
-import { Blink, Dimmer, Stack, Icon } from 'tgui-modern/components';
+import { Blink, Dimmer, Icon, Stack } from 'tgui-modern/components';
 
 export function NoConnectionModal() {
   return (

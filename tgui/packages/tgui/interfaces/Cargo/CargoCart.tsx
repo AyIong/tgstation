@@ -32,7 +32,13 @@ export function CargoCart(props) {
             <Stack fill align="center">
               <Stack.Item grow>
                 {!sendable && (
-                  <Icon mr={0.5} size={1.5} color="blue" name="toolbox" animation="spin" />
+                  <Icon
+                    mr={0.5}
+                    size={1.5}
+                    color="blue"
+                    name="toolbox"
+                    animation="spin"
+                  />
                 )}
               </Stack.Item>
               <Stack.Item>

@@ -130,7 +130,8 @@ export const ChemRecipeDebug = (props) => {
                           act('forced_temp', {
                             target: value,
                           })
-                        } />
+                        }
+                      />
                     </LabeledList.Item>
                   </LabeledList>
                 </Stack.Item>
@@ -176,7 +177,8 @@ export const ChemRecipeDebug = (props) => {
                           act('forced_ph', {
                             target: value,
                           })
-                        } />
+                        }
+                      />
                     </LabeledList.Item>
                   </LabeledList>
                 </Stack.Item>
@@ -209,7 +211,8 @@ export const ChemRecipeDebug = (props) => {
                           act('forced_purity', {
                             target: value,
                           })
-                        } />
+                        }
+                      />
                     </LabeledList.Item>
                   </LabeledList>
                 </Stack.Item>
@@ -242,7 +245,8 @@ export const ChemRecipeDebug = (props) => {
                           act('volume_multiplier', {
                             target: value,
                           })
-                        } />
+                        }
+                      />
                     </LabeledList.Item>
                   </LabeledList>
                 </Stack.Item>
@@ -372,7 +376,8 @@ export const ChemRecipeDebug = (props) => {
                           act('edit_value', {
                             target: value,
                           })
-                        } />
+                        }
+                      />
                       <Button
                         color="green"
                         startIcon="sync"

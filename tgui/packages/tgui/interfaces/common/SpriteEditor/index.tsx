@@ -86,7 +86,8 @@ const HistoryButton = (props: HistoryButtonProps) => {
                   onClick={() => {
                     action(i);
                     setHistoryOpen(false);
-                  }}>
+                  }}
+                >
                   {transaction}
                 </Button>
               </Stack.Item>
@@ -113,14 +114,15 @@ const HistoryButton = (props: HistoryButtonProps) => {
         ml={0}
         startIcon={{
           name: historyOpen ? 'chevron-up' : 'chevron-down',
-          size: 0.5
+          size: 0.5,
         }}
         disabled={stackEmpty}
         onClick={() => setHistoryOpen(!historyOpen)}
         style={{
           borderTopLeftRadius: 0,
           borderBottomLeftRadius: 0,
-        }} />
+        }}
+      />
     </Popup>
   );
 };

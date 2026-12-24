@@ -141,7 +141,8 @@ const ChemMasterContent = (props: {
                     act('setCustomTransfer', {
                       target: value,
                     })
-                  } />
+                  }
+                />
               </Box>
               <Button startIcon="eject" onClick={() => act('eject')}>
                 Eject
@@ -158,7 +159,8 @@ const ChemMasterContent = (props: {
                 !hasBeakerInHand && 'You need to hold a container in your hand'
               }
               tooltipPosition="bottom"
-              tooltipAlign="start">
+              tooltipAlign="start"
+            >
               Insert
             </Button>
           )
@@ -451,11 +453,15 @@ const ContainerButton = (props: CategoryButtonProps) => {
       content={`${capitalize(container.name)}\xa0(${container.volume}u)`}
     >
       <ImageButton
-        dmIcon={container.icon && container.icon_state ? {
-          icon: container.icon,
-          icon_state: container.icon_state,
-          fallback: isPillPatch ? fallbackPillPatch : fallback
-        } : undefined}
+        dmIcon={
+          container.icon && container.icon_state
+            ? {
+                icon: container.icon,
+                icon_state: container.icon_state,
+                fallback: isPillPatch ? fallbackPillPatch : fallback,
+              }
+            : undefined
+        }
         imageSize={isPillPatch ? 48 : 64}
         color={
           showPreferredContainer &&
@@ -472,7 +478,8 @@ const ContainerButton = (props: CategoryButtonProps) => {
           act('selectContainer', {
             ref: container.ref,
           });
-        }} />
+        }}
+      />
     </Tooltip>
   );
 };
