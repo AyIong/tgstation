@@ -5,33 +5,29 @@
  */
 
 import { useAtom, useAtomValue } from 'jotai';
-import { Pane } from 'tgui/layouts';
-import { Button, Section, Stack } from 'tgui-modern/components';
+import { Button, Drawer, Layout, Section } from 'tgui-modern/components';
 import { visibleAtom } from './audio/atoms';
 import { NowPlayingWidget } from './audio/NowPlayingWidget';
 import { ChatPanel } from './chat/ChatPanel';
 import { ChatTabs } from './chat/ChatTabs';
 import { useChatPersistence } from './chat/use-chat-persistence';
-import { emotesAtom } from './emotes/atom'; // BANDASTATION ADD  - Emote Panel
-import { EmotePanel } from './emotes/EmotePanel'; // BANDASTATION ADD  - Emote Panel
+import { emotesAtom } from './emotes/atom';
+import { EmotePanel } from './emotes/EmotePanel';
 import { gameAtom } from './game/atoms';
 import { useKeepAlive } from './game/use-keep-alive';
 import { Notifications } from './Notifications';
 import { PingIndicator } from './ping/PingIndicator';
 import { ReconnectButton } from './reconnect';
-import { settingsVisibleAtom } from './settings/atoms';
 import { SettingsPanel } from './settings/SettingsPanel';
 import { useSettings } from './settings/use-settings';
 import { CommandBar } from './verbs/CommandBar';
 
-export function Panel(_props) {
-	const [emotes, setEmotes] = useAtom(emotesAtom); // BANDASTATION ADD  - Emote Panel
+export function Panel() {
+	const [emotes, setEmotes] = useAtom(emotesAtom);
 	const [audioVisible, setAudioVisible] = useAtom(visibleAtom);
 	const game = useAtomValue(gameAtom);
 	const { settings } = useSettings();
-	const [settingsVisible, setSettingsVisible] = useAtom(settingsVisibleAtom);
 
-	// BANDASTATION ADD  - Emote Panel
 	const toggleEmotes = () =>
 		setEmotes((prev) => ({
 			...prev,
@@ -42,99 +38,69 @@ export function Panel(_props) {
 	useKeepAlive();
 
 	return (
-		<Pane theme={settings.theme} canSuspend={false}>
-			<Stack fill vertical className="Panel__stack">
-				<Stack.Item>
-					<Section fitted>
-						<Stack mr={1} align="center">
-							<Stack.Item grow>
-								<ChatTabs />
-							</Stack.Item>
-							<Stack.Item>
-								<PingIndicator />
-							</Stack.Item>
-							{/* BANDASTATION ADD START - Emote Panel */}
-							<Stack.Item>
-								<Button
-									color="grey"
-									selected={emotes.visible}
-									startIcon="face-grin-beam"
-									tooltip="Панель эмоций"
-									onClick={toggleEmotes}
-									tooltipPosition="bottom"
-									tooltipAlign="start"
-								/>
-							</Stack.Item>
-							{/* BANDASTATION ADD END - Emote Panel */}
-							<Stack.Item>
-								<Button
-									color="grey"
-									selected={audioVisible}
-									startIcon="music"
-									tooltip="Проигрыватель музыки"
-									onClick={() => setAudioVisible((v) => !v)}
-									tooltipPosition="bottom"
-									tooltipAlign="start"
-								/>
-							</Stack.Item>
-							<Stack.Item>
-								<Button
-									startIcon={settingsVisible ? 'times' : 'cog'}
-									selected={settingsVisible}
-									tooltip={settingsVisible ? 'Закрыть настройки' : 'Открыть настройки'}
-									onClick={() => setSettingsVisible((v) => !v)}
-									tooltipPosition="bottom"
-									tooltipAlign="start"
-								/>
-							</Stack.Item>
-						</Stack>
-					</Section>
-				</Stack.Item>
-				{/* BANDASTATION ADD START - Emote Panel */}
-				{emotes.visible && (
-					<Stack.Item>
-						<Section>
-							<EmotePanel />
-						</Section>
-					</Stack.Item>
-				)}
-				{/* BANDASTATION ADD END - Emote Panel */}
-				{audioVisible && (
-					<Stack.Item>
-						<Section>
-							<NowPlayingWidget />
-						</Section>
-					</Stack.Item>
-				)}
-				{settingsVisible && (
-					<Stack.Item>
+		<Layout borderless className="window" theme={settings.theme}>
+			<Section fitted>
+				<ChatTabs>
+					<PingIndicator />
+					<Button
+						color="gray"
+						selected={emotes.visible}
+						startIcon="face-grin-beam"
+						tooltip="Панель эмоций"
+						tooltipPosition="bottom"
+						onClick={toggleEmotes}
+					/>
+					<Button
+						color="gray"
+						selected={audioVisible}
+						startIcon="music"
+						tooltip="Проигрыватель музыки"
+						tooltipPosition="bottom"
+						onClick={() => setAudioVisible((v) => !v)}
+					/>
+					<Drawer
+						isOpen
+						nonModal
+						position="top"
+						height="65%"
+						trigger={<Button mr={1} startIcon="cog" tooltip="Настройки" />}
+					>
 						<SettingsPanel />
-					</Stack.Item>
+					</Drawer>
+				</ChatTabs>
+			</Section>
+			<Drawer isOpen={audioVisible} position="top">
+				<NowPlayingWidget />
+			</Drawer>
+			<Drawer isOpen={emotes.visible} position="top">
+				<EmotePanel />
+			</Drawer>
+			<Layout.Content disableScroll>
+				<ChatPanel lineHeight={settings.lineHeight} />
+				<Overlays game={game} />
+			</Layout.Content>
+			<CommandBar />
+		</Layout>
+	);
+}
+
+function Overlays(props) {
+	const { game } = props;
+	return (
+		<div className="chat-overlays">
+			<Notifications>
+				{game.connectionLostAt && (
+					<Notifications.Item rightSlot={<ReconnectButton />}>
+						Либо вы находитесь AFK, испытываете задержку, либо соединение прервано.
+					</Notifications.Item>
 				)}
-				<Stack.Item grow>
-					<Section fill fitted position="relative">
-						<Pane.Content scrollable id="chat-pane">
-							<ChatPanel lineHeight={settings.lineHeight} />
-						</Pane.Content>
-						<Notifications>
-							{game.connectionLostAt && (
-								<Notifications.Item rightSlot={<ReconnectButton />}>
-									Либо вы находитесь AFK, испытываете задержку, либо соединение прервано.
-								</Notifications.Item>
-							)}
-							{game.roundRestartedAt && (
-								<Notifications.Item>
-									Соединение было закрыто, так как сервер перезапускается. Пожалуйста, подождите,
-									пока вы автоматически восстановите подключение.
-								</Notifications.Item>
-							)}
-						</Notifications>
-					</Section>
-				</Stack.Item>
-				<Stack.Item>
-					<CommandBar />
-				</Stack.Item>
-			</Stack>
-		</Pane>
+				{game.roundRestartedAt && (
+					<Notifications.Item>
+						Соединение было закрыто, так как сервер перезапускается. Пожалуйста, подождите, пока вы
+						автоматически восстановите подключение.
+					</Notifications.Item>
+				)}
+			</Notifications>
+		</div>
 	);
 }

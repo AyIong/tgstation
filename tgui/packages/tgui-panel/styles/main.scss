@@ -21,10 +21,18 @@
 // tgchat styles
 @include meta.load-css("./tgchat/chat-dark.scss");
 
-:root {
-	--chat-text-color: hsl(210, 50%, 80%);
+.layout {
+	background-color: var(--background-color);
 
-	--background-color: hsl(0, 0%, 12.5%);
-	--section-background: hsl(from var(--background-color) h s calc(l - 4.2));
-	--base-gradient-spread: 0;
+	&-background {
+		display: none;
+	}
+
+	> .section,
+	&-content .section {
+		border: none;
+		/* biome-ignore lint/complexity/noImportantStyles: <Theme override> */
+		border-radius: 0 !important;
+		box-shadow: none;
+	}
 }

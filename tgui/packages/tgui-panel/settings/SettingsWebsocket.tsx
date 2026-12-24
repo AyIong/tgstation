@@ -5,8 +5,6 @@ import { useSettings } from './use-settings';
 
 export function SettingsWebsocket(_props) {
 	const { settings, updateSettings } = useSettings();
-	const { statLinked, statFontSize, statTabsStyle } = settings;
-
 	return (
 		<Section fill>
 			<Stack fill vertical>

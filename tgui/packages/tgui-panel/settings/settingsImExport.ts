@@ -12,7 +12,7 @@ export function exportChatSettings(): void {
 	const chatPages = store.get(chatPagesRecordAtom);
 	const settings = store.get(storedSettingsAtom);
 
-	const opts: SaveFilePickerOptions = {
+	const opts = {
 		id: `ss13-chatprefs-${Date.now()}`,
 		suggestedName: `ss13-chatsettings-${new Date().toJSON().slice(0, 10)}.json`,
 		types: [

@@ -7,9 +7,10 @@ import {
 	isTypepathArg,
 } from 'common/verb-constants';
 import { useAtomValue } from 'jotai';
-import { type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { type CSSProperties, type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { Button, Input } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 import { throttle } from 'tgui-modern/timer';
-
 import { settingsAtom } from '../settings/atoms';
 import {
 	adminTargetsAtom,
@@ -648,21 +649,24 @@ export function CommandBar() {
 		: '';
 
 	return (
-		<div className="CommandBar">
-			<div className="CommandBar__input-wrap">
+		<div className="commandbar">
+			<div className="commandbar-input--wrapper">
 				{displaySuggestions && (
-					<div className="CommandBar__suggestions">
+					<div className="commandbar-suggestions">
 						{!selectedVerb
 							? verbSuggestions.map((verb, i) => (
 									<div
 										key={verb.type}
-										className={`CommandBar__suggestion${i === selectedIndex ? ' CommandBar__suggestion--selected' : ''}`}
+										className={classes(
+											'commandbar-suggestions--item',
+											i === selectedIndex && 'selected',
+										)}
 										onMouseEnter={() => setSelectedIndex(i)}
 										onClick={() => selectVerb(verb)}
 									>
-										<span className="CommandBar__verb-name">{toKebab(verb.name)}</span>
+										<span className="commandbar-verb--name">{toKebab(verb.name)}</span>
 										{verb.args.length > 0 && (
-											<span className="CommandBar__verb-args">
+											<span className="commandbar-verb--args">
 												{verb.args.map((a) => `<${a.name}>`).join(' ')}
 											</span>
 										)}
@@ -672,18 +676,24 @@ export function CommandBar() {
 								? typepathSuggestions.map((path, i) => (
 										<div
 											key={path}
-											className={`CommandBar__suggestion${i === selectedIndex ? ' CommandBar__suggestion--selected' : ''}`}
+											className={classes(
+												'commandbar-suggestions--item',
+												i === selectedIndex && 'selected',
+											)}
 											onMouseEnter={() => setSelectedIndex(i)}
 											onClick={() => selectTypepath(path)}
 										>
-											<span className="CommandBar__typepath">{path}</span>
+											<span className="commandbar-typepath">{path}</span>
 										</div>
 									))
 								: isCurrentArgList
 									? listSuggestions.map((option, i) => (
 											<div
 												key={option}
-												className={`CommandBar__suggestion${i === selectedIndex ? ' CommandBar__suggestion--selected' : ''}`}
+												className={classes(
+													'commandbar-suggestions--item',
+													i === selectedIndex && 'selected',
+												)}
 												onMouseEnter={() => setSelectedIndex(i)}
 												onClick={() => fillArg(option)}
 											>
@@ -693,38 +703,44 @@ export function CommandBar() {
 									: targetSuggestions.map((target, i) => (
 											<div
 												key={target.ref}
-												className={`CommandBar__suggestion${i === selectedIndex ? ' CommandBar__suggestion--selected' : ''}`}
+												className={classes(
+													'commandbar-suggestions--item',
+													i === selectedIndex && 'selected',
+												)}
 												onMouseEnter={() => setSelectedIndex(i)}
 												onClick={() => fillArg(target.ref)}
 											>
-												<span className="CommandBar__target">{target.name}</span>
+												<span className="commandbar-target">{target.name}</span>
 											</div>
 										))}
 					</div>
 				)}
-				<input
+				<Input
 					ref={inputRef}
-					className="CommandBar__input"
-					type="text"
+					fluid
+					className="commandbar-input"
 					value={input}
 					placeholder={placeholder}
-					onChange={(e) => {
-						setHistoryIndex(-1);
-						handleChange(e.target.value);
-					}}
-					onKeyDown={handleKeyDown}
 					onKeyUp={handleKeyUp}
+					onKeyDown={handleKeyDown}
+					onChange={(_, event) => {
+						setHistoryIndex(-1);
+						event && handleChange(event.target.value);
+					}}
 				/>
 			</div>
-			<button
-				className="CommandBar__mode-button"
+			<Button
+				className="commandbar-button"
+				variant="outlined"
+				style={
+					{
+						'--color': MODE_COLORS[mode],
+					} as CSSProperties
+				}
 				onClick={cycleMode}
-				onMouseDown={(e) => e.preventDefault()}
-				type="button"
-				style={{ color: MODE_COLORS[mode] }}
 			>
 				{mode}
-			</button>
+			</Button>
 		</div>
 	);
 }

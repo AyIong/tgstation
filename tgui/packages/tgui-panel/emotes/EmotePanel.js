@@ -1,4 +1,4 @@
-import { Button, Section, Stack } from 'tgui-modern/components';
+import { Button, Stack } from 'tgui-modern/components';
 import { useEmotes } from './hooks';
 
 export const EmotePanel = (_props, context) => {
@@ -36,51 +36,49 @@ export const EmotePanel = (_props, context) => {
 	const emoteContextAction = (name) => Byond.sendMessage('emotes/contextAction', { name });
 
 	return (
-		<Section>
-			<Stack wrap align="center">
-				{emoteList
-					.sort((a, b) => {
-						return a.name.localeCompare(b.name);
-					})
-					.map((emote) => {
-						let color = 'blue';
-						let tooltip = '';
-						switch (emote.type) {
-							case TGUI_PANEL_EMOTE_TYPE_DEFAULT:
-								tooltip = `*${emote.key}`;
-								break;
-							case TGUI_PANEL_EMOTE_TYPE_CUSTOM:
-								color = 'purple';
-								tooltip = `*${emote.key} | "${emote.message_override}"`;
-								break;
-							case TGUI_PANEL_EMOTE_TYPE_ME:
-								color = 'orange';
-								tooltip = `"${emote.message}"`;
-								break;
-							default:
-								tooltip = 'ОШИБКА: НЕИЗВЕСТНЫЙ ТИП ЭМОЦИИ';
-								break;
-						}
-						return (
-							<Stack.Item key={emote.name}>
-								<Button
-									color={color}
-									tooltip={tooltip}
-									onClick={() => emoteExecute(emote.name)}
-									onContextMenu={(e) => {
-										e.preventDefault();
-										emoteContextAction(emote.name);
-									}}
-								>
-									{emote.name}
-								</Button>
-							</Stack.Item>
-						);
-					})}
-				<Stack.Item>
-					<Button startIcon="plus" color="green" onClick={() => emoteCreate()} />
-				</Stack.Item>
-			</Stack>
-		</Section>
+		<Stack wrap align="center">
+			{emoteList
+				.sort((a, b) => {
+					return a.name.localeCompare(b.name);
+				})
+				.map((emote) => {
+					let color = 'blue';
+					let tooltip = '';
+					switch (emote.type) {
+						case TGUI_PANEL_EMOTE_TYPE_DEFAULT:
+							tooltip = `*${emote.key}`;
+							break;
+						case TGUI_PANEL_EMOTE_TYPE_CUSTOM:
+							color = 'purple';
+							tooltip = `*${emote.key} | "${emote.message_override}"`;
+							break;
+						case TGUI_PANEL_EMOTE_TYPE_ME:
+							color = 'orange';
+							tooltip = `"${emote.message}"`;
+							break;
+						default:
+							tooltip = 'ОШИБКА: НЕИЗВЕСТНЫЙ ТИП ЭМОЦИИ';
+							break;
+					}
+					return (
+						<Stack.Item key={emote.name}>
+							<Button
+								color={color}
+								tooltip={tooltip}
+								onClick={() => emoteExecute(emote.name)}
+								onContextMenu={(e) => {
+									e.preventDefault();
+									emoteContextAction(emote.name);
+								}}
+							>
+								{emote.name}
+							</Button>
+						</Stack.Item>
+					);
+				})}
+			<Stack.Item>
+				<Button startIcon="plus" color="green" onClick={() => emoteCreate()} />
+			</Stack.Item>
+		</Stack>
 	);
 };

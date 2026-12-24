@@ -13,7 +13,7 @@ import { SettingsWebsocket } from './SettingsWebsocket';
 import { TextHighlightSettings } from './TextHighlight';
 import { useSettings } from './use-settings';
 
-export function SettingsPanel(_props) {
+export function SettingsPanel() {
 	const {
 		settings: { view },
 		updateSettings,
@@ -21,10 +21,10 @@ export function SettingsPanel(_props) {
 	const { activeTab } = view;
 
 	return (
-		<Stack fill>
-			<Stack.Item>
-				<Section fitted fill minHeight="8em">
-					<Tabs vertical>
+		<Section fill fitted>
+			<Stack fill vertical g={0}>
+				<Stack.Item>
+					<Tabs fluid>
 						{SETTINGS_TABS.map((tab) => (
 							<Tabs.Tab
 								key={tab.id}
@@ -42,15 +42,16 @@ export function SettingsPanel(_props) {
 							</Tabs.Tab>
 						))}
 					</Tabs>
-				</Section>
-			</Stack.Item>
-			<Stack.Item grow basis={0}>
-				{activeTab === 'general' && <SettingsGeneral />}
-				{activeTab === 'chatPage' && <ChatPageSettings />}
-				{activeTab === 'textHighlight' && <TextHighlightSettings />}
-				{activeTab === 'statPanel' && <SettingsStatPanel />}
-				{activeTab === 'websocket' && <SettingsWebsocket />}
-			</Stack.Item>
-		</Stack>
+				</Stack.Item>
+				<Stack.Divider />
+				<Stack.Item grow>
+					{activeTab === 'general' && <SettingsGeneral />}
+					{activeTab === 'textHighlight' && <TextHighlightSettings />}
+					{activeTab === 'chatPage' && <ChatPageSettings />}
+					{activeTab === 'statPanel' && <SettingsStatPanel />}
+					{activeTab === 'websocket' && <SettingsWebsocket />}
+				</Stack.Item>
+			</Stack>
+		</Section>
 	);
 }

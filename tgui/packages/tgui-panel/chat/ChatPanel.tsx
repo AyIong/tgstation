@@ -6,7 +6,7 @@
 
 import { useAtom, useAtomValue } from 'jotai';
 import { useEffect, useRef } from 'react';
-import { Button } from 'tgui-modern/components';
+import { Button, Section } from 'tgui-modern/components';
 import { chatPagesRecordAtom, currentPageIdAtom, scrollTrackingAtom } from './atom';
 import { chatRenderer } from './renderer';
 import type { Page } from './types';
@@ -17,7 +17,8 @@ type Props = {
 };
 
 export function ChatPanel(props: Props) {
-	const ref = useRef<HTMLDivElement>(null);
+	const scrollableRef = useRef<HTMLDivElement>(null);
+	const contentRef = useRef<HTMLDivElement>(null);
 	const scrollTracking = useAtomValue(scrollTrackingAtom);
 	// Page stuff
 	const currentPageId = useAtomValue(currentPageIdAtom);
@@ -25,8 +26,10 @@ export function ChatPanel(props: Props) {
 
 	/** Mounts the renderer */
 	useEffect(() => {
-		if (ref.current) {
-			chatRenderer.mount(ref.current);
+		const scrollableElement = scrollableRef.current;
+		const contentElement = contentRef.current;
+		if (scrollableElement && contentElement) {
+			chatRenderer.mount(scrollableElement, contentElement);
 		}
 	}, []);
 
@@ -57,7 +60,9 @@ export function ChatPanel(props: Props) {
 
 	return (
 		<>
-			<div className="Chat" ref={ref} />
+			<Section ref={scrollableRef} scrollable>
+				<div ref={contentRef} />
+			</Section>
 			{!scrollTracking && (
 				<Button
 					className="Chat__scrollButton"

@@ -185,7 +185,7 @@ class ChatRenderer {
 		this.currentCharacter = null;
 		this.scrollTracking = true;
 		this.lastScrollHeight = 0;
-		this.handleScroll = (_evt) => {
+		this.handleScroll = () => {
 			const node = this.scrollNode;
 			if (!node) {
 				return;
@@ -208,17 +208,17 @@ class ChatRenderer {
 		return this.loaded && this.rootNode && this.page;
 	}
 
-	mount(node) {
+	mount(scrollableNode, contentNode) {
 		// Mount existing root node on top of the new node
 		if (this.rootNode) {
-			node.appendChild(this.rootNode);
+			contentNode.appendChild(this.rootNode);
 		}
 		// Initialize the root node
 		else {
-			this.rootNode = node;
+			this.rootNode = contentNode;
 		}
 		// Find scrollable parent
-		this.scrollNode = document.getElementById('chat-pane');
+		this.scrollNode = scrollableNode;
 		this.scrollNode?.addEventListener('scroll', this.handleScroll);
 		setTimeout(() => {
 			this.scrollToBottom();

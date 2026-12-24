@@ -1,8 +1,30 @@
+export const HIGHLIGHT_SOUND_OPTIONS = [
+	{ label: 'Beep', value: 'sound/misc/highlight_sounds/Beep.ogg' },
+	{ label: 'Pillow Hit', value: 'sound/items/pillow/pillow_hit.ogg' },
+	{ label: 'Coin Flip', value: 'sound/items/coinflip.ogg' },
+	{ label: 'Pen Click', value: 'sound/items/pen_click.ogg' },
+	{ label: 'Rattling Keys', value: 'sound/items/rattling_keys.ogg' },
+	{ label: 'Honk!', value: 'sound/items/bikehorn.ogg' },
+];
+
+export const oneCharacterRegex = /^(\[.*\]|\\.|.)$/;
+
+export function extractRegex(highlight: string): string | null {
+	if (highlight.charAt(0) !== '/' || highlight.charAt(highlight.length - 1) !== '/') {
+		return null;
+	}
+	const expr = highlight.substring(1, highlight.length - 1);
+	if (oneCharacterRegex.test(expr)) {
+		return null;
+	}
+	return expr;
+}
+
 import { storage } from 'common/storage';
 import { useAtom, useAtomValue } from 'jotai';
 import { createUuid } from 'tgui-modern/uuid';
-import { chatRenderer } from '../chat/renderer';
-import { defaultHighlightSetting, highlightsAtom, settingsAtom } from './atoms';
+import { chatRenderer } from '../../chat/renderer';
+import { defaultHighlightSetting, highlightsAtom, settingsAtom } from '../atoms';
 import type { HighlightSetting, HighlightState } from './types';
 
 /** Custom hook with utility functions for updating highlight settings */

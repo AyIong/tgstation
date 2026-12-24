@@ -7,7 +7,7 @@
       "dependencies": {
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "tgui-modern": "./tgui-modern-1.0.50.tgz",
+        "tgui-modern": "./tgui-modern-1.0.594.tgz",
       },
       "devDependencies": {
         "@happy-dom/global-registrator": "^20.0.11",
@@ -853,7 +853,7 @@
 
     "tgui-escape-menu": ["tgui-escape-menu@workspace:packages/tgui-escape-menu"],
 
-    "tgui-modern": ["tgui-modern@./tgui-modern-1.0.50.tgz", { "dependencies": { "@base-ui/react": "^1.10.0", "@nozbe/microfuzz": "^1.0.0", "@uidotdev/usehooks": "^2.4.1", "clsx": "^2.1.1", "es-toolkit": "^1.54.0", "react-transitioning": "^1.0.9", "react-zoom-pan-pinch": "^4.4.0", "virtua": "^0.56.0" }, "peerDependencies": { "react": "^19.3.1", "react-dom": "^19.3.1" }, "bin": { "tgui-modern": "./tools/migrations/cli.mjs" } }, "sha512-5gmpjRD8dZfUxgijfqiHydJ0tcrTMhTLCYBF6W9ZLMxnFPtyQzI25N2t1yl43F+9VKLMT/RWZTmzCwMCfCS4eQ=="],
+    "tgui-modern": ["tgui-modern@./tgui-modern-1.0.594.tgz", { "dependencies": { "@base-ui/react": "^1.10.0", "@nozbe/microfuzz": "^1.0.0", "@uidotdev/usehooks": "^2.4.1", "clsx": "^2.1.1", "es-toolkit": "^1.54.0", "react-transitioning": "^1.0.9", "react-zoom-pan-pinch": "^4.4.0", "virtua": "^0.56.0" }, "peerDependencies": { "react": "^19.3.1", "react-dom": "^19.3.1" }, "bin": { "tgui-modern": "./tools/migrations/cli.mjs" } }, "sha512-qOK962FDvR0eemP0AbSGxY+6rlGIJ1TUQ+ZDt70Y77naJDRZHYyqIsJ1EFQ2xijKkgHifWSUcfvB+S131p5jLQ=="],
 
     "tgui-panel": ["tgui-panel@workspace:packages/tgui-panel"],
 

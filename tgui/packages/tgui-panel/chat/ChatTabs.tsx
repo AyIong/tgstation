@@ -19,13 +19,13 @@ function UnreadCountWidget(props: UnreadCountWidgetProps) {
 	return <Box className="UnreadCount">{Math.min(value, 99)}</Box>;
 }
 
-export function ChatTabs(_props) {
+export function ChatTabs(props) {
 	const { addChatPage, changeChatPage, pages, pagesRecord, currentPageId } = useChatPages();
 
 	const [, setSettingsVisible] = useAtom(settingsVisibleAtom);
 
 	return (
-		<Stack align="center">
+		<Stack fill align="center">
 			<Stack.Item>
 				<Tabs textAlign="center">
 					{pages.map((page) => {
@@ -33,19 +33,20 @@ export function ChatTabs(_props) {
 						return (
 							<Tabs.Tab
 								key={page}
+								misc={
+									!actual.hideUnreadCount &&
+									actual.unreadCount > 0 && <UnreadCountWidget value={actual.unreadCount} />
+								}
 								selected={page === currentPageId}
 								onClick={() => changeChatPage(actual)}
 							>
 								{actual.name}
-								{!actual.hideUnreadCount && actual.unreadCount > 0 && (
-									<UnreadCountWidget value={actual.unreadCount} />
-								)}
 							</Tabs.Tab>
 						);
 					})}
 				</Tabs>
 			</Stack.Item>
-			<Stack.Item>
+			<Stack.Item grow>
 				<Button
 					variant="transparent"
 					startIcon="plus"
@@ -55,6 +56,7 @@ export function ChatTabs(_props) {
 					}}
 				/>
 			</Stack.Item>
+			<Stack>{props.children}</Stack>
 		</Stack>
 	);
 }

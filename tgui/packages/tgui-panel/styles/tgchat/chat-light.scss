@@ -62,73 +62,6 @@ a:visited {
 }
 
 /* POPUPS */
-.popup {
-	position: fixed;
-	top: 50%;
-	left: 50%;
-	background: hsl(0, 0%, 86.7%);
-}
-
-.popup .close {
-	position: absolute;
-	background: hsl(0, 0%, 66.7%);
-	top: 0;
-	right: 0;
-	color: hsl(0, 0%, 20%);
-	text-decoration: none;
-	z-index: 2;
-	padding: 0 10px;
-	height: 30px;
-	line-height: 30px;
-}
-
-.popup .close:hover {
-	background: hsl(0, 0%, 60%);
-}
-
-.popup .head {
-	background: hsl(0, 0%, 60%);
-	color: hsl(0, 0%, 86.7%);
-	padding: 0 10px;
-	height: 30px;
-	line-height: 30px;
-	text-transform: uppercase;
-	font-size: 0.9em;
-	font-weight: bold;
-	border-bottom: 2px solid green;
-}
-
-.popup input {
-	border: 1px solid hsl(0, 0%, 60%);
-	background: hsl(0, 0%, 100%);
-	margin: 0;
-	padding: 5px;
-	outline: none;
-	color: hsl(0, 0%, 20%);
-}
-
-.popup input[type="text"]:hover,
-.popup input[type="text"]:active,
-.popup input[type="text"]:focus {
-	border-color: green;
-}
-
-.popup input[type="submit"] {
-	padding: 5px 10px;
-	background: hsl(0, 0%, 60%);
-	color: hsl(0, 0%, 86.7%);
-	text-transform: uppercase;
-	font-size: 0.9em;
-	font-weight: bold;
-}
-
-.popup input[type="submit"]:hover,
-.popup input[type="submit"]:focus,
-.popup input[type="submit"]:active {
-	background: hsl(0, 0%, 66.7%);
-	cursor: pointer;
-}
-
 .changeFont {
 	padding: 10px;
 }
@@ -910,7 +843,7 @@ h2.alert {
 	}
 }
 
-.icon {
+.icon:not(i) {
 	height: 1em;
 	width: auto;
 }

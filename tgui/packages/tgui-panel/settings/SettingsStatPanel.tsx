@@ -9,7 +9,7 @@ function LinkedToChat() {
 	return <NoticeBox color="red">Unlink Stat Panel from chat!</NoticeBox>;
 }
 
-export function SettingsStatPanel(_props) {
+export function SettingsStatPanel() {
 	const { settings, updateSettings } = useSettings();
 	const { statLinked, statFontSize, statTabsStyle } = settings;
 
@@ -43,7 +43,7 @@ export function SettingsStatPanel(_props) {
 										value={statFontSize}
 										unit="px"
 										format={(value) => toFixed(value)}
-										onChange={(value, _e) => updateSettings({ statFontSize: value })}
+										onChange={(value) => updateSettings({ statFontSize: value })}
 									/>
 								)}
 							</Stack.Item>
