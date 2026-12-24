@@ -4,7 +4,7 @@
  */
 
 @use 'sass:meta';
-@use '~tgui-modern/styles/functions' as fn;
+
 @use '~tgui-modern/styles';
 @use '~tgui-modern/styles/components';
 
@@ -83,11 +83,8 @@
 @include meta.load-css('./interfaces/EventLogger.scss');
 
 // Layouts
-@include meta.load-css('./layouts/Layout.scss');
 @include meta.load-css('./layouts/NtosHeader.scss');
 @include meta.load-css('./layouts/NtosWindow.scss');
-@include meta.load-css('./layouts/TitleBar.scss');
-@include meta.load-css('./layouts/Window.scss');
 
 @include meta.load-css('~highlight.js/scss/a11y-dark.scss');
 

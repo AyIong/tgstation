@@ -142,9 +142,8 @@ Inspection". You can then f12 to open the standard chrome dev tools.
 - `/packages/tgui/routes.tsx` - This is where tgui decides which interface to
   pull and render.
 - `/packages/tgui/styles/main.scss` - CSS entry point.
-- `/packages/tgui/styles/base.scss` - Sass helpers for `em()` and `rem()`.
-- `/packages/tgui/styles/functions.scss` - Viewport scaling via `vp()`.
-- `tgui-core/styles/all-atomic.scss` - Reusable CSS classes imported by `main.scss`.
+- `tgui-modern/styles/functions` - SASS helpers.
+- `tgui-modern/styles/_all-atomic.scss` - Reusable CSS classes imported by `main.scss`.
 - `/packages/tgui/styles/interfaces` - Custom stylesheets for your interfaces.
   Add stylesheets here if you really need a fine control over your UI styles.
 - `/packages/tgui/styles/layouts` - Layout-related styles.

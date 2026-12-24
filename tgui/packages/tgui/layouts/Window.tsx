@@ -4,6 +4,7 @@
  * @license MIT
  */
 
+import { useSetAtom } from 'jotai';
 import {
   type ComponentProps,
   type PropsWithChildren,
@@ -12,11 +13,13 @@ import {
   useLayoutEffect,
   useState,
 } from 'react';
-import type { Box } from 'tgui-modern/components';
+import { kitchenSinkAtom } from 'tgui/events/store';
+import { type Box, Layout, TitleBar } from 'tgui-modern/components';
 import { UI_DISABLED, UI_INTERACTIVE } from 'tgui-modern/constants';
 import { globalEvents } from 'tgui-modern/events';
 import { type BooleanLike, classes } from 'tgui-modern/react';
 import { decodeHtmlEntities } from 'tgui-modern/string';
+import { computeBoxProps } from 'tgui-modern/ui';
 import { useBackend } from '../backend';
 import {
   dragStartHandler,
@@ -27,8 +30,6 @@ import {
 import { suspendStart } from '../events/handlers/suspense';
 import { createLogger } from '../logging';
 import { mouseButtonToByond } from '../mouseButtons';
-import { Layout } from './Layout';
-import { TitleBar } from './TitleBar';
 
 const logger = createLogger('Window');
 const DEFAULT_SIZE: [number, number] = [400, 600];
@@ -57,6 +58,8 @@ export function Window(props: Props) {
   const { config, suspended, debug } = useBackend();
 
   const [isReadyToRender, setIsReadyToRender] = useState(false);
+
+  const setKitchenSink = useSetAtom(kitchenSinkAtom);
 
   // We need to set the window to be invisible before we can set its geometry
   // Otherwise, we get a flicker effect when the window is first rendered
@@ -123,35 +126,35 @@ export function Window(props: Props) {
       : config.status < UI_INTERACTIVE);
 
   return suspended ? null : (
-    <Layout className="Window" theme={theme}>
+    <Layout className="window" theme={theme}>
       <TitleBar
         title={title || decodeHtmlEntities(config.title)}
         status={config.status}
-        onDragStart={dragStartHandler}
+        devMode={() => setKitchenSink((prev) => !prev)}
+        canClose={!!canClose}
         onClose={suspendStart}
-        canClose={canClose}
+        onDragStart={dragStartHandler}
       >
         {buttons}
       </TitleBar>
-      <div
-        className={classes([
-          'Window__rest',
+      <Layout.Content
+        className={classes(
+          showDimmer && 'dimmed',
           debug.debugLayout && 'debug-layout',
-        ])}
+        )}
       >
         {!suspended && children}
-        {showDimmer && <div className="Window__dimmer" />}
-      </div>
+      </Layout.Content>
       <div
-        className="Window__resizeHandle__e"
+        className="resize-handler x"
         onMouseDown={resizeStartHandler(1, 0) as any}
       />
       <div
-        className="Window__resizeHandle__s"
+        className="resize-handler y"
         onMouseDown={resizeStartHandler(0, 1) as any}
       />
       <div
-        className="Window__resizeHandle__se"
+        className="resize-handler both"
         onMouseDown={resizeStartHandler(1, 1) as any}
       />
     </Layout>
@@ -161,14 +164,13 @@ export function Window(props: Props) {
 type ContentProps = Partial<{
   className: string;
   fitted: boolean;
-  scrollable: boolean;
   vertical: boolean;
 }> &
   ComponentProps<typeof Box> &
   PropsWithChildren;
 
 function WindowContent(props: ContentProps) {
-  const { className, fitted, children, ...rest } = props;
+  const { className, children, fitted, ...rest } = props;
 
   function dragStartIfAltHeld(event: React.MouseEvent<HTMLDivElement>): void {
     if (event.altKey && !mouseButtonToByond(event.button)) {
@@ -177,17 +179,13 @@ function WindowContent(props: ContentProps) {
   }
 
   return (
-    <Layout.Content
+    <div
+      className={classes('window-content', className)}
       onMouseDown={dragStartIfAltHeld}
-      className={classes(['Window__content', className])}
-      {...rest}
+      {...computeBoxProps(rest)}
     >
-      {fitted ? (
-        children
-      ) : (
-        <div className="Window__contentPadding">{children}</div>
-      )}
-    </Layout.Content>
+      {fitted ? children : <div className="window-padding">{children}</div>}
+    </div>
   );
 }
 

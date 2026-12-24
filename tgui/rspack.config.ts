@@ -66,7 +66,6 @@ export default defineConfig({
           filename: '[name][ext]',
         },
       },
-
       {
         test: /\.svg$/,
         oneOf: [
