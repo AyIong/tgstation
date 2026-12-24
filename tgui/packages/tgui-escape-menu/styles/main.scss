@@ -1,8 +1,6 @@
 @use 'sass:meta';
 
 @use '~tgui-modern/styles/reset';
-@use '~tgui-modern/styles/base';
-@use '~tgui-modern/styles/colors';
 @use '~tgui-modern/styles/components';
 
 html,
@@ -25,7 +23,6 @@ body,
 
 .tooltip {
   font-family: 'Pixellari', monospace;
-  transform: translateY(-1.5rem);
   z-index: 3;
 }
 

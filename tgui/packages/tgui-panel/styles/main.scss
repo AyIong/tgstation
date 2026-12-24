@@ -7,19 +7,9 @@
 @use 'sass:meta';
 @use 'sass:color';
 
-// Components
+// Core styles
 @use '~tgui-modern/styles';
 @use '~tgui-modern/styles/components';
-
-// Core styles
-@include meta.load-css('~tgui/styles/reset.scss');
-
-// Atomic classes
-@include meta.load-css('~tgui-modern/styles/atomic/candystripe.scss');
-@include meta.load-css('~tgui-modern/styles/atomic/color.scss');
-@include meta.load-css('~tgui-modern/styles/atomic/debug-layout.scss');
-@include meta.load-css('~tgui-modern/styles/atomic/outline.scss');
-@include meta.load-css('~tgui-modern/styles/atomic/text.scss');
 
 // Components specific to tgui-panel
 @include meta.load-css('./components/Chat.scss');
@@ -28,16 +18,8 @@
 @include meta.load-css('./components/UnreadCount.scss');
 @include meta.load-css('./components/CommandBar.scss');
 
-// Layouts
-@include meta.load-css('~tgui/styles/layouts/Layout.scss');
-@include meta.load-css('~tgui/styles/layouts/Window.scss');
-
 // tgchat styles
 @include meta.load-css('./tgchat/chat-dark.scss');
-
-.Panel__stack {
-  gap: 0 !important;
-}
 
 :root {
   --chat-text-color: hsl(210, 50%, 80%);

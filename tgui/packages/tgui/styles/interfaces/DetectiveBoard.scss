@@ -1,5 +1,6 @@
 // TODO(tgui-modern): check by hand: selector with interpolation (#{...}), rename tgui-core classes by hand
-@use '../colors.scss';
+
+@use '~tgui-modern/styles/colors';
 @use '~tgui-modern/styles/functions' as fn;
 
 .BoardTab {

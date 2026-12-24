@@ -2,8 +2,6 @@
 @use 'sass:color';
 
 @use '~tgui-modern/styles/functions' as fn;
-@use '../colors.scss';
-@use '../functions.scss' as *;
 
 :root {
   --nuclear-beige: hsl(50, 33%, 84%);
@@ -43,7 +41,7 @@
 
 .NuclearBomb__Button--keypad {
   background-color: var(--nuclear-beige);
-  border-color: ar(--nuclear-beige);
+  border-color: var(--nuclear-beige);
 
   &:hover:not(:active) {
     background-color: hsl(

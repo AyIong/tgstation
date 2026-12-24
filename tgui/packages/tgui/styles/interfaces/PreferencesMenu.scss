@@ -1,6 +1,7 @@
 // TODO(tgui-modern): check by hand: no equivalent for classes .Modal__dimmer, .Dropdown__selected-text, .Dropdown__control--icon-only, .Dropdown__control; no equivalent for variables --color-hover; tgui-core component variables left as is, they do not exist in tgui-modern: --section-separator-thickness, --dropdown-menu-blur, --dropdown-menu-background, --dropdown-menu-border, --dropdown-menu-border-radius, --tabs-container-background, --tab-background, --tab-background-hover, --tab-background-selected, --button-background-default, --tab-color, --tab-color-selected, ... (+3)
+
+@use '~tgui-modern/styles/colors';
 @use '~tgui-modern/styles/functions' as fn;
-@use '../colors.scss' as colors;
 
 // BANDASTATION ADDITION START - Compact character background and choice browser
 .Background__row {

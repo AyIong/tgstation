@@ -5,16 +5,10 @@
 
 @use 'sass:meta';
 
+// Core styles
 @use '~tgui-modern/styles';
 @use '~tgui-modern/styles/components';
-
-// Core styles
-@include meta.load-css('./reset.scss');
-@include meta.load-css('./css-variables.scss');
-
-// Tgui core bulk imports
-@include meta.load-css('~tgui-modern/styles/atomic/_all-atomic.scss');
-@include meta.load-css('~tgui-modern/styles/themes/_all-themes.scss');
+@use '~tgui-modern/styles/themes/_all-themes';
 
 // Interfaces
 @include meta.load-css('./interfaces/Accounting.scss');
@@ -87,14 +81,6 @@
 @include meta.load-css('./layouts/NtosWindow.scss');
 
 @include meta.load-css('~highlight.js/scss/a11y-dark.scss');
-
-// NT Theme
-.layout-content {
-  background-image: url('tgui-modern/assets/bg-nanotrasen.svg');
-  background-size: 70% 70%;
-  background-position: center;
-  background-repeat: no-repeat;
-}
 
 // A default, in case someone uses the vp() function outside of a <Window>
 :root {

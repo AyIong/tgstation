@@ -1,15 +1,16 @@
-@use '../colors.scss';
+
+@use '~tgui-modern/styles/functions' as fn;
 
 .NtosNanopaint__NewDialog__TemplateCell {
   border-radius: 0%;
   background-color: var(--background-color);
 
   &:nth-child(odd) {
-    background-color: colors.fg(var(--background-color));
+    background-color: fn.fg(var(--background-color));
   }
 
   &:hover {
-    background-color: colors.fg(var(--primary-color));
+    background-color: fn.fg(var(--primary-color));
   }
 }
 
@@ -29,6 +30,6 @@
   }
 
   &:hover {
-    background-color: colors.fg(var(--primary-color));
+    background-color: fn.fg(var(--primary-color));
   }
 }

@@ -1,9 +1,10 @@
 @use 'sass:meta';
 @use 'sass:color';
-@use './colors.scss';
 
-@include meta.load-css('~tgui/styles/reset');
-@include meta.load-css('./styles.scss');
+@use '~tgui-modern/styles/reset';
+
+@use './colors.scss';
+@use './styles.scss';
 
 @each $channel, $color in colors.$channel-map {
   .window-#{$channel} {

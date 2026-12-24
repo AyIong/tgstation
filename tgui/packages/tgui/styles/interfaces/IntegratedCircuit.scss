@@ -1,6 +1,7 @@
 // TODO(tgui-modern): check by hand: no equivalent for classes .Tooltip__Port; tgui-core component variables left as is, they do not exist in tgui-modern: --tooltip-blur, --tooltip-background, --tooltip-border-radius, --tooltip-color; selector with interpolation (#{...}), rename tgui-core classes by hand
 @use 'sass:map';
-@use '../colors.scss';
+
+@use '~tgui-modern/styles/colors';
 @use '~tgui-modern/styles/functions' as fn;
 
 $map-keys: colors.$color-map !default;
