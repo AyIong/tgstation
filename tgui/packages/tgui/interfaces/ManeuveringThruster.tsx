@@ -1,4 +1,4 @@
-import { Box, NoticeBox, ProgressBar } from 'tgui-core/components';
+import { Box, NoticeBox, ProgressBar } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

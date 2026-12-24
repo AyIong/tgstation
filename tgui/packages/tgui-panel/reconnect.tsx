@@ -1,4 +1,4 @@
-import { Button } from 'tgui-core/components';
+import { Button } from 'tgui-modern/components';
 
 let url: string | null = null;
 
@@ -28,14 +28,14 @@ export function ReconnectButton() {
       </Button>
       <Button
         color="white"
-        icon="power-off"
+        startIcon="power-off"
         tooltip="Перезапустить игру"
-        tooltipPosition="bottom-end"
         onClick={() => {
           location.href = `byond://${url}`;
           Byond.command('.quit');
         }}
-      />
+        tooltipPosition="bottom"
+        tooltipAlign="end" />
     </>
   );
 }

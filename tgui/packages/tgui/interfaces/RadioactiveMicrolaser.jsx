@@ -4,7 +4,7 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -41,28 +41,22 @@ export const RadioactiveMicrolaser = (props) => {
           <LabeledList>
             <LabeledList.Item label="Irradiation">
               <Button
-                icon={irradiate ? 'power-off' : 'times'}
-                content={irradiate ? 'On' : 'Off'}
+                startIcon={irradiate ? 'power-off' : 'times'}
                 selected={irradiate}
-                onClick={() => act('irradiate')}
-              />
+                onClick={() => act('irradiate')}>{irradiate ? 'On' : 'Off'}</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Stealth Mode">
               <Button
-                icon={stealth ? 'eye-slash' : 'eye'}
-                content={stealth ? 'On' : 'Off'}
+                startIcon={stealth ? 'eye-slash' : 'eye'}
                 disabled={!irradiate}
                 selected={stealth}
-                onClick={() => act('stealth')}
-              />
+                onClick={() => act('stealth')}>{stealth ? 'On' : 'Off'}</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Scan Mode">
               <Button
-                icon={scanmode ? 'mortar-pestle' : 'heartbeat'}
-                content={scanmode ? 'Scan Reagents' : 'Scan Health'}
+                startIcon={scanmode ? 'mortar-pestle' : 'heartbeat'}
                 disabled={irradiate && stealth}
-                onClick={() => act('scanmode')}
-              />
+                onClick={() => act('scanmode')}>{scanmode ? 'Scan Reagents' : 'Scan Health'}</Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>
@@ -70,11 +64,11 @@ export const RadioactiveMicrolaser = (props) => {
           <LabeledList>
             <LabeledList.Item label="Radiation Intensity">
               <Button
-                icon="fast-backward"
+                startIcon="fast-backward"
                 onClick={() => act('radintensity', { adjust: -5 })}
               />
               <Button
-                icon="backward"
+                startIcon="backward"
                 onClick={() => act('radintensity', { adjust: -1 })}
               />{' '}
               <NumberInput
@@ -90,21 +84,21 @@ export const RadioactiveMicrolaser = (props) => {
                 }}
               />{' '}
               <Button
-                icon="forward"
+                startIcon="forward"
                 onClick={() => act('radintensity', { adjust: 1 })}
               />
               <Button
-                icon="fast-forward"
+                startIcon="fast-forward"
                 onClick={() => act('radintensity', { adjust: 5 })}
               />
             </LabeledList.Item>
             <LabeledList.Item label="Radiation Wavelength">
               <Button
-                icon="fast-backward"
+                startIcon="fast-backward"
                 onClick={() => act('radwavelength', { adjust: -5 })}
               />
               <Button
-                icon="backward"
+                startIcon="backward"
                 onClick={() => act('radwavelength', { adjust: -1 })}
               />{' '}
               <NumberInput
@@ -120,11 +114,11 @@ export const RadioactiveMicrolaser = (props) => {
                 }}
               />{' '}
               <Button
-                icon="forward"
+                startIcon="forward"
                 onClick={() => act('radwavelength', { adjust: 1 })}
               />
               <Button
-                icon="fast-forward"
+                startIcon="fast-forward"
                 onClick={() => act('radwavelength', { adjust: 5 })}
               />
             </LabeledList.Item>

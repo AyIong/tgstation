@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Modal } from 'tgui-core/components';
+import { Button, Modal } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { TechwebContent } from './Content';
@@ -16,24 +16,24 @@ export function TechwebStart(props) {
 
   if (locked) {
     return (
-      <Modal width="15em" align="center" className="Techweb__LockedModal">
+      <Modal.Inline width="15em" align="center" className="Techweb__LockedModal">
         <div>
           <b>Console Locked</b>
         </div>
-        <Button icon="unlock" onClick={() => act('toggleLock')}>
+        <Button startIcon="unlock" onClick={() => act('toggleLock')}>
           Unlock
         </Button>
-      </Modal>
+      </Modal.Inline>
     );
   }
 
   if (!stored_research) {
     return (
-      <Modal width="25em" align="center" className="Techweb__LockedModal">
+      <Modal.Inline width="25em" align="center" className="Techweb__LockedModal">
         <div>
           <b>No research techweb found, please synchronize the console.</b>
         </div>
-      </Modal>
+      </Modal.Inline>
     );
   }
 

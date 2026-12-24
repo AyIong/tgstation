@@ -5,8 +5,8 @@
  */
 import type React from 'react';
 import { useEffect, useState } from 'react';
-import { type HsvaColor, hexToHsva } from 'tgui-core/color';
-import { Autofocus, Box, Section, Stack } from 'tgui-core/components';
+import { type HsvaColor, hexToHsva } from 'tgui-modern/color';
+import { Autofocus, Box, Section, Stack } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
 import { Loader } from '../common/Loader';

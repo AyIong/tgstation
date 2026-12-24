@@ -7,8 +7,8 @@ import {
   Section,
   Slider,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -68,7 +68,7 @@ export const IVDrip = (props) => {
                     width={4}
                     lineHeight={2}
                     align="center"
-                    icon="angles-left"
+                    startIcon="angles-left"
                     onClick={() =>
                       act('changeRate', {
                         rate: minTransferRate,
@@ -79,7 +79,7 @@ export const IVDrip = (props) => {
                     width={4}
                     lineHeight={2}
                     align="center"
-                    icon="angles-right"
+                    startIcon="angles-right"
                     onClick={() =>
                       act('changeRate', {
                         rate: maxTransferRate,
@@ -96,7 +96,7 @@ export const IVDrip = (props) => {
                 minValue={minTransferRate}
                 maxValue={maxTransferRate}
                 unit="units/sec."
-                onChange={(e, value) =>
+                onChange={(value, e) =>
                   act('changeRate', {
                     rate: value,
                   })
@@ -114,10 +114,8 @@ export const IVDrip = (props) => {
                   align="center"
                   disabled={!canDraw}
                   color={!mode && 'bad'}
-                  content={mode ? 'Injecting' : 'Draining'}
-                  icon={mode ? 'syringe' : 'droplet'}
-                  onClick={() => act('changeMode')}
-                />
+                  startIcon={mode ? 'syringe' : 'droplet'}
+                  onClick={() => act('changeMode')}>{mode ? 'Injecting' : 'Draining'}</Button>
               }
             >
               {mode
@@ -137,10 +135,8 @@ export const IVDrip = (props) => {
                       width={8}
                       lineHeight={2}
                       align="center"
-                      icon="eject"
-                      content="Eject"
-                      onClick={() => act('eject')}
-                    />
+                      startIcon="eject"
+                      onClick={() => act('eject')}>Eject</Button>
                   )
                 }
               >
@@ -176,10 +172,8 @@ export const IVDrip = (props) => {
                     width={8}
                     lineHeight={2}
                     align="center"
-                    icon="ban"
-                    content="Disconnect"
-                    onClick={() => act('detach')}
-                  />
+                    startIcon="ban"
+                    onClick={() => act('detach')}>Disconnect</Button>
                 }
               >
                 <Box maxHeight={'45px'} overflow={'hidden'}>

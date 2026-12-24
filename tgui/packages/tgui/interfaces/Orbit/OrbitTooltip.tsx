@@ -1,4 +1,4 @@
-import { LabeledList, NoticeBox } from 'tgui-core/components';
+import { LabeledList, NoticeBox } from 'tgui-modern/components';
 
 import type { Antagonist, Observable } from './types';
 

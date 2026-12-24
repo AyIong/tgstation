@@ -1,14 +1,7 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import {
-  Box,
-  Button,
-  Flex,
-  Input,
-  Section,
-  Stack,
-} from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+import { Box, Button, Input, Section, Stack } from 'tgui-modern/components';
+import { createSearch } from 'tgui-modern/string';
 import type { Personality, PreferencesMenuData } from '../types';
 import { useServerPrefs } from '../useServerPrefs';
 
@@ -297,23 +290,23 @@ export function PersonalityPage() {
             wordBreak: 'break-word',
           }}
         >
-          <Flex height="100%" align="center">
-            <Flex.Item grow>
+          <Stack height="100%" align="center">
+            <Stack.Item grow>
               {getAllSelectedPersonalitiesString(
                 personalities,
                 selectedPersonalities,
               )}
-            </Flex.Item>
-            <Flex.Item width="120px">
+            </Stack.Item>
+            <Stack.Item width="120px">
               <Box backgroundColor="white" color="black" p={0.5}>
                 {selectedPersonalities?.length || 0} /{' '}
                 {data.max_personalities === -1 ? '∞' : data.max_personalities}
               </Box>
-            </Flex.Item>
-            <Flex.Item ml={1}>
+            </Stack.Item>
+            <Stack.Item ml={1}>
               <Button
                 color="red"
-                icon="trash"
+                startIcon="trash"
                 disabled={!selectedPersonalities?.length}
                 style={{
                   cursor: selectedPersonalities?.length ? 'pointer' : undefined,
@@ -322,8 +315,8 @@ export function PersonalityPage() {
                   act('clear_personalities');
                 }}
               />
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </Stack.Item>
         <Stack.Item mb={1}>
           <Input
@@ -335,9 +328,9 @@ export function PersonalityPage() {
         </Stack.Item>
         <Stack.Item grow>
           <Section fill scrollable>
-            <Flex wrap width="100%">
+            <Stack wrap width="100%">
               {filteredPersonalities.map((personality) => (
-                <Flex.Item
+                <Stack.Item
                   key={personality.name}
                   mr={0.5}
                   mb={0.5}
@@ -363,9 +356,9 @@ export function PersonalityPage() {
                       });
                     }}
                   />
-                </Flex.Item>
+                </Stack.Item>
               ))}
-            </Flex>
+            </Stack>
           </Section>
         </Stack.Item>
       </Stack>

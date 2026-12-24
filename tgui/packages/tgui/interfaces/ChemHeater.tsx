@@ -2,16 +2,16 @@ import {
   AnimatedNumber,
   Box,
   Button,
-  Flex,
+  Stack,
   Icon,
   NumberInput,
   ProgressBar,
   RoundGauge,
   Section,
   Table,
-} from 'tgui-core/components';
-import { round, toFixed } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { round, toFixed } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { COLORS } from '../constants';
@@ -65,14 +65,14 @@ export const ReactionDisplay = (props: ReactionDisplayProps) => {
     <Section
       title="Reactions"
       buttons={
-        <Flex>
-          <Flex.Item color="label">
+        <Stack>
+          <Stack.Item color="label">
             <AnimatedNumber
               value={beaker.pH}
               format={(value) => `pH: ${round(value, 3)}`}
             />
-          </Flex.Item>
-          <Flex.Item>
+          </Stack.Item>
+          <Stack.Item>
             <RoundGauge
               size={1.6}
               value={beaker.pH}
@@ -93,8 +93,8 @@ export const ReactionDisplay = (props: ReactionDisplayProps) => {
                 violet: [12.5, 14],
               }}
             />
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       }
     >
       {(activeReactions.length === 0 && (
@@ -122,7 +122,7 @@ export const ReactionDisplay = (props: ReactionDisplayProps) => {
                   <Icon
                     name={reaction.danger ? 'exclamation-triangle' : 'spinner'}
                     color={reaction.danger && 'red'}
-                    spin={!reaction.danger}
+                    animation={!reaction.danger ? 'spin' : undefined}
                     ml={2.5}
                   />
                 ) : (
@@ -203,15 +203,15 @@ export const ChemHeater = (props) => {
         <Section
           title="Controls"
           buttons={
-            <Flex>
+            <Stack>
               <Button
-                icon={isActive ? 'power-off' : 'times'}
+                startIcon={isActive ? 'power-off' : 'times'}
                 selected={isActive}
                 onClick={() => act('power')}
               >
                 {isActive ? 'On' : 'Off'}
               </Button>
-            </Flex>
+            </Stack>
           }
         >
           <Table>
@@ -230,7 +230,6 @@ export const ChemHeater = (props) => {
                   width="45px"
                   unit="u"
                   step={1}
-                  stepPixelSize={3}
                   value={dispenseVolume}
                   minValue={1}
                   maxValue={10}
@@ -238,8 +237,7 @@ export const ChemHeater = (props) => {
                     act('disp_vol', {
                       target: value,
                     })
-                  }
-                />
+                  } />
               </Table.Cell>
             </Table.Row>
             <Table.Row>
@@ -252,7 +250,6 @@ export const ChemHeater = (props) => {
                   width="65px"
                   unit="K"
                   step={10}
-                  stepPixelSize={3}
                   value={round(targetTemp, 0.1)}
                   minValue={0}
                   maxValue={1000}
@@ -260,15 +257,14 @@ export const ChemHeater = (props) => {
                     act('temperature', {
                       target: value,
                     })
-                  }
-                />
+                  } />
               </Table.Cell>
               <Table.Cell collapsing color="label">
                 Acidic:
               </Table.Cell>
               <Table.Cell>
                 <Button
-                  icon={'syringe'}
+                  startIcon="syringe"
                   disabled={!acidicBufferVol}
                   tooltip={'Inject'}
                   tooltipPosition={'left'}
@@ -287,7 +283,7 @@ export const ChemHeater = (props) => {
               </Table.Cell>
               <Table.Cell>
                 <Button
-                  icon={'upload'}
+                  startIcon="upload"
                   tooltip={'Draw all'}
                   tooltipPosition={'top'}
                   disabled={acidicBufferVol === 100}
@@ -303,7 +299,7 @@ export const ChemHeater = (props) => {
               <Table.Cell collapsing color="label">
                 Reading:
               </Table.Cell>
-              <Table.Cell collapsing color="default">
+              <Table.Cell collapsing color="primary">
                 <Box width="60px" textAlign="right">
                   {(isBeakerLoaded && (
                     <AnimatedNumber
@@ -319,7 +315,7 @@ export const ChemHeater = (props) => {
               </Table.Cell>
               <Table.Cell>
                 <Button
-                  icon={'syringe'}
+                  startIcon="syringe"
                   tooltip={'Inject'}
                   tooltipPosition={'left'}
                   disabled={!basicBufferVol}
@@ -335,7 +331,7 @@ export const ChemHeater = (props) => {
               </Table.Cell>
               <Table.Cell>
                 <Button
-                  icon={'upload'}
+                  startIcon="upload"
                   tooltip={'Draw all'}
                   disabled={basicBufferVol === 100}
                   onClick={() =>

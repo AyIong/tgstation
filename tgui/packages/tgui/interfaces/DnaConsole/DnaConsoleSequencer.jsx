@@ -1,5 +1,5 @@
-import { Box, Button, Image, Section, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Button, Image, Section, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { resolveAsset } from '../../assets';
 import { useBackend } from '../../backend';
@@ -279,25 +279,21 @@ export const DnaConsoleSequencer = (props) => {
                       Выберите символ, чтобы раскрыть его значение.
                     </Box>
                     <Button
-                      content="Отмена"
                       onClick={() =>
                         act('set_view', {
                           jokerActive: '',
                         })
-                      }
-                    />
+                      }>Отмена</Button>
                   </>
                 )) || (
                   <Button
-                    icon="crown"
+                    startIcon="crown"
                     color="purple"
-                    content="Раскрыть ген"
                     onClick={() =>
                       act('set_view', {
                         jokerActive: '1',
                       })
-                    }
-                  />
+                    }>Раскрыть ген</Button>
                 )
               }
             >

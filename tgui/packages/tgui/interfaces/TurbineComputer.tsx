@@ -7,9 +7,9 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { formatPower } from 'tgui-core/format';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { formatPower } from 'tgui-modern/format';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -34,7 +34,7 @@ const TurbineDisplay = (props) => {
       title="Status"
       buttons={
         <Button
-          icon={data.active ? 'power-off' : 'times'}
+          startIcon={data.active ? 'power-off' : 'times'}
           selected={data.active}
           disabled={!!(data.rpm >= 1000)}
           onClick={() => act('toggle_power')}
@@ -46,7 +46,6 @@ const TurbineDisplay = (props) => {
       <LabeledList>
         <LabeledList.Item label="Intake Regulator">
           <NumberInput
-            animated
             tickWhileDragging
             value={data.regulator * 100}
             unit="%"
@@ -57,8 +56,7 @@ const TurbineDisplay = (props) => {
               act('regulate', {
                 regulate: value * 0.01,
               })
-            }
-          />
+            } />
         </LabeledList.Item>
         <LabeledList.Item label="Turbine Integrity">
           <ProgressBar
@@ -94,7 +92,7 @@ const TurbineDisplay = (props) => {
 
 const OutOfService = (props) => {
   return (
-    <Modal>
+    <Modal.Inline>
       <Stack fill vertical>
         <Stack.Item textAlign="center">
           <Box style={{ margin: 'auto' }} textAlign="center" width="300px">
@@ -104,7 +102,7 @@ const OutOfService = (props) => {
           </Box>
         </Stack.Item>
       </Stack>
-    </Modal>
+    </Modal.Inline>
   );
 };
 

@@ -1,5 +1,5 @@
-import { Button, LabeledList, Section } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, LabeledList, Section } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -30,23 +30,17 @@ export const NtosRevelation = (props) => {
             <LabeledList.Item
               label="Payload Status"
               buttons={
-                <Button
-                  content={armed ? 'ARMED' : 'DISARMED'}
-                  color={armed ? 'bad' : 'average'}
-                  onClick={() => act('PRG_arm')}
-                />
+                <Button color={armed ? 'bad' : 'average'} onClick={() => act('PRG_arm')}>{armed ? 'ARMED' : 'DISARMED'}</Button>
               }
             />
           </LabeledList>
           <Button
             fluid
             bold
-            content="ACTIVATE"
             textAlign="center"
             color="bad"
             disabled={!armed}
-            onClick={() => act('PRG_activate')}
-          />
+            onClick={() => act('PRG_activate')}>ACTIVATE</Button>
         </Section>
       </NtosWindow.Content>
     </NtosWindow>

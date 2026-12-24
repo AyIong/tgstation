@@ -6,8 +6,8 @@ import {
   LabeledControls,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -42,24 +42,20 @@ const TrainingControls = (props) => {
           inline
           size={1.2}
           step={0.5}
-          stepPixelSize={10}
           value={movespeed}
           minValue={1}
           maxValue={10}
-          onChange={(_, value) => act('movespeed', { movespeed: value })}
-        />
+          onChange={value => act('movespeed', { movespeed: value })} />
       </LabeledControls.Item>
       <LabeledControls.Item label="Range">
         <Knob
           inline
           size={1.2}
           step={1}
-          stepPixelSize={50}
           value={range}
           minValue={1}
           maxValue={7}
-          onChange={(_, value) => act('range', { range: value })}
-        />
+          onChange={value => act('range', { range: value })} />
       </LabeledControls.Item>
       <Stack.Item>
         <Divider vertical />

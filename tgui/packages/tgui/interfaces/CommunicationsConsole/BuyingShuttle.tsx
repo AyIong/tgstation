@@ -1,5 +1,5 @@
 import { sortBy } from 'es-toolkit';
-import { Box, Button, Icon, Section, Stack } from 'tgui-core/components';
+import { Box, Button, Icon, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { EMAG_SHUTTLE_NOTICE } from './constants';
@@ -21,7 +21,7 @@ export function PageBuyingShuttle(props) {
       <Section>
         <Stack fill align="center" justify="space-between">
           <Button
-            icon="chevron-left"
+            startIcon="chevron-left"
             onClick={() => act('setState', { state: ShuttleState.MAIN })}
           >
             Back
@@ -88,7 +88,7 @@ function ShuttleCard(props: ShuttleCardProps) {
               ? 'danger'
               : shuttle.emagOnly
                 ? 'red'
-                : 'default'
+                : 'primary'
           }
           disabled={isButtonDisabled}
           onClick={() =>

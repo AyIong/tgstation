@@ -1,4 +1,4 @@
-import { Box, Button, Flex } from 'tgui-core/components';
+import { Box, Button, Stack } from 'tgui-modern/components';
 
 import {
   DATATYPE_DISPLAY_HANDLERS,
@@ -21,8 +21,8 @@ export const DisplayName = (props) => {
 
   return (
     <Box {...rest}>
-      <Flex direction="column">
-        <Flex.Item textAlign={isOutput ? 'right' : 'left'}>
+      <Stack direction="column">
+        <Stack.Item textAlign={isOutput ? 'right' : 'left'}>
           {hasInput ? (
             <InputComponent
               setValue={(val, extraParams) =>
@@ -40,22 +40,20 @@ export const DisplayName = (props) => {
             />
           ) : isOutput ? (
             <Button
-              compact
-              color="transparent"
+              variant="transparent"
               onClick={() =>
                 act('get_component_value', {
                   component_id: componentId,
                   port_id: portIndex,
                 })
-              }
-            >
+              }>
               <Box color="white">{port.name}</Box>
             </Button>
           ) : (
             port.name
           )}
-        </Flex.Item>
-        <Flex.Item>
+        </Stack.Item>
+        <Stack.Item>
           <Box
             fontSize={0.75}
             opacity={0.5}
@@ -63,8 +61,8 @@ export const DisplayName = (props) => {
           >
             {displayType || 'unknown'}
           </Box>
-        </Flex.Item>
-      </Flex>
+        </Stack.Item>
+      </Stack>
     </Box>
   );
 };

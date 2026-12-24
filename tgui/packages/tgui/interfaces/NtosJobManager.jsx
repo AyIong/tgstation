@@ -5,7 +5,7 @@ import {
   NoticeBox,
   Section,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -49,38 +49,32 @@ export const NtosJobManagerContent = (props) => {
             <Table.Cell bold>
               <Button.Checkbox
                 fluid
-                content={slot.title}
                 disabled={slot.total <= 0}
                 checked={slot.total > 0 && prioritized.includes(slot.title)}
                 onClick={() =>
                   act('PRG_priority', {
                     target: slot.title,
                   })
-                }
-              />
+                }>{slot.title}</Button.Checkbox>
             </Table.Cell>
             <Table.Cell collapsing>
               {slot.current} / {slot.total}
             </Table.Cell>
             <Table.Cell collapsing>
               <Button
-                content="Открыть"
                 disabled={!slot.status_open}
                 onClick={() =>
                   act('PRG_open_job', {
                     target: slot.title,
                   })
-                }
-              />
+                }>Открыть</Button>
               <Button
-                content="Закрыть"
                 disabled={!slot.status_close}
                 onClick={() =>
                   act('PRG_close_job', {
                     target: slot.title,
                   })
-                }
-              />
+                }>Закрыть</Button>
             </Table.Cell>
           </Table.Row>
         ))}

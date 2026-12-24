@@ -4,8 +4,8 @@
  * @license MIT
  */
 
-import { Box, Button } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -77,8 +77,8 @@ export const NtosWindow = (props) => {
                 lineHeight="22px"
                 textAlign="left"
                 tooltip={PC_stationdate}
-                color="transparent"
-                icon="calendar"
+                variant="transparent"
+                startIcon="calendar"
                 tooltipPosition="bottom"
               />
               {PC_stationtime}
@@ -116,8 +116,8 @@ export const NtosWindow = (props) => {
             )}
             {!!PC_showexitprogram && (
               <Button
-                color="transparent"
-                icon="window-minimize-o"
+                variant="transparent"
+                startIcon="window-minimize-o"
                 tooltip="Свернуть"
                 tooltipPosition="bottom"
                 onClick={() => act('PC_minimize')}
@@ -125,22 +125,22 @@ export const NtosWindow = (props) => {
             )}
             {!!PC_showexitprogram && (
               <Button
-                color="transparent"
-                icon="window-close-o"
+                variant="transparent"
+                startIcon="window-close-o"
                 tooltip="Закрыть"
-                tooltipPosition="bottom-start"
                 onClick={() => act('PC_exit')}
-              />
+                tooltipPosition="bottom"
+                tooltipAlign="start" />
             )}
             {!PC_showexitprogram && (
               <Button
                 textAlign="center"
-                color="transparent"
-                icon="power-off"
+                variant="transparent"
+                startIcon="power-off"
                 tooltip="Выключить"
-                tooltipPosition="bottom-start"
                 onClick={() => act('PC_shutdown')}
-              />
+                tooltipPosition="bottom"
+                tooltipAlign="start" />
             )}
           </div>
         </div>

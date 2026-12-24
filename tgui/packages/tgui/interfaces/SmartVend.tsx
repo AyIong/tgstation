@@ -7,9 +7,9 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -51,7 +51,7 @@ export const SmartVend = (props) => {
               {data.isdryer ? (
                 <Stack.Item>
                   <Button
-                    icon={data.drying ? 'stop' : 'tint'}
+                    startIcon={data.drying ? 'stop' : 'tint'}
                     onClick={() => act('Dry')}
                   >
                     {data.drying ? 'Stop drying' : 'Dry'}
@@ -73,7 +73,7 @@ export const SmartVend = (props) => {
               )}
               <Stack.Item>
                 <Button
-                  icon="question"
+                  startIcon="question"
                   tooltip={
                     <>
                       LMB - Vend selected amount
@@ -81,8 +81,8 @@ export const SmartVend = (props) => {
                       RMB - Vend all
                     </>
                   }
-                  tooltipPosition={'bottom-end'}
-                />
+                  tooltipPosition="bottom"
+                  tooltipAlign="end" />
               </Stack.Item>
             </Stack>
           }
@@ -109,8 +109,10 @@ const ItemTile = ({ item }) => {
   return (
     <ImageButton
       key={item.path}
-      dmIcon={item.icon}
-      dmIconState={item.icon_state}
+      dmIcon={item.icon && item.icon_state ? {
+        icon: item.icon,
+        icon_state: item.icon_state
+      } : undefined}
       disabled={item.amount < 1}
       tooltip={item.name}
       tooltipPosition={'bottom'}
@@ -149,8 +151,7 @@ const ItemTile = ({ item }) => {
           path: item.path,
           amount: item.amount,
         })
-      }
-    >
+      }>
       {item.name}
     </ImageButton>
   ) as any;
@@ -164,8 +165,10 @@ const ItemList = ({ item }) => {
       key={item.path}
       fluid
       imageSize={32}
-      dmIcon={item.icon}
-      dmIconState={item.icon_state}
+      dmIcon={item.icon && item.icon_state ? {
+        icon: item.icon,
+        icon_state: item.icon_state
+      } : undefined}
       disabled={item.amount < 1}
       buttons={
         <Stack
@@ -199,8 +202,7 @@ const ItemList = ({ item }) => {
           path: item.path,
           amount: item.amount,
         })
-      }
-    >
+      }>
       <Stack textAlign="left">
         <Stack.Item grow>{item.name}</Stack.Item>
         <Stack.Item opacity={0.5} fontSize={0.8}>

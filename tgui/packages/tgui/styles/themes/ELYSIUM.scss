@@ -1,22 +1,23 @@
+// TODO(tgui-modern): check by hand: no equivalent for classes .ProgressBar--color--default; no equivalent for variables --base-gradient-spread, --color-action; tgui-core component variables left as is, they do not exist in tgui-modern: --section-separator-color, --tab-color-selected, --button-background-default, --button-background-selected, --input-background-lightness, --tooltip-background-lightness, --progress-bar-background
 $elysium-emblem-dim: 0.70;
 $elysium-title-font: Georgia, 'Times New Roman', serif;
 
 :root.theme-ELYSIUM {
   --elysium-accent-rgb: 198, 163, 77;
   --elysium-highlight-rgb: 224, 196, 119;
-  --color-base: #0b1a11;
-  --color-secondary: #233d2a;
-  --color-primary: #648167;
-  --color-text: #ecece3;
-  --color-text-translucent: rgba(236, 236, 227, 0.72);
-  --color-section: rgba(11, 24, 14, 0.84);
+  --background-color: #0b1a11;
+  --secondary-color: #233d2a;
+  --primary-color: #648167;
+  --text-color: #ecece3;
+  --text-color-translucent: rgba(236, 236, 227, 0.72);
+  --section-background: rgba(11, 24, 14, 0.84);
   --color-label: #cfd4c6;
   --base-gradient-spread: 1;
   --color-action: #dec67e;
   --section-title-color: #edd79a;
   --section-separator-color: #d4b45c;
   --tab-color-selected: #f1e3bd;
-  --color-border: rgba(var(--elysium-accent-rgb), 0.45);
+  --border-color: rgba(var(--elysium-accent-rgb), 0.45);
   --border-primary-saturation: 24;
   --border-primary-lightness: 61;
   --border-primary-alpha: 0.75;
@@ -27,12 +28,12 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
   --progress-bar-background: rgba(4, 13, 7, 0.72);
   --candystripe-odd: rgba(var(--elysium-accent-rgb), 0.06);
 
-  --color-scrollbar-thumb: rgba(var(--elysium-accent-rgb), 0.36);
-  --color-scrollbar-base: var(--color-section);
+  --scrollbar-thumb: rgba(var(--elysium-accent-rgb), 0.36);
+  --scrollbar-track: var(--section-background);
 
-  color: var(--color-text);
+  color: var(--text-color);
 
-  .Layout__content {
+  .layout-content {
     background-color: #0b1a11;
     background-image:
       linear-gradient(
@@ -125,7 +126,7 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
       0 4px 10px rgba(0, 0, 0, 0.48);
   }
 
-  .Section {
+  .section {
     position: relative;
     background-color: rgba(8, 20, 12, 0.84);
     background-image:
@@ -180,7 +181,7 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
     }
   }
 
-  .Section .Section {
+  .section .section {
     background-color: rgba(5, 15, 9, 0.55);
     background-image:
       linear-gradient(
@@ -197,7 +198,7 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
     }
   }
 
-  .Section__title {
+  .section-title {
     color: var(--section-title-color);
     background-color: rgba(48, 64, 41, 0.3);
     background-image:
@@ -241,7 +242,7 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
       0 1px 0 rgba(8, 15, 8, 0.55);
   }
 
-  .Section__titleText {
+  .section-title .left-side {
     font-family: $elysium-title-font;
     font-size: 1.035em;
     font-weight: 700;
@@ -258,11 +259,11 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
     box-shadow: 0 1px 0 rgba(5, 12, 6, 0.48);
   }
 
-  .LabeledList__label {
+  .labeledlist-cell.label {
     color: var(--color-label);
   }
 
-  .Button:not(.Button--disabled):not(.Button--color--transparent) {
+  .button:not(.disabled):not(.transparent) {
     border-radius: 2px;
     outline: 1px solid rgba(var(--elysium-highlight-rgb), 0.52);
     outline-offset: -1px;
@@ -290,7 +291,7 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
     }
 
     &:active,
-    &.Button--selected {
+    &.button.selected {
       transform: translateY(1px);
       box-shadow:
         inset 0 2px 5px rgba(0, 9, 4, 0.79),
@@ -299,7 +300,7 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
     }
   }
 
-  .Button--color--default:not(.Button--disabled) {
+  .button.pal-primary:not(.disabled) {
     background-color: #36523b;
     background-image:
       linear-gradient(
@@ -355,7 +356,7 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
     }
 
     &:active,
-    &.Button--selected {
+    &.button.selected {
       background-image:
         linear-gradient(
           180deg,
@@ -370,27 +371,27 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
     }
   }
 
-  .Button--color--transparent.Button--selected {
+  .button.transparent.selected {
     color: #f0d78c;
 
-    .Icon {
+    .icon {
       color: #7caf70;
     }
   }
 
-  .Button--color--transparent:hover:not(.Button--disabled) {
+  .button.transparent:hover:not(.disabled) {
     box-shadow: inset 0 0 0 1px rgba(var(--elysium-accent-rgb), 0.42);
   }
 
-  .Button--disabled {
+  .button.disabled {
     opacity: 0.67;
   }
 
-  .Tab {
+  .tab {
     border-radius: 3px 3px 1px 1px;
   }
 
-  .Tab--selected {
+  .tab.selected {
     background-image:
       linear-gradient(
         180deg,
@@ -403,11 +404,10 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
       0 0 4px rgba(var(--elysium-accent-rgb), 0.07);
   }
 
-  .Input,
-  .TextArea,
-  .NumberInput__input {
+  .input,
+  .input-textarea {
     background-color: rgba(4, 14, 8, 0.94);
-    color: var(--color-text);
+    color: var(--text-color);
     border: 1px solid rgba(var(--elysium-accent-rgb), 0.55);
     border-radius: 1px;
     box-shadow:
@@ -424,12 +424,12 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
     }
   }
 
-  .Input::placeholder,
-  .TextArea::placeholder {
+  .input::placeholder,
+  .input-textarea::placeholder {
     color: rgba(227, 226, 214, 0.45);
   }
 
-  .ProgressBar {
+  .progressbar {
     background: rgba(0, 12, 5, 0.68);
     border-radius: 2px;
     box-shadow: inset 1px 2px 4px rgba(0, 0, 0, 0.54);
@@ -438,7 +438,7 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
   .ProgressBar--color--default {
     border-color: rgba(var(--elysium-accent-rgb), 0.39);
 
-    .ProgressBar__fill {
+    .progressbar-fill {
       background-image: linear-gradient(
         180deg,
         #f0d78c 0%,
@@ -447,11 +447,11 @@ $elysium-title-font: Georgia, 'Times New Roman', serif;
     }
   }
 
-  .ProgressBar__fill {
+  .progressbar-fill {
     border-radius: 1px;
   }
 
-  .Table__row:nth-child(even) {
+  .table-row:nth-child(even) {
     background-color: rgba(223, 220, 193, 0.04);
   }
 }

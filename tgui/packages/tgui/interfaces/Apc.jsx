@@ -5,7 +5,7 @@ import {
   NoticeBox,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -77,20 +77,15 @@ const ApcContent = (props) => {
       <NoticeBox info textAlign="center" mb={0}>
         <b>
           <h3>SYSTEM FAILURE</h3>
-        </b>
-        I/O regulators have malfunctioned! <br />
-        Awaiting system reboot.
-        <br />
-        Executing software reboot in {data.failTime} seconds...
-        <br />
+        </b>I/O regulators have malfunctioned! <br />Awaiting system reboot.
+                <br />Executing software reboot in {data.failTime}seconds...
+                <br />
         <br />
         <Button
-          icon="sync"
-          content="Перезагрузить"
+          startIcon="sync"
           tooltip="Принудительный сброс."
           tooltipPosition="bottom"
-          onClick={() => act('reboot')}
-        />
+          onClick={() => act('reboot')}>Перезагрузить</Button>
       </NoticeBox>
     );
   }
@@ -107,12 +102,10 @@ const ApcContent = (props) => {
             color={externalPowerStatus.color}
             buttons={
               <Button
-                icon={data.isOperating ? 'power-off' : 'times'}
-                content={data.isOperating ? 'Вкл' : 'Выкл'}
+                startIcon={data.isOperating ? 'power-off' : 'times'}
                 selected={data.isOperating && !locked}
                 disabled={locked}
-                onClick={() => act('breaker')}
-              />
+                onClick={() => act('breaker')}>{data.isOperating ? 'Вкл' : 'Выкл'}</Button>
             }
           >
             [ {externalPowerStatus.externalPowerText} ]
@@ -125,11 +118,9 @@ const ApcContent = (props) => {
             color={chargingStatus.color}
             buttons={
               <Button
-                icon={data.chargeMode ? 'sync' : 'times'}
-                content={data.chargeMode ? 'Авто' : 'Выкл'}
+                startIcon={data.chargeMode ? 'sync' : 'times'}
                 disabled={locked}
-                onClick={() => act('charge')}
-              />
+                onClick={() => act('charge')}>{data.chargeMode ? 'Авто' : 'Выкл'}</Button>
             }
           >
             [{' '}
@@ -157,29 +148,23 @@ const ApcContent = (props) => {
                       {channel.status >= 2 ? 'On' : 'Off'}
                     </Box>
                     <Button
-                      icon="sync"
-                      content="Авто"
+                      startIcon="sync"
                       selected={
                         !locked &&
                         (channel.status === 1 || channel.status === 3)
                       }
                       disabled={locked}
-                      onClick={() => act('channel', topicParams.auto)}
-                    />
+                      onClick={() => act('channel', topicParams.auto)}>Авто</Button>
                     <Button
-                      icon="power-off"
-                      content="Вкл"
+                      startIcon="power-off"
                       selected={!locked && channel.status === 2}
                       disabled={locked}
-                      onClick={() => act('channel', topicParams.on)}
-                    />
+                      onClick={() => act('channel', topicParams.on)}>Вкл</Button>
                     <Button
-                      icon="times"
-                      content="Выкл"
+                      startIcon="times"
                       selected={!locked && channel.status === 0}
                       disabled={locked}
-                      onClick={() => act('channel', topicParams.off)}
-                    />
+                      onClick={() => act('channel', topicParams.off)}>Выкл</Button>
                   </>
                 }
               >
@@ -199,17 +184,11 @@ const ApcContent = (props) => {
             <>
               {!!data.malfStatus && (
                 <Button
-                  icon={malfStatus.icon}
-                  content={malfStatus.content}
+                  startIcon={malfStatus.icon}
                   color="bad"
-                  onClick={() => act(malfStatus.action)}
-                />
+                  onClick={() => act(malfStatus.action)}>{malfStatus.content}</Button>
               )}
-              <Button
-                icon="lightbulb-o"
-                content="Перегрузка"
-                onClick={() => act('overload')}
-              />
+              <Button startIcon="lightbulb-o" onClick={() => act('overload')}>Перегрузка</Button>
             </>
           )
         }
@@ -220,11 +199,9 @@ const ApcContent = (props) => {
             buttons={
               <Button
                 tooltip="Панель ЛКП может быть открыта с помощью лома."
-                icon={data.coverLocked ? 'lock' : 'unlock'}
-                content={data.coverLocked ? 'Включён' : 'Выключен'}
+                startIcon={data.coverLocked ? 'lock' : 'unlock'}
                 disabled={locked}
-                onClick={() => act('cover')}
-              />
+                onClick={() => act('cover')}>{data.coverLocked ? 'Включён' : 'Выключен'}</Button>
             }
           />
           <LabeledList.Item
@@ -232,11 +209,9 @@ const ApcContent = (props) => {
             buttons={
               <Button
                 tooltip="При отсутствии источника питания в лампах используется внутренний источник питания."
-                icon="lightbulb-o"
-                content={data.emergencyLights ? 'Включён' : 'Выключен'}
+                startIcon="lightbulb-o"
                 disabled={locked}
-                onClick={() => act('emergency_lighting')}
-              />
+                onClick={() => act('emergency_lighting')}>{data.emergencyLights ? 'Включён' : 'Выключен'}</Button>
             }
           />
           <LabeledList.Item
@@ -244,11 +219,9 @@ const ApcContent = (props) => {
             buttons={
               <Button
                 tooltip="Приглушенный свет для снижения энергопотребления."
-                icon="lightbulb-o"
-                content={data.nightshiftLights ? 'Включён' : 'Выключен'}
+                startIcon="lightbulb-o"
                 disabled={data.disable_nightshift_toggle}
-                onClick={() => act('toggle_nightshift')}
-              />
+                onClick={() => act('toggle_nightshift')}>{data.nightshiftLights ? 'Включён' : 'Выключен'}</Button>
             }
           />
         </LabeledList>

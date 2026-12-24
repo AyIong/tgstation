@@ -5,7 +5,7 @@ import {
   useContext,
   useState,
 } from 'react';
-import nt_logo from 'tgui-core/assets/bg-nanotrasen.svg';
+import nt_logo from 'tgui-modern/assets/bg-nanotrasen.svg';
 import {
   BlockQuote,
   Box,
@@ -19,9 +19,10 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import { formatTime } from 'tgui-core/format';
-import { capitalize } from 'tgui-core/string';
+  Divider,
+} from 'tgui-modern/components';
+import { formatTime } from 'tgui-modern/format';
+import { capitalize } from 'tgui-modern/string';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -193,7 +194,7 @@ export const ExodroneConsole = (props) => {
 const SignalLostModal = (props) => {
   const { act } = useBackend();
   return (
-    <Modal
+    <Modal.Inline
       backgroundColor="red"
       textAlign="center"
       width={30}
@@ -220,7 +221,7 @@ const SignalLostModal = (props) => {
           Confirm
         </Button>
       </Box>
-    </Modal>
+    </Modal.Inline>
   );
 };
 
@@ -249,7 +250,7 @@ const DroneSelectionSection = (props: {
                 <Stack.Item ml={0}>
                   {(drone.controlled && 'Controlled by another console.') || (
                     <Button
-                      icon="plug"
+                      startIcon="plug"
                       onClick={() =>
                         act('select_drone', { drone_ref: drone.ref })
                       }
@@ -276,13 +277,13 @@ const ToolSelectionModal = (props) => {
 
   const toolData = Object.keys(all_tools);
   return (
-    <Modal style={{ padding: '8px' }}>
+    <Modal.Inline style={{ padding: '8px' }}>
       <Section
         title="Tool Selection"
         buttons={
           <Button
-            icon="xmark"
-            color="transparent"
+            startIcon="xmark"
+            variant="transparent"
             onClick={() => {
               setChoosingTools(false);
             }}
@@ -303,10 +304,11 @@ const ToolSelectionModal = (props) => {
                       }}
                       height={6}
                       tooltip={all_tools[tool_name].description}
-                      icon={all_tools[tool_name].icon}
-                      iconSize={3}
-                      style={{ paddingTop: '15px' }}
-                    />
+                      startIcon={{
+                        name: all_tools[tool_name].icon,
+                        size: 3
+                      }}
+                      style={{ paddingTop: '15px' }} />
                   </Stack.Item>
                   <Stack.Item>
                     <span style={{ color: 'rgba(255, 255, 255, 0.5)' }}>
@@ -322,7 +324,7 @@ const ToolSelectionModal = (props) => {
           )}
         </Stack>
       </Section>
-    </Modal>
+    </Modal.Inline>
   );
 };
 
@@ -357,8 +359,8 @@ const EquipmentBox = (props: { cargo: CargoData; drone: DroneData }) => {
               <Stack.Item>
                 <Button
                   onClick={() => act('remove_tool', { tool_type: cargo.name })}
-                  color="transparent"
-                  icon="eject"
+                  variant="transparent"
+                  startIcon="eject"
                   height={2.3}
                   tooltip="Eject"
                   style={{ paddingTop: '4px' }}
@@ -390,8 +392,8 @@ const EquipmentBox = (props: { cargo: CargoData; drone: DroneData }) => {
             <Stack.Item>
               <Button
                 onClick={() => act('jettison', { target_ref: cargo.ref })}
-                color="transparent"
-                icon="eject"
+                variant="transparent"
+                startIcon="eject"
                 height={2.3}
                 tooltip={`Jettison ${cargo.name}`}
                 style={{ paddingTop: '4px' }}
@@ -496,14 +498,14 @@ const EquipmentGrid = (props: { drone: ActiveDrone & DroneData }) => {
               </LabeledList>
             </Stack.Item>
             <Stack.Item>
-              <Button fluid icon="plug" onClick={() => act('end_control')}>
+              <Button fluid startIcon="plug" onClick={() => act('end_control')}>
                 Disconnect
               </Button>
             </Stack.Item>
             <Stack.Item>
               <Button.Confirm
                 fluid
-                icon="bomb"
+                startIcon="bomb"
                 color="bad"
                 onClick={() => act('self_destruct')}
               >
@@ -521,7 +523,7 @@ const EquipmentGrid = (props: { drone: ActiveDrone & DroneData }) => {
               <Button
                 fluid
                 color="average"
-                icon="wrench"
+                startIcon="wrench"
                 onClick={() => setChoosingTools(true)}
               />
             )
@@ -603,83 +605,77 @@ const TravelTargetSelectionScreen = (props: {
   const valid_destinations = sites?.filter(
     (destination) => !site || destination.ref !== site.ref,
   );
-  return (
-    (drone.drone_status === DroneStatusEnum.Travel && (
-      <TravelDimmer drone={drone} />
-    )) || (
+  return ((drone.drone_status === DroneStatusEnum.Travel && (<TravelDimmer drone={drone} />)) || (<Section
+    title="Travel Destinations"
+    fill
+    scrollable
+    buttons={
+      <>
+        {props.showCancelButton && (
+          <Button ml={5} mr={0} onClick={() => props.onSelectionDone()}>
+            Cancel
+          </Button>
+        )}
+        <Box mt={props.showCancelButton && -3.5} />
+      </>
+    }
+  >
+    {sites && !sites.length && !choosingTools && <NoSiteDimmer />}
+    {site && (
       <Section
-        title="Travel Destinations"
-        fill
-        scrollable
+        mt={1}
+        title="Home"
+        buttons={
+          <Box>
+            ETA:{' '}
+            {formatTime(site.distance * drone_travel_coefficent, 'short')}
+            <Button
+              ml={1}
+              onClick={() => travel_to(null)}
+              disabled={!can_travel}
+              startIcon={can_travel ? 'rocket' : 'triangle-exclamation'}
+            >
+              {can_travel ? 'Launch' : travel_error}
+            </Button>
+          </Box>
+        }
+      />
+    )}
+    {valid_destinations?.map((destination) => (
+      <Section
+        key={destination.ref}
+        title={destination.name}
         buttons={
           <>
-            {props.showCancelButton && (
-              <Button ml={5} mr={0} onClick={() => props.onSelectionDone()}>
-                Cancel
-              </Button>
-            )}
-            <Box mt={props.showCancelButton && -3.5} />
+            ETA: {formatTime(travel_cost(destination), 'short')}
+            <Button
+              ml={1}
+              onClick={() => travel_to(destination.ref)}
+              disabled={!can_travel}
+              startIcon={can_travel ? 'rocket' : 'triangle-exclamation'}
+            >
+              {can_travel ? 'Launch' : travel_error}
+            </Button>
           </>
         }
       >
-        {sites && !sites.length && !choosingTools && <NoSiteDimmer />}
-        {site && (
-          <Section
-            mt={1}
-            title="Home"
-            buttons={
-              <Box>
-                ETA:{' '}
-                {formatTime(site.distance * drone_travel_coefficent, 'short')}
-                <Button
-                  ml={1}
-                  onClick={() => travel_to(null)}
-                  disabled={!can_travel}
-                  icon={can_travel ? 'rocket' : 'triangle-exclamation'}
-                >
-                  {can_travel ? 'Launch' : travel_error}
-                </Button>
-              </Box>
-            }
-          />
-        )}
-        {valid_destinations?.map((destination) => (
-          <Section
-            key={destination.ref}
-            title={destination.name}
-            buttons={
-              <>
-                ETA: {formatTime(travel_cost(destination), 'short')}
-                <Button
-                  ml={1}
-                  onClick={() => travel_to(destination.ref)}
-                  disabled={!can_travel}
-                  icon={can_travel ? 'rocket' : 'triangle-exclamation'}
-                >
-                  {can_travel ? 'Launch' : travel_error}
-                </Button>
-              </>
-            }
-          >
-            <LabeledList>
-              <LabeledList.Item label="Location">
-                {destination.coordinates}
-              </LabeledList.Item>
-              <LabeledList.Item label="Description">
-                {destination.description}
-              </LabeledList.Item>
-              <LabeledList.Divider />
-              {non_empty_bands(destination).map((band) => (
-                <LabeledList.Item key={band} label={band}>
-                  {destination.band_info[band]}
-                </LabeledList.Item>
-              ))}
-            </LabeledList>
-          </Section>
-        ))}
+        <LabeledList>
+          <LabeledList.Item label="Location">
+            {destination.coordinates}
+          </LabeledList.Item>
+          <LabeledList.Item label="Description">
+            {destination.description}
+          </LabeledList.Item>
+          <Divider />
+          {non_empty_bands(destination).map((band) => (
+            <LabeledList.Item key={band} label={band}>
+              {destination.band_info[band]}
+            </LabeledList.Item>
+          ))}
+        </LabeledList>
       </Section>
-    )
-  );
+    ))}
+  </Section>));
 };
 
 const TravelDimmer = (props: { drone: DroneTravel }) => {

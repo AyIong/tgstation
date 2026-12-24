@@ -4,8 +4,8 @@
  * @license MIT
  */
 
-import { Box } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Layout } from './Layout';
 

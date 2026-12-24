@@ -9,9 +9,9 @@ import {
   Slider,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { capitalizeAll } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { capitalizeAll } from 'tgui-modern/string';
 
 type Data = {
   can_hack: BooleanLike;
@@ -103,7 +103,7 @@ function TabDisplay(props) {
         <Button
           color="danger"
           disabled={!can_hack}
-          icon={emagged ? 'bug' : 'lock'}
+          startIcon={emagged ? 'bug' : 'lock'}
           onClick={() => act('hack')}
           selected={!emagged}
           tooltip={
@@ -117,17 +117,17 @@ function TabDisplay(props) {
       )}
       {!!allow_possession && <PaiButton />}
       <Button
-        color="transparent"
-        icon="fa-poll-h"
+        variant="transparent"
+        startIcon="fa-poll-h"
         onClick={() => act('rename')}
         tooltip="Обновить зарегистрированное имя бота."
       >
         Rename
       </Button>
       <Button
-        color="transparent"
+        variant="transparent"
         disabled={!has_access && !can_hack}
-        icon={locked ? 'lock' : 'lock-open'}
+        startIcon={locked ? 'lock' : 'lock-open'}
         onClick={() => act('lock')}
         selected={locked}
         tooltip={`${locked ? 'Разблокировать' : 'Заблокировать'} панель управления.`}
@@ -148,24 +148,22 @@ function PaiButton(props) {
   if (!pai_inserted) {
     return (
       <Button
-        color="transparent"
-        icon="robot"
+        variant="transparent"
+        startIcon="robot"
         tooltip={`Вставьте активную карту PAI, чтобы управлять этим устройством.`}
-      >
-        No PAI Inserted
-      </Button>
+      >No PAI Inserted
+              </Button>
     );
   }
 
   return (
     <Button
       disabled={!pai_inserted}
-      icon="eject"
+      startIcon="eject"
       onClick={() => act('eject_pai')}
       tooltip={`Извлекает установленный PAI.`}
-    >
-      Eject PAI
-    </Button>
+    >Eject PAI
+          </Button>
   );
 }
 
@@ -321,7 +319,7 @@ function MedbotThreshold(props: ControlProps) {
         step={5}
         unit="%"
         value={control[1]}
-        onChange={(_, value) => act(control[0], { threshold: value })}
+        onChange={value => act(control[0], { threshold: value })}
       />
     </Tooltip>
   );
@@ -335,7 +333,7 @@ function FloorbotTiles(props: ControlProps) {
   return (
     <Button
       disabled={!control[1]}
-      icon={control[1] ? 'eject' : ''}
+      startIcon={control[1] ? 'eject' : ''}
       onClick={() => act('eject_tiles')}
       tooltip="Количество напольных плиток внутри бота."
     >

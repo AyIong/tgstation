@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Button, Dropdown, Slider, Table } from 'tgui-core/components';
+import { Button, Dropdown, Slider, Table } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { IconSettings } from './index';
@@ -59,8 +59,8 @@ export function CreateObjectAdvancedSettings(
         </Table.Cell>
         <Table.Cell pr={1} width="25px">
           <Button
-            icon="arrow-rotate-right"
-            color="transparent"
+            startIcon="arrow-rotate-right"
+            variant="transparent"
             onClick={() => {
               act('reset-DMI-icon');
               sendUpdatedSettings();
@@ -88,8 +88,8 @@ export function CreateObjectAdvancedSettings(
         </Table.Cell>
         <Table.Cell pr={1}>
           <Button
-            icon="arrow-rotate-right"
-            color="transparent"
+            startIcon="arrow-rotate-right"
+            variant="transparent"
             onClick={() => {
               onIconSettingsChange({ iconState: null });
               act('reset-icon-state');
@@ -122,17 +122,15 @@ export function CreateObjectAdvancedSettings(
             value={iconSettings.iconSize}
             step={25}
             lineHeight={1}
-            stepPixelSize={20}
-            onChange={(e, value) => {
+            onChange={(value, e) => {
               onIconSettingsChange({ iconSize: value });
               sendUpdatedSettings({ atom_icon_size: value });
-            }}
-          />
+            }} />
         </Table.Cell>
         <Table.Cell pr={1}>
           <Button
-            icon="arrow-rotate-right"
-            color="transparent"
+            startIcon="arrow-rotate-right"
+            variant="transparent"
             onClick={() => {
               onIconSettingsChange({ iconSize: 100 });
               act('reset-icon-size');

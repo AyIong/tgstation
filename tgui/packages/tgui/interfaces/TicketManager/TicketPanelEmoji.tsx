@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import {
   Button,
-  Floating,
+  Popup,
   ImageButton,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { ManagerData } from './types';
@@ -17,9 +17,8 @@ export function TicketPanelEmoji(props) {
   const [open, setOpen] = useState(false);
 
   return (
-    <Floating
+    <Popup
       onOpenChange={setOpen}
-      placement="top-end"
       content={
         <Stack className="TicketPanel__Emojis">
           <Stack.Item grow>
@@ -30,25 +29,24 @@ export function TicketPanelEmoji(props) {
                   <ImageButton
                     key={emoji}
                     asset={['chat16x16', `emoji-${emoji}`]}
-                    assetSize={14}
                     imageSize={24}
-                    onClick={() => insertEmoji(`:${emoji}:`)}
-                  />
+                    onClick={() => insertEmoji(`:${emoji}:`)} />
                 ))}
             </Section>
           </Stack.Item>
         </Stack>
       }
-    >
+      position="top"
+      align="end">
       <div style={{ display: 'inline-flex' }}>
         <Button
-          icon="smile"
-          color="transparent"
+          startIcon="smile"
+          variant="transparent"
           tooltip="Эмодзи"
-          tooltipPosition="top-end"
           selected={open}
-        />
+          tooltipPosition="top"
+          tooltipAlign="end" />
       </div>
-    </Floating>
+    </Popup>
   );
 }

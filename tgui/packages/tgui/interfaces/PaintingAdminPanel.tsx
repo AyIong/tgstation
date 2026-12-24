@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Box, Button, LabeledList, Section, Table } from 'tgui-core/components';
-import { decodeHtmlEntities } from 'tgui-core/string';
+import { Box, Button, LabeledList, Section, Table } from 'tgui-modern/components';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -63,7 +63,7 @@ export const PaintingAdminPanel = (props) => {
                 </Box>
                 <Button
                   onClick={() => act('rename', { ref: chosenPainting.ref })}
-                  icon="edit"
+                  startIcon="edit"
                 />
               </LabeledList.Item>
               <LabeledList.Item
@@ -76,7 +76,7 @@ export const PaintingAdminPanel = (props) => {
                   onClick={() =>
                     act('rename_author', { ref: chosenPainting.ref })
                   }
-                  icon="edit"
+                  startIcon="edit"
                 />
               </LabeledList.Item>
               <LabeledList.Item
@@ -96,17 +96,14 @@ export const PaintingAdminPanel = (props) => {
                   <Button
                     key={tag}
                     color="red"
-                    icon="minus-circle"
-                    iconPosition="right"
-                    content={tag}
+                    endIcon="minus-circle"
                     onClick={() =>
                       act('remove_tag', { tag, ref: chosenPainting.ref })
-                    }
-                  />
+                    }>{tag}</Button>
                 ))}
                 <Button
                   color="green"
-                  icon="plus-circle"
+                  startIcon="plus-circle"
                   onClick={() => act('add_tag', { ref: chosenPainting.ref })}
                 />
               </LabeledList.Item>
@@ -133,9 +130,7 @@ export const PaintingAdminPanel = (props) => {
                 onClick={() => {
                   setChosenPaintingRef(undefined);
                   act('delete', { ref: chosenPainting.ref });
-                }}
-                content="Delete"
-              />
+                }}>Delete</Button.Confirm>
               <Button
                 onClick={() => act('dumpit', { ref: chosenPainting.ref })}
               >

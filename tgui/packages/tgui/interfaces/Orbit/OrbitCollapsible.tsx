@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { Collapsible, Stack } from 'tgui-core/components';
+import { Collapsible, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { OrbitContext } from '.';

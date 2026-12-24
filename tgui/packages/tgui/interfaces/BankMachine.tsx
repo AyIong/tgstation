@@ -4,9 +4,9 @@ import {
   LabeledList,
   NoticeBox,
   Section,
-} from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -31,11 +31,9 @@ export const BankMachine = (props) => {
               label="Current Balance"
               buttons={
                 <Button
-                  icon={siphoning ? 'times' : 'sync'}
-                  content={siphoning ? 'Stop Siphoning' : 'Siphon Credits'}
+                  startIcon={siphoning ? 'times' : 'sync'}
                   selected={siphoning}
-                  onClick={() => act(siphoning ? 'halt' : 'siphon')}
-                />
+                  onClick={() => act(siphoning ? 'halt' : 'siphon')}>{siphoning ? 'Stop Siphoning' : 'Siphon Credits'}</Button>
               }
             >
               <AnimatedNumber

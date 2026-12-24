@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Button, Modal, Section, Stack } from 'tgui-core/components';
-import { fetchRetry } from 'tgui-core/http';
+import { Button, Modal, Section, Stack } from 'tgui-modern/components';
+import { fetchRetry } from 'tgui-modern/http';
 
 import { resolveAsset } from '../../assets';
 import { Window } from '../../layouts';
@@ -51,14 +51,14 @@ export function SpawnPanel() {
     <Window height={550} title="Spawn Panel" width={500} theme="admin"
       // BANDASTATION EDIT START: More handy verb
       buttons={
-        <Button fluid onClick={() => act('game-mode-panel')} icon="gamepad">
+        <Button fluid onClick={() => act('game-mode-panel')} startIcon="gamepad">
           Game Mode Panel
         </Button>
       // BANDASTATION EDIT END: More handy verb
       }>
       <Window.Content>
         {advancedSettings && (
-          <Modal
+          <Modal.Inline
             style={{
               padding: '6px',
               width: '30em',
@@ -69,8 +69,8 @@ export function SpawnPanel() {
               title="Advanced settings"
               buttons={
                 <Button
-                  color="transparent"
-                  icon="close"
+                  variant="transparent"
+                  startIcon="close"
                   onClick={() => setAdvancedSettings(false)}
                 />
               }
@@ -80,7 +80,7 @@ export function SpawnPanel() {
                 onIconSettingsChange={handleIconSettingsChange}
               />
             </Section>
-          </Modal>
+          </Modal.Inline>
         )}
         <Stack vertical fill>
           <Stack.Item grow>

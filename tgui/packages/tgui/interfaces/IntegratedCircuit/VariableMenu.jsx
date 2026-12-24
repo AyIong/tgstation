@@ -7,8 +7,8 @@ import {
   Input,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { shallowDiffers } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { shallowDiffers } from 'tgui-modern/react';
 
 import {
   VARIABLE_ASSOC_LIST,
@@ -61,7 +61,7 @@ export class VariableMenu extends Component {
         {...rest}
         fill
         buttons={
-          <Button icon="times" color="transparent" mr={2} onClick={onClose} />
+          <Button startIcon="times" variant="transparent" mr={2} onClick={onClose} />
         }
         onMouseUp={(event) => {
           event.preventDefault();
@@ -99,7 +99,7 @@ export class VariableMenu extends Component {
                             tooltip={`
                             Drag me onto the circuit's grid
                             to make a setter for this variable`}
-                            icon="pen"
+                            startIcon="pen"
                           />
                         </Stack.Item>
                         <Stack.Item>
@@ -110,12 +110,12 @@ export class VariableMenu extends Component {
                             to make a getter for this variable`}
                             color={val.color}
                             onMouseDown={(e) => handleMouseDownGetter(e, val)}
-                            icon="book-open"
+                            startIcon="book-open"
                           />
                         </Stack.Item>
                         <Stack.Item>
                           <Button
-                            icon="times"
+                            startIcon="times"
                             color="bad"
                             onClick={(e) => onRemoveVariable(val.name, e)}
                           />
@@ -148,13 +148,11 @@ export class VariableMenu extends Component {
                     className="IntegratedCircuit__BlueBorder"
                     color="black"
                     width="100%"
-                    over
                     onSelected={(selectedVal) =>
                       this.setState({
                         variable_type: selectedVal,
                       })
-                    }
-                  />
+                    } />
                 </Stack.Item>
                 <Stack.Item>
                   <Stack fill>

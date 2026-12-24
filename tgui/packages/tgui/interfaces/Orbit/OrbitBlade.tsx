@@ -6,8 +6,8 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import { capitalizeFirst, toTitleCase } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalizeFirst, toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { OrbitContext } from '.';
@@ -31,7 +31,7 @@ export function OrbitBlade(props) {
           buttons={
             <Button
               color="bad"
-              icon="times"
+              startIcon="times"
               onClick={() => setBladeOpen(false)}
             />
           }
@@ -49,8 +49,8 @@ export function OrbitBlade(props) {
         <Section
           buttons={
             <Button
-              color="transparent"
-              icon="passport"
+              variant="transparent"
+              startIcon="passport"
               selected={realNameDisplay}
               onClick={() => setRealNameDisplay(!realNameDisplay)}
             />
@@ -85,9 +85,9 @@ function ViewModeSelector(props) {
         {Object.entries(VIEWMODE).map(([key, value]) => (
           <Button
             align="center"
-            color="transparent"
+            variant="transparent"
             fluid
-            icon={value}
+            startIcon={value}
             key={key}
             onClick={() => setViewMode(value)}
             selected={value === viewMode}
@@ -124,7 +124,7 @@ function OrbitInfo(props) {
         <Stack.Item>
           {toTitleCase(getDisplayName(full_name, name))}
           {showAFK && (
-            <Tooltip content="Away from keyboard" position="bottom-start">
+            <Tooltip content="Away from keyboard" position="bottom" align="start">
               <Icon ml={1} color="grey" name="bed" />
             </Tooltip>
           )}

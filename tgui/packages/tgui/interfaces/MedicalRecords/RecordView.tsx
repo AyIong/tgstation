@@ -9,7 +9,7 @@ import {
   RestrictedInput,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { CharacterPreview } from '../common/CharacterPreview';
@@ -81,7 +81,7 @@ export const MedicalRecordView = (props) => {
         <Section
           buttons={
             <Button.Confirm
-              icon="trash"
+              startIcon="trash"
               disabled={!station_z}
               onClick={() => act('expunge_record', { crew_ref: crew_ref })}
               tooltip="Удаляет запись."
@@ -158,7 +158,7 @@ export const MedicalRecordView = (props) => {
                   <Button
                     color={isSelected ? PHYSICALSTATUS2COLOR[button] : 'grey'}
                     height={'1.75rem'}
-                    icon={PHYSICALSTATUS2ICON[button]}
+                    startIcon={PHYSICALSTATUS2ICON[button]}
                     key={index}
                     onClick={() =>
                       act('set_physical_status', {
@@ -168,9 +168,9 @@ export const MedicalRecordView = (props) => {
                     }
                     textAlign="center"
                     tooltip={PHYSICALSTATUS2DESC[button] || ''}
-                    tooltipPosition="bottom-start"
                     width={!isSelected ? '3.0rem' : 3.0}
-                  >
+                    tooltipPosition="bottom"
+                    tooltipAlign="start">
                     {button[0]}
                   </Button>
                 );
@@ -205,7 +205,7 @@ export const MedicalRecordView = (props) => {
                   <Button
                     color={isSelected ? MENTALSTATUS2COLOR[button] : 'grey'}
                     height={'1.75rem'}
-                    icon={MENTALSTATUS2ICON[button]}
+                    startIcon={MENTALSTATUS2ICON[button]}
                     key={index}
                     onClick={() =>
                       act('set_mental_status', {
@@ -215,9 +215,9 @@ export const MedicalRecordView = (props) => {
                     }
                     textAlign="center"
                     tooltip={MENTALSTATUS2DESC[button] || ''}
-                    tooltipPosition="bottom-start"
                     width={!isSelected ? '3.0rem' : 3.0}
-                  >
+                    tooltipPosition="bottom"
+                    tooltipAlign="start">
                     {button[0]}
                   </Button>
                 );

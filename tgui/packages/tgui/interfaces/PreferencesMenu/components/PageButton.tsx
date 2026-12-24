@@ -1,5 +1,5 @@
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
-import { Tabs } from 'tgui-core/components';
+import { Tabs } from 'tgui-modern/components';
 
 type Props<TPage> = {
   icon: string;
@@ -18,7 +18,9 @@ export function PageButton<TPage extends number>(props: Props<TPage>) {
     (otherActivePages && otherActivePages.indexOf(currentPage) !== -1);
 
   return (
-    <Tabs.Tab selected={pageIsActive} icon={icon} onClick={() => setPage(page)}>
+    <Tabs.Tab selected={pageIsActive} icon={{
+      name: icon
+    }} onClick={() => setPage(page)}>
       {children}
     </Tabs.Tab>
   );

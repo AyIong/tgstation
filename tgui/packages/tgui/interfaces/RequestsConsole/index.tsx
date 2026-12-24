@@ -1,4 +1,4 @@
-import { Button, Stack } from 'tgui-core/components';
+import { Button, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -37,11 +37,9 @@ const RequestsConsoleFooter = (props) => {
       <Button.Checkbox
         fluid
         checked={!silent}
-        content={'Speaker'}
         onClick={() => {
           act('toggle_silent');
-        }}
-      />
+        }}>Speaker</Button.Checkbox>
     </Stack.Item>
   );
 };

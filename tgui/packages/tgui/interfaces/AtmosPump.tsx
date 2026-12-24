@@ -3,8 +3,8 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -28,16 +28,13 @@ export const AtmosPump = (props) => {
           <LabeledList>
             <LabeledList.Item label="Power">
               <Button
-                icon={on ? 'power-off' : 'times'}
-                content={on ? 'On' : 'Off'}
+                startIcon={on ? 'power-off' : 'times'}
                 selected={on}
-                onClick={() => act('power')}
-              />
+                onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
             </LabeledList.Item>
             {max_rate ? (
               <LabeledList.Item label="Transfer Rate">
                 <NumberInput
-                  animated
                   value={rate}
                   step={1}
                   width="63px"
@@ -48,24 +45,20 @@ export const AtmosPump = (props) => {
                     act('rate', {
                       rate: value,
                     })
-                  }
-                />
+                  } />
                 <Button
                   ml={1}
-                  icon="plus"
-                  content="Max"
+                  startIcon="plus"
                   disabled={rate === max_rate}
                   onClick={() =>
                     act('rate', {
                       rate: 'max',
                     })
-                  }
-                />
+                  }>Max</Button>
               </LabeledList.Item>
             ) : (
               <LabeledList.Item label="Output Pressure">
                 <NumberInput
-                  animated
                   value={pressure}
                   unit="kPa"
                   width="75px"
@@ -76,19 +69,16 @@ export const AtmosPump = (props) => {
                     act('pressure', {
                       pressure: value,
                     })
-                  }
-                />
+                  } />
                 <Button
                   ml={1}
-                  icon="plus"
-                  content="Max"
+                  startIcon="plus"
                   disabled={pressure === max_pressure}
                   onClick={() =>
                     act('pressure', {
                       pressure: 'max',
                     })
-                  }
-                />
+                  }>Max</Button>
               </LabeledList.Item>
             )}
           </LabeledList>

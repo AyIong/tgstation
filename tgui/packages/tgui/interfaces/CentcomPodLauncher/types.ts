@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
-import type { Floating } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import type { Floating } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 export type PodLauncherData = {
   bayNumber: string;

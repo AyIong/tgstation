@@ -1,8 +1,8 @@
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
-import { Button, LabeledList, Section, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { capitalizeAll } from 'tgui-core/string';
+import { Button, LabeledList, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { capitalizeAll } from 'tgui-modern/string';
 
 type Data = {
   spawners: Spawner[];
@@ -46,21 +46,17 @@ export const SpawnersMenu = (props) => {
                     )}
                     <Stack.Item>
                       <Button
-                        content="Jump"
                         onClick={() =>
                           act('jump', {
                             name: spawner.name,
                           })
-                        }
-                      />
+                        }>Jump</Button>
                       <Button
-                        content="Spawn"
                         onClick={() =>
                           act('spawn', {
                             name: spawner.name,
                           })
-                        }
-                      />
+                        }>Spawn</Button>
                     </Stack.Item>
                   </Stack>
                 }

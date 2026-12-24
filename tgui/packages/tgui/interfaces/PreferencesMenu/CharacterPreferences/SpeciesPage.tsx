@@ -11,8 +11,8 @@ import {
   Stack,
   Tabs,
   Tooltip,
-} from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { CharacterPreview } from '../../common/CharacterPreview';
 import { LoadingScreen } from '../../common/LoadingScreen';
@@ -97,7 +97,6 @@ function FoodList(props: FoodListProps) {
 
   return (
     <Tooltip
-      position="bottom-end"
       content={
         <Box>
           <Icon name={icon} /> <b>{name}</b>
@@ -112,7 +111,8 @@ function FoodList(props: FoodListProps) {
           </Box>
         </Box>
       }
-    >
+      position="bottom"
+      align="end">
       <Stack.Item>
         <Stack>
           {food.map((food) => {
@@ -180,9 +180,9 @@ function SpeciesPerk(props: SpeciesPerkProps) {
 
   return (
     <Tooltip
-      position="right-start"
       content={<Section title={perk.name}>{perk.description}</Section>}
-    >
+      position="right"
+      align="start">
       <Stack className={classes([color, 'PreferencesMenu__Species__Perk'])}>
         <Icon name={perk.ui_icon} size={1.5} />
       </Stack>
@@ -271,7 +271,7 @@ function SpeciesPageInner(props: SpeciesPageInnerProps) {
                 title={
                   <Stack fill align="center">
                     <Stack.Item>
-                      <Button icon="arrow-left" onClick={props.onHandleClose} />
+                      <Button startIcon="arrow-left" onClick={props.onHandleClose} />
                     </Stack.Item>
                     <Stack.Item grow>{currentSpecies.name}</Stack.Item>
                     {currentSpecies.diet && (
@@ -373,7 +373,6 @@ function SpeciesPageInner(props: SpeciesPageInnerProps) {
                     data.character_preferences.misc.species === speciesKey
                   }
                   asset={['species64x64', species.icon]}
-                  assetSize={64}
                   imageSize={72}
                   buttonsAlt={
                     donatorTier > 0 && (
@@ -382,8 +381,7 @@ function SpeciesPageInner(props: SpeciesPageInnerProps) {
                       </Box>
                     )
                   }
-                  onClick={() => setSpecies(speciesKey)}
-                >
+                  onClick={() => setSpecies(speciesKey)}>
                   {species.name}
                 </ImageButton>
               </Stack.Item>
@@ -424,7 +422,9 @@ function SpeciesPageInner(props: SpeciesPageInnerProps) {
               Обычные расы
             </Tabs.Tab>
             <Tabs.Tab
-              icon="star"
+              icon={{
+                name: 'star'
+              }}
               selected={showPremium}
               onClick={() => setShowPremium(true)}
             >

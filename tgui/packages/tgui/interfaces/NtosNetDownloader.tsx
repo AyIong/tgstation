@@ -12,10 +12,10 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { scale, toFixed } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { scale, toFixed } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
+import { createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -95,7 +95,7 @@ export const NtosNetDownloader = (props) => {
         {!!error && (
           <NoticeBox>
             <Box mb={1}>{error}</Box>
-            <Button content="Reset" onClick={() => act('PRG_reseterror')} />
+            <Button onClick={() => act('PRG_reseterror')}>Reset</Button>
           </NoticeBox>
         )}
         <Section>
@@ -105,19 +105,20 @@ export const NtosNetDownloader = (props) => {
               buttons={
                 (!!downloading && (
                   <Button
-                    icon="spinner"
-                    iconSpin={1}
+                    startIcon={{
+                      name: 'spinner',
+                      animation: 1 ? 'spin' : undefined
+                    }}
                     tooltipPosition="left"
                     tooltip={
                       !!downloading &&
                       `Download: ${downloadname}.prg (${downloadpercentage}%)`
-                    }
-                  />
+                    } />
                 )) ||
                 (!!downloadname && (
                   <Button
                     color="good"
-                    icon="download"
+                    startIcon="download"
                     tooltipPosition="left"
                     tooltip={`${downloadname}.prg загружен`}
                   />
@@ -216,8 +217,7 @@ const Program = (props) => {
               program.size < disk_free && (
                 <Button
                   bold
-                  icon="download"
-                  content="Загрузить"
+                  startIcon="download"
                   disabled={downloading}
                   tooltipPosition="left"
                   tooltip={!!downloading && 'Awaiting download completion...'}
@@ -225,29 +225,24 @@ const Program = (props) => {
                     act('PRG_downloadfile', {
                       filename: program.filename,
                     })
-                  }
-                />
+                  }>Загрузить</Button>
               )) || (
               <Button
                 bold
-                icon={program.installed ? 'check' : 'times'}
+                startIcon={program.installed ? 'check' : 'times'}
                 color={
                   program.installed
                     ? 'good'
                     : !program.compatible
                       ? 'bad'
                       : 'grey'
-                }
-                content={
-                  program.installed
-                    ? 'Установлено'
-                    : !program.compatible
-                      ? 'Несовместимо'
-                      : !program.access
-                        ? 'Нет доступа'
-                        : 'Нет места'
-                }
-              />
+                }>{program.installed
+                  ? 'Установлено'
+                  : !program.compatible
+                    ? 'Несовместимо'
+                    : !program.access
+                      ? 'Нет доступа'
+                      : 'Нет места'}</Button>
             )}
         </Stack.Item>
       </Stack>

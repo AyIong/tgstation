@@ -1,4 +1,4 @@
-import { Box, Button, NoticeBox, Section, Table } from 'tgui-core/components';
+import { Box, Button, NoticeBox, Section, Table } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -36,7 +36,7 @@ export const AbandonedCrate = (props) => {
           buttons={
             <Button
               tooltip={BULLS_COWS_INFO}
-              icon="info"
+              startIcon="info"
               tooltipPosition="top"
             />
           }
@@ -58,14 +58,14 @@ export const AbandonedCrate = (props) => {
                 <Table.Cell collapsing textAlign="center">
                   <Button
                     tooltip={`Correct digits at correct positions`}
-                    icon="check"
+                    startIcon="check"
                     color="green"
                   />
                 </Table.Cell>
                 <Table.Cell collapsing textAlign="center">
                   <Button
                     tooltip={`Correct digits at incorrect positions`}
-                    icon="asterisk"
+                    startIcon="asterisk"
                     color="yellow"
                   />
                 </Table.Cell>

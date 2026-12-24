@@ -9,10 +9,10 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { formatSiUnit } from 'tgui-core/format';
-import { toFixed } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { formatSiUnit } from 'tgui-modern/format';
+import { toFixed } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
@@ -77,7 +77,7 @@ const TankCompressorContent = (props) => {
           title={disk ? `${disk} (${storage})` : 'No Disk Inserted'}
           buttons={
             <Button
-              icon="eject"
+              startIcon="eject"
               disabled={!disk}
               onClick={() => act('eject_disk')}
             >
@@ -136,7 +136,7 @@ const TankCompressorControls = (props) => {
         title="Tank"
         buttons={
           <Button
-            icon="eject"
+            startIcon="eject"
             disabled={!tankPresent || tankPressure > ejectPressure}
             onClick={() => act('eject_tank')}
           >
@@ -170,20 +170,18 @@ const TankCompressorControls = (props) => {
                 minValue={0}
                 maxValue={maxTransfer}
                 step={1}
-                stepPixelSize={8}
-                onChange={(e, value) =>
+                onChange={(value, e) =>
                   act('change_rate', {
                     target: value,
                   })
-                }
-              />
+                } />
               <Button
                 fluid
                 position="absolute"
                 top="-2px"
                 right="-24px"
-                color="transparent"
-                icon="fast-forward"
+                variant="transparent"
+                startIcon="fast-forward"
                 onClick={() =>
                   act('change_rate', {
                     target: maxTransfer,
@@ -195,8 +193,8 @@ const TankCompressorControls = (props) => {
                 position="absolute"
                 top="16px"
                 right="-24px"
-                color="transparent"
-                icon="undo"
+                variant="transparent"
+                startIcon="undo"
                 onClick={() =>
                   act('change_rate', {
                     target: 0,
@@ -210,7 +208,7 @@ const TankCompressorControls = (props) => {
               my={0.5}
               lineHeight={2}
               fontSize="18px"
-              icon="power-off"
+              startIcon="power-off"
               disabled={!tankPresent || (!!leaking && pressure < leakPressure)}
               selected={active}
               onClick={() => act('toggle_injection')}
@@ -249,7 +247,9 @@ const TankCompressorRecords = (props) => {
           <Tabs vertical>
             {records.map((record) => (
               <Tabs.Tab
-                icon="file"
+                icon={{
+                  name: 'file'
+                }}
                 key={record.name}
                 selected={record.ref === activeRecordRef}
                 onClick={() => setActiveRecordRef(record.ref)}
@@ -286,8 +286,7 @@ const TankCompressorRecords = (props) => {
               </LabeledList.Item>
               <LabeledList.Item label="Actions">
                 <Button
-                  icon="floppy-disk"
-                  content="Save to Disk"
+                  startIcon="floppy-disk"
                   disabled={!disk}
                   tooltip="Save the record selected to an inserted data disk."
                   tooltipPosition="bottom"
@@ -295,10 +294,9 @@ const TankCompressorRecords = (props) => {
                     act('save_record', {
                       ref: activeRecord.ref,
                     });
-                  }}
-                />
+                  }}>Save to Disk</Button>
                 <Button.Confirm
-                  icon="trash"
+                  startIcon="trash"
                   color="bad"
                   onClick={() => {
                     act('delete_record', {

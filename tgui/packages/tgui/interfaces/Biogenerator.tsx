@@ -10,8 +10,8 @@ import {
   Stack,
   Table,
   Tabs,
-} from 'tgui-core/components';
-import { type BooleanLike, classes } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { type BooleanLike, classes } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -117,11 +117,12 @@ function Controls() {
             <Button
               width={7}
               lineHeight={2}
-              icon="cog"
-              iconSpin={processing}
+              startIcon={{
+                name: 'cog',
+                animation: processing ? 'spin' : undefined
+              }}
               disabled={!can_process || processing}
-              onClick={() => act('activate')}
-            >
+              onClick={() => act('activate')}>
               Generate
             </Button>
           }
@@ -150,7 +151,7 @@ function Controls() {
                 width={7}
                 lineHeight={2}
                 align="center"
-                icon="eject"
+                startIcon="eject"
                 onClick={() => act('eject')}
               >
                 Eject
@@ -238,8 +239,7 @@ function Item(props: Props) {
       <Table.Cell collapsing>
         <Button
           width={5}
-          icon="leaf"
-          iconPosition="right"
+          endIcon="leaf"
           textAlign="right"
           disabled={disabled}
           onClick={() =>
@@ -247,8 +247,7 @@ function Item(props: Props) {
               design_path: path,
               amount: amount,
             })
-          }
-        >
+          }>
           {parseFloat((cost * amount).toFixed(2))}
         </Button>
       </Table.Cell>

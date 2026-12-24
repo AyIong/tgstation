@@ -6,8 +6,8 @@ import {
   Input,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -79,11 +79,7 @@ export class CircuitSignalHandler extends Component<
                   />
                 </Stack.Item>
                 <Stack.Item>
-                  <Button.Checkbox
-                    checked={global}
-                    content="Global"
-                    onClick={(e) => this.setState({ global: !global })}
-                  />
+                  <Button.Checkbox checked={global} onClick={(e) => this.setState({ global: !global })}>Global</Button.Checkbox>
                 </Stack.Item>
               </Stack>
             </Stack.Item>
@@ -111,9 +107,8 @@ export class CircuitSignalHandler extends Component<
                       <Stack.Item>
                         <Button
                           fluid
-                          content="Add Response"
                           color="good"
-                          icon="plus"
+                          startIcon="plus"
                           onClick={() => {
                             // Object.keys returns strings here, even though we
                             // have a number->key assoc array here, so we have
@@ -126,8 +121,7 @@ export class CircuitSignalHandler extends Component<
                               bitflag: bitflag_keys[responseList.length],
                             });
                             this.setState({ parameterList });
-                          }}
-                        />
+                          }}>Add Response</Button>
                       </Stack.Item>
                     </Stack>
                   </Section>
@@ -160,17 +154,15 @@ export class CircuitSignalHandler extends Component<
                       <Stack.Item>
                         <Button
                           fluid
-                          content="Add Parameter"
                           color="good"
-                          icon="plus"
+                          startIcon="plus"
                           onClick={() => {
                             parameterList.push({
                               name: 'Parameter',
                               datatype: global_port_types[0],
                             });
                             this.setState({ parameterList });
-                          }}
-                        />
+                          }}>Add Parameter</Button>
                       </Stack.Item>
                     </Stack>
                   </Section>
@@ -179,7 +171,6 @@ export class CircuitSignalHandler extends Component<
             </Stack.Item>
             <Stack.Item>
               <Button
-                content="Submit"
                 textAlign="center"
                 fluid
                 onClick={() =>
@@ -189,8 +180,7 @@ export class CircuitSignalHandler extends Component<
                     parameters: parameterList,
                     global: global,
                   })
-                }
-              />
+                }>Submit</Button>
             </Stack.Item>
           </Stack>
         </Window.Content>
@@ -239,7 +229,7 @@ const Entry = (props: EntryProps) => {
           )}
         </Stack.Item>
         <Stack.Item>
-          <Button icon="times" color="red" onClick={onRemove} />
+          <Button startIcon="times" color="red" onClick={onRemove} />
         </Stack.Item>
       </Stack>
     </Stack.Item>

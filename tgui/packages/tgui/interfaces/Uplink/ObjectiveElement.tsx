@@ -1,4 +1,4 @@
-import { Box, Flex, Stack } from 'tgui-core/components';
+import { Box, Stack } from 'tgui-modern/components';
 
 export type Objective = {
   id: number;
@@ -15,19 +15,19 @@ export const ObjectiveElement = (props: ObjectiveElementProps) => {
   const { name, description } = props;
 
   return (
-    <Flex direction="column">
-      <Flex.Item grow={false} basis="content">
+    <Stack direction="column">
+      <Stack.Item grow={false} basis="content">
         <Box className="UplinkObjective__Titlebar" width="100%" height="100%">
           <Stack>
             <Stack.Item grow={1}>{name} </Stack.Item>
           </Stack>
         </Box>
-      </Flex.Item>
-      <Flex.Item grow={false} basis="content">
+      </Stack.Item>
+      <Stack.Item grow={false} basis="content">
         <Box className="UplinkObjective__Content" height="100%">
           <Box>{description}</Box>
         </Box>
-      </Flex.Item>
-    </Flex>
+      </Stack.Item>
+    </Stack>
   );
 };

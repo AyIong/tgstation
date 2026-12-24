@@ -8,8 +8,8 @@ import {
   RoundGauge,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { round, toFixed } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { round, toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -54,7 +54,6 @@ export const ChemReactionChamber = (props) => {
                       width="65px"
                       unit="K"
                       step={10}
-                      stepPixelSize={3}
                       value={round(targetTemp, 0.1)}
                       minValue={0}
                       maxValue={1000}
@@ -62,8 +61,7 @@ export const ChemReactionChamber = (props) => {
                         act('temperature', {
                           target: value,
                         })
-                      }
-                    />
+                      } />
                   </Stack.Item>
                 </Stack>
               }
@@ -112,8 +110,8 @@ export const ChemReactionChamber = (props) => {
                     <Stack.Item grow={15}>{ph}</Stack.Item>
                     <Stack.Item grow mt={1} mb={-0.5}>
                       <Button
-                        color="transparent"
-                        icon="question"
+                        variant="transparent"
+                        startIcon="question"
                         tooltip={`
                         In chemistry, pH is a scale used to specify
                         the acidity or basicity of an aqueous solution.
@@ -122,8 +120,8 @@ export const ChemReactionChamber = (props) => {
                         The pH scale is logarithmic and inversely
                         indicates the concentration of hydrogen ions
                         in the solution.`}
-                        tooltipPosition="bottom-start"
-                      />
+                        tooltipPosition="bottom"
+                        tooltipAlign="start" />
                     </Stack.Item>
                   </Stack>
                 </Stack.Item>
@@ -162,14 +160,12 @@ export const ChemReactionChamber = (props) => {
                         minValue={0}
                         maxValue={14}
                         step={1}
-                        stepPixelSize={3}
                         width="39px"
                         onChange={(value) =>
                           act('acidic', {
                             target: value,
                           })
-                        }
-                      />
+                        } />
                     </LabeledList.Item>
                     <LabeledList.Item label="Alkaline pH limit">
                       <NumberInput
@@ -178,14 +174,12 @@ export const ChemReactionChamber = (props) => {
                         minValue={0}
                         maxValue={14}
                         step={1}
-                        stepPixelSize={3}
                         width="39px"
                         onChange={(value) =>
                           act('alkaline', {
                             target: value,
                           })
-                        }
-                      />
+                        } />
                       <Box inline mr={1} />
                     </LabeledList.Item>
                   </LabeledList>
@@ -195,7 +189,7 @@ export const ChemReactionChamber = (props) => {
                     <Stack.Item grow>
                       <Button
                         color="good"
-                        icon="plus"
+                        startIcon="plus"
                         onClick={() =>
                           act('add', {
                             amount: reagentQuantity,
@@ -212,10 +206,8 @@ export const ChemReactionChamber = (props) => {
                         minValue={1}
                         maxValue={100}
                         step={1}
-                        stepPixelSize={3}
                         width="39px"
-                        onChange={(value) => setReagentQuantity(value)}
-                      />
+                        onChange={(value) => setReagentQuantity(value)} />
                       <Box inline mr={1} />
                     </Stack.Item>
                   </Stack>
@@ -234,24 +226,24 @@ export const ChemReactionChamber = (props) => {
 
                           <Stack.Item>
                             <Button
-                              color="transparent"
+                              variant="transparent"
                               tooltip={`
                                 This button converts this reagent entry into a catalyst.
                                 Catalyst reagents are not removed from the reaction chamber
                                 on completion. Useful for certain reactions.`}
-                              tooltipPosition="bottom-start"
                               onClick={() =>
                                 act('catalyst', {
                                   chem: reagent.name,
                                 })
                               }
-                            >
+                              tooltipPosition="bottom"
+                              tooltipAlign="start">
                               C
                             </Button>
                           </Stack.Item>
                           <Stack.Item>
                             <Button
-                              icon="minus"
+                              startIcon="minus"
                               color="bad"
                               onClick={() =>
                                 act('remove', {

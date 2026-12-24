@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Modal, Stack } from 'tgui-core/components';
+import { Box, Button, Modal, Stack } from 'tgui-modern/components';
 
 import type { PreferencesMenuData } from '../types';
 
@@ -23,7 +23,7 @@ export function DeleteCharacterPopup(props: Props) {
   }, []);
 
   return (
-    <Modal>
+    <Modal.Inline>
       <Stack vertical textAlign="center" align="center">
         <Stack.Item>
           <Box fontSize="3em">Wait!</Box>
@@ -56,6 +56,6 @@ export function DeleteCharacterPopup(props: Props) {
           </Stack>
         </Stack.Item>
       </Stack>
-    </Modal>
+    </Modal.Inline>
   );
 }

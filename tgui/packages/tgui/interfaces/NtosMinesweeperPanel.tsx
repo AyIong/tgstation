@@ -1,5 +1,5 @@
-import { Box, Button, Icon, Section, Stack, Table } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Icon, Section, Stack, Table } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend, useSharedState } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -80,7 +80,7 @@ export const MinesweeperWindow = (props) => {
           fluid
           fontSize={2}
           lineHeight={1.75}
-          icon={currentWindow === 'Game' ? 'book' : 'gamepad'}
+          startIcon={currentWindow === 'Game' ? 'book' : 'gamepad'}
           onClick={() => setWindow(AltWindow[currentWindow])}
         >
           {AltWindow[currentWindow]}
@@ -130,17 +130,15 @@ export const MineSweeperGame = (props) => {
                     : 'Minesweeper__closed'
                 }
                 bold
-                icon={
-                  matrix[i][j].open
-                    ? matrix[i][j].bomb
-                      ? matrix[i][j].final
-                        ? 'burst'
-                        : 'bomb'
-                      : ''
-                    : matrix[i][j].flag
-                      ? 'flag'
-                      : ''
-                }
+                startIcon={matrix[i][j].open
+                  ? matrix[i][j].bomb
+                    ? matrix[i][j].final
+                      ? 'burst'
+                      : 'bomb'
+                    : ''
+                  : matrix[i][j].flag
+                    ? 'flag'
+                    : ''}
                 textColor={
                   matrix[i][j].open
                     ? matrix[i][j].bomb
@@ -185,7 +183,7 @@ export const MineSweeperGame = (props) => {
             <Button
               fluid
               textAlign="center"
-              icon="cog"
+              startIcon="cog"
               disabled={!first_touch}
               onClick={(e) => act('ChangeSize')}
             >
@@ -258,7 +256,7 @@ const SortButton = (properties) => {
     <Table.Cell>
       <Button
         fluid
-        color="transparent"
+        variant="transparent"
         onClick={() => {
           if (sortId === id) {
             setSortOrder(!sortOrder);

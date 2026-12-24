@@ -6,8 +6,8 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -96,7 +96,7 @@ export function DockController() {
             {status}
           </Box>
           {!!can_rename && (
-            <Button icon="pen" onClick={() => command('rename')}>
+            <Button startIcon="pen" onClick={() => command('rename')}>
               Переименовать
             </Button>
           )}
@@ -130,7 +130,7 @@ export function DockController() {
               </Stack.Item>
               {!!can_configure && (
                 <Stack.Item>
-                  <Button icon="rotate-right" onClick={() => command('rotate')}>
+                  <Button startIcon="rotate-right" onClick={() => command('rotate')}>
                     Повернуть
                   </Button>
                 </Stack.Item>
@@ -176,12 +176,12 @@ export function DockController() {
         <Section>
           <Stack align="center" wrap="wrap">
             <Stack.Item>
-              <Button icon="layer-group" onClick={() => command('preview')}>
+              <Button startIcon="layer-group" onClick={() => command('preview')}>
                 Подсветить на карте
               </Button>
             </Stack.Item>
             <Stack.Item grow>
-              <Button icon="clipboard-check" onClick={() => command('check')}>
+              <Button startIcon="clipboard-check" onClick={() => command('check')}>
                 Проверить площадку
               </Button>
             </Stack.Item>
@@ -189,9 +189,9 @@ export function DockController() {
               {registered ? (
                 <Button.Confirm
                   key={layout_key}
-                  icon="ban"
+                  startIcon="ban"
                   disabled={!!retiring}
-                  confirmContent="Закрыть новые заходы?"
+                  confirmedContent="Закрыть новые заходы?"
                   onClick={() => command('retire')}
                 >
                   Снять с регистрации
@@ -199,7 +199,7 @@ export function DockController() {
               ) : (
                 <Button
                   color="good"
-                  icon="check"
+                  startIcon="check"
                   disabled={!can_register}
                   onClick={() => command('register')}
                 >

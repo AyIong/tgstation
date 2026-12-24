@@ -1,4 +1,4 @@
-import { Box, Button, Image, Section } from 'tgui-core/components';
+import { Box, Button, Image, Section } from 'tgui-modern/components';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -99,17 +99,17 @@ const ShopPanel = (props) => {
       {shop_items.map((item, index) => (
         <Button
           key={index}
-          icon="shield"
+          startIcon="shield"
           width="100%"
           onClick={() => act('buy_item', { purchasing_item: item })}
         >
           {item}: {cost_of_items * unlocked_world_modifier}G
         </Button>
       ))}
-      <Button icon="bed" width="100%" onClick={() => act('sleep')}>
+      <Button startIcon="bed" width="100%" onClick={() => act('sleep')}>
         Rest {cost_of_items / 2}G
       </Button>
-      <Button icon="arrow-left" width="100%" onClick={() => act('leave')}>
+      <Button startIcon="arrow-left" width="100%" onClick={() => act('leave')}>
         Leave Inn
       </Button>
     </Section>
@@ -122,21 +122,21 @@ const WorldMapPanel = (props) => {
   return (
     <Section align="center">
       <Box>
-        <Button color="transparent" icon="map" /> WORLD MAP{' '}
-        <Button color="transparent" icon="map" />
+        <Button variant="transparent" startIcon="map" /> WORLD MAP{' '}
+        <Button variant="transparent" startIcon="map" />
       </Box>
       <Box m={1}>
         The further down you go, the harder the enemies will be, but the more
         loot you will get.
       </Box>
-      <Button icon="house" width="100%" onClick={() => act('enter_inn')}>
+      <Button startIcon="house" width="100%" onClick={() => act('enter_inn')}>
         Enter Inn
       </Button>
       {all_worlds.map((world, index) => (
         <Button
           key={index}
           disabled={index >= latest_unlocked_world_position}
-          icon="fist-raised"
+          startIcon="fist-raised"
           width="100%"
           onClick={() => act('start_fight', { selected_arena: world })}
         >
@@ -171,7 +171,7 @@ const BattlePanel = (props) => {
       {attack_types.map((attack, index) => (
         <Button
           key={index}
-          icon="fist-raised"
+          startIcon="fist-raised"
           width="100%"
           tooltip={attack.tooltip}
           onClick={() => act(attack.name)}
@@ -180,9 +180,9 @@ const BattlePanel = (props) => {
         </Button>
       ))}
       <Button.Confirm
-        icon="shoe-prints"
+        startIcon="shoe-prints"
         width="100%"
-        confirmContent="Really Flee?"
+        confirmedContent="Really Flee?"
         onClick={() => act('flee')}
       >
         Flee (Lose half your Gold)
@@ -201,18 +201,18 @@ const BetweenBattlePanel = (props) => {
         mana to full before the next battle, but you may also be ambushed,
         forcing you into the next fight without any additional healing.
       </Box>
-      <Button icon="bed" width="100%" onClick={() => act('continue_with_rest')}>
+      <Button startIcon="bed" width="100%" onClick={() => act('continue_with_rest')}>
         Attempt to sleep
       </Button>
       <Button
-        icon="fire"
+        startIcon="fire"
         width="100%"
         onClick={() => act('continue_without_rest')}
       >
         Leave without sleeping
       </Button>
       <Button
-        icon="shoe-prints"
+        startIcon="shoe-prints"
         width="100%"
         onClick={() => act('abandon_quest')}
       >
@@ -233,7 +233,7 @@ const GameOverPanel = (props) => {
         <Button
           lineHeight={2}
           fluid
-          icon="arrow-left"
+          startIcon="arrow-left"
           onClick={() => act('restart')}
         >
           Main Menu

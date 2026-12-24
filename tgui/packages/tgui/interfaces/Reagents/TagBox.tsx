@@ -1,4 +1,4 @@
-import { Button, LabeledList } from 'tgui-core/components';
+import { Button, LabeledList } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { bitflagInfo, type ReagentsData, type ReagentsProps } from './types';
@@ -35,7 +35,7 @@ export function TagBox(props: ReagentsProps) {
               <Button
                 key={meta.flag}
                 selected={(selectedBitflags & flag) !== 0}
-                icon={meta.icon}
+                startIcon={meta.icon}
                 tooltip={meta.tooltip}
                 onClick={() => {
                   act(meta.toggle);

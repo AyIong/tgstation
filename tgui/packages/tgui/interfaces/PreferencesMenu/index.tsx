@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useState } from 'react';
-import { Button } from 'tgui-core/components';
-import { exhaustiveCheck } from 'tgui-core/exhaustive';
-import { fetchRetry } from 'tgui-core/http';
+import { Button } from 'tgui-modern/components';
+import { exhaustiveCheck } from 'tgui-modern/exhaustive';
+import { fetchRetry } from 'tgui-modern/http';
 
 import { resolveAsset } from '../../assets';
 import { useBackend } from '../../backend';
@@ -34,7 +34,7 @@ export function PreferencesMenu() {
       theme="ss220"
       buttons={
         <Button
-          icon={isCharacterWindow ? 'cog' : 'user'}
+          startIcon={isCharacterWindow ? 'cog' : 'user'}
           onClick={() => act('change_preferences_window')}
         />
       }

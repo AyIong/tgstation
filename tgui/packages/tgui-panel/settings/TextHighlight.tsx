@@ -6,15 +6,15 @@ import {
   ColorBox,
   Divider,
   Dropdown,
-  Floating,
+  Popup,
   Icon,
   Input,
   Knob,
   Section,
   Stack,
   TextArea,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { chatRenderer } from '../chat/renderer';
 import { characterProfilesAtom, currentCharacterAtom } from '../game/atoms';
@@ -40,8 +40,8 @@ export function TextHighlightSettings(props) {
         <Stack.Item>
           <Box>
             <Button
-              color="transparent"
-              icon="plus"
+              variant="transparent"
+              startIcon="plus"
               onClick={() => addHighlight()}
             >
               Add Highlight Setting
@@ -58,7 +58,7 @@ export function TextHighlightSettings(props) {
       </Stack>
       <Divider />
       <Box>
-        <Button icon="check" onClick={() => chatRenderer.rebuildChat()}>
+        <Button startIcon="check" onClick={() => chatRenderer.rebuildChat()}>
           Apply now
         </Button>
         <Box inline fontSize="0.9em" ml={1} color="label">
@@ -188,7 +188,6 @@ function TextHighlightSetting(props) {
         <Stack.Item>
           <Button.Checkbox
             checked={matchWord}
-            tooltipPosition="bottom-start"
             tooltip="If this option is selected, only exact matches (no extra letters before or after) will trigger. Not compatible with punctuation. Overriden if regex is used."
             disabled={!!highlightRegex}
             onClick={() =>
@@ -197,7 +196,8 @@ function TextHighlightSetting(props) {
                 matchWord: !matchWord,
               })
             }
-          >
+            tooltipPosition="bottom"
+            tooltipAlign="start">
             Exact
           </Button.Checkbox>
         </Stack.Item>
@@ -264,13 +264,12 @@ function TextHighlightSetting(props) {
             maxValue={1}
             value={soundVolume}
             step={0.01}
-            stepPixelSize={1}
             style={{
               opacity: playSound ? 1 : 0.45,
               pointerEvents: playSound ? 'auto' : 'none',
             }}
             format={(value) => `${toFixed(value * 100)}%`}
-            onChange={(_event, value) => {
+            onChange={value => {
               if (!playSound) {
                 return;
               }
@@ -278,8 +277,7 @@ function TextHighlightSetting(props) {
                 id,
                 soundVolume: value,
               });
-            }}
-          />
+            }} />
         </Stack.Item>
 
         <Stack.Item>
@@ -300,9 +298,8 @@ function TextHighlightSetting(props) {
       </Stack>
       <Stack mb={1} color="label" align="baseline">
         <Stack.Item grow>
-          <Floating
-            placement="bottom-start"
-            contentClasses="Dropdown__menu--wrapper"
+          <Popup
+            className="Dropdown__menu--wrapper"
             content={
               <div className="Dropdown__menu">
                 {selectableCharacters.map((name) => (
@@ -324,20 +321,20 @@ function TextHighlightSetting(props) {
                 )}
               </div>
             }
-          >
+            position="bottom"
+            align="start">
             <Box inline>
-              <Button color="transparent" icon="user">
+              <Button variant="transparent" startIcon="user">
                 {characterFilter.length
                   ? `Characters: ${characterFilter.length}`
                   : 'Characters: all'}
               </Button>
             </Box>
-          </Floating>
-          <Floating
+          </Popup>
+          <Popup
             ref={jobsPopover}
-            placement="bottom-start"
-            contentClasses="Dropdown__menu--wrapper"
-            contentStyles={{ width: '20em' }}
+            className="Dropdown__menu--wrapper"
+            style={{ width: '20em' }}
             content={
               <div className="Dropdown__menu">
                 <Input
@@ -360,18 +357,19 @@ function TextHighlightSetting(props) {
                 />
               </div>
             }
-          >
+            position="bottom"
+            align="start">
             <Box inline>
-              <Button color="transparent" icon="user-tag">
+              <Button variant="transparent" startIcon="user-tag">
                 {jobCount ? `Jobs: ${jobCount}` : 'Jobs: all'}
               </Button>
             </Box>
-          </Floating>
+          </Popup>
         </Stack.Item>
         <Stack.Item>
           <Button
-            color="transparent"
-            icon="times"
+            variant="transparent"
+            startIcon="times"
             onClick={() => removeHighlight(id)}
           >
             Delete

@@ -8,8 +8,8 @@ import {
   Section,
   Stack,
   VirtualList,
-} from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
+} from 'tgui-modern/components';
+import { useFuzzySearch } from 'tgui-modern/hooks';
 
 import { useBackend } from '../../backend';
 import { CreateObjectSettings } from './CreateObjectSettings';
@@ -279,7 +279,7 @@ export function CreateObject(props: CreateObjectProps) {
                   width="5em"
                   height="4.8em"
                   mb="-3px"
-                  color="transparent"
+                  variant="transparent"
                   ml="1px"
                   style={{ alignContent: 'center' }}
                 >
@@ -328,7 +328,7 @@ export function CreateObject(props: CreateObjectProps) {
             <Stack>
               <Stack.Item>
                 <Button
-                  icon={sortBy}
+                  startIcon={sortBy}
                   onClick={() => {
                     const types = Object.values(listTypes);
                     const currentIndex = types.indexOf(sortBy);
@@ -348,7 +348,7 @@ export function CreateObject(props: CreateObjectProps) {
               </Stack.Item>
               <Stack.Item>
                 <Button
-                  icon={searchBy ? 'code' : 'font'}
+                  startIcon={searchBy ? 'code' : 'font'}
                   onClick={() => {
                     updateSearchBy(!searchBy);
                   }}
@@ -396,8 +396,8 @@ export function CreateObject(props: CreateObjectProps) {
               <Stack.Item>
                 <Button
                   height="1.7em"
-                  color="transparent"
-                  icon="close"
+                  variant="transparent"
+                  startIcon="close"
                   onClick={() => setQuery('')}
                 />
               </Stack.Item>
@@ -429,7 +429,7 @@ export function CreateObject(props: CreateObjectProps) {
               {filteredResults.map((obj, index) => (
                 <Button
                   key={index}
-                  color="transparent"
+                  variant="transparent"
                   tooltip={
                     (showIcons || tooltipIcon) &&
                     allObjects[obj] && (
@@ -439,7 +439,6 @@ export function CreateObject(props: CreateObjectProps) {
                       />
                     )
                   }
-                  tooltipPosition="top-start"
                   fluid
                   selected={selectedObj === obj}
                   style={{
@@ -455,7 +454,8 @@ export function CreateObject(props: CreateObjectProps) {
                     }
                   }}
                   onClick={() => handleObjectSelect(obj)}
-                >
+                  tooltipPosition="top"
+                  tooltipAlign="start">
                   {searchBy ? (
                     obj
                   ) : (

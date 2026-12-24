@@ -8,8 +8,8 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -70,7 +70,7 @@ export const MineBot = (props) => {
               buttons={
                 <Button.Input
                   buttonText="Rename"
-                  color="transparent"
+                  variant="transparent"
                   onCommit={(value) =>
                     act('set_name', {
                       chosen_name: value,

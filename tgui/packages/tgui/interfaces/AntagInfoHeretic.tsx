@@ -9,8 +9,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -388,7 +388,7 @@ const KnowledgeNode = (props: KnowledgeNodeProps) => {
   return (
     <Stack.Item key={node.name}>
       <Button
-        color="transparent"
+        variant="transparent"
         tooltip={
           <Stack vertical>
             <Stack.Item align="center" fontSize="16px">
@@ -560,7 +560,9 @@ const PathInfo = ({ currentPath }: { currentPath?: HereticPath }) => {
             {paths.map((path, index) => (
               <Tabs.Tab
                 key={index}
-                icon="info"
+                icon={{
+                  name: 'info'
+                }}
                 selected={currentTab === index}
                 onClick={() => setCurrentTab(index)}
               >
@@ -788,7 +790,9 @@ export const AntagInfoHeretic = () => {
               {tabs.map((tab, index) => (
                 <Tabs.Tab
                   key={index}
-                  icon={tab.icon}
+                  icon={{
+                    name: tab.icon
+                  }}
                   selected={currentTab === index}
                   onClick={() => setTab(index)}
                 >

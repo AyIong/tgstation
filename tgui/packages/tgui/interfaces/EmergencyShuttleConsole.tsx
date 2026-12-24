@@ -1,5 +1,5 @@
-import { Box, Button, Section, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -50,7 +50,7 @@ export function EmergencyShuttleConsole(props) {
               <Button
                 color="bad"
                 disabled={!enabled}
-                icon="times"
+                startIcon="times"
                 onClick={() => act('abort')}
               >
                 Repeal All
@@ -63,7 +63,7 @@ export function EmergencyShuttleConsole(props) {
                   color="good"
                   disabled={!enabled}
                   fluid
-                  icon="exclamation-triangle"
+                  startIcon="exclamation-triangle"
                   onClick={() => act('authorize')}
                 >
                   AUTHORIZE
@@ -73,7 +73,7 @@ export function EmergencyShuttleConsole(props) {
                 <Button
                   disabled={!enabled}
                   fluid
-                  icon="minus"
+                  startIcon="minus"
                   onClick={() => act('repeal')}
                 >
                   REPEAL

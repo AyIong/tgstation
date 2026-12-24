@@ -1,4 +1,4 @@
-import { LabeledList, NumberInput } from 'tgui-core/components';
+import { LabeledList, NumberInput } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -31,13 +31,11 @@ export const ChemAcclimator = (props) => {
               minValue={0}
               maxValue={1000}
               step={5}
-              stepPixelSize={2}
               onChange={(value) =>
                 act('set_target_temperature', {
                   temperature: value,
                 })
-              }
-            />
+              } />
           </LabeledList.Item>
           <LabeledList.Item label="Buffer">
             <NumberInput
@@ -47,13 +45,11 @@ export const ChemAcclimator = (props) => {
               minValue={1}
               maxValue={200}
               step={2}
-              stepPixelSize={2}
               onChange={(value) =>
                 act('change_volume', {
                   volume: value,
                 })
-              }
-            />
+              } />
           </LabeledList.Item>
           <LabeledList.Item label="Current State">
             {States[acclimate_state]}

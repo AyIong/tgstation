@@ -5,9 +5,9 @@
  */
 
 import { useAtomValue } from 'jotai';
-import { Color } from 'tgui-core/color';
-import { Box } from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+import { Color } from 'tgui-modern/color';
+import { Box } from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 import { pingAtom } from './atoms';
 
 export function PingIndicator(props) {

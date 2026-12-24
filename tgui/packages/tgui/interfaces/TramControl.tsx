@@ -6,8 +6,8 @@ import {
   Icon,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -165,15 +165,13 @@ const Destination = (props) => {
       <Stack.Item ml={5}>
         <Button
           mb={0}
-          compact
           circular
           height={4.9}
           width={4.9}
           color={getDestColor(dest)}
           tooltipPosition="top"
           tooltip={COLOR2BLURB[getDestColor(dest)]}
-          onClick={() => setTransitIndex(destinations.indexOf(dest))}
-        >
+          onClick={() => setTransitIndex(destinations.indexOf(dest))}>
           <Icon ml={-0.75} fontSize="59px" name="circle-o" />
         </Button>
         {destinations.length - 1 !== destinations.indexOf(dest) ? (
@@ -189,7 +187,7 @@ const Destination = (props) => {
               <Stack.Item key={dep} mt={dipUnderCircle(dest, dep)}>
                 <Button
                   color={DEPARTMENT2COLOR[dep]}
-                  icon={dest.dest_icons[dep]}
+                  startIcon={dest.dest_icons[dep]}
                   tooltipPosition="bottom"
                   tooltip={dep}
                   style={{

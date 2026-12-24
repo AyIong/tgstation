@@ -1,4 +1,4 @@
-import { Box, Button, NoticeBox, Section } from 'tgui-core/components';
+import { Box, Button, NoticeBox, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -62,14 +62,12 @@ const ColorBlindCategory = (props: Props) => {
         title={category}
         buttons={
           <Button
-            icon="eye"
-            content="Select"
+            startIcon="eye"
             onClick={() =>
               act('set_matrix', {
                 name: category,
               })
-            }
-          />
+            }>Select</Button>
         }
       >
         {details[category]}
@@ -81,12 +79,7 @@ const ColorBlindCategory = (props: Props) => {
       key={category}
       title={category}
       buttons={
-        <Button
-          icon="times"
-          content="Clear"
-          color="bad"
-          onClick={() => act('clear_matrix')}
-        />
+        <Button startIcon="times" color="bad" onClick={() => act('clear_matrix')}>Clear</Button>
       }
     >
       {details[category]}

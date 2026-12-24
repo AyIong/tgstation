@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Box, Button, Icon, Input, Section, Stack } from 'tgui-core/components';
+import { Box, Button, Icon, Input, Section, Stack } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import type { CommandData, Role } from './data';
 import { crewOption, EntrySelect } from './Fields';
@@ -51,7 +51,7 @@ export function Access() {
         <Button
           selected={!devicesOpen}
           aria-pressed={!devicesOpen}
-          icon="user-shield"
+          startIcon="user-shield"
           onClick={() => setDevicesOpen(false)}
         >
           Назначения
@@ -59,7 +59,7 @@ export function Access() {
         <Button
           selected={devicesOpen}
           aria-pressed={devicesOpen}
-          icon="tablet-screen-button"
+          startIcon="tablet-screen-button"
           onClick={() => setDevicesOpen(true)}
         >
           Планшеты
@@ -94,17 +94,15 @@ export function Access() {
                 {device.frozen ? 'Заблокирован' : 'Доступен'}
               </Box>
               <Button.Confirm
-                confirmColor={device.frozen ? 'default' : 'bad'}
-                icon={device.frozen ? 'unlock' : 'lock'}
-                confirmContent={
+                startIcon={device.frozen ? 'unlock' : 'lock'}
+                confirmedContent={
                   device.frozen ? 'Вернуть доступ' : 'Подтвердить блокировку'
                 }
                 onClick={() =>
                   act(device.frozen ? 'unfreeze' : 'freeze', {
                     id: device.id,
                   })
-                }
-              >
+                }>
                 {device.frozen ? 'Разблокировать' : 'Заблокировать'}
               </Button.Confirm>
             </div>
@@ -117,7 +115,7 @@ export function Access() {
               {!!query && (
                 <Button
                   ml={0.5}
-                  color="transparent"
+                  variant="transparent"
                   onClick={() => setQuery('')}
                 >
                   Сбросить поиск
@@ -164,9 +162,9 @@ export function Access() {
                         <Stack.Item grow>{member.name}</Stack.Item>
                         <Stack.Item>
                           <Button.Confirm
-                            icon="user-minus"
+                            startIcon="user-minus"
                             color="bad"
-                            confirmContent="Подтвердить снятие"
+                            confirmedContent="Подтвердить снятие"
                             onClick={() =>
                               act('revoke', {
                                 role: role.id,
@@ -202,8 +200,8 @@ export function Access() {
                         disabled={
                           !candidates.some((entry) => entry.id === target)
                         }
-                        icon="user-plus"
-                        confirmContent="Подтвердить"
+                        startIcon="user-plus"
+                        confirmedContent="Подтвердить"
                         onClick={() => {
                           act('grant', { role: role.id, target });
                           setTarget('');

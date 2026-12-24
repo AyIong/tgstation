@@ -3,8 +3,8 @@ import {
   LabeledList,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -29,18 +29,14 @@ export const Electrolyzer = (props) => {
           buttons={
             <>
               <Button
-                icon="eject"
-                content="Eject Cell"
+                startIcon="eject"
                 disabled={!hasPowercell || !open}
-                onClick={() => act('eject')}
-              />
+                onClick={() => act('eject')}>Eject Cell</Button>
               <Button
-                icon={on ? 'power-off' : 'times'}
-                content={on ? 'On' : 'Off'}
+                startIcon={on ? 'power-off' : 'times'}
                 selected={on}
                 disabled={!hasPowercell && !anchored}
-                onClick={() => act('power')}
-              />
+                onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
             </>
           }
         >

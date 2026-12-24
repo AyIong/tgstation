@@ -6,7 +6,7 @@ import {
   Input,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -106,15 +106,13 @@ export const NtosNetChat = (props) => {
                     <Button
                       fluid
                       key={channel.chan}
-                      content={channel.chan}
                       selected={channel.id === active_channel}
-                      color="transparent"
+                      variant="transparent"
                       onClick={() =>
                         act('PRG_joinchannel', {
                           id: channel.id,
                         })
-                      }
-                    />
+                      }>{channel.chan}</Button>
                   ))}
                 </Stack.Item>
                 <Stack.Item>
@@ -134,10 +132,8 @@ export const NtosNetChat = (props) => {
                     <Button
                       fluid
                       bold
-                      content={`АДМИНКА: ${adminmode ? 'ВКЛ' : 'ВЫКЛ'}`}
                       color={adminmode ? 'bad' : 'good'}
-                      onClick={() => act('PRG_toggleadmin')}
-                    />
+                      onClick={() => act('PRG_toggleadmin')}>{`АДМИНКА: ${adminmode ? 'ВКЛ' : 'ВЫКЛ'}`}</Button>
                   )}
                 </Stack.Item>
               </Stack>
@@ -211,8 +207,7 @@ export const NtosNetChat = (props) => {
                                 <Stack.Item>
                                   <Button
                                     disabled={this_client?.muted}
-                                    compact
-                                    icon="bullhorn"
+                                    startIcon="bullhorn"
                                     tooltip={
                                       (!this_client?.muted && 'Пингануть') ||
                                       'Вы в муте!'
@@ -222,17 +217,13 @@ export const NtosNetChat = (props) => {
                                       act('PRG_ping_user', {
                                         ref: client.ref,
                                       })
-                                    }
-                                  />
+                                    } />
                                 </Stack.Item>
                                 {!!is_operator && (
                                   <Stack.Item>
                                     <Button
-                                      compact
-                                      icon={
-                                        (!client.muted && 'volume-up') ||
-                                        'volume-mute'
-                                      }
+                                      startIcon={(!client.muted && 'volume-up') ||
+                                      'volume-mute'}
                                       color={
                                         (!client.muted && 'green') || 'red'
                                       }
@@ -245,8 +236,7 @@ export const NtosNetChat = (props) => {
                                         act('PRG_mute_user', {
                                           ref: client.ref,
                                         })
-                                      }
-                                    />
+                                      } />
                                   </Stack.Item>
                                 )}
                               </>
@@ -270,21 +260,12 @@ export const NtosNetChat = (props) => {
                               })
                             }
                           />
-                          <Button.Confirm
-                            fluid
-                            content="Покинуть канал"
-                            onClick={() => act('PRG_leavechannel')}
-                          />
+                          <Button.Confirm fluid onClick={() => act('PRG_leavechannel')}>Покинуть канал</Button.Confirm>
                         </>
                       )}
                       {!!(is_operator && authed) && (
                         <>
-                          <Button.Confirm
-                            fluid
-                            disabled={strong}
-                            content="Удалить канал"
-                            onClick={() => act('PRG_deletechannel')}
-                          />
+                          <Button.Confirm fluid disabled={strong} onClick={() => act('PRG_deletechannel')}>Удалить канал</Button.Confirm>
                           <Button.Input
                             fluid
                             disabled={strong}

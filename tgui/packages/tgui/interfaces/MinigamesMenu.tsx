@@ -1,4 +1,4 @@
-import { Button, Divider, Section, Stack } from 'tgui-core/components';
+import { Button, Divider, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -13,46 +13,38 @@ export const MinigamesMenu = (props) => {
           <Stack>
             <Stack.Item grow>
               <Button
-                content="CTF"
                 fluid
                 fontSize={3}
                 textAlign="center"
                 lineHeight="3"
-                onClick={() => act('ctf')}
-              />
+                onClick={() => act('ctf')}>CTF</Button>
             </Stack.Item>
             <Stack.Item grow>
               <Button
-                content="Mafia"
                 fluid
                 fontSize={3}
                 textAlign="center"
                 lineHeight="3"
-                onClick={() => act('mafia')}
-              />
+                onClick={() => act('mafia')}>Mafia</Button>
             </Stack.Item>
           </Stack>
           <Divider />
           <Stack>
             <Stack.Item grow>
               <Button
-                content="Basketball"
                 fluid
                 fontSize={3}
                 textAlign="center"
                 lineHeight="3"
-                onClick={() => act('basketball')}
-              />
+                onClick={() => act('basketball')}>Basketball</Button>
             </Stack.Item>
             <Stack.Item grow>
               <Button
-                content="Deathmatch"
                 fluid
                 fontSize={3}
                 textAlign="center"
                 lineHeight="3"
-                onClick={() => act('deathmatch')}
-              />
+                onClick={() => act('deathmatch')}>Deathmatch</Button>
             </Stack.Item>
           </Stack>
         </Section>

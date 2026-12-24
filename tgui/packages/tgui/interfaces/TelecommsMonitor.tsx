@@ -7,9 +7,9 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
-import { toTitleCase } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
+import { toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -89,7 +89,7 @@ const MainScreen = (props: any) => {
           title="Detected Network Entities"
           buttons={
             <Button
-              icon="trash"
+              startIcon="trash"
               color="red"
               tooltip="Flush Buffer"
               disabled={machines.length === 0}
@@ -114,7 +114,7 @@ const MachineScreen = (props: any) => {
         <Section
           title="Entity Information"
           buttons={
-            <Button icon="home" onClick={() => act('home')}>
+            <Button startIcon="home" onClick={() => act('home')}>
               Main Menu
             </Button>
           }
@@ -168,7 +168,7 @@ const MachineList = (props: MachineListProps) => {
       buttons={
         <>
           <Button
-            icon="magnifying-glass"
+            startIcon="magnifying-glass"
             selected={searching}
             disabled={machines.length === 0}
             tooltip="Search by ID"
@@ -186,10 +186,8 @@ const MachineList = (props: MachineListProps) => {
                 <Stack.Item key={index}>
                   <Button
                     fluid
-                    verticalAlignContent="middle"
                     tooltip={toTitleCase(machine.name)}
-                    onClick={() => onSelect(machine)}
-                  >
+                    onClick={() => onSelect(machine)}>
                     <Stack fill align="center">
                       <Stack.Item>
                         <Box

@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react';
-import { Button, Stack } from 'tgui-core/components';
-import { clamp } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, Stack } from 'tgui-modern/components';
+import { clamp } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../../backend';
 import { NtosWindow } from '../../layouts';
 import { SpriteEditor } from '../common/SpriteEditor';
@@ -137,7 +137,7 @@ export const NtosNanopaint = (props) => {
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    icon="search-minus"
+                    startIcon="search-minus"
                     tooltip="Zoom Out (Shift + Scroll Down)"
                     disabled={!workspaceOpen || zoom <= 1}
                     onClick={() => setZoom(zoom - 1)}
@@ -145,7 +145,7 @@ export const NtosNanopaint = (props) => {
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    icon="search-plus"
+                    startIcon="search-plus"
                     tooltip="Zoom In (Shift + Scroll Up)"
                     disabled={!workspaceOpen || zoom >= 20}
                     onClick={() => setZoom(zoom + 1)}

@@ -9,8 +9,8 @@ import {
   Stack,
   Input,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -62,10 +62,10 @@ export const InstrumentEditor = (props) => {
     <Window width={750} height={500}>
       <Window.Content scrollable>
         <InstrumentSettings />
-        <Collapsible open title="Music Editor" icon="pencil">
+        <Collapsible open title="Music Editor" endIcon="pencil">
           <EditingSettings />
         </Collapsible>
-        <Collapsible title="Help Section" icon="question">
+        <Collapsible title="Help Section" endIcon="question">
           <HelpSection />
         </Collapsible>
       </Window.Content>

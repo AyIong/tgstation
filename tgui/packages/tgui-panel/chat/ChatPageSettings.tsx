@@ -11,7 +11,7 @@ import {
   Input,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { MESSAGE_TYPES } from './constants';
 import { useChatPages } from './use-chat-pages';
 
@@ -32,7 +32,7 @@ export function ChatPageSettings(props) {
           <Stack.Item>
             <Button
               color="blue"
-              icon="angles-left"
+              startIcon="angles-left"
               tooltip="Reorder tab to the left"
               onClick={moveChatLeft}
             />
@@ -53,7 +53,7 @@ export function ChatPageSettings(props) {
           <Stack.Item ml={0.5}>
             <Button
               color="blue"
-              icon="angles-right"
+              startIcon="angles-right"
               tooltip="Reorder tab to the right"
               onClick={moveChatRight}
             />
@@ -62,7 +62,7 @@ export function ChatPageSettings(props) {
         <Stack.Item>
           <Button.Checkbox
             checked={page.hideUnreadCount}
-            icon={page.hideUnreadCount ? 'bell-slash' : 'bell'}
+            startIcon={page.hideUnreadCount ? 'bell-slash' : 'bell'}
             tooltip="Disables unread counter"
             onClick={() =>
               updateChatPage({
@@ -75,7 +75,7 @@ export function ChatPageSettings(props) {
         </Stack.Item>
         {!page.isMain && (
           <Stack.Item>
-            <Button color="red" icon="times" onClick={removeChatPage}>
+            <Button color="red" startIcon="times" onClick={removeChatPage}>
               Remove
             </Button>
           </Stack.Item>

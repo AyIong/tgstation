@@ -1,16 +1,17 @@
+// TODO(tgui-modern): check by hand: tgui-core component variables left as is, they do not exist in tgui-modern: --button-background-selected
 .ExperimentTechwebServer__Web,
 .ExperimentConfigure__ExperimentPanel {
-  background: var(--color-black);
-  border: var(--border-thickness-tiny) solid var(--color-primary);
+  background: black;
+  border: var(--border-width-1) solid var(--primary-color);
   margin: var(--space-s) 0;
 
   &--selected {
-    border: var(--border-thickness-tiny) solid var(--button-background-selected);
+    border: var(--border-width-1) solid var(--button-background-selected);
   }
 }
 
 .ExperimentTechwebServer__WebHeader {
-  background: var(--color-primary);
+  background: var(--primary-color);
   padding: var(--space-xs);
 }
 
@@ -22,7 +23,7 @@
   padding: var(--space-sm);
 }
 
-.ExperimentTechwebServer__WebContent > .LabeledList {
+.ExperimentTechwebServer__WebContent > .labeledlist {
   margin: var(--space-s) var(--space-s) var(--space-s) var(--space-xl);
 }
 
@@ -32,7 +33,7 @@
 }
 
 .ExperimentConfigure__ExperimentNameFakeButton {
-  background-color: var(--color-primary);
+  background-color: var(--primary-color);
   font-weight: bold;
   border-radius: 0;
   position: relative;
@@ -40,7 +41,7 @@
   margin-left: 0;
   margin-right: 0;
   white-space: nowrap;
-  line-height: var(--button-height);
+  line-height: var(--base-height);
   padding: 0 var(--space-m);
   margin-bottom: var(--space-xs);
   border-radius: var(--button-border-radius);
@@ -104,5 +105,5 @@
   height: 100%;
   right: 0;
   top: 0;
-  color: var(--color-text-translucent);
+  color: var(--text-color-translucent);
 }

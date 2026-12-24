@@ -6,9 +6,9 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { RADIO_CHANNELS } from '../constants';
@@ -68,11 +68,9 @@ export const Radio = (props) => {
                 </Box>
               )) || (
                 <NumberInput
-                  animated
                   tickWhileDragging
                   unit="kHz"
                   step={0.2}
-                  stepPixelSize={10}
                   minValue={minFrequency / 10}
                   maxValue={maxFrequency / 10}
                   value={frequency / 10}
@@ -81,8 +79,7 @@ export const Radio = (props) => {
                     act('frequency', {
                       adjust: value - frequency / 10,
                     })
-                  }
-                />
+                  } />
               )}
               {tunedChannel && (
                 <Box inline color={tunedChannel.color} ml={2}>
@@ -94,34 +91,30 @@ export const Radio = (props) => {
               <Button
                 textAlign="center"
                 width="37px"
-                icon={listening ? 'volume-up' : 'volume-mute'}
+                startIcon={listening ? 'volume-up' : 'volume-mute'}
                 selected={listening}
                 onClick={() => act('listen')}
               />
               <Button
                 textAlign="center"
                 width="37px"
-                icon={broadcasting ? 'microphone' : 'microphone-slash'}
+                startIcon={broadcasting ? 'microphone' : 'microphone-slash'}
                 selected={broadcasting}
                 onClick={() => act('broadcast')}
               />
               {!!command && (
                 <Button
                   ml={1}
-                  icon="bullhorn"
+                  startIcon="bullhorn"
                   selected={useCommand}
-                  content={`High volume ${useCommand ? 'ON' : 'OFF'}`}
-                  onClick={() => act('command')}
-                />
+                  onClick={() => act('command')}>{`High volume ${useCommand ? 'ON' : 'OFF'}`}</Button>
               )}
               {!!subspaceSwitchable && (
                 <Button
                   ml={1}
-                  icon="bullhorn"
+                  startIcon="bullhorn"
                   selected={subspace}
-                  content={`Subspace Tx ${subspace ? 'ON' : 'OFF'}`}
-                  onClick={() => act('subspace')}
-                />
+                  onClick={() => act('subspace')}>{`Subspace Tx ${subspace ? 'ON' : 'OFF'}`}</Button>
               )}
             </LabeledList.Item>
             {(!!subspace || channels.length > 0) && (
@@ -135,18 +128,16 @@ export const Radio = (props) => {
                   {channels.map((channel) => (
                     <Box key={channel.name}>
                       <Button
-                        icon={channel.status ? 'check-square-o' : 'square-o'}
+                        startIcon={channel.status ? 'check-square-o' : 'square-o'}
                         selected={channel.status}
-                        content={channel.name}
                         onClick={() =>
                           act('channel', {
                             channel: channel.name,
                           })
-                        }
-                      />
+                        }>{channel.name}</Button>
                       {!subspace && !freqlock && (
                         <Button
-                          icon="walkie-talkie"
+                          startIcon="walkie-talkie"
                           ml={1}
                           disabled={
                             RADIO_CHANNELS.find((c) => c.name === channel.name)

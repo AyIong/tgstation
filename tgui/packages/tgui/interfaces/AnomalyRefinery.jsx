@@ -6,7 +6,7 @@ import {
   Modal,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
@@ -37,7 +37,7 @@ const AnomalyRefineryContent = (props) => {
             <Button
               fluid
               textAlign="center"
-              icon="eject"
+              startIcon="eject"
               disabled={!core || active}
               onClick={() => act('eject_core')}
             >
@@ -48,7 +48,7 @@ const AnomalyRefineryContent = (props) => {
             <Button
               fluid
               textAlign="center"
-              icon={currentTab === 1 ? 'server' : 'compress-arrows-alt'}
+              startIcon={currentTab === 1 ? 'server' : 'compress-arrows-alt'}
               onClick={() => changeTab(currentTab === 1 ? 2 : 1)}
             >
               {currentTab === 1 ? 'Run Simulations' : 'Implosion Control'}
@@ -58,7 +58,7 @@ const AnomalyRefineryContent = (props) => {
             <Button
               fluid
               textAlign="center"
-              icon="eject"
+              startIcon="eject"
               disabled={!valvePresent || active}
               onClick={() => act('eject_bomb')}
             >
@@ -83,7 +83,7 @@ const CoreCompressorContent = (props) => {
           title="Inserted Core"
           buttons={
             <Button
-              icon="compress-arrows-alt"
+              startIcon="compress-arrows-alt"
               backgroundColor="red"
               onClick={() => act('start_implosion')}
               disabled={active || !valveReady || !core}
@@ -92,7 +92,7 @@ const CoreCompressorContent = (props) => {
             </Button>
           }
         >
-          {!core && <Modal textAlign="center">{'No Core Inserted!'}</Modal>}
+          {!core && <Modal.Inline textAlign="center">{'No Core Inserted!'}</Modal.Inline>}
           <LabeledList>
             <LabeledList.Item label={'Name'}>
               {core ? core : '-'}
@@ -112,7 +112,7 @@ const CoreCompressorContent = (props) => {
           buttons={
             <Button
               disabled={!valveReady}
-              icon="exchange-alt"
+              startIcon="exchange-alt"
               onClick={() => act('swap')}
             >
               {'Swap Merging Order'}
@@ -120,7 +120,7 @@ const CoreCompressorContent = (props) => {
           }
         >
           {!valvePresent && (
-            <Modal textAlign="center">{'No Bomb Inserted!'}</Modal>
+            <Modal.Inline textAlign="center">{'No Bomb Inserted!'}</Modal.Inline>
           )}
           <Stack align="center">
             <Stack.Item grow textAlign="center">
@@ -198,17 +198,15 @@ const BombProcessorContent = (props) => {
                   : 'Valve status: Open. Current reaction count:' +
                     reactionIncrement
               }
-              icon="vial"
+              startIcon="vial"
               tooltipPosition="left"
               onClick={() => act('react')}
               textAlign="center"
-              disabled={!gasList[0].total_moles || !gasList[1].total_moles}
-              content={reactionIncrement === 0 ? 'Open Valve' : 'React'}
-            />
+              disabled={!gasList[0].total_moles || !gasList[1].total_moles}>{reactionIncrement === 0 ? 'Open Valve' : 'React'}</Button>
           }
         >
           {!gasList[2].total_moles && (
-            <Modal textAlign="center">{'No Gas Present'}</Modal>
+            <Modal.Inline textAlign="center">{'No Gas Present'}</Modal.Inline>
           )}
           <GasmixParser gasmix={gasList[2]} />
         </Section>
@@ -227,7 +225,7 @@ const BombProcessorContent = (props) => {
                 }
               >
                 {!individualGasmix.total_moles && (
-                  <Modal textAlign="center">{'No Gas Present'}</Modal>
+                  <Modal.Inline textAlign="center">{'No Gas Present'}</Modal.Inline>
                 )}
                 <GasmixParser gasmix={individualGasmix} />
               </Section>

@@ -6,14 +6,14 @@
 import { useState } from 'react';
 import {
   Button,
-  Floating,
+  Popup,
   Input,
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { createSearch, decodeHtmlEntities } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { createSearch, decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -192,10 +192,9 @@ const FilterPanel = (props) => {
 
   return (
     <div>
-      <Floating
-        placement="bottom-end"
+      <Popup
         onOpenChange={setFilterVisible}
-        contentClasses="RequestManager__filterPanel"
+        className="RequestManager__filterPanel"
         content={
           <Table width="0">
             {Object.keys(displayTypeMap).map((type) => {
@@ -218,11 +217,12 @@ const FilterPanel = (props) => {
             })}
           </Table>
         }
-      >
-        <Button icon="cog" selected={filterVisible}>
+        position="bottom"
+        align="end">
+        <Button startIcon="cog" selected={filterVisible}>
           Type Filter
         </Button>
-      </Floating>
+      </Popup>
     </div>
   );
 };

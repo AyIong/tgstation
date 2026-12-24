@@ -7,8 +7,8 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -44,7 +44,7 @@ export const Microscope = (props) => {
           buttons={
             !!has_dish && (
               <Button
-                icon="eject"
+                startIcon="eject"
                 disabled={!has_dish}
                 onClick={() => act('eject_petridish')}
               >
@@ -63,7 +63,7 @@ export const Microscope = (props) => {
 const CellList = (props) => {
   const { cell_lines } = props;
   const fallback = (
-    <Icon name="spinner" size={5} height="64px" width="64px" spin />
+    <Icon name="spinner" size={5} height="64px" width="64px" animation="spin" />
   );
   if (!cell_lines.length) {
     return <NoticeBox>No micro-organisms found</NoticeBox>;
@@ -86,8 +86,8 @@ const CellList = (props) => {
             title={cell_line.desc}
             buttons={
               <Button
-                color="transparent"
-                icon="circle-question"
+                variant="transparent"
+                startIcon="circle-question"
                 tooltip="Put the sample into a Growing Vat and pour the required reagents."
               />
             }

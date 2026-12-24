@@ -10,8 +10,8 @@ import {
   hsvaToHex,
   hsvaToRgba,
   rgbaToHsva,
-} from 'tgui-core/color';
-import { Box, Button, Stack, Tooltip } from 'tgui-core/components';
+} from 'tgui-modern/color';
+import { Box, Button, Stack, Tooltip } from 'tgui-modern/components';
 import { InputButtons } from '../common/InputButtons';
 import {
   ColorPresets,
@@ -110,7 +110,7 @@ export const ColorSelector: React.FC<ColorSelectorProps> = React.memo(
                   </Stack.Item>
                   <Stack.Item>
                     <Button
-                      icon="chevron-down"
+                      startIcon="chevron-down"
                       onClick={() => setShowPresets(true)}
                     >
                       Skin Tones and Presets

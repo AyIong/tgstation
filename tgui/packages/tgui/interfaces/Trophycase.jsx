@@ -6,8 +6,8 @@ import {
   Image,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { decodeHtmlEntities } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -49,25 +49,15 @@ const HistorianPanel = (props) => {
   return (
     <Section align="left">
       {!historian_mode && (
-        <Button
-          icon="key"
-          content="Insert key for historian mode"
-          onClick={() => act('insert_key')}
-        />
+        <Button startIcon="key" onClick={() => act('insert_key')}>Insert key for historian mode</Button>
       )}
       {!!historian_mode && (
         <div>
+          <Button startIcon="times" onClick={() => act('lock')}>Lock historian mode</Button>
           <Button
-            icon="times"
-            content="Lock historian mode"
-            onClick={() => act('lock')}
-          />
-          <Button
-            icon="pencil"
-            content="Edit description"
+            startIcon="pencil"
             disabled={!has_showpiece || holographic_showpiece}
-            onClick={() => act('change_message')}
-          />
+            onClick={() => act('change_message')}>Edit description</Button>
         </div>
       )}
       {!!historian_mode && !!holographic_showpiece && (

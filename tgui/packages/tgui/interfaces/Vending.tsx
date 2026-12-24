@@ -7,8 +7,8 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { capitalizeAll, createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalizeAll, createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { JOBS_RU } from '../bandastation/ru_jobs';
@@ -417,8 +417,8 @@ const ProductColorSelect = (props: ProductColorSelectProps) => {
   return (
     <Button
       width={fluid ? '32px' : '20px'}
-      icon={'palette'}
-      color={'transparent'}
+      startIcon="palette"
+      variant="transparent"
       tooltip={'Change color'}
       style={disabled ? { pointerEvents: 'none', opacity: 0.5 } : {}}
       onClick={() => act('select_colors', { ref: product.ref })}
@@ -487,7 +487,7 @@ const CategorySelector = (props: {
           key={name}
           selected={name === selectedCategory}
           color={CATEGORY_COLORS[name]}
-          icon={category.icon}
+          startIcon={category.icon}
           onClick={() => onSelect(name)}
         >
           {name}

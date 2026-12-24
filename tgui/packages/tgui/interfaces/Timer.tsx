@@ -1,5 +1,5 @@
-import { Button, Section } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, Section } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -22,18 +22,8 @@ export const Timer = (props) => {
           title="Timing Unit"
           buttons={
             <>
-              <Button
-                icon={'sync'}
-                content={loop ? 'Repeating' : 'Repeat'}
-                selected={loop}
-                onClick={() => act('repeat')}
-              />
-              <Button
-                icon={'clock-o'}
-                content={timing ? 'Stop' : 'Start'}
-                selected={timing}
-                onClick={() => act('time')}
-              />
+              <Button startIcon="sync" selected={loop} onClick={() => act('repeat')}>{loop ? 'Repeating' : 'Repeat'}</Button>
+              <Button startIcon="clock-o" selected={timing} onClick={() => act('time')}>{timing ? 'Stop' : 'Start'}</Button>
             </>
           }
         >
@@ -52,23 +42,23 @@ const TimerContent = (props) => {
   return (
     <>
       <Button
-        icon="fast-backward"
+        startIcon="fast-backward"
         disabled={timing}
         onClick={() => act('input', { adjust: -30 })}
       />
       <Button
-        icon="backward"
+        startIcon="backward"
         disabled={timing}
         onClick={() => act('input', { adjust: -1 })}
       />
       {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}{' '}
       <Button
-        icon="forward"
+        startIcon="forward"
         disabled={timing}
         onClick={() => act('input', { adjust: 1 })}
       />
       <Button
-        icon="fast-forward"
+        startIcon="fast-forward"
         disabled={timing}
         onClick={() => act('input', { adjust: 30 })}
       />

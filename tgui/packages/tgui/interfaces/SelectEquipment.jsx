@@ -10,8 +10,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { createSearch } from 'tgui-modern/string';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -139,10 +139,10 @@ function OutfitDisplay(props) {
         <Button
           key={getOutfitKey(entry)}
           fluid
-          ellipsis
-          icon={entry.favorite && 'star'}
-          iconColor="gold"
-          content={entry.name}
+          startIcon={{
+            name: entry.favorite && 'star',
+            color: 'gold'
+          }}
           title={entry.path || entry.name}
           selected={getOutfitKey(entry) === current_outfit}
           onClick={() =>
@@ -154,13 +154,12 @@ function OutfitDisplay(props) {
             act('applyoutfit', {
               path: getOutfitKey(entry),
             })
-          }
-        />
+          }>{entry.name}</Button>
       ))}
       {currentTab === 'Custom' && (
         <Button
-          color="transparent"
-          icon="plus"
+          variant="transparent"
+          startIcon="plus"
           fluid
           onClick={() => act('customoutfit')}
         >

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Section, Stack } from 'tgui-core/components';
+import { Section, Stack } from 'tgui-modern/components';
 
 type Props = {
   contents: ReactNode;

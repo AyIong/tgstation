@@ -7,7 +7,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -43,8 +43,8 @@ export const OutfitEditor = () => {
                   >
                     <Button
                       ml={0.5}
-                      color="transparent"
-                      icon="pencil-alt"
+                      variant="transparent"
+                      startIcon="pencil-alt"
                       title="Rename this outfit"
                       onClick={() => act('rename', {})}
                     />
@@ -52,14 +52,14 @@ export const OutfitEditor = () => {
                   </Stack.Item>
                   <Stack.Item align="end" shrink={0}>
                     <Button
-                      color="transparent"
-                      icon="info"
+                      variant="transparent"
+                      startIcon="info"
                       tooltip="Ctrl-click an equipment slot to search all items."
-                      tooltipPosition="bottom-start"
-                    />
+                      tooltipPosition="bottom"
+                      tooltipAlign="start" />
                     <Button
                       color={outfit.mental_conditioning ? 'good' : undefined}
-                      icon="brain"
+                      startIcon="brain"
                       role="button"
                       aria-label="Mental conditioning"
                       aria-pressed={!!outfit.mental_conditioning}
@@ -68,26 +68,26 @@ export const OutfitEditor = () => {
                           ? 'Mental conditioning: ON (click to disable)'
                           : 'Mental conditioning: OFF (click to enable)'
                       }
-                      tooltipPosition="bottom-start"
                       onClick={() => act('toggle_mental_conditioning')}
-                    />
+                      tooltipPosition="bottom"
+                      tooltipAlign="start" />
                     <Button
-                      icon="code"
+                      startIcon="code"
                       tooltip="Edit this outfit on a VV window"
-                      tooltipPosition="bottom-start"
                       onClick={() => act('vv')}
-                    />
+                      tooltipPosition="bottom"
+                      tooltipAlign="start" />
                     <Button
                       color={!saveable && 'bad'}
-                      icon={saveable ? 'save' : 'trash-alt'}
+                      startIcon={saveable ? 'save' : 'trash-alt'}
                       tooltip={
                         saveable
                           ? 'Save this outfit to the custom outfit list'
                           : 'Remove this outfit from the custom outfit list'
                       }
-                      tooltipPosition="bottom-start"
                       onClick={() => act(saveable ? 'save' : 'delete')}
-                    />
+                      tooltipPosition="bottom"
+                      tooltipAlign="start" />
                   </Stack.Item>
                 </Stack>
               }
@@ -96,7 +96,9 @@ export const OutfitEditor = () => {
                 {tabs.map(({ id, label, icon }) => (
                   <Tabs.Tab
                     key={id}
-                    icon={icon}
+                    icon={{
+                      name: icon
+                    }}
                     role="button"
                     tabIndex={0}
                     aria-label={label}
@@ -141,7 +143,7 @@ export const OutfitEditor = () => {
             <Section>
               <Box textAlign="right">
                 <Button
-                  icon="clipboard-check"
+                  startIcon="clipboard-check"
                   role="button"
                   aria-label="Проверить аутфит"
                   aria-pressed={tab === 'check'}
@@ -378,6 +380,7 @@ const Cybernetics = () => {
   );
 };
 
+// TODO(tgui-modern): Button: dynamic `color` contains "transparent"; use variant="transparent" instead.
 const SlotChoiceRow = ({ label, item, empty, issue, onChoose, onClear }) => (
   <Stack align="center" mb={0.5}>
     <Stack.Item basis="40%" shrink={0}>
@@ -397,29 +400,24 @@ const SlotChoiceRow = ({ label, item, empty, issue, onChoose, onClear }) => (
     <Stack.Item grow minWidth={0}>
       <Button
         fluid
-        ellipsis
-        icon={item ? 'pen' : 'plus'}
+        startIcon={item ? 'pen' : 'plus'}
         color={(issue && 'bad') || (!item && 'transparent')}
         disabled={!onChoose}
         role="button"
         aria-label={`Выбрать для слота «${label}»`}
         tooltip={issue?.reason}
         title={issue?.reason || item?.name || empty}
-        onClick={onChoose}
-        content={item?.name || empty}
-      />
+        onClick={onChoose}>{item?.name || empty}</Button>
     </Stack.Item>
     <Stack.Item basis="22px" shrink={0} ml={0.5}>
       {item && (
         <Button
-          compact
-          color="transparent"
-          icon="times"
+          variant="transparent"
+          startIcon="times"
           role="button"
           aria-label={`Сбросить слот «${label}»`}
           title={`Сбросить слот «${label}»`}
-          onClick={onClear}
-        />
+          onClick={onClear} />
       )}
     </Stack.Item>
   </Stack>
@@ -450,12 +448,12 @@ const Containers = () => {
         emptyContainer="Choose a box to carry these items."
         controls={
           <>
-            <Button icon="box" onClick={() => act('click', { slot: 'box' })}>
+            <Button startIcon="box" onClick={() => act('click', { slot: 'box' })}>
               {outfit.box ? 'Change box' : 'Choose box'}
             </Button>
             {!!outfit.box && (
               <Button
-                icon="times"
+                startIcon="times"
                 tooltip="Remove box"
                 title="Remove box"
                 onClick={() => act('clear', { slot: 'box' })}
@@ -479,7 +477,7 @@ const Container = ({ title, slot, container, emptyContainer, controls }) => {
       buttons={
         <>
           {controls}
-          <Button icon="plus" onClick={() => act('storage_add', { slot })}>
+          <Button startIcon="plus" onClick={() => act('storage_add', { slot })}>
             Add item
           </Button>
         </>
@@ -506,7 +504,7 @@ const Container = ({ title, slot, container, emptyContainer, controls }) => {
           />
           <Button
             ml={0.5}
-            icon="trash-alt"
+            startIcon="trash-alt"
             tooltip={`Remove ${item.name}`}
             title={`Remove ${item.name}`}
             onClick={() => act('storage_remove', { slot, path: item.path })}
@@ -525,7 +523,7 @@ const Implants = () => {
     <Section
       title="Starting implants"
       buttons={
-        <Button icon="plus" onClick={() => act('implant_add')}>
+        <Button startIcon="plus" onClick={() => act('implant_add')}>
           Add implant
         </Button>
       }
@@ -539,7 +537,7 @@ const Implants = () => {
             </Box>
           )}
           <Button
-            icon="trash-alt"
+            startIcon="trash-alt"
             tooltip={`Remove ${item.name}`}
             title={`Remove ${item.name}`}
             onClick={() => act('implant_remove', { path: item.path })}
@@ -590,15 +588,15 @@ const OutfitSlot = (props) => {
         fluid
         height={2}
         bold
-        ellipsis
-        icon={icon}
-        iconRotation={iconRot}
+        startIcon={{
+          name: icon,
+          rotation: iconRot
+        }}
         color={failed && 'bad'}
         tooltip={failed?.reason || name}
         role="button"
         aria-label={name}
-        onClick={(e) => act(e.ctrlKey ? 'ctrlClick' : 'click', { slot })}
-      >
+        onClick={(e) => act(e.ctrlKey ? 'ctrlClick' : 'click', { slot })}>
         {name}
       </Button>
       <Box height="32px" position="relative">
@@ -613,14 +611,12 @@ const OutfitSlot = (props) => {
             position="absolute"
             top={0}
             right={0}
-            compact
-            icon="times"
+            startIcon="times"
             role="button"
             aria-label={`Clear ${name}`}
             tooltip={`Clear ${name}`}
-            color="transparent"
-            onClick={() => act('clear', { slot })}
-          />
+            variant="transparent"
+            onClick={() => act('clear', { slot })} />
         )}
       </Box>
       <Box

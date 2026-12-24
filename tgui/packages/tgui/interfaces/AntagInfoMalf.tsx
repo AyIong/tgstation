@@ -1,5 +1,5 @@
-import { BlockQuote, Button, Section, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { BlockQuote, Button, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -84,13 +84,13 @@ function FlavorSection(props) {
         <Button
           mr={-0.8}
           mt={-0.5}
-          icon="hammer"
+          startIcon="hammer"
           tooltip="
             Это предложение по геймплею для скучающих ИИ.
             Вы не обязаны ему следовать, если только вам не нужны
             идеи, как провести раунд."
-          tooltipPosition="bottom-start"
-        >
+          tooltipPosition="bottom"
+          tooltipAlign="start">
           Статистика
         </Button>
       }

@@ -10,7 +10,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import {
@@ -42,18 +42,16 @@ const GeneticMakeupBufferInfo = (props) => {
       <LabeledList>
         <LabeledList.Item label="Отпечаток ДНК">
           <Button
-            icon="syringe"
+            startIcon="syringe"
             disabled={!hasIdentity || !isInjectorReady}
-            content="Инъектор"
             onClick={() =>
               act('makeup_injector', {
                 index,
                 type: 'ue',
               })
-            }
-          />
+            }>Инъектор</Button>
           <Button
-            icon="exchange-alt"
+            startIcon="exchange-alt"
             disabled={!hasIdentity}
             tooltip={
               isViableSubject
@@ -72,18 +70,16 @@ const GeneticMakeupBufferInfo = (props) => {
         </LabeledList.Item>
         <LabeledList.Item label="Базовая ДНК">
           <Button
-            icon="syringe"
+            startIcon="syringe"
             disabled={!isInjectorReady}
-            content="Инъектор"
             onClick={() =>
               act('makeup_injector', {
                 index,
                 type: 'ui',
               })
-            }
-          />
+            }>Инъектор</Button>
           <Button
-            icon="exchange-alt"
+            startIcon="exchange-alt"
             tooltip={
               isViableSubject
                 ? 'Применить образец к подопытному'
@@ -101,18 +97,16 @@ const GeneticMakeupBufferInfo = (props) => {
         </LabeledList.Item>
         <LabeledList.Item label="Видовая ДНК">
           <Button
-            icon="syringe"
+            startIcon="syringe"
             disabled={!isInjectorReady}
-            content="Инъектор"
             onClick={() =>
               act('makeup_injector', {
                 index,
                 type: 'uf',
               })
-            }
-          />
+            }>Инъектор</Button>
           <Button
-            icon="exchange-alt"
+            startIcon="exchange-alt"
             tooltip={
               isViableSubject
                 ? 'Применить образец к подопытному'
@@ -130,18 +124,16 @@ const GeneticMakeupBufferInfo = (props) => {
         </LabeledList.Item>
         <LabeledList.Item label="Полный образец">
           <Button
-            icon="syringe"
+            startIcon="syringe"
             disabled={!hasIdentity || !isInjectorReady}
-            content="Инъектор"
             onClick={() =>
               act('makeup_injector', {
                 index,
                 type: 'mixed',
               })
-            }
-          />
+            }>Инъектор</Button>
           <Button
-            icon="exchange-alt"
+            startIcon="exchange-alt"
             disabled={!hasIdentity}
             tooltip={
               isViableSubject
@@ -160,15 +152,13 @@ const GeneticMakeupBufferInfo = (props) => {
         </LabeledList.Item>
         <LabeledList.Item>
           <Button
-            icon="save"
+            startIcon="save"
             disabled={!hasDisk || diskReadOnly}
-            content="Записать на диск"
             onClick={() =>
               act('save_makeup_disk', {
                 index,
               })
-            }
-          />
+            }>Записать на диск</Button>
         </LabeledList.Item>
       </LabeledList>
     </>
@@ -197,26 +187,22 @@ const GeneticMakeupBuffers = (props) => {
               <Button
                 mr={1}
                 disabled={!hasDisk || !diskHasMakeup}
-                content="Загрузить с диска"
                 onClick={() =>
                   act('load_makeup_disk', {
                     index: i,
                   })
-                }
-              />
+                }>Загрузить с диска</Button>
             )}
             <Button
               disabled={!isViableSubject}
-              content="Сохранить"
               onClick={() =>
                 act('save_makeup_console', {
                   index: i,
                 })
-              }
-            />
+              }>Сохранить</Button>
             <Button
               ml={1}
-              icon="times"
+              startIcon="times"
               color="red"
               disabled={!makeup}
               onClick={() =>
@@ -237,7 +223,7 @@ const GeneticMakeupBuffers = (props) => {
     <Section title="Образцы ДНК">
       {!!geneticMakeupCooldown && (
         <Dimmer fontSize="14px" textAlign="center">
-          <Icon mr={1} name="spinner" spin />
+          <Icon mr={1} name="spinner" animation="spin" />
           Перенос ДНК будет доступен через…
           <Box mt={1} />
           {geneticMakeupCooldown} с
@@ -275,40 +261,34 @@ const PulseSettings = () => {
             Мощность
           </Box>
           <NumberInput
-            animated
             tickWhileDragging
             width="64px"
             step={1}
-            stepPixelSize={10}
             value={pulseStrength}
             minValue={1}
             maxValue={PULSE_STRENGTH_MAX}
-            onChange={(value) => act('set_pulse_strength', { val: value })}
-          />
+            onChange={(value) => act('set_pulse_strength', { val: value })} />
         </Stack.Item>
         <Stack.Item>
           <Box color="label" mb={0.5}>
             Длительность
           </Box>
           <NumberInput
-            animated
             tickWhileDragging
             width="80px"
             unit="с"
             step={1}
-            stepPixelSize={10}
             value={pulseDuration}
             minValue={1}
             maxValue={PULSE_DURATION_MAX}
-            onChange={(value) => act('set_pulse_duration', { val: value })}
-          />
+            onChange={(value) => act('set_pulse_duration', { val: value })} />
         </Stack.Item>
         <Stack.Item>
           <Box color="label" mb={0.5}>
             Все отличия
           </Box>
           <Button
-            icon="radiation"
+            startIcon="radiation"
             disabled={!isViableSubject || isPulsing || !hasDifferences}
             tooltip="Облучить отличающиеся позиции базовой и видовой ДНК обычными случайными импульсами."
             onClick={() =>
@@ -352,7 +332,6 @@ const PulseBoard = (props) => {
             fluid
             key={offset}
             textAlign="center"
-            content={character}
             color={target && source !== target ? 'good' : undefined}
             tooltip={target ? `Цель: ${target}` : undefined}
             onClick={() =>
@@ -361,8 +340,7 @@ const PulseBoard = (props) => {
                 index: start + offset + 1,
                 type,
               })
-            }
-          />
+            }>{character}</Button>
         ))}
       </Box>,
     );

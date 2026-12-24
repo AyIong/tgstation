@@ -1,6 +1,6 @@
 import { useLocalStorage } from '@uidotdev/usehooks';
 import { useState } from 'react';
-import { Section, Stack, Tabs } from 'tgui-core/components';
+import { Section, Stack, Tabs } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -73,7 +73,9 @@ function TicketsMainPage(props: TicketsMainPageProps) {
       <Stack.Item>
         <Tabs fluid textAlign="center">
           <Tabs.Tab
-            icon="envelope-open-text"
+            icon={{
+              name: 'envelope-open-text'
+            }}
             color="average"
             selected={selectedTab === TICKET_MANAGER_TABS.OpenTickets}
             onClick={() => setSelectedTab(TICKET_MANAGER_TABS.OpenTickets)}
@@ -81,7 +83,9 @@ function TicketsMainPage(props: TicketsMainPageProps) {
             Открытые ({openTicketsAmount})
           </Tabs.Tab>
           <Tabs.Tab
-            icon="trash-can"
+            icon={{
+              name: 'trash-can'
+            }}
             color="good"
             selected={selectedTab === TICKET_MANAGER_TABS.ClosedTickets}
             onClick={() => setSelectedTab(TICKET_MANAGER_TABS.ClosedTickets)}

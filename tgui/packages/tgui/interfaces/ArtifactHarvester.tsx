@@ -3,7 +3,7 @@
  * in its energy's colour, and a glass tube fills with the battery's colour as it draws.
  * DM side: voidcrew/modules/xenoarch/use/harvester.dm.
  */
-import { Box, Button, Stack } from 'tgui-core/components';
+import { Box, Button, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -265,7 +265,7 @@ export const ArtifactHarvester = (props) => {
           mt={0.5}
           color="caution"
           disabled={!data.can_extract}
-          confirmContent="Артефакт будет уничтожен. Точно?"
+          confirmedContent="Артефакт будет уничтожен. Точно?"
           onClick={() => act('extract')}
         >
           ПЕРЕРАБОТАТЬ В ЯДРО

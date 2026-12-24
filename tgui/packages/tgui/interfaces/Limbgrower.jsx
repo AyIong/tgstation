@@ -6,7 +6,7 @@ import {
   LabeledList,
   Section,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
@@ -28,7 +28,7 @@ export const Limbgrower = (props) => {
     <Window title="Limb Grower" width={500} height={550}>
       {!!busy && (
         <Dimmer fontSize="32px">
-          <Icon name="cog" spin={1} />
+          <Icon name="cog" animation={1 ? 'spin' : undefined} />
           {' Building...'}
         </Dimmer>
       )}
@@ -46,14 +46,12 @@ export const Limbgrower = (props) => {
                   <Button.Confirm
                     textAlign="center"
                     width="120px"
-                    content="Remove Reagent"
                     color="bad"
                     onClick={() =>
                       act('empty_reagent', {
                         reagent_type: reagent.reagent_type,
                       })
-                    }
-                  />
+                    }>Remove Reagent</Button.Confirm>
                 }
               >
                 {reagent.reagent_amount}u
@@ -81,15 +79,13 @@ export const Limbgrower = (props) => {
                 label={design.name}
                 buttons={
                   <Button
-                    content="Make"
                     color="good"
                     onClick={() =>
                       act('make_limb', {
                         design_path: design.path,
                         active_tab: design.parent_category,
                       })
-                    }
-                  />
+                    }>Make</Button>
                 }
               >
                 {design.needed_reagents.map((reagent) => (

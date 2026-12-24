@@ -4,8 +4,8 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { Window } from '../layouts';
 
 type Data = {
@@ -25,7 +25,7 @@ export function ChemDisposer() {
           title="Control Panel"
           buttons={
             <Button
-              icon="power-off"
+              startIcon="power-off"
               selected={enabled}
               onClick={() => act('toggle_power')}
             >
@@ -42,13 +42,11 @@ export function ChemDisposer() {
                 minValue={0.1}
                 maxValue={max_volume}
                 step={1}
-                stepPixelSize={2}
                 onChange={(value) =>
                   act('change_volume', {
                     volume: value,
                   })
-                }
-              />
+                } />
             </LabeledList.Item>
           </LabeledList>
         </Section>

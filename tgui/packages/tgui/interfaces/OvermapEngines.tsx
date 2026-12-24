@@ -5,8 +5,8 @@ import {
   ProgressBar,
   Section,
   Table,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -118,7 +118,7 @@ export const OvermapEngines = () => {
                     <Table.Cell collapsing>
                       <Button
                         {...{ role: 'button' }}
-                        icon="power-off"
+                        startIcon="power-off"
                         selected={!!engine.enabled}
                         aria-pressed={!!engine.enabled}
                         aria-label={`Сопло №${engine.number}`}

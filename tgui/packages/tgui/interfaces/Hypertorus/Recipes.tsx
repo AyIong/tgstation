@@ -1,6 +1,6 @@
 import { useBackend } from 'tgui/backend';
 import { getGasColor, getGasLabel } from 'tgui/constants';
-import { Box, Button, Icon, Table, Tooltip } from 'tgui-core/components';
+import { Box, Button, Icon, Table, Tooltip } from 'tgui-modern/components';
 
 import type { HypertorusData } from '.';
 
@@ -188,7 +188,7 @@ export const HypertorusRecipes = (props: RecipeProps) => {
               <MemoRow key={recipe.id} active={active}>
                 <Table.Cell>
                   <Button
-                    icon={recipe.id === selected ? 'times' : 'power-off'}
+                    startIcon={recipe.id === selected ? 'times' : 'power-off'}
                     disabled={!enableRecipeSelection}
                     key={recipe.id}
                     selected={recipe.id === selected}

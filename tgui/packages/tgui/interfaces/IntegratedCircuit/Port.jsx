@@ -1,6 +1,6 @@
 import { Component, createRef } from 'react';
-import { Box, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { noop } from './constants';
 import { DisplayName } from './DisplayName';

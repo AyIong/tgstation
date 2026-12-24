@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Modal, Section, Stack, TextArea } from 'tgui-core/components';
+import { Button, Modal, Section, Stack, TextArea } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -111,7 +111,7 @@ function TicketTypeSelectionModal(props: TicketTypeSelectionModalProps) {
   const { selectedType, setSelectedType, setSelectTypeModal } = props;
 
   return (
-    <Modal>
+    <Modal.Inline>
       <Section title="Чья помощь вам нужна?" color="label">
         Пожалуйста, выберите какой тикет создать. <br />
         Администрация может помочь вам в решении OOC проблем. <br />
@@ -133,6 +133,6 @@ function TicketTypeSelectionModal(props: TicketTypeSelectionModalProps) {
           ))}
         </Stack>
       </Section>
-    </Modal>
+    </Modal.Inline>
   );
 }

@@ -1,4 +1,4 @@
-import { Button, Stack } from 'tgui-core/components';
+import { Button, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { SearchBar } from '../common/SearchBar';
@@ -24,7 +24,7 @@ export function Filters(props) {
               <Stack.Item key={type} width="100%">
                 <Button
                   fluid
-                  color="transparent"
+                  variant="transparent"
                   selected={sortType === type}
                   onClick={() => setSortType(type)}
                 >

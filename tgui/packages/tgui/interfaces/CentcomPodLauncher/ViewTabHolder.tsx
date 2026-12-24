@@ -1,4 +1,4 @@
-import { Button, ByondUi, Section, Stack } from 'tgui-core/components';
+import { Button, ByondUi, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { POD_GREY, TABPAGES } from './constants';
@@ -19,8 +19,8 @@ export function ViewTabHolder(props) {
         <>
           {!!customDropoff && !!effectReverse && (
             <Button
-              color="transparent"
-              icon="arrow-circle-down"
+              variant="transparent"
+              startIcon="arrow-circle-down"
               inline
               onClick={() => {
                 setTab(2);
@@ -31,8 +31,8 @@ export function ViewTabHolder(props) {
             />
           )}
           <Button
-            color="transparent"
-            icon="rocket"
+            variant="transparent"
+            startIcon="rocket"
             inline
             onClick={() => {
               setTab(0);
@@ -42,8 +42,8 @@ export function ViewTabHolder(props) {
             tooltip="View Pod"
           />
           <Button
-            color="transparent"
-            icon="th"
+            variant="transparent"
+            startIcon="th"
             inline
             onClick={() => {
               setTab(1);
@@ -54,8 +54,8 @@ export function ViewTabHolder(props) {
           />
           <span style={POD_GREY}>|</span>
           <Button
-            color="transparent"
-            icon="sync-alt"
+            variant="transparent"
+            startIcon="sync-alt"
             inline
             onClick={() => {
               setTab(tab);

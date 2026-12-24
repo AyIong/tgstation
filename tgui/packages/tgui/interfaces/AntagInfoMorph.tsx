@@ -1,4 +1,4 @@
-import { BlockQuote, Stack } from 'tgui-core/components';
+import { BlockQuote, Stack } from 'tgui-modern/components';
 
 import { Window } from '../layouts';
 

@@ -6,9 +6,9 @@ import {
   Section,
   Slider,
   Table,
-} from 'tgui-core/components';
-import { round } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { round } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -65,7 +65,7 @@ export const MassSpec = (props) => {
       <Window.Content scrollable>
         {!!processing && (
           <Dimmer fontSize="32px">
-            <Icon name="cog" spin={1} />
+            <Icon name="cog" animation={1 ? 'spin' : undefined} />
             {` Purifying... ${round(eta, 0)}s`}
           </Dimmer>
         )}
@@ -73,7 +73,7 @@ export const MassSpec = (props) => {
           title="Mass Spectroscopy"
           buttons={
             <Button
-              icon="power-off"
+              startIcon="power-off"
               disabled={
                 !!processing || eta <= 0 || !beaker_1_has_contents || !beaker2
               }
@@ -113,13 +113,13 @@ export const MassSpec = (props) => {
                 <Box inline color="label" mr={2}>
                   {beaker1.currentVolume} / {beaker1.maxVolume} units
                 </Box>
-                <Button icon="eject" onClick={() => act('eject1')}>
+                <Button startIcon="eject" onClick={() => act('eject1')}>
                   Eject
                 </Button>
               </>
             ) : (
               <Button
-                icon="eject"
+                startIcon="eject"
                 onClick={() => act('insert1')}
                 style={{
                   opacity: hasBeakerInHand ? 1 : 0.5,
@@ -128,8 +128,8 @@ export const MassSpec = (props) => {
                   !hasBeakerInHand &&
                   'You need to hold a container in your hand'
                 }
-                tooltipPosition="bottom-start"
-              >
+                tooltipPosition="bottom"
+                tooltipAlign="start">
                 Insert
               </Button>
             )
@@ -152,13 +152,13 @@ export const MassSpec = (props) => {
                 <Box inline color="label" mr={2}>
                   {beaker2.currentVolume} / {beaker2.maxVolume} units
                 </Box>
-                <Button icon="eject" onClick={() => act('eject2')}>
+                <Button startIcon="eject" onClick={() => act('eject2')}>
                   Eject
                 </Button>
               </>
             ) : (
               <Button
-                icon="eject"
+                startIcon="eject"
                 onClick={() => act('insert2')}
                 style={{
                   opacity: hasBeakerInHand ? 1 : 0.5,
@@ -167,8 +167,8 @@ export const MassSpec = (props) => {
                   !hasBeakerInHand &&
                   'You need to hold a container in your hand'
                 }
-                tooltipPosition="bottom-start"
-              >
+                tooltipPosition="bottom"
+                tooltipAlign="start">
                 Insert
               </Button>
             )
@@ -228,16 +228,16 @@ const BeakerMassProfile = (props: ProfileProps) => {
 
               return (
                 <Table.Row key={reagent.name}>
-                  <Table.Cell collapsing color={selected ? 'green' : 'default'}>
+                  <Table.Cell collapsing color={selected ? 'green' : 'primary'}>
                     {reagent.name}
                   </Table.Cell>
-                  <Table.Cell collapsing color={selected ? 'green' : 'default'}>
+                  <Table.Cell collapsing color={selected ? 'green' : 'primary'}>
                     {reagent.mass}
                   </Table.Cell>
-                  <Table.Cell collapsing color={selected ? 'green' : 'default'}>
+                  <Table.Cell collapsing color={selected ? 'green' : 'primary'}>
                     {reagent.volume}
                   </Table.Cell>
-                  <Table.Cell collapsing color={selected ? 'green' : 'default'}>
+                  <Table.Cell collapsing color={selected ? 'green' : 'primary'}>
                     {`${reagent.purity}%`}
                   </Table.Cell>
                   <Table.Cell collapsing color={color}>
@@ -436,7 +436,7 @@ const MassSpectroscopy = (props: SpectroscopyProps) => {
         minValue={graphLowerRange}
         maxValue={centerValue}
         color={'invisible'}
-        onChange={(e, value) =>
+        onChange={(value, e) =>
           act('leftSlider', {
             value: value,
           })
@@ -451,7 +451,7 @@ const MassSpectroscopy = (props: SpectroscopyProps) => {
         minValue={centerValue}
         maxValue={graphUpperRange}
         color={'invisible'}
-        onChange={(e, value) =>
+        onChange={(value, e) =>
           act('rightSlider', {
             value: value,
           })
@@ -467,7 +467,7 @@ const MassSpectroscopy = (props: SpectroscopyProps) => {
         minValue={graphLowerRange + 1}
         maxValue={graphUpperRange - 1}
         color={'invisible'}
-        onChange={(e, value) =>
+        onChange={(value, e) =>
           act('centerSlider', {
             value: value,
           })

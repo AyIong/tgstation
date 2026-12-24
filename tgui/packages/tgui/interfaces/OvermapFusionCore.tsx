@@ -11,8 +11,8 @@ import {
   Slider,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -151,7 +151,7 @@ export const OvermapFusionCore = () => {
           }
         />
         {reactors.length > 1 && (
-          <Tabs scrollable>
+          <Tabs>
             {reactors.map((entry) => (
               <Tabs.Tab
                 key={entry.id}
@@ -257,7 +257,7 @@ function Reaction({ data, act }: { data: ReactorData; act: ReactorAct }) {
       }
       buttons={
         <Button
-          icon="power-off"
+          startIcon="power-off"
           color={data.active ? 'bad' : 'good'}
           disabled={!!data.tripped || startBlocked}
           onClick={() => act('power')}
@@ -356,7 +356,7 @@ function Reaction({ data, act }: { data: ReactorData; act: ReactorAct }) {
                 color={data.level > 100 ? 'average' : undefined}
                 step={5}
                 unit="%"
-                onChange={(_, value) => act('level', { value })}
+                onChange={value => act('level', { value })}
               />
             </Stack.Item>
             <Stack.Item>
@@ -613,9 +613,9 @@ function Safety({ data, act }: { data: ReactorData; act: ReactorAct }) {
       buttons={
         <Button.Confirm
           key={Number(!!data.interlock)}
-          icon="shield-halved"
+          startIcon="shield-halved"
           color={data.interlock ? 'good' : 'bad'}
-          confirmContent={data.interlock ? 'Снять защиту?' : 'Включить защиту?'}
+          confirmedContent={data.interlock ? 'Снять защиту?' : 'Включить защиту?'}
           onClick={() => act('interlock')}
         >
           {data.interlock ? 'Блокировка включена' : 'Блокировка выключена'}

@@ -9,8 +9,8 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -141,7 +141,7 @@ export class ChangelogContent extends Component<any, ChangelogState> {
           <Button
             className="Changelog__Button"
             disabled={selectedIndex === 0}
-            icon={'chevron-left'}
+            startIcon="chevron-left"
             onClick={() => {
               const index = selectedIndex - 1;
 
@@ -159,7 +159,6 @@ export class ChangelogContent extends Component<any, ChangelogState> {
         </Stack.Item>
         <Stack.Item>
           <Dropdown
-            autoScroll={false}
             options={dateChoices}
             onSelected={(value) => {
               const index = dateChoices.indexOf(value);
@@ -175,14 +174,13 @@ export class ChangelogContent extends Component<any, ChangelogState> {
               return this.getData(dates[index]);
             }}
             selected={selectedDate}
-            width="150px"
-          />
+            width="150px" />
         </Stack.Item>
         <Stack.Item>
           <Button
             className="Changelog__Button"
             disabled={selectedIndex === dateChoices.length - 1}
-            icon={'chevron-right'}
+            startIcon="chevron-right"
             onClick={() => {
               const index = selectedIndex + 1;
 

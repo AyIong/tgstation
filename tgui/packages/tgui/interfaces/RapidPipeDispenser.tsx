@@ -11,9 +11,9 @@ import {
   StyleableSection,
   Tabs,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { capitalizeAll } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { capitalizeAll } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -159,8 +159,8 @@ function CategoryItem(props) {
         <Button
           key={categoryName}
           selected={rootCategoryIndex === i}
-          icon={ICON_BY_CATEGORY_NAME[categoryName]}
-          color="transparent"
+          startIcon={ICON_BY_CATEGORY_NAME[categoryName]}
+          variant="transparent"
           onClick={() => act('category', { category: i })}
         >
           {categoryName}
@@ -282,7 +282,6 @@ function RecipeRow(props: RecipeRowProps) {
               asset={['pipes32x32', `${preview.dir}-${preview.icon_state}`]}
               color="blue"
               imageSize={58}
-              assetSize={30}
               onClick={() => {
                 act('pipe_type', {
                   pipe_type: recipe.pipe_index,
@@ -295,8 +294,7 @@ function RecipeRow(props: RecipeRowProps) {
               }}
               selected={preview.selected}
               tooltip={preview.dir_name}
-              tooltipPosition="bottom"
-            />
+              tooltipPosition="bottom" />
           </Stack.Item>
         ))}
       </Stack>
@@ -319,7 +317,9 @@ function PipeTypeSection(props) {
         {categories.map((category, i) => (
           <Tabs.Tab
             key={category.cat_name}
-            icon={ICON_BY_CATEGORY_NAME[category.cat_name]}
+            icon={{
+              name: ICON_BY_CATEGORY_NAME[category.cat_name]
+            }}
             selected={category.cat_name === shownCategory.cat_name}
             onClick={() => setCategoryName(category.cat_name)}
           >
@@ -351,8 +351,8 @@ export function SmartPipeBlockSection(props) {
           <Stack>
             <Stack.Item>
               <Button
-                color="transparent"
-                icon="info"
+                variant="transparent"
+                startIcon="info"
                 tooltipPosition="right"
                 tooltip="This is a panel for blocking certain connection
                 directions for the smart pipes.
@@ -362,7 +362,7 @@ export function SmartPipeBlockSection(props) {
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="arrow-up"
+                startIcon="arrow-up"
                 selected={init_directions.north}
                 onClick={() =>
                   act('init_dir_setting', {
@@ -377,7 +377,7 @@ export function SmartPipeBlockSection(props) {
           <Stack>
             <Stack.Item>
               <Button
-                icon="arrow-left"
+                startIcon="arrow-left"
                 selected={init_directions.west}
                 onClick={() =>
                   act('init_dir_setting', {
@@ -387,11 +387,11 @@ export function SmartPipeBlockSection(props) {
               />
             </Stack.Item>
             <Stack.Item>
-              <Button icon="circle" onClick={() => act('init_reset', {})} />
+              <Button startIcon="circle" onClick={() => act('init_reset', {})} />
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="arrow-right"
+                startIcon="arrow-right"
                 selected={init_directions.east}
                 onClick={() =>
                   act('init_dir_setting', {
@@ -404,7 +404,7 @@ export function SmartPipeBlockSection(props) {
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon="arrow-down"
+            startIcon="arrow-down"
             selected={init_directions.south}
             onClick={() =>
               act('init_dir_setting', {

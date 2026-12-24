@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Box, Button, Icon, Stack } from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
+import { Box, Button, Icon, Stack } from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
 import { useBackend } from '../../backend';
 import type { Order } from './data';
 import { Credits, EntrySelect } from './Fields';
@@ -114,7 +114,7 @@ export function HubApproval(props: {
         <Stack align="center" wrap="wrap" mb={0.75}>
           <Stack.Item>
             <Button
-              icon="arrow-down-short-wide"
+              startIcon="arrow-down-short-wide"
               tooltip="Для каждой позиции выбрать самый дешёвый узел с достаточным запасом"
               disabled={lines.some((line) => !line.options.length)}
               onClick={() => setChosen(cheapest)}
@@ -257,7 +257,7 @@ export function HubApproval(props: {
         <Stack.Item>
           <Button
             className="CommandTablet__primary"
-            icon="check"
+            startIcon="check"
             disabled={!complete}
             onClick={approve}
           >
@@ -284,7 +284,7 @@ export function HubApproval(props: {
         )}
         <Stack.Item ml="auto">
           <Button
-            icon="rotate"
+            startIcon="rotate"
             tooltip="Обновить цены и остатки"
             aria-label="Обновить цены и остатки"
             onClick={() => act('set_view', { page: 'orders', reference: id })}

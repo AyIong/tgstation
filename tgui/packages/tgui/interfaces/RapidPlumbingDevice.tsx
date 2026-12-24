@@ -6,9 +6,9 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { type BooleanLike, classes } from 'tgui-core/react';
-import { capitalizeAll } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { type BooleanLike, classes } from 'tgui-modern/react';
+import { capitalizeAll } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -61,7 +61,7 @@ const PlumbingTypeSection = (props) => {
         <Button
           key={index}
           fluid
-          color="transparent"
+          variant="transparent"
           selected={recipe.name === selected_recipe}
           onClick={() =>
             act('recipe', {
@@ -96,13 +96,11 @@ export const LayerSelect = (props) => {
         <Button.Checkbox
           key={layer}
           checked={layer === piping_layer}
-          content={layer}
           onClick={() =>
             act('piping_layer', {
               piping_layer: layer,
             })
-          }
-        />
+          }>{layer}</Button.Checkbox>
       ))}
     </LabeledList.Item>
   );

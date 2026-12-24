@@ -5,7 +5,7 @@ import {
   useState,
 } from 'react';
 import { Window } from 'tgui/layouts';
-import { Stack } from 'tgui-core/components';
+import { Stack } from 'tgui-modern/components';
 
 import { VIEWMODE } from './constants';
 import { OrbitBlade } from './OrbitBlade';

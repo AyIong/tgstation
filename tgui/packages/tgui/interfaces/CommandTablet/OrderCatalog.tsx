@@ -7,7 +7,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { SearchBar } from '../common/SearchBar';
 import { type CommandData, wholeNumber } from './data';
 import { buttonState, PriceRange } from './Fields';
@@ -66,7 +66,7 @@ export function OrderCatalog(props: {
       className="CommandTabletOps__catalog"
       buttons={
         <Button
-          icon="rotate"
+          startIcon="rotate"
           aria-label="Обновить каталог"
           tooltip="Обновить каталог"
           onClick={refresh}
@@ -145,7 +145,7 @@ export function OrderCatalog(props: {
                           className="CommandTabletOps__productInfo"
                           {...buttonState()}
                           fluid
-                          color="transparent"
+                          variant="transparent"
                           aria-label={`Состав: ${name}`}
                           aria-expanded={open}
                           onClick={() => setExpanded(open ? '' : id)}
@@ -177,7 +177,7 @@ export function OrderCatalog(props: {
                         {!!quantity && (
                           <>
                             <Button
-                              icon="minus"
+                              startIcon="minus"
                               aria-label={`Убавить: ${name}`}
                               onClick={() => onChange(product, quantity - 1)}
                             />
@@ -187,7 +187,7 @@ export function OrderCatalog(props: {
                           </>
                         )}
                         <Button
-                          icon="plus"
+                          startIcon="plus"
                           aria-label={`Добавить: ${name}`}
                           disabled={
                             quantity >= 100 ||
@@ -240,7 +240,7 @@ export function OrderCatalog(props: {
             <Stack.Item>
               <Button
                 className="CommandTablet__primary"
-                icon="cart-shopping"
+                startIcon="cart-shopping"
                 onClick={close}
               >
                 К оформлению

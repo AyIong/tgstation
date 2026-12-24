@@ -1,4 +1,4 @@
-import { Divider, Stack } from 'tgui-core/components';
+import { Divider, Stack } from 'tgui-modern/components';
 
 type Props = {
   title: string;

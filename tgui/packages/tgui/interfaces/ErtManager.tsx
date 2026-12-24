@@ -8,9 +8,9 @@ import {
   Stack,
   Tabs,
   TextArea,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { decodeHtmlEntities, toTitleCase } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { decodeHtmlEntities, toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -58,7 +58,9 @@ export const ErtManager = (props) => {
                 onClick={() => {
                   setTabIndex(0);
                 }}
-                icon="ambulance"
+                icon={{
+                  name: 'ambulance'
+                }}
               >
                 Send ERT
               </Tabs.Tab>
@@ -68,7 +70,9 @@ export const ErtManager = (props) => {
                 onClick={() => {
                   setTabIndex(1);
                 }}
-                icon="book"
+                icon={{
+                  name: 'book'
+                }}
               >
                 Read ERT Requests
               </Tabs.Tab>
@@ -78,7 +82,9 @@ export const ErtManager = (props) => {
                 onClick={() => {
                   setTabIndex(2);
                 }}
-                icon="times"
+                icon={{
+                  name: 'times'
+                }}
               >
                 Deny ERT
               </Tabs.Tab>
@@ -113,7 +119,7 @@ const ERTOverview = (props) => {
       <Section title="Overview">
         <LabeledList>
           <LabeledList.Item label="Current Alert">
-            <Button icon="triangle-exclamation" color={securityLevelColor}>
+            <Button startIcon="triangle-exclamation" color={securityLevelColor}>
               {securityLevel}
             </Button>
           </LabeledList.Item>
@@ -195,7 +201,7 @@ const SendERT = (props) => {
             <LabeledList>
               <LabeledList.Item label="Spawn on briefing?">
                 <Button
-                  icon={adminSlots ? 'toggle-on' : 'toggle-off'}
+                  startIcon={adminSlots ? 'toggle-on' : 'toggle-off'}
                   selected={adminSlots}
                   tooltip="Нужно быть гостом"
                   onClick={() => act('toggleAdmin')}
@@ -205,7 +211,7 @@ const SendERT = (props) => {
               </LabeledList.Item>
               <LabeledList.Item label="Should be announced?">
                 <Button
-                  icon={shouldBeAnnounced ? 'toggle-on' : 'toggle-off'}
+                  startIcon={shouldBeAnnounced ? 'toggle-on' : 'toggle-off'}
                   selected={shouldBeAnnounced}
                   tooltip="Последует ли оповещение после отказа/одобрения запроса?"
                   onClick={() => act('toggleAnnounce')}
@@ -215,7 +221,7 @@ const SendERT = (props) => {
               </LabeledList.Item>
               <LabeledList.Item label="Commander">
                 <Button
-                  icon={commanderSlots ? 'toggle-on' : 'toggle-off'}
+                  startIcon={commanderSlots ? 'toggle-on' : 'toggle-off'}
                   selected={commanderSlots}
                   tooltip="Будет лидер при создании отряда или нет?"
                   onClick={() => act('toggleCom')}
@@ -261,7 +267,7 @@ const SendERT = (props) => {
             <Button
               fluid
               textAlign="center"
-              icon="ambulance"
+              startIcon="ambulance"
               onClick={() => act('dispatchErt')}
             >
               Send ERT
@@ -341,7 +347,7 @@ const DenyERT = (props) => {
           <Stack.Item>
             <Button.Confirm
               fluid
-              icon="times"
+              startIcon="times"
               textAlign="center"
               onClick={() => act('denyErt', { reason: text })}
             >

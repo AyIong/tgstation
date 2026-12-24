@@ -4,8 +4,8 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -47,14 +47,14 @@ export const ExperimentalCloner = (props: any) => {
           title="Stored Subject"
           buttons={
             <Button
-              icon="x"
+              startIcon="x"
               color="bad"
               tooltip={`
             Clear the currently stored cloning record.`}
               onClick={() => act('clear_record')}
               disabled={!record_name}
-              tooltipPosition="bottom-start"
-            >
+              tooltipPosition="bottom"
+              tooltipAlign="start">
               Clear
             </Button>
           }
@@ -80,12 +80,7 @@ export const ExperimentalCloner = (props: any) => {
                         <Stack.Item bold>Occupant Species:</Stack.Item>
                         <Stack.Item>{scanner_species ?? 'Unknown'}</Stack.Item>
                         <Divider />
-                        <Button
-                          color="good"
-                          onClick={() => act('start_scan')}
-                          content={is_scanning ? 'Scanning...' : 'Scan Now'}
-                          disabled={is_scanning}
-                        />
+                        <Button color="good" onClick={() => act('start_scan')} disabled={is_scanning}>{is_scanning ? 'Scanning...' : 'Scan Now'}</Button>
                       </Stack>
                     )}
                   </Stack>
@@ -124,10 +119,8 @@ export const ExperimentalCloner = (props: any) => {
                       <Button
                         color="good"
                         onClick={() => act('start_clone')}
-                        content={is_cloning ? 'Cloning...' : 'Begin Cloning'}
                         disabled={is_cloning || !record_name}
-                        tooltip={!record_name && 'No DNA on record.'}
-                      />
+                        tooltip={!record_name && 'No DNA on record.'}>{is_cloning ? 'Cloning...' : 'Begin Cloning'}</Button>
                     </Stack>
                   )}
                 </Stack.Item>

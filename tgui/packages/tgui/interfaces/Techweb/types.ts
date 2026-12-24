@@ -1,4 +1,4 @@
-import type { BooleanLike } from 'tgui-core/react';
+import type { BooleanLike } from 'tgui-modern/react';
 import type { CatalogueRef } from '../common/catalogue';
 import type { ExperimentData } from '../ExperimentConfigure';
 

@@ -11,9 +11,9 @@ import {
   Section,
   Stack,
   TextArea,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { NtosWindow } from '../../layouts';
@@ -211,39 +211,18 @@ const ContactsScreen = (props: any) => {
             <Divider hidden />
             <Box>
               <Button
-                icon="bell"
+                startIcon="bell"
                 disabled={!alert_able}
-                content={
-                  alert_able && !alert_silenced ? 'Ringer: On' : 'Ringer: Off'
-                }
-                onClick={() => act('PDA_toggleAlerts')}
-              />
+                onClick={() => act('PDA_toggleAlerts')}>{alert_able && !alert_silenced ? 'Ringer: On' : 'Ringer: Off'}</Button>
               <Button
-                icon="address-card"
-                content={
-                  sending_and_receiving
-                    ? 'Send / Receive: On'
-                    : 'Send / Receive: Off'
-                }
-                onClick={() => act('PDA_toggleSendingAndReceiving')}
-              />
-              <Button
-                icon="bell"
-                content="Set Ringtone"
-                onClick={() => act('PDA_ringSet')}
-              />
-              <Button
-                icon="sort"
-                content={`Sort by: ${sort_by_job ? 'Job' : 'Name'}`}
-                onClick={() => act('PDA_changeSortStyle')}
-              />
+                startIcon="address-card"
+                onClick={() => act('PDA_toggleSendingAndReceiving')}>{sending_and_receiving
+                  ? 'Send / Receive: On'
+                  : 'Send / Receive: Off'}</Button>
+              <Button startIcon="bell" onClick={() => act('PDA_ringSet')}>Set Ringtone</Button>
+              <Button startIcon="sort" onClick={() => act('PDA_changeSortStyle')}>{`Sort by: ${sort_by_job ? 'Job' : 'Name'}`}</Button>
               {!!virus_attach && (
-                <Button
-                  icon="bug"
-                  color="bad"
-                  content={`Attach Virus: ${sending_virus ? 'Yes' : 'No'}`}
-                  onClick={() => act('PDA_toggleVirus')}
-                />
+                <Button startIcon="bug" color="bad" onClick={() => act('PDA_toggleVirus')}>{`Attach Virus: ${sending_virus ? 'Yes' : 'No'}`}</Button>
               )}
             </Box>
           </Stack>
@@ -322,7 +301,7 @@ const ChatButton = (props: ChatButtonProps) => {
   const hasUnreads = unreadMessages > 0;
   return (
     <Button
-      icon={hasUnreads && 'envelope'}
+      startIcon={hasUnreads && 'envelope'}
       key={props.chatRef}
       fluid
       onClick={() => {
@@ -354,7 +333,7 @@ const SendToAllSection = (props) => {
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="arrow-right"
+              startIcon="arrow-right"
               disabled={on_spam_cooldown || message === ''}
               tooltip={on_spam_cooldown && 'Wait before sending more messages!'}
               onClick={() => {

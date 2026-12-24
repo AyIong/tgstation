@@ -1,4 +1,4 @@
-import { Button, Dropdown, LabeledList, Section } from 'tgui-core/components';
+import { Button, Dropdown, LabeledList, Section } from 'tgui-modern/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 

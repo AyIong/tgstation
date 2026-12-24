@@ -7,9 +7,9 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -149,7 +149,7 @@ export const TramController = (props) => {
                 caused by usage of the tram.
               </NoticeBox>
               <Button
-                icon="arrows-rotate"
+                startIcon="arrows-rotate"
                 color="yellow"
                 my={1}
                 lineHeight={2}
@@ -161,7 +161,7 @@ export const TramController = (props) => {
                 Reset/Enable
               </Button>
               <Button
-                icon="square"
+                startIcon="square"
                 color="bad"
                 my={1}
                 lineHeight={2}
@@ -173,7 +173,7 @@ export const TramController = (props) => {
                 E-Stop/Disable
               </Button>
               <Button
-                icon="play"
+                startIcon="play"
                 color="green"
                 disabled={statusES || statusSF}
                 my={1}
@@ -197,7 +197,7 @@ export const TramController = (props) => {
                 onSelected={(value) => setTripDestination(value)}
               />
               <Button
-                icon="bars"
+                startIcon="bars"
                 color="blue"
                 my={1}
                 lineHeight={2}
@@ -209,7 +209,7 @@ export const TramController = (props) => {
                 Open Doors
               </Button>
               <Button
-                icon="bars"
+                startIcon="bars"
                 color="blue"
                 my={1}
                 lineHeight={2}
@@ -221,7 +221,7 @@ export const TramController = (props) => {
                 Close Doors
               </Button>
               <Button
-                icon="bars"
+                startIcon="bars"
                 color={statusBS ? 'good' : 'bad'}
                 my={1}
                 lineHeight={2}
@@ -235,63 +235,63 @@ export const TramController = (props) => {
             </Section>
             <Section title="Operational">
               <Button
-                color={statusES ? 'red' : 'transparent'}
+                color={statusES && 'red'}
+                variant="transparent"
                 my={1}
                 lineHeight={2}
                 width="16%"
                 minHeight={2}
-                textAlign="center"
-              >
+                textAlign="center">
                 ESTOP
               </Button>
               <Button
-                color={statusSF ? 'yellow' : 'transparent'}
+                color={statusSF && 'yellow'}
+                variant="transparent"
                 my={1}
                 lineHeight={2}
                 width="16%"
                 minHeight={2}
-                textAlign="center"
-              >
+                textAlign="center">
                 FAULT
               </Button>
               <Button
-                color={statusCE ? 'teal' : 'transparent'}
+                color={statusCE && 'teal'}
+                variant="transparent"
                 my={1}
                 lineHeight={2}
                 width="16%"
                 minHeight={2}
-                textAlign="center"
-              >
+                textAlign="center">
                 COMMS
               </Button>
               <Button
-                color={statusPD ? 'blue' : 'transparent'}
+                color={statusPD && 'blue'}
+                variant="transparent"
                 my={1}
                 lineHeight={2}
                 width="16%"
                 minHeight={2}
-                textAlign="center"
-              >
+                textAlign="center">
                 RQST
               </Button>
               <Button
-                color={statusDR ? 'transparent' : 'blue'}
+                color={!statusDR && 'blue'}
+                variant="transparent"
                 my={1}
                 lineHeight={2}
                 width="16%"
                 minHeight={2}
-                textAlign="center"
-              >
+                textAlign="center">
                 DOORS
               </Button>
               <Button
-                color={statusCL ? 'blue' : 'transparent'}
+                color={statusCL && 'blue'}
+                variant="transparent"
                 my={1}
                 lineHeight={2}
                 width="16%"
                 minHeight={2}
-                textAlign="center"
-              >
+                textAlign="center">
                 BUSY
               </Button>
             </Section>

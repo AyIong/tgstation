@@ -1,5 +1,5 @@
-import { Button, NoticeBox, Section, Stack, Table } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, NoticeBox, Section, Stack, Table } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
 
@@ -56,8 +56,8 @@ export const NtosFaxBondContent = (props) => {
                   <Stack>
                     <Button
                       fluid
-                      icon={fax.muted ? 'bell-slash' : 'bell'}
-                      color={fax.muted ? 'red' : 'default'}
+                      startIcon={fax.muted ? 'bell-slash' : 'bell'}
+                      color={fax.muted ? 'red' : 'primary'}
                       tooltip={
                         fax.muted
                           ? 'Unmute Notifications'
@@ -67,10 +67,10 @@ export const NtosFaxBondContent = (props) => {
                     />
                     <Button.Confirm
                       fluid
-                      icon="link-slash"
+                      startIcon="link-slash"
                       tooltip="Unsubscribe"
-                      confirmContent=""
-                      confirmIcon="link-slash"
+                      confirmedContent=""
+                      confirmedIcon="link-slash"
                       onClick={() => act('unsubscribe', { id: fax.id })}
                     />
                   </Stack>

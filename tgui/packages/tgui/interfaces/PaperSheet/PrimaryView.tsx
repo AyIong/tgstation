@@ -1,6 +1,6 @@
 import { type KeyboardEvent, useRef, useState } from 'react';
-import { Button, Stack } from 'tgui-core/components';
-import { KEY } from 'tgui-core/keys';
+import { Button, Stack } from 'tgui-modern/components';
+import { KEY } from 'tgui-modern/keys';
 
 import { useBackend } from '../../backend';
 import {
@@ -184,11 +184,7 @@ export function PrimaryView() {
             </Stack.Item>
           ) : (
             <Stack.Item textAlign="right">
-              <Button
-                icon={'up-long'}
-                iconPosition="right"
-                onClick={() => setTextAreaActive(true)}
-              >
+              <Button endIcon="up-long" onClick={() => setTextAreaActive(true)}>
                 Открыть редактор
               </Button>
             </Stack.Item>

@@ -1,7 +1,7 @@
 import { Marked } from 'marked';
 import { markedSmartypants } from 'marked-smartypants';
 import { type RefObject, type SetStateAction, useEffect, useMemo } from 'react';
-import { Box, Section } from 'tgui-core/components';
+import { Box, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { sanitizeText } from '../../sanitize';

@@ -1,4 +1,4 @@
-import { Button, Icon, LabeledList, Section } from 'tgui-core/components';
+import { Button, Icon, LabeledList, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -37,25 +37,17 @@ export const ImplantChair = (props) => {
           <LabeledList>
             <LabeledList.Item label="Door">
               <Button
-                icon={data.open ? 'unlock' : 'lock'}
-                color={data.open ? 'default' : 'red'}
-                content={data.open ? 'Open' : 'Closed'}
-                onClick={() => act('door')}
-              />
+                startIcon={data.open ? 'unlock' : 'lock'}
+                color={data.open ? 'primary' : 'red'}
+                onClick={() => act('door')}>{data.open ? 'Open' : 'Closed'}</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Implant Occupant">
-              <Button
-                icon="code-branch"
-                content={
-                  data.ready ? data.special_name || 'Implant' : 'Recharging'
-                }
-                onClick={() => act('implant')}
-              />
-              {data.ready === 0 && <Icon name="cog" color="orange" spin />}
+              <Button startIcon="code-branch" onClick={() => act('implant')}>{data.ready ? data.special_name || 'Implant' : 'Recharging'}</Button>
+              {data.ready === 0 && <Icon name="cog" color="orange" animation="spin" />}
             </LabeledList.Item>
             <LabeledList.Item label="Implants Remaining">
               {data.ready_implants}
-              {data.replenishing === 1 && <Icon name="sync" color="red" spin />}
+              {data.replenishing === 1 && <Icon name="sync" color="red" animation="spin" />}
             </LabeledList.Item>
           </LabeledList>
         </Section>

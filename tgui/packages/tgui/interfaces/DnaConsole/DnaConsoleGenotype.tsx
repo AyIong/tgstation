@@ -10,8 +10,8 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../../backend';
 import { AppearanceSequences } from './GeneticMakeupInfo';
 
@@ -74,26 +74,25 @@ function OriginalAppearance() {
               return (
                 <Button
                   key={index}
-                  icon="check"
+                  startIcon="check"
                   selected
                   tooltip="Генотип сохранён"
-                >
-                  Ячейка {index}
+                >Ячейка {index}
                 </Button>
               );
             }
             return stored ? (
               <Button.Confirm
                 key={index}
-                icon="file-pen"
+                startIcon="file-pen"
                 tooltip={stored.label}
-                confirmContent="Заменить?"
+                confirmedContent="Заменить?"
                 onClick={save}
               >
                 Ячейка {index}
               </Button.Confirm>
             ) : (
-              <Button key={index} icon="save" onClick={save}>
+              <Button key={index} startIcon="save" onClick={save}>
                 Ячейка {index}
               </Button>
             );
@@ -130,7 +129,7 @@ function SpeciesChange() {
         </Stack.Item>
         <Stack.Item grow minWidth={0}>
           <Dropdown
-            fluid
+            width="100%"
             placeholder="Выберите расу"
             selected={target?.id}
             displayText={target?.name}
@@ -144,9 +143,9 @@ function SpeciesChange() {
         <Stack.Item>
           <Button.Confirm
             key={selected}
-            icon="dna"
+            startIcon="dna"
             disabled={!target}
-            confirmContent="Начать?"
+            confirmedContent="Начать?"
             onClick={() =>
               act('start_transformation', {
                 species: selected,
@@ -208,7 +207,7 @@ export function TransformationProgress() {
   const { name, duration, remaining, subject_ref, cycle_id } =
     data.activeTransformation;
   return (
-    <Modal textAlign="center">
+    <Modal.Inline textAlign="center">
       <Section title="Идёт преобразование" width="330px">
         <Box mb={1}>{name}</Box>
         <ProgressBar value={duration - remaining} maxValue={duration}>
@@ -219,13 +218,13 @@ export function TransformationProgress() {
         </Box>
         <Button.Confirm
           color="bad"
-          icon="stop"
-          confirmContent="Прервать преобразование?"
+          startIcon="stop"
+          confirmedContent="Прервать преобразование?"
           onClick={() => act('stop_transformation', { subject_ref, cycle_id })}
         >
           Аварийная остановка
         </Button.Confirm>
       </Section>
-    </Modal>
+    </Modal.Inline>
   );
 }

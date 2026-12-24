@@ -7,7 +7,7 @@ import {
   Modal,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { resolveAsset } from '../../assets';
 import { ParticleContext } from '.';
@@ -15,7 +15,7 @@ import { ParticleContext } from '.';
 export const ShowDesc = (props) => {
   const { desc, setDesc } = useContext(ParticleContext);
   return (
-    <Modal
+    <Modal.Inline
       width={'60em'}
       align={VarExplanation[desc].dataunit ? 'center' : 'left'}
     >
@@ -23,26 +23,14 @@ export const ShowDesc = (props) => {
         title={'Var Details'}
         buttons={
           VarExplanation[desc].dataunit ? (
-            <Button content="Dismiss" onClick={() => setDesc('')} />
+            <Button onClick={() => setDesc('')}>Dismiss</Button>
           ) : (
             <>
+              <Button selected={desc === 'motion'} onClick={() => setDesc('motion')}>Motion basics</Button>
+              <Button selected={desc === 'randtypes'} onClick={() => setDesc('randtypes')}>Rand types</Button>
+              <Button selected={desc === 'gentypes'} onClick={() => setDesc('gentypes')}>Generator types</Button>
               <Button
-                content="Motion basics"
-                selected={desc === 'motion'}
-                onClick={() => setDesc('motion')}
-              />
-              <Button
-                content="Rand types"
-                selected={desc === 'randtypes'}
-                onClick={() => setDesc('randtypes')}
-              />
-              <Button
-                content="Generator types"
-                selected={desc === 'gentypes'}
-                onClick={() => setDesc('gentypes')}
-              />
-              <Button
-                icon="x"
+                startIcon="x"
                 tooltip={'Dismiss'}
                 color={'red'}
                 onClick={() => setDesc('')}
@@ -64,7 +52,7 @@ export const ShowDesc = (props) => {
           VarExplanation[desc].desc
         )}
       </Section>
-    </Modal>
+    </Modal.Inline>
   );
 };
 

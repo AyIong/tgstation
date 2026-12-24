@@ -1,4 +1,4 @@
-import { Button, Divider, NoticeBox, Stack } from 'tgui-core/components';
+import { Button, Divider, NoticeBox, Stack } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import { PointLocked } from './Locked';
 import type { SpellbookData } from './types';
@@ -16,11 +16,11 @@ export function Randomize(props) {
       </Stack.Item>
       <Stack.Item>
         <Button.Confirm
-          confirmContent="Погнали?"
-          confirmIcon="dice-three"
+          confirmedContent="Погнали?"
+          confirmedIcon="dice-three"
           lineHeight={6}
           fluid
-          icon="dice-three"
+          startIcon="dice-three"
           onClick={() => act('semirandomize')}
         >
           Частичная рандомизация
@@ -34,12 +34,12 @@ export function Randomize(props) {
       <Stack.Item>
         <NoticeBox danger>
           <Button.Confirm
-            confirmContent="Погнали?"
-            confirmIcon="dice"
+            confirmedContent="Погнали?"
+            confirmedIcon="dice"
             lineHeight={6}
             fluid
             color="black"
-            icon="dice"
+            startIcon="dice"
             onClick={() => act('randomize')}
           >
             Полная рандомизация

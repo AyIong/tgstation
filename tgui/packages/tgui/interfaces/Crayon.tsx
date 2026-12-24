@@ -1,5 +1,5 @@
-import { Button, LabeledList, Section } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, LabeledList, Section } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -41,18 +41,13 @@ export const Crayon = (props) => {
             <LabeledList>
               <LabeledList.Item label="Cap">
                 <Button
-                  icon={is_capped ? 'power-off' : 'times'}
-                  content={is_capped ? 'On' : 'Off'}
+                  startIcon={is_capped ? 'power-off' : 'times'}
                   selected={is_capped}
-                  onClick={() => act('toggle_cap')}
-                />
+                  onClick={() => act('toggle_cap')}>{is_capped ? 'On' : 'Off'}</Button>
               </LabeledList.Item>
               <ColorItem />
               <LabeledList.Item>
-                <Button
-                  content="Custom color"
-                  onClick={() => act('custom_color')}
-                />
+                <Button onClick={() => act('custom_color')}>Custom color</Button>
               </LabeledList.Item>
             </LabeledList>
           </Section>
@@ -66,14 +61,12 @@ export const Crayon = (props) => {
                   {items.map((item) => (
                     <Button
                       key={item.item}
-                      content={item.item}
                       selected={item.item === selected_stencil}
                       onClick={() =>
                         act('select_stencil', {
                           item: item.item,
                         })
-                      }
-                    />
+                      }>{item.item}</Button>
                   ))}
                 </LabeledList.Item>
               );
@@ -87,7 +80,7 @@ export const Crayon = (props) => {
                 {text_buffer}
               </LabeledList.Item>
             </LabeledList>
-            <Button content="New Text" onClick={() => act('enter_text')} />
+            <Button onClick={() => act('enter_text')}>New Text</Button>
           </Section>
         )}
       </Window.Content>

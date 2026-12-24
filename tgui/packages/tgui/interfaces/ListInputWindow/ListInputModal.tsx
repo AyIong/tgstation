@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Autofocus, Button, Input, Section, Stack } from 'tgui-core/components';
+import { Autofocus, Button, Input, Section, Stack } from 'tgui-modern/components';
 import {
   KEY_A,
   KEY_DOWN,
@@ -7,7 +7,7 @@ import {
   KEY_ESCAPE,
   KEY_UP,
   KEY_Z,
-} from 'tgui-core/keycodes';
+} from 'tgui-modern/keycodes';
 
 import { InputButtons } from '../common/InputButtons';
 
@@ -127,8 +127,7 @@ export const ListInputModal = (props: ListInputModalProps) => {
       }}
       buttons={
         <Button
-          compact
-          icon={searchBarVisible ? 'search' : 'font'}
+          startIcon={searchBarVisible ? 'search' : 'font'}
           selected
           tooltip={
             searchBarVisible
@@ -136,8 +135,7 @@ export const ListInputModal = (props: ListInputModalProps) => {
               : 'Hotkey Mode. Type a letter to jump to the first match. Enter to select.'
           }
           tooltipPosition="left"
-          onClick={() => onSearchBarToggle()}
-        />
+          onClick={() => onSearchBarToggle()} />
       }
       className="ListInput__Section"
       fill
@@ -206,7 +204,7 @@ const ListDisplay = (props: ListDisplayProps) => {
       {filteredItems.map((item, index) => (
         <Button
           className="candystripe"
-          color="transparent"
+          variant="transparent"
           fluid
           id={`${index}`}
           key={index}

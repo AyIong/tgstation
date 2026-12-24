@@ -1,4 +1,4 @@
-import type { BooleanLike } from 'tgui-core/react';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import type { ScrubberProps } from '../common/AtmosControls';
 import type { VentProps } from '../common/AtmosControls';

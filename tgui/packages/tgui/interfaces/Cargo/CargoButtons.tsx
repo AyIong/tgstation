@@ -1,5 +1,5 @@
-import { Box, Button } from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
+import { Box, Button } from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
 
 import { useBackend } from '../../backend';
 import type { CargoData } from './types';
@@ -29,8 +29,8 @@ export function CargoCartButtons(props) {
 
       <Button
         disabled={!canClear}
-        icon="times"
-        color="transparent"
+        startIcon="times"
+        variant="transparent"
         onClick={() => act('clear')}
       >
         Clear

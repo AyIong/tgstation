@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Box, Button, NumberInput, Stack, Table } from 'tgui-core/components';
-import { type BooleanLike, classes } from 'tgui-core/react';
+import { Box, Button, NumberInput, Stack, Table } from 'tgui-modern/components';
+import { type BooleanLike, classes } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import { getNumberColor } from './helpers';
@@ -131,10 +131,8 @@ export function RouletteBetTable(props) {
                   minValue={0}
                   maxValue={1000}
                   step={10}
-                  stepPixelSize={4}
                   width="40px"
-                  onChange={(value) => setCustomBet(value)}
-                />
+                  onChange={(value) => setCustomBet(value)} />
               </Stack.Item>
             </Stack>
           </Box>
@@ -158,7 +156,7 @@ export function RouletteBetTable(props) {
           <Button
             fluid
             m={1}
-            color="transparent"
+            variant="transparent"
             textAlign="center"
             onClick={() => act('anchor')}
           >

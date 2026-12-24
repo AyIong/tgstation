@@ -1,9 +1,9 @@
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useEffect, useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Floating, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { capitalize } from 'tgui-core/string';
+import { Box, Button, Popup, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { capitalize } from 'tgui-modern/string';
 import {
   colorsAtom,
   currentColorAtom,
@@ -71,8 +71,8 @@ const HistoryButton = (props: HistoryButtonProps) => {
   const action = (count = 1) =>
     act(`spriteEditorCommand`, { command: type, count });
   return (
-    <Floating
-      handleOpen={historyOpen}
+    <Popup
+      isOpen={historyOpen}
       disabled
       content={
         <Box backgroundColor="rgba(0, 0, 0, 33%)">
@@ -81,14 +81,12 @@ const HistoryButton = (props: HistoryButtonProps) => {
               <Stack.Item key={i} m={0}>
                 <Button
                   mx="0.5rem"
-                  color="transparent"
+                  variant="transparent"
                   width="100%"
-                  ellipsis
                   onClick={() => {
                     action(i);
                     setHistoryOpen(false);
-                  }}
-                >
+                  }}>
                   {transaction}
                 </Button>
               </Stack.Item>
@@ -100,7 +98,7 @@ const HistoryButton = (props: HistoryButtonProps) => {
       <Button
         inline
         mr={0}
-        icon={type}
+        startIcon={type}
         disabled={stackEmpty}
         tooltip={`${capitalize(type)}${stackEmpty ? '' : ` ${stack[stack.length - 1]}`}`}
         onClick={() => action()}
@@ -113,16 +111,17 @@ const HistoryButton = (props: HistoryButtonProps) => {
       <Button
         inline
         ml={0}
-        icon={historyOpen ? 'chevron-up' : 'chevron-down'}
+        startIcon={{
+          name: historyOpen ? 'chevron-up' : 'chevron-down',
+          size: 0.5
+        }}
         disabled={stackEmpty}
-        iconSize={0.5}
         onClick={() => setHistoryOpen(!historyOpen)}
         style={{
           borderTopLeftRadius: 0,
           borderBottomLeftRadius: 0,
-        }}
-      />
-    </Floating>
+        }} />
+    </Popup>
   );
 };
 
@@ -275,7 +274,7 @@ export namespace SpriteEditor {
             !!(toolFlags & (1 << i)) && (
               <Stack.Item key={i}>
                 <Button
-                  icon={tool.icon}
+                  startIcon={tool.icon}
                   selected={currentTool === tool}
                   onClick={() => setCurrentTool(tool, cancelContext)}
                   {...toolButtonProps}

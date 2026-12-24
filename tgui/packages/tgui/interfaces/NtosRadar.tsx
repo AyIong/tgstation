@@ -5,8 +5,8 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { type BooleanLike, classes } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { type BooleanLike, classes } from 'tgui-modern/react';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -76,12 +76,10 @@ const ObjectDisplay = (props) => {
     <NtosWindow.Content scrollable>
       <Section>
         <Button
-          icon="redo-alt"
-          content={scanning ? 'Сканирование...' : 'Сканировать'}
+          startIcon="redo-alt"
           color="blue"
           disabled={scanning}
-          onClick={() => act('scan')}
-        />
+          onClick={() => act('scan')}>{scanning ? 'Сканирование...' : 'Сканировать'}</Button>
         {!object.length && !scanning && <div>Не обнаружены сигналы</div>}
         {!scanning &&
           object.map((object) => (

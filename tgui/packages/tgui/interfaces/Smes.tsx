@@ -6,9 +6,9 @@ import {
   Section,
   Slider,
   Stack,
-} from 'tgui-core/components';
-import { formatPower } from 'tgui-core/format';
-import { round } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { formatPower } from 'tgui-modern/format';
+import { round } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -70,7 +70,7 @@ export const Smes = () => {
           title="Ввод"
           buttons={
             <Button
-              icon={inputAttempt ? 'sync-alt' : 'times'}
+              startIcon={inputAttempt ? 'sync-alt' : 'times'}
               selected={inputAttempt}
               onClick={() => act('tryinput')}
             >
@@ -90,7 +90,7 @@ export const Smes = () => {
               <Stack fill>
                 <Stack.Item>
                   <Button
-                    icon="fast-backward"
+                    startIcon="fast-backward"
                     disabled={inputLevel === 0}
                     onClick={() =>
                       act('input', {
@@ -99,7 +99,7 @@ export const Smes = () => {
                     }
                   />
                   <Button
-                    icon="backward"
+                    startIcon="backward"
                     disabled={inputLevel === 0}
                     onClick={() =>
                       act('input', {
@@ -115,18 +115,16 @@ export const Smes = () => {
                     minValue={0}
                     maxValue={inputLevelMax / POWER_MUL}
                     step={5}
-                    stepPixelSize={4}
                     format={(value) => formatPower(value * POWER_MUL, 1)}
-                    onChange={(e, value) =>
+                    onChange={(value, e) =>
                       act('input', {
                         target: value * POWER_MUL,
                       })
-                    }
-                  />
+                    } />
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    icon="forward"
+                    startIcon="forward"
                     disabled={inputLevel === inputLevelMax}
                     onClick={() =>
                       act('input', {
@@ -135,7 +133,7 @@ export const Smes = () => {
                     }
                   />
                   <Button
-                    icon="fast-forward"
+                    startIcon="fast-forward"
                     disabled={inputLevel === inputLevelMax}
                     onClick={() =>
                       act('input', {
@@ -155,7 +153,7 @@ export const Smes = () => {
           title="Вывод"
           buttons={
             <Button
-              icon={outputAttempt ? 'power-off' : 'times'}
+              startIcon={outputAttempt ? 'power-off' : 'times'}
               selected={outputAttempt}
               onClick={() => act('tryoutput')}
             >
@@ -177,7 +175,7 @@ export const Smes = () => {
               <Stack fill>
                 <Stack.Item>
                   <Button
-                    icon="fast-backward"
+                    startIcon="fast-backward"
                     disabled={outputLevel === 0}
                     onClick={() =>
                       act('output', {
@@ -186,7 +184,7 @@ export const Smes = () => {
                     }
                   />
                   <Button
-                    icon="backward"
+                    startIcon="backward"
                     disabled={outputLevel === 0}
                     onClick={() =>
                       act('output', {
@@ -201,18 +199,16 @@ export const Smes = () => {
                     minValue={0}
                     maxValue={outputLevelMax / POWER_MUL}
                     step={5}
-                    stepPixelSize={4}
                     format={(value) => formatPower(value * POWER_MUL, 1)}
-                    onChange={(e, value) =>
+                    onChange={(value, e) =>
                       act('output', {
                         target: value * POWER_MUL,
                       })
-                    }
-                  />
+                    } />
                 </Stack.Item>
                 <Stack.Item>
                   <Button
-                    icon="forward"
+                    startIcon="forward"
                     disabled={outputLevel === outputLevelMax}
                     onClick={() =>
                       act('output', {
@@ -221,7 +217,7 @@ export const Smes = () => {
                     }
                   />
                   <Button
-                    icon="fast-forward"
+                    startIcon="fast-forward"
                     disabled={outputLevel === outputLevelMax}
                     onClick={() =>
                       act('output', {

@@ -1,5 +1,5 @@
-import { Box } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 type Props = {
   tool: string;

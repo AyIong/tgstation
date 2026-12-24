@@ -5,8 +5,8 @@ import {
   Input,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { capitalizeAll, capitalizeFirst } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalizeAll, capitalizeFirst } from 'tgui-modern/string';
 import { useBackend, useSharedState } from '../../backend';
 import { extractRequirementMap, extractSurgeryName } from './helpers';
 import type { OperatingComputerData, OperationData } from './types';
@@ -112,7 +112,7 @@ export const SurgeryProceduresView = (props: SurgeryProceduresViewProps) => {
             onChange={setSearchText}
           />
           <Button
-            icon="filter"
+            startIcon="filter"
             tooltip="Скрывает операции на роботических конечностях."
             onClick={() => setFilterRobotic(!filterRobotic)}
             selected={filterRobotic}
@@ -121,7 +121,7 @@ export const SurgeryProceduresView = (props: SurgeryProceduresViewProps) => {
           </Button>
           <Button
             width="75px"
-            icon="sort"
+            startIcon="sort"
             tooltip="Переключить порядок сортировки."
             onClick={() =>
               setSortType(
@@ -149,7 +149,7 @@ export const SurgeryProceduresView = (props: SurgeryProceduresViewProps) => {
                   <Stack>
                     <Stack.Item>
                       <Button
-                        icon="thumbtack"
+                        startIcon="thumbtack"
                         tooltipPosition="top"
                         color={
                           pinnedOperations.includes(surgery.name)

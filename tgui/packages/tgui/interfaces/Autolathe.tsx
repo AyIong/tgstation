@@ -8,9 +8,9 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import { type BooleanLike, classes } from 'tgui-core/react';
-import { capitalize } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { type BooleanLike, classes } from 'tgui-modern/react';
+import { capitalize } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -317,7 +317,7 @@ const AutolatheRecipe = (props: AutolatheRecipeProps) => {
         ])}
       >
         <Button.Input
-          color="transparent"
+          variant="transparent"
           buttonText={`[Макс: ${maxmult}]`}
           onCommit={(value) =>
             act('make', {

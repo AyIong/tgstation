@@ -8,8 +8,8 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Direction } from '../constants';
@@ -89,7 +89,7 @@ const DirectionPad = (props: DirectionPadProps) => {
         <Button
           fluid
           m={0}
-          icon={`arrow-${icon_suffix}`}
+          startIcon={`arrow-${icon_suffix}`}
           selected={selectedDirection & direction}
           disabled={!(enabledDirections & direction)}
           onClick={() => onSelect(direction)}
@@ -136,8 +136,8 @@ const VisualizationToggle = (props: VisualizationToggleProps) => {
       <Box inline>
         Visualization:
         <Button
-          color="transparent"
-          icon={visualizing ? 'toggle-on' : 'toggle-off'}
+          variant="transparent"
+          startIcon={visualizing ? 'toggle-on' : 'toggle-off'}
           onClick={() => act('toggleVisualization')}
         />
       </Box>

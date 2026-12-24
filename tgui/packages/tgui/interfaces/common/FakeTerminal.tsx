@@ -1,5 +1,5 @@
 import { Component, Fragment } from 'react';
-import { Box } from 'tgui-core/components';
+import { Box } from 'tgui-modern/components';
 
 type State = {
   currentIndex: number;

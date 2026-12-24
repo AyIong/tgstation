@@ -4,7 +4,7 @@ import {
   Input,
   LabeledList,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -49,11 +49,9 @@ export const HypnoChair = (props) => {
           <LabeledList>
             <LabeledList.Item label="Door">
               <Button
-                icon={data.open ? 'unlock' : 'lock'}
-                color={data.open ? 'default' : 'red'}
-                content={data.open ? 'Open' : 'Closed'}
-                onClick={() => act('door')}
-              />
+                startIcon={data.open ? 'unlock' : 'lock'}
+                color={data.open ? 'primary' : 'red'}
+                onClick={() => act('door')}>{data.open ? 'Open' : 'Closed'}</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Trigger Phrase">
               <Input
@@ -66,17 +64,11 @@ export const HypnoChair = (props) => {
               />
             </LabeledList.Item>
             <LabeledList.Item label="Interrogate Occupant">
-              <Button
-                icon="code-branch"
-                content={
-                  data.interrogating
-                    ? 'Interrupt Interrogation'
-                    : 'Begin Enhanced Interrogation'
-                }
-                onClick={() => act('interrogate')}
-              />
+              <Button startIcon="code-branch" onClick={() => act('interrogate')}>{data.interrogating
+                  ? 'Interrupt Interrogation'
+                  : 'Begin Enhanced Interrogation'}</Button>
               {data.interrogating === 1 && (
-                <Icon name="cog" color="orange" spin />
+                <Icon name="cog" color="orange" animation="spin" />
               )}
             </LabeledList.Item>
           </LabeledList>

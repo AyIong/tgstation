@@ -7,8 +7,8 @@ import {
   Stack,
   Table,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -196,7 +196,7 @@ export function Experiment(props: ExperimentProps) {
               <Stack>
                 <Stack.Item>{tag}</Stack.Item>
                 <Stack.Item>
-                  <Tooltip content={performance_hint} position="bottom-start">
+                  <Tooltip content={performance_hint} position="bottom" align="start">
                     <Icon name="question-circle" mx={0.5} />
                     <div className="ExperimentConfigure__PerformanceHint" />
                   </Tooltip>
@@ -289,7 +289,7 @@ export function ExperimentConfigure(props) {
                 className="ExperimentConfigure__PerformExperiment"
                 onClick={() => act('start_experiment_callback')}
                 disabled={!experiments.some((e) => e.selected)}
-                icon="flask"
+                startIcon="flask"
               >
                 Выполнить эксперимент
               </Button>

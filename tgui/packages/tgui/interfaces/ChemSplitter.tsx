@@ -1,5 +1,5 @@
-import { LabeledList, NumberInput, Section } from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+import { LabeledList, NumberInput, Section } from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -29,14 +29,12 @@ export const ChemSplitter = (props) => {
                 maxValue={max_transfer}
                 format={(value) => toFixed(value, 2)}
                 step={0.05}
-                stepPixelSize={4}
                 onChange={(value) =>
                   act('set_amount', {
                     target: 'straight',
                     amount: value,
                   })
-                }
-              />
+                } />
             </LabeledList.Item>
             <LabeledList.Item label="Left">
               <NumberInput
@@ -47,14 +45,12 @@ export const ChemSplitter = (props) => {
                 maxValue={max_transfer}
                 format={(value) => toFixed(value, 2)}
                 step={0.05}
-                stepPixelSize={4}
                 onChange={(value) =>
                   act('set_amount', {
                     target: 'left',
                     amount: value,
                   })
-                }
-              />
+                } />
             </LabeledList.Item>
             <LabeledList.Item label="Right">
               <NumberInput
@@ -65,14 +61,12 @@ export const ChemSplitter = (props) => {
                 maxValue={max_transfer}
                 format={(value) => toFixed(value, 2)}
                 step={0.05}
-                stepPixelSize={4}
                 onChange={(value) =>
                   act('set_amount', {
                     target: 'right',
                     amount: value,
                   })
-                }
-              />
+                } />
             </LabeledList.Item>
           </LabeledList>
         </Section>

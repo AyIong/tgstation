@@ -1,4 +1,4 @@
-import { Button, ColorBox, Section, Stack, Table } from 'tgui-core/components';
+import { Button, ColorBox, Section, Stack, Table } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -51,14 +51,12 @@ export const NtosMain = (props) => {
               {filtered_programs.map((app) => (
                 <Stack.Item key={app.name}>
                   <Button
-                    content={app.desc}
-                    icon={app.icon}
+                    startIcon={app.icon}
                     onClick={() =>
                       act('PC_runprogram', {
                         name: app.name,
                       })
-                    }
-                  />
+                    }>{app.desc}</Button>
                 </Stack.Item>
               ))}
               <Stack.Item right={0}>
@@ -89,11 +87,9 @@ export const NtosMain = (props) => {
                 <Stack.Item key={device} mt={1}>
                   <Button
                     fluid
-                    icon="eject"
-                    content={device}
+                    startIcon="eject"
                     onClick={() => act('PC_Eject_Disk', { name: device })}
-                    disabled={!device}
-                  />
+                    disabled={!device}>{device}</Button>
                 </Stack.Item>
               ))}
             </Stack>
@@ -109,7 +105,7 @@ export const NtosMain = (props) => {
                     <ColorBox color={comp_light_color} />
                   </Button>
                   <Button
-                    icon="lightbulb"
+                    startIcon="lightbulb"
                     color={light_on ? 'good' : 'bad'}
                     selected={light_on}
                     onClick={() => act('PC_toggle_light')}
@@ -117,22 +113,18 @@ export const NtosMain = (props) => {
                 </>
               )}
               <Button
-                icon="eject"
-                content="Вытащить ID"
+                startIcon="eject"
                 disabled={!proposed_login.IDInserted}
-                onClick={() => act('PC_Eject_Disk', { name: 'ID' })}
-              />
+                onClick={() => act('PC_Eject_Disk', { name: 'ID' })}>Вытащить ID</Button>
               {!!show_imprint && (
                 <Button
-                  icon="dna"
-                  content="Привязать ID"
+                  startIcon="dna"
                   disabled={
                     !proposed_login.IDName ||
                     (proposed_login.IDName === login.IDName &&
                       proposed_login.IDJob === login.IDJob)
                   }
-                  onClick={() => act('PC_Imprint_ID', { name: 'ID' })}
-                />
+                  onClick={() => act('PC_Imprint_ID', { name: 'ID' })}>Привязать ID</Button>
               )}
             </>
           }
@@ -163,30 +155,26 @@ export const NtosMain = (props) => {
                 <Table.Cell>
                   <Button
                     fluid
-                    icon="eject"
-                    color="transparent"
-                    content="Вытащить пИИ"
+                    startIcon="eject"
+                    variant="transparent"
                     onClick={() =>
                       act('PC_Pai_Interact', {
                         option: 'eject',
                       })
-                    }
-                  />
+                    }>Вытащить пИИ</Button>
                 </Table.Cell>
               </Table.Row>
               <Table.Row>
                 <Table.Cell>
                   <Button
                     fluid
-                    icon="cat"
-                    color="transparent"
-                    content="Настроить пИИ"
+                    startIcon="cat"
+                    variant="transparent"
                     onClick={() =>
                       act('PC_Pai_Interact', {
                         option: 'interact',
                       })
-                    }
-                  />
+                    }>Настроить пИИ</Button>
                 </Table.Cell>
               </Table.Row>
             </Table>
@@ -214,21 +202,20 @@ const ProgramsTable = (props) => {
             <Table.Cell>
               <Button
                 fluid
-                color={program.alert ? 'yellow' : 'transparent'}
-                icon={program.icon}
-                content={program.desc}
+                color={program.alert && 'yellow'}
+                variant="transparent"
+                startIcon={program.icon}
                 onClick={() =>
                   act('PC_runprogram', {
                     name: program.name,
                   })
-                }
-              />
+                }>{program.desc}</Button>
             </Table.Cell>
             <Table.Cell collapsing width="18px">
               {!!program.running && (
                 <Button
-                  color="transparent"
-                  icon="times"
+                  variant="transparent"
+                  startIcon="times"
                   tooltip="Закрыть программу"
                   tooltipPosition="left"
                   onClick={() =>

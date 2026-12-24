@@ -1,4 +1,4 @@
-import { LabeledList, Section } from 'tgui-core/components';
+import { LabeledList, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import type { AirAlarmData } from './types';

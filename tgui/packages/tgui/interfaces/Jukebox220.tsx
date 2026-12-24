@@ -12,8 +12,8 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -83,6 +83,7 @@ export const Jukebox220 = () => {
     </Box>
   );
 
+  // TODO(tgui-modern): Knob onChange signature changed from (event, value) to (value, event?) - check this handler.
   return (
     <Window
       width={350}
@@ -96,7 +97,7 @@ export const Jukebox220 = () => {
               <Section fill title="Проигрыватель">
                 <Stack fill vertical>
                   {song_selected && (
-                    <Button bold fluid ellipsis color="transparent">
+                    <Button bold fluid variant="transparent">
                       {song_selected.name}
                     </Button>
                   )}
@@ -104,8 +105,8 @@ export const Jukebox220 = () => {
                     <Stack.Item grow basis="0">
                       <Button
                         fluid
-                        icon={active ? 'pause' : 'play'}
-                        color="transparent"
+                        startIcon={active ? 'pause' : 'play'}
+                        variant="transparent"
                         selected={active}
                         onClick={() => act('toggle')}
                       >
@@ -115,7 +116,7 @@ export const Jukebox220 = () => {
                     <Stack.Item grow basis="0">
                       <Button.Checkbox
                         fluid
-                        icon={'undo'}
+                        startIcon="undo"
                         disabled={active}
                         checked={looping}
                         onClick={() => act('loop', { looping: !looping })}
@@ -126,7 +127,7 @@ export const Jukebox220 = () => {
                     {!!admin && (
                       <Stack.Item>
                         <Button.Checkbox
-                          icon={'download'}
+                          startIcon="download"
                           tooltip="Загрузить новый трек"
                           checked={uploadTrack}
                           onClick={() => setUploadTrack(!uploadTrack)}
@@ -158,8 +159,8 @@ export const Jukebox220 = () => {
                 <Stack mb={1.5}>
                   <Stack.Item grow m={0}>
                     <Button
-                      color="transparent"
-                      icon="fast-backward"
+                      variant="transparent"
+                      startIcon="fast-backward"
                       onClick={() =>
                         act('set_volume', {
                           volume: 'min',
@@ -169,8 +170,8 @@ export const Jukebox220 = () => {
                   </Stack.Item>
                   <Stack.Item m={0}>
                     <Button
-                      color="transparent"
-                      icon="undo"
+                      variant="transparent"
+                      startIcon="undo"
                       onClick={() =>
                         act('set_volume', {
                           volume: 'reset',
@@ -180,8 +181,8 @@ export const Jukebox220 = () => {
                   </Stack.Item>
                   <Stack.Item grow m={0} textAlign="right">
                     <Button
-                      color="transparent"
-                      icon="fast-forward"
+                      variant="transparent"
+                      startIcon="fast-forward"
                       onClick={() =>
                         act('set_volume', {
                           volume: 'max',
@@ -199,13 +200,11 @@ export const Jukebox220 = () => {
                     minValue={0}
                     maxValue={50}
                     step={1}
-                    stepPixelSize={5}
                     onChange={(value) =>
                       act('set_volume', {
                         volume: value,
                       })
-                    }
-                  />
+                    } />
                   <Box mt={0.75}>Громкость</Box>
                 </Stack.Item>
               </Section>
@@ -219,16 +218,16 @@ export const Jukebox220 = () => {
               buttons={
                 <Button
                   bold
-                  icon="random"
-                  color="transparent"
+                  startIcon="random"
+                  variant="transparent"
                   tooltip="Выбрать случайный трек"
-                  tooltipPosition="top-end"
                   onClick={() => {
                     const randomIndex = Math.floor(Math.random() * totalTracks);
                     const randomTrack = songs_sorted[randomIndex];
                     act('select_track', { track: randomTrack.name });
                   }}
-                >
+                  tooltipPosition="top"
+                  tooltipAlign="end">
                   {selectedTrackNumber}/{totalTracks}
                 </Button>
               }
@@ -244,7 +243,7 @@ export const Jukebox220 = () => {
                       }
                       tooltipPosition="bottom"
                       selected={selectedTrack}
-                      color="transparent"
+                      variant="transparent"
                       onClick={() => {
                         !active && act('select_track', { track: song.name });
                       }}
@@ -290,34 +289,30 @@ export const Jukebox220 = () => {
                         <Stack>
                           <Stack.Item grow>
                             <NumberInput
-                              width="100%"
+                              fluid
                               step={1}
                               unit="мин"
                               minValue={0}
                               value={trackMinutes}
                               maxValue={10}
-                              stepPixelSize={5}
-                              onChange={(value) => setTrackMinutes(value)}
-                            />
+                              onChange={(value) => setTrackMinutes(value)} />
                           </Stack.Item>
                           <Stack.Item textAlign="center">:</Stack.Item>
                           <Stack.Item grow>
                             <NumberInput
-                              width="100%"
+                              fluid
                               step={1}
                               unit="сек"
                               minValue={1}
                               value={trackSeconds}
                               maxValue={59}
-                              stepPixelSize={3}
-                              onChange={(value) => setTrackSeconds(value)}
-                            />
+                              onChange={(value) => setTrackSeconds(value)} />
                           </Stack.Item>
                         </Stack>
                       </LabeledList.Item>
                       <LabeledList.Item label="BPS">
                         <NumberInput
-                          width="100%"
+                          fluid
                           step={1}
                           minValue={0}
                           value={trackBeat}
@@ -332,7 +327,7 @@ export const Jukebox220 = () => {
                       <Stack.Item grow>
                         <Button
                           fluid
-                          icon="upload"
+                          startIcon="upload"
                           disabled={
                             !trackName ||
                             !(trackMinutes || trackSeconds) ||
@@ -353,7 +348,7 @@ export const Jukebox220 = () => {
                       </Stack.Item>
                       <Stack.Item>
                         <Button
-                          icon="floppy-disk"
+                          startIcon="floppy-disk"
                           selected={saveTrack}
                           tooltip="Сохранить загружаемый трек на сервере"
                           onClick={() => act('save_song')}

@@ -1,5 +1,5 @@
-import { Box, Button, NoticeBox, Section, Table } from 'tgui-core/components';
-import { formatTime } from 'tgui-core/format';
+import { Box, Button, NoticeBox, Section, Table } from 'tgui-modern/components';
+import { formatTime } from 'tgui-modern/format';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -41,11 +41,7 @@ const AdventureList = (props) => {
           <Table.Cell>{adventure.name}</Table.Cell>
           <Table.Cell>{adventure.uploader}</Table.Cell>
           <Table.Cell>
-            <Button
-              color="good"
-              onClick={() => act('play', { ref: adventure.ref })}
-              content="Play"
-            />
+            <Button color="good" onClick={() => act('play', { ref: adventure.ref })}>Play</Button>
           </Table.Cell>
         </Table.Row>
       ))}

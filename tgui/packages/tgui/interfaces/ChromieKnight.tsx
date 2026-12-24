@@ -6,8 +6,8 @@ import {
   Icon,
   Input,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -230,7 +230,7 @@ export const RoutingGrid = () => {
       </div>
       <Box mt={1}>
         <Button
-          icon="check"
+          startIcon="check"
           onClick={() =>
             act('routing_submit', { attempt: data.attempt, phase: data.phase })
           }
@@ -757,7 +757,7 @@ export const ChromieKnight = () => {
                 {data.scanner_targets.map((target) => (
                   <Button
                     key={target.id}
-                    icon="magnifying-glass"
+                    startIcon="magnifying-glass"
                     disabled={data.charge < data.scan_cost}
                     onClick={() => act('scan', { target: target.id })}
                   >

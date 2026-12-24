@@ -1,15 +1,5 @@
-import {
-  Box,
-  Button,
-  Flex,
-  Icon,
-  LabeledList,
-  NoticeBox,
-  Section,
-  Stack,
-  Table,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+import { Box, Button, Icon, LabeledList, NoticeBox, Section, Stack, Table } from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -41,19 +31,12 @@ export const InsertedSkillchip = (props) => {
       buttons={
         <>
           <Button
-            icon="syringe"
+            startIcon="syringe"
             disabled={!implantable || !!working}
-            color={implantable ? 'good' : 'default'}
+            color={implantable ? 'good' : 'primary'}
             onClick={() => act('implant')}
-            content="Implant"
-            tooltip={implantable_reason}
-          />
-          <Button
-            icon="eject"
-            disabled={!!working}
-            onClick={() => act('eject')}
-            content="Eject"
-          />
+            tooltip={implantable_reason}>Implant</Button>
+          <Button startIcon="eject" disabled={!!working} onClick={() => act('eject')}>Eject</Button>
         </>
       }
     >
@@ -109,42 +92,38 @@ export const ImplantedSkillchips = (props) => {
             <Table.Cell>Chip</Table.Cell>
             <Table.Cell textAlign="center">
               <Button
-                color="transparent"
-                icon="brain"
+                variant="transparent"
+                startIcon="brain"
                 tooltip="Complexity"
-                tooltipPosition="top"
-                content={`${complexity_used}/${complexity_max}`}
-              />
+                tooltipPosition="top">{`${complexity_used}/${complexity_max}`}</Button>
             </Table.Cell>
             <Table.Cell textAlign="center">
               <Button
-                color="transparent"
-                icon="save"
+                variant="transparent"
+                startIcon="save"
                 tooltip="Slot Size"
-                tooltipPosition="top"
-                content={`${slots_used}/${slots_max}`}
-              />
+                tooltipPosition="top">{`${slots_used}/${slots_max}`}</Button>
             </Table.Cell>
             <Table.Cell textAlign="center">
               <Button
-                color="transparent"
-                icon="check"
+                variant="transparent"
+                startIcon="check"
                 tooltip="Is Active"
                 tooltipPosition="top"
               />
             </Table.Cell>
             <Table.Cell textAlign="center">
               <Button
-                color="transparent"
-                icon="hourglass-half"
+                variant="transparent"
+                startIcon="hourglass-half"
                 tooltip="Cooldown"
                 tooltipPosition="top"
               />
             </Table.Cell>
             <Table.Cell textAlign="center">
               <Button
-                color="transparent"
-                icon="tasks"
+                variant="transparent"
+                startIcon="tasks"
                 tooltip="Actions"
                 tooltipPosition="top"
               />
@@ -189,7 +168,7 @@ export const ImplantedSkillchips = (props) => {
               <Table.Cell textAlign="center">
                 <Button
                   onClick={() => act('remove', { ref: skill.ref })}
-                  icon={skill.removable ? 'eject' : 'trash'}
+                  startIcon={skill.removable ? 'eject' : 'trash'}
                   color={skill.removable ? 'good' : 'bad'}
                   tooltip={skill.removable ? 'Extract' : 'Destroy'}
                   tooltipPosition="left"
@@ -197,8 +176,8 @@ export const ImplantedSkillchips = (props) => {
                 />
                 <Button
                   onClick={() => act('toggle_activate', { ref: skill.ref })}
-                  icon={skill.active ? 'check-square-o' : 'square-o'}
-                  color={skill.active ? 'good' : 'default'}
+                  startIcon={skill.active ? 'check-square-o' : 'square-o'}
+                  color={skill.active ? 'good' : 'primary'}
                   tooltip={
                     (!!skill.active_error &&
                       !skill.active &&
@@ -248,14 +227,14 @@ export const SkillStation = (props) => {
         {!!error && <NoticeBox>{error}</NoticeBox>}
         {!!working && (
           <NoticeBox danger>
-            <Flex direction="column">
-              <Flex.Item mb={0.5}>
+            <Stack direction="column">
+              <Stack.Item mb={0.5}>
                 Operation in progress. Please do not leave the chamber.
-              </Flex.Item>
-              <Flex.Item>
+              </Stack.Item>
+              <Stack.Item>
                 Time Left: <TimeFormat value={timeleft} />
-              </Flex.Item>
-            </Flex>
+              </Stack.Item>
+            </Stack>
           </NoticeBox>
         )}
         <InsertedSkillchip />

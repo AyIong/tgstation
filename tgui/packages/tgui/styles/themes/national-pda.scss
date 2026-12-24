@@ -1,3 +1,4 @@
+// TODO(tgui-modern): check by hand: no equivalent for classes .Layout__content--scrollable; tgui-core component variables left as is, they do not exist in tgui-modern: --button-color, --tab-color-selected
 @use './KSSP';
 @use './TSF';
 @use './SKRELLIAN_EMPIRE';
@@ -12,7 +13,7 @@
   .theme-FREEDOM
 ) {
   // Transparent buttons use a foreground accent instead of an opaque button fill.
-  .Button--color--transparent.Button--selected:not(.Button--disabled) {
+  .button.transparent.selected:not(.disabled) {
     --button-color: var(--tab-color-selected);
   }
 

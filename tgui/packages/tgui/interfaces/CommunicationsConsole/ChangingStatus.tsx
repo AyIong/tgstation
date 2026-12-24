@@ -1,4 +1,4 @@
-import { Box, Button, Section } from 'tgui-core/components';
+import { Box, Button, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { StatusDisplayControls } from '../common/StatusDisplayControls';
@@ -11,7 +11,7 @@ export function PageChangingStatus(props) {
     <Box>
       <Section>
         <Button
-          icon="chevron-left"
+          startIcon="chevron-left"
           onClick={() => act('setState', { state: ShuttleState.MAIN })}
         >
           Back

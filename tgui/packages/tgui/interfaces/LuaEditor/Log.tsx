@@ -6,7 +6,7 @@ import {
   Divider,
   LabeledList,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { logger } from '../../logging';
@@ -122,7 +122,7 @@ export const Log = (props: LogProps) => {
               : ''}
             .
             {return_values.length ? (
-              <Box color="default">
+              <Box color="primary">
                 <ListMapper
                   list={return_values}
                   variants={variants}

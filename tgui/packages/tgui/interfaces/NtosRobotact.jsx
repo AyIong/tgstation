@@ -3,7 +3,6 @@ import {
   AnimatedNumber,
   Box,
   Button,
-  Flex,
   LabeledList,
   NoticeBox,
   ProgressBar,
@@ -11,9 +10,9 @@ import {
   Slider,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { formatEnergy } from 'tgui-core/format';
-import { formatPower } from 'tgui-core/format';
+} from 'tgui-modern/components';
+import { formatEnergy } from 'tgui-modern/format';
+import { formatPower } from 'tgui-modern/format';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -64,11 +63,13 @@ export const NtosRobotactContent = (props) => {
   const borgUpgrades = data.borgUpgrades || [];
 
   return (
-    <Flex direction={'column'}>
-      <Flex.Item position="relative" mb={1}>
+    <Stack direction={'column'}>
+      <Stack.Item position="relative" mb={1}>
         <Tabs>
           <Tabs.Tab
-            icon="list"
+            icon={{
+              name: 'list'
+            }}
             lineHeight="23px"
             selected={tab_main === 1}
             onClick={() => setTab_main(1)}
@@ -76,7 +77,9 @@ export const NtosRobotactContent = (props) => {
             Status
           </Tabs.Tab>
           <Tabs.Tab
-            icon="list"
+            icon={{
+              name: 'list'
+            }}
             lineHeight="23px"
             selected={tab_main === 2}
             onClick={() => setTab_main(2)}
@@ -84,7 +87,9 @@ export const NtosRobotactContent = (props) => {
             Logs
           </Tabs.Tab>
           <Tabs.Tab
-            icon="list"
+            icon={{
+              name: 'list'
+            }}
             lineHeight="23px"
             selected={tab_main === 3}
             onClick={() => setTab_main(3)}
@@ -92,11 +97,11 @@ export const NtosRobotactContent = (props) => {
             Network
           </Tabs.Tab>
         </Tabs>
-      </Flex.Item>
+      </Stack.Item>
       {tab_main === 1 && (
         <>
-          <Flex direction={'row'}>
-            <Flex.Item width="30%">
+          <Stack direction={'row'}>
+            <Stack.Item width="30%">
               <Section title="Configuration" fill>
                 <LabeledList>
                   <LabeledList.Item label="Unit">
@@ -108,15 +113,11 @@ export const NtosRobotactContent = (props) => {
                   </LabeledList.Item>
                 </LabeledList>
               </Section>
-            </Flex.Item>
-            <Flex.Item grow={1} basis="content" ml={1}>
+            </Stack.Item>
+            <Stack.Item grow={1} basis="content" ml={1}>
               <Section title="Status">
                 Charge:
-                <Button
-                  content="Power Alert"
-                  disabled={charge}
-                  onClick={() => act('alertPower')}
-                />
+                <Button disabled={charge} onClick={() => act('alertPower')}>Power Alert</Button>
                 <ProgressBar
                   value={charge / maxcharge}
                   ranges={{
@@ -146,23 +147,23 @@ export const NtosRobotactContent = (props) => {
                 <Slider
                   value={lampIntensity}
                   step={1}
-                  stepPixelSize={25}
                   maxValue={5}
                   minValue={1}
-                  onChange={(e, value) =>
+                  onChange={(value, e) =>
                     act('lampIntensity', {
                       ref: value,
                     })
-                  }
-                />
+                  } />
                 Lamp power usage: {formatPower(lampIntensity * lampConsumption)}
               </Section>
-            </Flex.Item>
-            <Flex.Item width="50%" ml={1}>
+            </Stack.Item>
+            <Stack.Item width="50%" ml={1}>
               <Section fitted>
                 <Tabs fluid={1} textAlign="center">
                   <Tabs.Tab
-                    icon=""
+                    icon={{
+                      name: ''
+                    }}
                     lineHeight="23px"
                     selected={tab_sub === 1}
                     onClick={() => setTab_sub(1)}
@@ -170,7 +171,9 @@ export const NtosRobotactContent = (props) => {
                     Actions
                   </Tabs.Tab>
                   <Tabs.Tab
-                    icon=""
+                    icon={{
+                      name: ''
+                    }}
                     lineHeight="23px"
                     selected={tab_sub === 2}
                     onClick={() => setTab_sub(2)}
@@ -178,7 +181,9 @@ export const NtosRobotactContent = (props) => {
                     Upgrades
                   </Tabs.Tab>
                   <Tabs.Tab
-                    icon=""
+                    icon={{
+                      name: ''
+                    }}
                     lineHeight="23px"
                     selected={tab_sub === 3}
                     onClick={() => setTab_sub(3)}
@@ -191,17 +196,10 @@ export const NtosRobotactContent = (props) => {
                 <Section>
                   <LabeledList>
                     <LabeledList.Item label="Maintenance Cover">
-                      <Button.Confirm
-                        content="Unlock"
-                        disabled={cover === 'UNLOCKED'}
-                        onClick={() => act('coverunlock')}
-                      />
+                      <Button.Confirm disabled={cover === 'UNLOCKED'} onClick={() => act('coverunlock')}>Unlock</Button.Confirm>
                     </LabeledList.Item>
                     <LabeledList.Item label="Sensor Overlay">
-                      <Button
-                        content={sensors}
-                        onClick={() => act('toggleSensors')}
-                      />
+                      <Button onClick={() => act('toggleSensors')}>{sensors}</Button>
                     </LabeledList.Item>
                     <LabeledList.Item label="Подсветка глаз">
                       <Button.Checkbox
@@ -214,35 +212,20 @@ export const NtosRobotactContent = (props) => {
                     <LabeledList.Item
                       label={`Stored Photos (${printerPictures})`}
                     >
-                      <Button
-                        content="View"
-                        disabled={!printerPictures}
-                        onClick={() => act('viewImage')}
-                      />
-                      <Button
-                        content="Print"
-                        disabled={!printerPictures}
-                        onClick={() => act('printImage')}
-                      />
+                      <Button disabled={!printerPictures} onClick={() => act('viewImage')}>View</Button>
+                      <Button disabled={!printerPictures} onClick={() => act('printImage')}>Print</Button>
                     </LabeledList.Item>
                     <LabeledList.Item label="Printer Toner">
                       <ProgressBar value={printerToner / printerTonerMax} />
                     </LabeledList.Item>
                     {!!thrustersInstalled && (
                       <LabeledList.Item label="Toggle Thrusters">
-                        <Button
-                          content={thrustersStatus}
-                          onClick={() => act('toggleThrusters')}
-                        />
+                        <Button onClick={() => act('toggleThrusters')}>{thrustersStatus}</Button>
                       </LabeledList.Item>
                     )}
                     {!!selfDestructAble && (
                       <LabeledList.Item label="Self Destruct">
-                        <Button.Confirm
-                          content="ACTIVATE"
-                          color="red"
-                          onClick={() => act('selfDestruct')}
-                        />
+                        <Button.Confirm color="red" onClick={() => act('selfDestruct')}>ACTIVATE</Button.Confirm>
                       </LabeledList.Item>
                     )}
                   </LabeledList>
@@ -317,20 +300,17 @@ export const NtosRobotactContent = (props) => {
                   </LabeledList>
                 </Section>
               )}
-            </Flex.Item>
-          </Flex>
-          <Flex.Item height={21} mt={1}>
+            </Stack.Item>
+          </Stack>
+          <Stack.Item height={21} mt={1}>
             <Section
               title="Laws"
               fill
               scrollable
               buttons={
                 <>
-                  <Button
-                    content="State Laws"
-                    onClick={() => act('lawstate')}
-                  />
-                  <Button icon="volume-off" onClick={() => act('lawchannel')} />
+                  <Button onClick={() => act('lawstate')}>State Laws</Button>
+                  <Button startIcon="volume-off" onClick={() => act('lawchannel')} />
                 </>
               }
             >
@@ -340,11 +320,11 @@ export const NtosRobotactContent = (props) => {
                 </Box>
               ))}
             </Section>
-          </Flex.Item>
+          </Stack.Item>
         </>
       )}
       {tab_main === 2 && (
-        <Flex.Item height={40}>
+        <Stack.Item height={40}>
           <Section fill scrollable backgroundColor="black">
             {borgLog.map((log) => (
               <Box mb={1} key={log}>
@@ -352,10 +332,10 @@ export const NtosRobotactContent = (props) => {
               </Box>
             ))}
           </Section>
-        </Flex.Item>
+        </Stack.Item>
       )}
       {tab_main === 3 && (
-        <Flex.Item height={40}>
+        <Stack.Item height={40}>
           <Section
             title={MasterAI_connected ? masterAI : 'NOT CONFIGURED'}
             textAlign="center"
@@ -457,8 +437,8 @@ export const NtosRobotactContent = (props) => {
               </Box>
             </NoticeBox>
           )}
-        </Flex.Item>
+        </Stack.Item>
       )}
-    </Flex>
+    </Stack>
   );
 };

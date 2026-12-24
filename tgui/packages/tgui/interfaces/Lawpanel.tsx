@@ -4,14 +4,14 @@ import {
   Button,
   Collapsible,
   Dimmer,
-  Flex,
   Icon,
   LabeledList,
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+  Divider,
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -87,9 +87,9 @@ export const LawPrintout = (props: { cyborg_ref: string; lawset: Law[] }) => {
               <Stack>
                 <Stack.Item>
                   <Button.Confirm
-                    icon="trash"
-                    confirmContent=""
-                    confirmIcon="check"
+                    startIcon="trash"
+                    confirmedContent=""
+                    confirmedIcon="check"
                     color={'red'}
                     onClick={() =>
                       act('remove_law', {
@@ -118,7 +118,7 @@ export const LawPrintout = (props: { cyborg_ref: string; lawset: Law[] }) => {
                   <>
                     <Stack.Item>
                       <Button
-                        icon="arrow-up"
+                        startIcon="arrow-up"
                         color={'green'}
                         disabled={law.num === 1}
                         onClick={() =>
@@ -134,7 +134,7 @@ export const LawPrintout = (props: { cyborg_ref: string; lawset: Law[] }) => {
                     </Stack.Item>
                     <Stack.Item>
                       <Button
-                        icon="arrow-down"
+                        startIcon="arrow-down"
                         color={'green'}
                         disabled={law.num === num_of_each_lawtype.inherent}
                         onClick={() =>
@@ -155,18 +155,16 @@ export const LawPrintout = (props: { cyborg_ref: string; lawset: Law[] }) => {
           >
             {law.law}
           </LabeledList.Item>
-          <LabeledList.Divider />
+          <Divider />
         </>
       ))}
       <LabeledList.Item label="???">
         <Button
-          icon="plus"
+          startIcon="plus"
           color={'green'}
-          content={'Add Law'}
-          onClick={() => act('add_law', { ref: cyborg_ref })}
-        />
+          onClick={() => act('add_law', { ref: cyborg_ref })}>Add Law</Button>
       </LabeledList.Item>
-      <LabeledList.Divider />
+      <Divider />
     </LabeledList>
   );
 };
@@ -176,8 +174,8 @@ export const SiliconReadout = (props: { cyborg: Silicon }) => {
   const { cyborg } = props;
 
   return (
-    <Flex>
-      <Flex.Item grow>
+    <Stack>
+      <Stack.Item grow>
         <Collapsible title={`${cyborg.borg_type}: ${cyborg.borg_name}`}>
           <Section backgroundColor={'black'}>
             {cyborg.master_ai && !!cyborg.borg_synced && (
@@ -190,11 +188,9 @@ export const SiliconReadout = (props: { cyborg: Silicon }) => {
                     fluid
                     textAlign="center"
                     color="danger"
-                    content={`This silicon has a null law datum. This isn't
+                    onClick={() => act('give_law_datum', { ref: cyborg.ref })}>{`This silicon has a null law datum. This isn't
                       supposed to ever happen! Issue report
-                      and then click this this give them one.`}
-                    onClick={() => act('give_law_datum', { ref: cyborg.ref })}
-                  />
+                      and then click this this give them one.`}</Button>
                 ) : (
                   <LawPrintout lawset={cyborg.laws} cyborg_ref={cyborg.ref} />
                 )}
@@ -203,46 +199,40 @@ export const SiliconReadout = (props: { cyborg: Silicon }) => {
                 <Stack>
                   <Stack.Item>
                     <Button
-                      icon="bullhorn"
-                      content={'Force State Laws'}
+                      startIcon="bullhorn"
                       tooltip={`Forces the silicon to state laws.
                         Only states inherent / core laws.`}
                       onClick={() =>
                         act('force_state_laws', { ref: cyborg.ref })
-                      }
-                    />
+                      }>Force State Laws</Button>
                   </Stack.Item>
                   <Stack.Item>
                     <Button
-                      icon="message"
-                      content={'Privately Announce Laws'}
+                      startIcon="message"
                       tooltip={`Displays all of the silicon's laws
                         in their chat box. Also shows to all
                         linked cyborgs for AIs.`}
                       onClick={() =>
                         act('announce_law_changes', { ref: cyborg.ref })
-                      }
-                    />
+                      }>Privately Announce Laws</Button>
                   </Stack.Item>
                   <Stack.Item>
                     <Button
-                      icon="bell"
-                      content={'"Laws Updated" Alert'}
+                      startIcon="bell"
                       tooltip={`Throws a screen alert to the silicon that their
                         laws have been updated. Also displays the laws in chat
                         and alerts deadchat.`}
                       onClick={() =>
                         act('laws_updated_alert', { ref: cyborg.ref })
-                      }
-                    />
+                      }>"Laws Updated" Alert</Button>
                   </Stack.Item>
                 </Stack>
               </Stack.Item>
             </Stack>
           </Section>
         </Collapsible>
-      </Flex.Item>
-    </Flex>
+      </Stack.Item>
+    </Stack>
   );
 };
 
@@ -258,11 +248,7 @@ export const Lawpanel = (props) => {
           title="All Silicon Laws"
           scrollable
           buttons={
-            <Button
-              icon="robot"
-              content="Logs"
-              onClick={() => act('lawchange_logs')}
-            />
+            <Button startIcon="robot" onClick={() => act('lawchange_logs')}>Logs</Button>
           }
         >
           <Stack vertical>

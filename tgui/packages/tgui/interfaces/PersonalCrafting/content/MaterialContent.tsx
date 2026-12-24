@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { Box, Stack } from 'tgui-core/components';
+import { Box, Stack } from 'tgui-modern/components';
 
 import { findIcon } from '../helpers';
 import type { CraftingData } from '../types';

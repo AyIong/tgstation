@@ -8,8 +8,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import type { NanopaintData, NanopaintFileEntry } from '../types';
 
 type NanopaintSelectDialogProps = {

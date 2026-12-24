@@ -4,12 +4,12 @@ import {
   Box,
   Button,
   Dimmer,
-  Floating,
+  Popup,
   LabeledList,
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 type NanopaintNewDialogProps = {
   minSize: number;
@@ -49,11 +49,9 @@ export const NanopaintNewDialog = (props: NanopaintNewDialogProps) => {
             </LabeledList>
           </Stack.Item>
           <Stack.Item>
-            <Floating
-              handleOpen={templatesOpen}
+            <Popup
+              isOpen={templatesOpen}
               disabled
-              placement="right"
-              preventPortal
               content={
                 <Box maxHeight="75%" overflowY="scroll">
                   {Object.entries(templateSizes).map(
@@ -82,15 +80,13 @@ export const NanopaintNewDialog = (props: NanopaintNewDialogProps) => {
                   )}
                 </Box>
               }
-            >
+              position="right">
               <Button
-                icon={templatesOpen ? 'chevron-left' : 'chevron-right'}
-                iconPosition="right"
-                onClick={() => setTemplatesOpen(!templatesOpen)}
-              >
+                endIcon={templatesOpen ? 'chevron-left' : 'chevron-right'}
+                onClick={() => setTemplatesOpen(!templatesOpen)}>
                 Template Sizes
               </Button>
-            </Floating>
+            </Popup>
           </Stack.Item>
           <Stack.Item>
             <Stack fill justify="end">

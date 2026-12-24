@@ -5,8 +5,8 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { capitalizeAll, capitalizeFirst } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { capitalizeAll, capitalizeFirst } from 'tgui-modern/string';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -75,7 +75,7 @@ export const RaptorDexContent = (props) => {
   } = data;
 
   if (!raptor_scan) {
-    return <Modal textAlign="center">No scan data present.</Modal>;
+    return <Modal.Inline textAlign="center">No scan data present.</Modal.Inline>;
   }
 
   return (

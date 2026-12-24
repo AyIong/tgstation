@@ -11,7 +11,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { ReverseJobsRu } from '../../bandastation/ru_jobs'; // BANDASTATION EDIT
 import { JOB2ICON } from '../common/JobToIcon';
@@ -63,7 +63,7 @@ export const SecurityRecordTabs = (props) => {
           <Stack.Item>
             <Button
               disabled
-              icon="plus"
+              startIcon="plus"
               tooltip="Вставьте фотографию метр-на-метр в терминал, чтобы добавить запись. Вам не нужно включать экран."
             >
               Создать
@@ -71,12 +71,10 @@ export const SecurityRecordTabs = (props) => {
           </Stack.Item>
           <Stack.Item>
             <Button.Confirm
-              content="Очистить"
               disabled={!higher_access || !station_z}
-              icon="trash"
+              startIcon="trash"
               onClick={() => act('purge_records')}
-              tooltip="Очищает всю базу данных преступников."
-            />
+              tooltip="Очищает всю базу данных преступников.">Очистить</Button.Confirm>
           </Stack.Item>
         </Stack>
       </Stack.Item>

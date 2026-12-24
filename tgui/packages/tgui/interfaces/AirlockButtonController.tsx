@@ -1,5 +1,5 @@
-import { Button, NoticeBox, Section, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, NoticeBox, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -61,7 +61,7 @@ const RetrieveButton = (props) => {
   return (
     <Button
       mt={2}
-      icon={our_door_closed ? 'lock-open' : 'lock'}
+      startIcon={our_door_closed ? 'lock-open' : 'lock'}
       color="green"
       fontSize={1.5}
       textAlign="center"

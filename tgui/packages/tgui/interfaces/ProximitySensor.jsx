@@ -1,4 +1,4 @@
-import { Button, LabeledList, Section } from 'tgui-core/components';
+import { Button, LabeledList, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -13,21 +13,19 @@ export const ProximitySensor = (props) => {
           <LabeledList>
             <LabeledList.Item label="Status">
               <Button
-                icon={scanning ? 'lock' : 'unlock'}
-                content={scanning ? 'Armed' : 'Not Armed'}
+                startIcon={scanning ? 'lock' : 'unlock'}
                 selected={scanning}
-                onClick={() => act('scanning')}
-              />
+                onClick={() => act('scanning')}>{scanning ? 'Armed' : 'Not Armed'}</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Detection Range">
               <Button
-                icon="backward"
+                startIcon="backward"
                 disabled={scanning}
                 onClick={() => act('sense', { range: -1 })}
               />{' '}
               {String(sensitivity).padStart(1, '1')}{' '}
               <Button
-                icon="forward"
+                startIcon="forward"
                 disabled={scanning}
                 onClick={() => act('sense', { range: 1 })}
               />
@@ -38,32 +36,30 @@ export const ProximitySensor = (props) => {
           title="Auto Arm"
           buttons={
             <Button
-              icon={'clock-o'}
-              content={timing ? 'Stop' : 'Start'}
+              startIcon="clock-o"
               selected={timing}
               disabled={scanning}
-              onClick={() => act('time')}
-            />
+              onClick={() => act('time')}>{timing ? 'Stop' : 'Start'}</Button>
           }
         >
           <Button
-            icon="fast-backward"
+            startIcon="fast-backward"
             disabled={scanning || timing}
             onClick={() => act('input', { adjust: -30 })}
           />
           <Button
-            icon="backward"
+            startIcon="backward"
             disabled={scanning || timing}
             onClick={() => act('input', { adjust: -1 })}
           />{' '}
           {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}{' '}
           <Button
-            icon="forward"
+            startIcon="forward"
             disabled={scanning || timing}
             onClick={() => act('input', { adjust: 1 })}
           />
           <Button
-            icon="fast-forward"
+            startIcon="fast-forward"
             disabled={scanning || timing}
             onClick={() => act('input', { adjust: 30 })}
           />

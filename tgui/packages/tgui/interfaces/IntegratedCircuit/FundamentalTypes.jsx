@@ -4,7 +4,7 @@ import {
   Input,
   NumberInput,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { BasicInput } from './BasicInput';
 import { OPTION_DROPDOWN_LARGE_CHAR_AMOUNT } from './constants';
@@ -46,36 +46,23 @@ export const FUNDAMENTAL_DATA_TYPES = {
     const { name, setValue } = props;
     return (
       <Button
-        content={name}
-        color="transparent"
-        icon="upload"
-        compact
-        onClick={() => setValue(null, { marked_atom: true })}
-      />
+        variant="transparent"
+        startIcon="upload"
+        onClick={() => setValue(null, { marked_atom: true })}>{name}</Button>
     );
   },
   datum: (props) => {
     const { name, setValue } = props;
     return (
       <Button
-        content={name}
-        color="transparent"
-        icon="upload"
-        compact
-        onClick={() => setValue(null, { marked_atom: true })}
-      />
+        variant="transparent"
+        startIcon="upload"
+        onClick={() => setValue(null, { marked_atom: true })}>{name}</Button>
     );
   },
   signal: (props) => {
     const { name, setValue } = props;
-    return (
-      <Button
-        content={name}
-        color="transparent"
-        compact
-        onClick={() => setValue()}
-      />
-    );
+    return (<Button variant="transparent" onClick={() => setValue()}>{name}</Button>);
   },
   option: (props) => {
     const { value, setValue } = props;
@@ -113,7 +100,7 @@ export const FUNDAMENTAL_DATA_TYPES = {
           <Stack.Item>
             <Button
               color={color}
-              icon="upload"
+              startIcon="upload"
               onClick={() => setValue(null, { marked_atom: true })}
             />
           </Stack.Item>

@@ -12,7 +12,7 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import type { LibraryConsoleData } from '../types';
 import { useLibraryContext } from '../useLibraryContext';
@@ -129,7 +129,7 @@ export function Upload(props) {
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="print"
+                startIcon="print"
                 onClick={() => act('print_scan', { copies })}
               >
                 Печать тиража
@@ -147,7 +147,7 @@ export function Upload(props) {
                       ' before sending your book to the newscaster!'
                 }
                 tooltipPosition="top"
-                icon="newspaper"
+                startIcon="newspaper"
                 fontSize="30px"
                 lineHeight={2}
                 textAlign="center"
@@ -160,7 +160,7 @@ export function Upload(props) {
               <Button
                 disabled={!can_db_request}
                 fluid
-                icon="server"
+                startIcon="server"
                 fontSize="30px"
                 lineHeight={2}
                 textAlign="center"
@@ -189,7 +189,7 @@ function UploadModal(props) {
   const display_category = uploadCategory || default_category;
 
   return (
-    <Modal width="650px">
+    <Modal.Inline width="650px">
       <Box fontSize="20px" pb={2}>
         Are you sure you want to upload this book to the database?
       </Box>
@@ -206,7 +206,7 @@ function UploadModal(props) {
         <Stack.Item>
           <Button
             disabled={!can_db_request}
-            icon="upload"
+            startIcon="upload"
             fontSize="18px"
             color="good"
             onClick={() => {
@@ -222,7 +222,7 @@ function UploadModal(props) {
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon="times"
+            startIcon="times"
             fontSize="18px"
             color="bad"
             onClick={() => setUploadToDB(false)}
@@ -232,6 +232,6 @@ function UploadModal(props) {
           </Button>
         </Stack.Item>
       </Stack>
-    </Modal>
+    </Modal.Inline>
   );
 }

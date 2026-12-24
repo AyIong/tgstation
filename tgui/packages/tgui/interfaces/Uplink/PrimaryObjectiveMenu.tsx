@@ -1,4 +1,4 @@
-import { Box, Button, Section, Stack } from 'tgui-core/components';
+import { Box, Button, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { ObjectiveElement } from './ObjectiveElement';
@@ -33,12 +33,10 @@ export const PrimaryObjectiveMenu = (props: PrimaryObjectiveMenuProps) => {
       {!!can_renegotiate && (
         <Box mt={3} mb={5} bold fontSize={1.2} align="center" color="white">
           <Button
-            content={'Перезаключить контракт'}
             tooltip={
               'Замените свои текущие основные задачи на пользовательские. Это действие можно совершить лишь единожды.'
             }
-            onClick={() => act('renegotiate_objectives')}
-          />
+            onClick={() => act('renegotiate_objectives')}>Перезаключить контракт</Button>
         </Box>
       )}
       <Box my={4} fontSize={0.8}>

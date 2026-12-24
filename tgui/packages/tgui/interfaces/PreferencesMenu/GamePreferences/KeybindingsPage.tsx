@@ -13,11 +13,11 @@ import {
   KeyListener,
   Stack,
   TrackOutsideClicks,
-} from 'tgui-core/components';
-import type { KeyEvent } from 'tgui-core/events';
-import { fetchRetry } from 'tgui-core/http';
-import { isEscape, KEY } from 'tgui-core/keys';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { KeyEvent } from 'tgui-modern/events';
+import { fetchRetry } from 'tgui-modern/http';
+import { isEscape, KEY } from 'tgui-modern/keys';
+import type { BooleanLike } from 'tgui-modern/react';
 import { LoadingScreen } from '../../common/LoadingScreen';
 import { Preference } from '../components/Preference';
 import type { PreferencesMenuData } from '../types';
@@ -140,14 +140,8 @@ class KeybindingButton extends Component<{
           }
         }}
         textColor={keyText === 'Пусто' ? 'grey' : undefined}
-        color={
-          !can_edit
-            ? 'transparent'
-            : keyText === 'Пусто' || !defaults || defaults.includes(keyText)
-              ? undefined
-              : 'green'
-        }
-      >
+        color={can_edit && (keyText === 'Пусто' || !defaults || defaults.includes(keyText) ? undefined : 'green')}
+        variant="transparent">
         {keyText}
       </Button>
     );

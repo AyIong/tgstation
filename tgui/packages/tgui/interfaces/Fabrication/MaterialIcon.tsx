@@ -1,5 +1,5 @@
-import { Icon } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Icon } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 const MATERIAL_ICONS: Record<string, [number, string][]> = {
   iron: [

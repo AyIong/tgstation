@@ -1,7 +1,7 @@
 import { type KeyboardEvent, useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Button, Floating, Section, Stack, Tabs } from 'tgui-core/components';
-import { exhaustiveCheck } from 'tgui-core/exhaustive';
+import { Button, Popup, Section, Stack, Tabs } from 'tgui-modern/components';
+import { exhaustiveCheck } from 'tgui-modern/exhaustive';
 
 import { PageButton } from '../components/PageButton';
 import type { PreferencesMenuData } from '../types';
@@ -49,12 +49,10 @@ function CharacterProfiles(props: ProfileProps) {
             <Stack.Item key={slot}>
               <Button
                 fluid
-                ellipsis
                 selected={slot === activeSlot}
                 onClick={() => {
                   onClick(slot);
-                }}
-              >
+                }}>
                 {profile ?? 'Новый персонаж'}
               </Button>
             </Stack.Item>
@@ -106,7 +104,9 @@ export function CharacterPreferenceWindow(props) {
                     <Tabs.Tab
                       key={page}
                       selected={selected}
-                      icon={icon}
+                      icon={{
+                        name: icon
+                      }}
                       onClick={openPage}
                       {...accessibility}
                     >
@@ -168,8 +168,7 @@ export function CharacterPreferenceWindow(props) {
 
   function CharacterSelection(props) {
     return (
-      <Floating
-        placement="bottom-end"
+      <Popup
         content={
           <CharacterProfiles
             activeSlot={data.active_slot - 1}
@@ -181,9 +180,10 @@ export function CharacterPreferenceWindow(props) {
             }}
           />
         }
-      >
-        <Button icon="user">Выбрать персонажа</Button>
-      </Floating>
+        position="bottom"
+        align="end">
+        <Button startIcon="user">Выбрать персонажа</Button>
+      </Popup>
     );
   }
 
@@ -198,7 +198,7 @@ export function CharacterPreferenceWindow(props) {
           buttons={<CharacterSelection />}
         >
           {/* BANDASTATION EDIT - Keep character tabs accessible with Background */}
-          <Tabs fluid scrollable textAlign="center">
+          <Tabs fluid textAlign="center">
             <PageButton
               icon="user"
               currentPage={currentPage}

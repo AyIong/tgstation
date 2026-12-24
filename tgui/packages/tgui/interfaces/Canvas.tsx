@@ -1,8 +1,8 @@
 import { type PropsWithChildren, type ReactNode, useState } from 'react';
-import { Box, Button, Stack } from 'tgui-core/components';
-import { clamp } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
-import { decodeHtmlEntities } from 'tgui-core/string';
+import { Box, Button, Stack } from 'tgui-modern/components';
+import { clamp } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -48,7 +48,7 @@ const ZoomButtons = ({ zoom, setZoom, pixelsPerUnit }: ZoomProps) => (
   <Stack>
     <Stack.Item>
       <Button
-        icon="search-minus"
+        startIcon="search-minus"
         tooltip="Zoom Out (Shift + Scroll Down)"
         disabled={zoom <= 1}
         onClick={() => setZoom(Math.max(1, zoom - 1 / pixelsPerUnit))}
@@ -56,7 +56,7 @@ const ZoomButtons = ({ zoom, setZoom, pixelsPerUnit }: ZoomProps) => (
     </Stack.Item>
     <Stack.Item>
       <Button
-        icon="search-plus"
+        startIcon="search-plus"
         tooltip="Zoom In (Shift + Scroll Up)"
         disabled={zoom >= 3}
         onClick={() => setZoom(Math.min(3, zoom + 1 / pixelsPerUnit))}
@@ -271,11 +271,12 @@ const FinalizedCanvas = (props: FinalizedCanvasProps) => {
               <Box italic>
                 {patron && `Sponsored by ${patron}`}
                 <Button
-                  icon="hand-holding-usd"
-                  color="transparent"
-                  iconColor="black"
-                  onClick={() => act('patronage')}
-                />
+                  startIcon={{
+                    name: 'hand-holding-usd',
+                    color: 'black'
+                  }}
+                  variant="transparent"
+                  onClick={() => act('patronage')} />
               </Box>
             </Stack.Item>
           ) : undefined}

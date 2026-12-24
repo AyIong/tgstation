@@ -12,8 +12,8 @@ import {
   Stack,
   Tabs,
   VirtualList,
-} from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -329,7 +329,7 @@ export function PersonalCrafting(props: any) {
                                       color={
                                         category === 'Blood Cult'
                                           ? 'red'
-                                          : 'default'
+                                          : 'primary'
                                       }
                                       name={getFAIcon(category, mode)}
                                     />
@@ -339,7 +339,7 @@ export function PersonalCrafting(props: any) {
                                     color={
                                       category === 'Blood Cult'
                                         ? 'red'
-                                        : 'default'
+                                        : 'primary'
                                     }
                                   >
                                     {category}
@@ -363,7 +363,6 @@ export function PersonalCrafting(props: any) {
                                         <Stack.Item key={cuisine}>
                                           <Button.Checkbox
                                             fluid
-                                            color="transparent"
                                             checked={activeFoodCuisine?.includes(
                                               cuisine,
                                             )}
@@ -375,8 +374,7 @@ export function PersonalCrafting(props: any) {
                                                 ),
                                               );
                                               setPages(1);
-                                            }}
-                                          >
+                                            }}>
                                             <Icon
                                               name={getFAIcon(cuisine, mode)}
                                               mr={1}
@@ -514,7 +512,7 @@ export function PersonalCrafting(props: any) {
                           fluid
                           lineHeight={2}
                           checked={mode === MODE.crafting}
-                          icon="hammer"
+                          startIcon="hammer"
                           style={{
                             border:
                               '2px solid ' +
@@ -537,7 +535,7 @@ export function PersonalCrafting(props: any) {
                           fluid
                           lineHeight={2}
                           checked={mode === MODE.cooking}
-                          icon="utensils"
+                          startIcon="utensils"
                           style={{
                             border:
                               '2px solid ' +

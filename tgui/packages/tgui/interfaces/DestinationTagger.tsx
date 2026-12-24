@@ -1,6 +1,6 @@
 import { sortBy } from 'es-toolkit';
 import { map } from 'es-toolkit/compat';
-import { Button, Section, Stack } from 'tgui-core/components';
+import { Button, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -29,10 +29,10 @@ const sortDestinations = (locations: string[]): DestinationInfo[] => {
     map(
       locations,
       (name, index) =>
-        ({
+        (({
           name: name.toUpperCase(),
-          sorting_id: index + 1,
-        }) as DestinationInfo,
+          sorting_id: index + 1
+        }) as DestinationInfo),
     ),
     [(dest) => dest.name],
   );

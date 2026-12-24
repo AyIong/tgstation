@@ -1,11 +1,11 @@
 import {
   Box,
   Button,
-  Flex,
+  Stack,
   LabeledList,
   NoticeBox,
   Section,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -18,17 +18,17 @@ export const NtosCivCargoHoldTerminal = (props) => {
   return (
     <NtosWindow width={580} height={375}>
       <NtosWindow.Content scrollable>
-        <Flex>
-          <Flex.Item grow>
-            <NoticeBox color={!id_inserted ? 'default' : 'blue'}>
+        <Stack>
+          <Stack.Item grow>
+            <NoticeBox color={!id_inserted ? 'primary' : 'blue'}>
               {id_inserted ? in_text : out_text}
             </NoticeBox>
             <Section
               title="Bounty Choice"
               buttons={
                 <Button
-                  icon={id_bounty_info ? 'recycle' : 'pen'}
-                  color={id_bounty_info ? 'green' : 'default'}
+                  startIcon={id_bounty_info ? 'recycle' : 'pen'}
+                  color={id_bounty_info ? 'green' : 'primary'}
                   tooltip={id_bounty_info ? 'Replace Bounty' : 'New Bounty'}
                   disabled={!id_inserted}
                   onClick={() => act('bounty')}
@@ -42,8 +42,8 @@ export const NtosCivCargoHoldTerminal = (props) => {
               </LabeledList>
             </Section>
             {picking ? <BountyPickBox /> : <BountyTextBox />}
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       </NtosWindow.Content>
     </NtosWindow>
   );
@@ -75,8 +75,8 @@ const BountyPickBox = (props) => {
   const { id_bounty_names, id_bounty_infos, id_bounty_values } = data;
   return (
     <Section title="Please Select a Bounty:" textAlign="center">
-      <Flex width="100%" wrap>
-        <Flex.Item shrink={0} grow={0.5}>
+      <Stack width="100%" wrap>
+        <Stack.Item shrink={0} grow={0.5}>
           <BountyPickButton
             bounty_name={id_bounty_names[0]}
             bounty_info={id_bounty_infos[0]}
@@ -84,8 +84,8 @@ const BountyPickBox = (props) => {
             pick_value={1}
             act={act}
           />
-        </Flex.Item>
-        <Flex.Item shrink={0} grow={0.5} px={1}>
+        </Stack.Item>
+        <Stack.Item shrink={0} grow={0.5} px={1}>
           <BountyPickButton
             bounty_name={id_bounty_names[1]}
             bounty_info={id_bounty_infos[1]}
@@ -93,8 +93,8 @@ const BountyPickBox = (props) => {
             pick_value={2}
             act={act}
           />
-        </Flex.Item>
-        <Flex.Item shrink={0} grow={0.5}>
+        </Stack.Item>
+        <Stack.Item shrink={0} grow={0.5}>
           <BountyPickButton
             bounty_name={id_bounty_names[2]}
             bounty_info={id_bounty_infos[2]}
@@ -102,8 +102,8 @@ const BountyPickBox = (props) => {
             pick_value={3}
             act={act}
           />
-        </Flex.Item>
-      </Flex>
+        </Stack.Item>
+      </Stack>
     </Section>
   );
 };

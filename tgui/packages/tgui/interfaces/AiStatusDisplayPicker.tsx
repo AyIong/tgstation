@@ -1,14 +1,6 @@
 import { useState } from 'react';
-import {
-  Box,
-  DmIcon,
-  Flex,
-  ImageButton,
-  Input,
-  Section,
-  Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, DmIcon, ImageButton, Input, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -62,9 +54,9 @@ const AiStatusDisplayPickerContent = () => {
     <Stack fill vertical>
       <Stack.Item>
         <Section title="Current Display">
-          <Flex align="center" justify="center" direction="column">
+          <Stack align="center" justify="center" direction="column">
             {current_icon && (
-              <Flex.Item mb={2}>
+              <Stack.Item mb={2}>
                 <Box
                   style={{
                     border: '2px solid #4a9eff',
@@ -80,14 +72,14 @@ const AiStatusDisplayPickerContent = () => {
                     height="64px"
                   />
                 </Box>
-              </Flex.Item>
+              </Stack.Item>
             )}
-            <Flex.Item mb={1}>
+            <Stack.Item mb={1}>
               <Box fontSize="1.4em" textAlign="center" bold color="good">
                 {current_emotion || 'No Selection'}
               </Box>
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         </Section>
       </Stack.Item>
 
@@ -141,12 +133,13 @@ const OptionsList = ({ options }: { options: StatusDisplayOption[] }) => {
       {options.map((option) => (
         <ImageButton
           key={option.name}
-          dmIcon={option.icon}
-          dmIconState={option.icon_state}
+          dmIcon={option.icon && option.icon_state ? {
+            icon: option.icon,
+            icon_state: option.icon_state
+          } : undefined}
           onClick={() => act('select_option', { option: option.name })}
           imageSize={64}
-          tooltip={option.name}
-        >
+          tooltip={option.name}>
           {option.name}
         </ImageButton>
       ))}

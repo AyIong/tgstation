@@ -9,7 +9,7 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import {
   type Budget,
@@ -79,7 +79,7 @@ export function Finance(props: {
         <Section
           title={budgets.length === 1 ? budgets[0].name : 'Финансовая сводка'}
           buttons={
-            <Button icon="clock-rotate-left" onClick={openHistory}>
+            <Button startIcon="clock-rotate-left" onClick={openHistory}>
               Операции
             </Button>
           }
@@ -127,7 +127,7 @@ export function Finance(props: {
               <Stack.Item>
                 <Button
                   className="CommandTablet__primary"
-                  icon="plus"
+                  startIcon="plus"
                   onClick={props.newOrder}
                 >
                   Новая заявка
@@ -136,12 +136,12 @@ export function Finance(props: {
               {canPay && (
                 <Stack.Item>
                   <Button
-                    icon="right-left"
+                    startIcon="right-left"
                     onClick={() => setPayment('transfer')}
                   >
                     Перевод
                   </Button>
-                  <Button icon="award" onClick={() => setPayment('bonus')}>
+                  <Button startIcon="award" onClick={() => setPayment('bonus')}>
                     Премия
                   </Button>
                 </Stack.Item>
@@ -174,7 +174,7 @@ export function Finance(props: {
             ))}
             {orderDecisions.length > 3 && (
               <Button
-                icon="list"
+                startIcon="list"
                 mt={0.5}
                 onClick={() => openOrders(undefined, true)}
               >
@@ -191,7 +191,7 @@ export function Finance(props: {
             ))}
             {taskDecisions.length > 3 && (
               <Button
-                icon="list"
+                startIcon="list"
                 mt={0.5}
                 onClick={() => openTasks(undefined, true)}
               >
@@ -260,7 +260,7 @@ function DecisionLink(props: {
     <Button
       fluid
       className="CommandTabletOps__decision"
-      color="transparent"
+      variant="transparent"
       textAlign="left"
       onClick={props.onClick}
     >
@@ -330,7 +330,7 @@ function PaymentForm(props: {
     <Section
       title={bonus ? 'Премия сотруднику' : 'Перевод средств'}
       buttons={
-        <Button icon="arrow-left" onClick={close}>
+        <Button startIcon="arrow-left" onClick={close}>
           К счетам
         </Button>
       }
@@ -424,9 +424,9 @@ function PaymentForm(props: {
       <Box mt={1}>
         <Button.Confirm
           className="CommandTablet__primary"
-          icon="check"
+          startIcon="check"
           disabled={!valid}
-          confirmContent="Подтвердить перечисление"
+          confirmedContent="Подтвердить перечисление"
           onClick={submit}
         >
           {bonus ? 'Выплатить премию' : 'Перевести'}

@@ -15,8 +15,8 @@ import {
   Slider,
   Stack,
   TextArea,
-} from 'tgui-core/components';
-import { type BooleanLike, classes } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { type BooleanLike, classes } from 'tgui-modern/react';
 
 import {
   type CharacterPreferencesData,
@@ -189,7 +189,7 @@ export function FeatureSliderInput(
       maxValue={serverData?.maximum || 100}
       step={serverData?.step || 1}
       value={value}
-      onChange={(e, value) => {
+      onChange={(value, e) => {
         handleSetValue(value);
       }}
     />

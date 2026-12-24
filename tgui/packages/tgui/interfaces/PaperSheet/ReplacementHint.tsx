@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react';
-import { Box, Button, Stack } from 'tgui-core/components';
+import { Box, Button, Stack } from 'tgui-modern/components';
 
 import type { PaperReplacement } from './types';
 
@@ -25,7 +25,7 @@ export function ReplacementHint(props: ReplacementHintProps) {
           <Stack.Item key={index} className="Paper__Hints--hint">
             <Button
               fluid
-              color="transparent"
+              variant="transparent"
               className="Paper__Hints--button"
               selected={index === selectedHintButtonId}
               onClick={() => onHintButtonClick(value.key)}

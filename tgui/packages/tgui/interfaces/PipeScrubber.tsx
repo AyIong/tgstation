@@ -6,10 +6,10 @@ import {
   RoundGauge,
   Section,
   Tooltip,
-} from 'tgui-core/components';
-import { formatSiUnit } from 'tgui-core/format';
-import { toFixed } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { formatSiUnit } from 'tgui-modern/format';
+import { toFixed } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { getGasLabel } from '../constants';
@@ -66,7 +66,7 @@ export const PipeScrubber = (props) => {
           buttons={
             !!hasHypernobCrystal && (
               <Button
-                icon={reactionSuppressionEnabled ? 'snowflake' : 'times'}
+                startIcon={reactionSuppressionEnabled ? 'snowflake' : 'times'}
                 selected={reactionSuppressionEnabled}
                 onClick={() => act('reaction_suppression')}
               >
@@ -128,7 +128,7 @@ export const PipeScrubber = (props) => {
                 width={6}
                 lineHeight={2}
                 fontSize="18px"
-                icon="power-off"
+                startIcon="power-off"
                 selected={on}
                 onClick={() => act('power')}
               >
@@ -152,15 +152,13 @@ export const PipeScrubber = (props) => {
                 {filterTypes.map((filter) => (
                   <Button
                     key={filter.id}
-                    icon={filter.enabled ? 'check-square-o' : 'square-o'}
-                    content={getGasLabel(filter.gasId, filter.gasName)}
+                    startIcon={filter.enabled ? 'check-square-o' : 'square-o'}
                     selected={filter.enabled}
                     onClick={() =>
                       act('toggle_filter', {
                         val: filter.gasId,
                       })
-                    }
-                  />
+                    }>{getGasLabel(filter.gasId, filter.gasName)}</Button>
                 ))}
               </Section>
             </>

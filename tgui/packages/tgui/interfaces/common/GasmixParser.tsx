@@ -1,4 +1,4 @@
-import { Box, Button, LabeledList, Stack } from 'tgui-core/components';
+import { Box, Button, LabeledList, Stack } from 'tgui-modern/components';
 
 type GasEntry = [string, string, number]; // ID, name, and amount.
 
@@ -79,10 +79,7 @@ export const GasmixParser = (props: GasmixParserProps) => {
               <LabeledList.Item
                 label={
                   temperatureOnClick ? (
-                    <Button
-                      content={'Temperature'}
-                      onClick={() => temperatureOnClick()}
-                    />
+                    <Button onClick={() => temperatureOnClick()}>Temperature</Button>
                   ) : (
                     'Temperature'
                   )
@@ -93,10 +90,7 @@ export const GasmixParser = (props: GasmixParserProps) => {
               <LabeledList.Item
                 label={
                   volumeOnClick ? (
-                    <Button
-                      content={'Volume'}
-                      onClick={() => volumeOnClick()}
-                    />
+                    <Button onClick={() => volumeOnClick()}>Volume</Button>
                   ) : (
                     'Volume'
                   )
@@ -107,10 +101,7 @@ export const GasmixParser = (props: GasmixParserProps) => {
               <LabeledList.Item
                 label={
                   pressureOnClick ? (
-                    <Button
-                      content={'Pressure'}
-                      onClick={() => pressureOnClick()}
-                    />
+                    <Button onClick={() => pressureOnClick()}>Pressure</Button>
                   ) : (
                     'Pressure'
                   )

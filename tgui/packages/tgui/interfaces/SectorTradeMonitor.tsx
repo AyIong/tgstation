@@ -1,7 +1,7 @@
 import { type ReactNode, useId, useMemo, useRef, useState } from 'react';
-import { DmIcon, Icon } from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
-import { decodeHtmlEntities } from 'tgui-core/string';
+import { DmIcon, Icon } from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {

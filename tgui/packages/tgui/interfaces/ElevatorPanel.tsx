@@ -6,9 +6,9 @@ import {
   Icon,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { clamp } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { clamp } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -82,12 +82,10 @@ export const ElevatorPanel = (props) => {
                       fontWeight="bold"
                       fontSize="14px"
                       fluid
-                      ellipsis
                       textAlign="left"
-                      icon="circle"
+                      startIcon="circle"
                       disabled={floor.z_level === current_floor}
-                      onClick={() => act('move_lift', { z: floor.z_level })}
-                    >
+                      onClick={() => act('move_lift', { z: floor.z_level })}>
                       {floor.name}
                     </Button>
                   </Stack.Item>
@@ -100,7 +98,7 @@ export const ElevatorPanel = (props) => {
               {doors_open ? (
                 <Button
                   width="65%"
-                  icon="door-closed"
+                  startIcon="door-closed"
                   tooltip={
                     'Closes all elevator doors, except \
                     those on the level of the elevator.'
@@ -112,7 +110,7 @@ export const ElevatorPanel = (props) => {
               ) : (
                 <Button
                   width="65%"
-                  icon="door-open"
+                  startIcon="door-open"
                   disabled={!is_emergency}
                   color={'bad'}
                   tooltip={
@@ -151,7 +149,7 @@ const MovingDimmer = () => {
     <Dimmer>
       <Stack vertical align="center">
         <Stack.Item>
-          <Icon size={8} name="spinner" spin />
+          <Icon size={8} name="spinner" animation="spin" />
         </Stack.Item>
         <Stack.Item fontSize="16px">Moving...</Stack.Item>
       </Stack>

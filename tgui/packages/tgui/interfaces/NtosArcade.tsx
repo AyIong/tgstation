@@ -8,8 +8,8 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -123,7 +123,7 @@ function BottomButtons(props) {
   return (
     <>
       <Button
-        icon="fist-raised"
+        startIcon="fist-raised"
         tooltip="Go in for the kill!"
         tooltipPosition="top"
         disabled={!GameActive || !!PauseState}
@@ -132,7 +132,7 @@ function BottomButtons(props) {
         Attack!
       </Button>
       <Button
-        icon="band-aid"
+        startIcon="band-aid"
         tooltip="Heal yourself!"
         tooltipPosition="top"
         disabled={!GameActive || !!PauseState}
@@ -141,7 +141,7 @@ function BottomButtons(props) {
         Heal!
       </Button>
       <Button
-        icon="magic"
+        startIcon="magic"
         tooltip="Recharge your magic!"
         tooltipPosition="top"
         disabled={!GameActive || !!PauseState}
@@ -152,7 +152,7 @@ function BottomButtons(props) {
 
       <Box>
         <Button
-          icon="sync-alt"
+          startIcon="sync-alt"
           tooltip="One more game couldn't hurt."
           tooltipPosition="top"
           disabled={!!GameActive}
@@ -161,7 +161,7 @@ function BottomButtons(props) {
           Begin Game
         </Button>
         <Button
-          icon="ticket-alt"
+          startIcon="ticket-alt"
           tooltip="Claim at your local Arcade Computer for Prizes!"
           tooltipPosition="top"
           disabled={!!GameActive}

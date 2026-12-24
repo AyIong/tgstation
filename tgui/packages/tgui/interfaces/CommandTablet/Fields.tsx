@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect } from 'react';
-import { Box, Button, Dropdown, Input, Section } from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
+import { Box, Button, Dropdown, Input, Section } from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
 import { useBackend } from '../../backend';
 import type { CrewMember, Entry } from './data';
 
@@ -19,7 +19,7 @@ export function LoadDetails(props: {
     <Section
       title={page === 'orders' ? 'Загрузка заявки…' : 'Загрузка поручения…'}
       buttons={
-        <Button icon="arrow-left" onClick={close}>
+        <Button startIcon="arrow-left" onClick={close}>
           Назад
         </Button>
       }
@@ -63,10 +63,10 @@ export function EntrySelect(props: {
       </select>
     );
   }
+  // TODO(tgui-modern): Dropdown: `fluid` removed, but `width` is already set; check the width.
   return (
     <Dropdown
       displayText={selected?.name}
-      fluid
       options={options.map((entry) => ({
         value: entry.id,
         displayText: entry.name,
@@ -74,9 +74,7 @@ export function EntrySelect(props: {
       selected={value || null}
       onSelected={onChange}
       placeholder={placeholder}
-      searchInput
-      width="100%"
-    />
+      width="100%" />
   );
 }
 
@@ -100,7 +98,7 @@ export function StatusGroups<T>(props: {
           {...buttonState()}
           fluid
           aria-expanded={!collapsed[title]}
-          icon={collapsed[title] ? 'chevron-right' : 'chevron-down'}
+          startIcon={collapsed[title] ? 'chevron-right' : 'chevron-down'}
           onClick={() => onChange({ ...collapsed, [title]: !collapsed[title] })}
         >
           <b>{title}</b> · {items.length}

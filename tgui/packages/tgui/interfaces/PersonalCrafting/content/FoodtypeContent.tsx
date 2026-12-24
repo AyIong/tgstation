@@ -1,4 +1,4 @@
-import { Icon, Stack } from 'tgui-core/components';
+import { Icon, Stack } from 'tgui-modern/components';
 
 import { TYPE_ICONS, TYPE_NAMES } from '../constants';
 import type { Diet } from '../types';

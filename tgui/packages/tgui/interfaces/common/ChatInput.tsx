@@ -7,9 +7,9 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Stack } from 'tgui-core/components';
-import { KEY } from 'tgui-core/keys';
-import { classes } from 'tgui-core/react';
+import { Stack } from 'tgui-modern/components';
+import { KEY } from 'tgui-modern/keys';
+import { classes } from 'tgui-modern/react';
 
 type ChatInputProps = {
   /** Custom css classes */

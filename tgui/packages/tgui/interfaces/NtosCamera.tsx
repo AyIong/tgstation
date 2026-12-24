@@ -7,8 +7,8 @@ import {
   Slider,
   Stack,
   TextArea,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
 
@@ -165,7 +165,7 @@ export const NtosCameraContent = (props) => {
           minValue={minSize}
           maxValue={maxSize}
           step={1}
-          onChange={(e, value) =>
+          onChange={(value, e) =>
             act('adjustWidth', {
               value: value,
             })
@@ -182,7 +182,7 @@ export const NtosCameraContent = (props) => {
           minValue={minSize}
           maxValue={maxSize}
           step={1}
-          onChange={(e, value) =>
+          onChange={(value, e) =>
             act('adjustHeight', {
               value: value,
             })

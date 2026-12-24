@@ -7,9 +7,9 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
-import { toTitleCase } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
+import { toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../../backend';
 import { getConditionColor, numberToDays } from './helpers';
@@ -23,7 +23,7 @@ export function Subject(props) {
   const [showCkey, setShowCkey] = useState(false);
 
   return (
-    <Modal p={1} style={{ width: '80vw' }}>
+    <Modal.Inline p={1} style={{ width: '80vw' }}>
       <Section
         title={showCkey ? subject?.ckey : subject?.key}
         buttons={
@@ -34,7 +34,7 @@ export function Subject(props) {
             <Stack.Item>
               <Button
                 tooltip={showCkey ? 'Показать CKEY' : 'Показать KEY'}
-                icon={'eye'}
+                startIcon="eye"
                 selected={showCkey}
                 onClick={() => setShowCkey(!showCkey)}
               />
@@ -42,7 +42,7 @@ export function Subject(props) {
             <Stack.Item>
               <Button
                 color="red"
-                icon="times"
+                startIcon="times"
                 onClick={() => {
                   act('hide_more_info');
                   setSubjectRef(null);
@@ -57,7 +57,7 @@ export function Subject(props) {
       <Section>
         <SubjectInfoActions subjectRef={subjectRef} />
       </Section>
-    </Modal>
+    </Modal.Inline>
   );
 }
 
@@ -153,11 +153,11 @@ function SubjectInfoList(props) {
             label="IP пользователя"
             buttons={
               <Button
-                icon="copy"
+                startIcon="copy"
                 tooltip="Скопировать IP"
-                tooltipPosition="top-end"
                 onClick={() => copyToClipboard(subject.accountIp || localHost)}
-              />
+                tooltipPosition="top"
+                tooltipAlign="end" />
             }
           >
             <span
@@ -207,7 +207,7 @@ function SubjectInfoActions(props) {
       <Stack.Item>
         <Button
           color="purple"
-          icon="phone"
+          startIcon="phone"
           tooltip="Голос в голове"
           onClick={() => act('subtlepm', { ref: subjectRef })}
         />
@@ -215,7 +215,7 @@ function SubjectInfoActions(props) {
       <Stack.Item>
         <Button
           color="red"
-          icon="hand-fist"
+          startIcon="hand-fist"
           tooltip="Наказать"
           onClick={() => act('smite', { ref: subjectRef })}
         />
@@ -223,7 +223,7 @@ function SubjectInfoActions(props) {
       <Stack.Item>
         <Button
           color="blue"
-          icon="scroll"
+          startIcon="scroll"
           tooltip="Логи"
           onClick={() => act('logs', { ref: subjectRef })}
         />
@@ -231,7 +231,7 @@ function SubjectInfoActions(props) {
       <Stack.Item>
         <Button
           color="grey"
-          icon="ghost"
+          startIcon="ghost"
           tooltip="Наблюдать"
           onClick={() => act('follow', { ref: subjectRef })}
         />

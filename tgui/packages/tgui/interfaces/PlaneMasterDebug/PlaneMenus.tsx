@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Dropdown, Modal, Section, Stack } from 'tgui-core/components';
+import { Button, Dropdown, Modal, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { BlendModes, type Plane } from './types';
@@ -45,13 +45,13 @@ function AddConnectionModal() {
     .map((a) => a.name);
 
   return (
-    <Modal p={1}>
+    <Modal.Inline p={1}>
       <Section
         fill
         title={`Add relay from ${currentPlane.name}`}
         buttons={
           <Button
-            icon="close"
+            startIcon="close"
             color="bad"
             onClick={() => {
               setConnectionOpen(false);
@@ -101,14 +101,14 @@ function AddConnectionModal() {
           </Stack.Item>
         </Stack>
       </Section>
-    </Modal>
+    </Modal.Inline>
   );
 }
 
 function InfoModal() {
   const { setInfoOpen } = usePlaneDebugContext();
   return (
-    <Modal
+    <Modal.Inline
       position="absolute"
       top="100px"
       right="180px"
@@ -121,7 +121,7 @@ function InfoModal() {
         title="Information Panel"
         buttons={
           <Button
-            icon="times"
+            startIcon="times"
             tooltip="Close"
             onClick={() => setInfoOpen(false)}
           />
@@ -238,6 +238,6 @@ function InfoModal() {
         each plane by clicking on the little button in their top right. <br />
         <br />
       </Section>
-    </Modal>
+    </Modal.Inline>
   );
 }

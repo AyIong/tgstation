@@ -16,8 +16,8 @@ import {
   Stack,
   Tabs,
   Tooltip,
-} from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
+} from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
 
 import { useBackend, useSharedState } from '../../backend';
 import { LoadingScreen } from '../common/LoadingScreen';
@@ -188,12 +188,12 @@ function CatalogTabs(props: CatalogTabsProps & Props) {
         {!express && (
           <Button
             fluid
-            color={self_paid ? 'caution' : 'transparent'}
-            icon={self_paid ? 'check-square-o' : 'square-o'}
+            color={self_paid && 'caution'}
+            variant="transparent"
+            startIcon={self_paid ? 'check-square-o' : 'square-o'}
             onClick={() => act('toggleprivate')}
             tooltip="Use your own funds to purchase items."
-            tooltipPosition="top"
-          >
+            tooltipPosition="top">
             Buy Privately
           </Button>
         )}
@@ -257,15 +257,17 @@ function CatalogList(props: CatalogListProps) {
           <ImageButton
             key={pack.id}
             fluid
-            dmIcon={pack.first_item_icon}
-            dmIconState={pack.first_item_icon_state}
+            dmIcon={pack.first_item_icon && pack.first_item_icon_state ? {
+              icon: pack.first_item_icon,
+              icon_state: pack.first_item_icon_state
+            } : undefined}
             imageSize={32}
             color={color}
             disabled={amount >= max_order}
             buttonsAlt={
               <Button
-                color="transparent"
-                icon="info"
+                variant="transparent"
+                startIcon="info"
                 onClick={() => openContents(pack.name)}
               />
             }
@@ -273,8 +275,7 @@ function CatalogList(props: CatalogListProps) {
               act('add', {
                 id: pack.id,
               })
-            }
-          >
+            }>
             <Stack fill textAlign="right">
               <Stack.Item grow textAlign="left">
                 {pack.name}
@@ -332,7 +333,7 @@ function CatalogPackInfo(props: CatalogContentsProps) {
   const contains = pack?.contains;
 
   return (
-    <Modal p={1} width="50vw" height="50vh">
+    <Modal.Inline p={1} width="50vw" height="50vh">
       <Stack fill vertical>
         <Stack.Item>
           <Section
@@ -340,7 +341,7 @@ function CatalogPackInfo(props: CatalogContentsProps) {
             title={name}
             buttons={
               <Button
-                icon="close"
+                startIcon="close"
                 color="bad"
                 onClick={() => closeContents('')}
               />
@@ -356,8 +357,10 @@ function CatalogPackInfo(props: CatalogContentsProps) {
                 <ImageButton
                   key={item.name}
                   fluid
-                  dmIcon={item.icon}
-                  dmIconState={item.icon_state}
+                  dmIcon={item.icon && item.icon_state ? {
+                    icon: item.icon,
+                    icon_state: item.icon_state
+                  } : undefined}
                   buttonsAlt={
                     !!item.amount && (
                       <Stack.Item backgroundColor="rgba(255, 255, 255, 0.1">
@@ -365,8 +368,7 @@ function CatalogPackInfo(props: CatalogContentsProps) {
                       </Stack.Item>
                     )
                   }
-                  imageSize={32}
-                >
+                  imageSize={32}>
                   <Stack fill>
                     <Stack.Item textAlign="left">{item.name}</Stack.Item>
                   </Stack>
@@ -386,6 +388,6 @@ function CatalogPackInfo(props: CatalogContentsProps) {
           </Section>
         </Stack.Item>
       </Stack>
-    </Modal>
+    </Modal.Inline>
   );
 }

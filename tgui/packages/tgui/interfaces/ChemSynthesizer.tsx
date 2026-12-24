@@ -1,5 +1,5 @@
-import { Box, Button, Section } from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+import { Box, Button, Section } from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -27,32 +27,28 @@ export const ChemSynthesizer = (props) => {
           <Box>
             {possible_amounts.map((possible_amount) => (
               <Button
-                icon="plus"
+                startIcon="plus"
                 key={toFixed(possible_amount, 0)}
-                content={toFixed(possible_amount, 0)}
                 selected={possible_amount === amount}
                 onClick={() =>
                   act('amount', {
                     target: possible_amount,
                   })
-                }
-              />
+                }>{toFixed(possible_amount, 0)}</Button>
             ))}
           </Box>
           <Box mt={1}>
             {chemicals.map((chemical) => (
               <Button
                 key={chemical.id}
-                icon="tint"
-                content={chemical.title}
+                startIcon="tint"
                 width="129px"
                 selected={chemical.id === current_reagent}
                 onClick={() =>
                   act('select', {
                     reagent: chemical.id,
                   })
-                }
-              />
+                }>{chemical.title}</Button>
             ))}
           </Box>
         </Section>

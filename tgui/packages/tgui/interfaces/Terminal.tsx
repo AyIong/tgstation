@@ -1,4 +1,4 @@
-import { Box, NoticeBox } from 'tgui-core/components';
+import { Box, NoticeBox } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

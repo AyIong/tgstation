@@ -6,8 +6,8 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { formatSiUnit } from 'tgui-core/format';
+} from 'tgui-modern/components';
+import { formatSiUnit } from 'tgui-modern/format';
 
 import { useBackend } from '../../backend';
 import { useSharedState } from '../../backend';
@@ -63,14 +63,14 @@ export const Content = (props) => {
               buttons={
                 <>
                   <Button
-                    icon="edit"
+                    startIcon="edit"
                     tooltip="Rename"
                     tooltipPosition="left"
                     onClick={() => act('changename')}
                   />
                   {!diagnostic_status && (
                     <Button
-                      icon="tachograph-digital"
+                      startIcon="tachograph-digital"
                       color="violet"
                       tooltip="Diagnostic"
                       tooltipPosition="left"
@@ -100,28 +100,26 @@ export const Content = (props) => {
                     <DNALock />
                     <LabeledList.Item label="ID Lock">
                       <Button
-                        icon={id_lock ? 'lock' : 'lock-open'}
-                        content={id_lock ? 'Enabled' : 'Disabled'}
+                        startIcon={id_lock ? 'lock' : 'lock-open'}
                         tooltipPosition="top"
                         onClick={() => {
                           editAccess(false);
                           act('toggle_id_lock');
                         }}
-                        selected={id_lock}
-                      />
+                        selected={id_lock}>{id_lock ? 'Enabled' : 'Disabled'}</Button>
                       {!!id_lock && (
                         <>
                           <Button
                             tooltip="Edit Access"
                             tooltipPosition="top"
-                            icon="id-card-o"
+                            startIcon="id-card-o"
                             onClick={() => editAccess(!edit_access)}
                             selected={edit_access}
                           />
                           <Button
                             tooltip={one_access ? 'Require Any' : 'Require All'}
                             tooltipPosition="top"
-                            icon={one_access ? 'check' : 'check-double'}
+                            startIcon={one_access ? 'check' : 'check-double'}
                             onClick={() => act('one_access')}
                           />
                         </>
@@ -228,12 +226,10 @@ const LightsBar = (props) => {
   return (
     <LabeledList.Item label="Lights">
       <Button
-        icon="lightbulb"
-        content={lights_on ? 'On' : 'Off'}
+        startIcon="lightbulb"
         selected={lights_on}
         disabled={!has_lights || !power_max || !power_level}
-        onClick={() => act('toggle_lights')}
-      />
+        onClick={() => act('toggle_lights')}>{lights_on ? 'On' : 'Off'}</Button>
     </LabeledList.Item>
   );
 };
@@ -264,6 +260,7 @@ const CabinSeal = (props) => {
   const pressure_hazard =
     cabin_pressure < cabin_pressure_hazard_min ||
     cabin_pressure > cabin_pressure_hazard_max;
+  // TODO(tgui-modern): Button: dynamic `color` contains "transparent"; use variant="transparent" instead.
   return (
     <LabeledList.Item
       label="Cabin Air"
@@ -278,7 +275,7 @@ const CabinSeal = (props) => {
                     ? 'average'
                     : 'transparent'
               }
-              icon="temperature-low"
+              startIcon="temperature-low"
               tooltipPosition="top"
               tooltip={`Air temperature: ${cabin_temp}°C`}
             />
@@ -290,7 +287,7 @@ const CabinSeal = (props) => {
                     ? 'average'
                     : 'transparent'
               }
-              icon="gauge-high"
+              startIcon="gauge-high"
               tooltipPosition="top"
               tooltip={`Air pressure: ${cabin_pressure} kPa`}
             />
@@ -299,12 +296,10 @@ const CabinSeal = (props) => {
       }
     >
       <Button
-        icon={cabin_sealed ? 'mask-ventilator' : 'wind'}
-        content={cabin_sealed ? 'Sealed' : 'Exposed'}
+        startIcon={cabin_sealed ? 'mask-ventilator' : 'wind'}
         disabled={!enclosed}
         onClick={() => act('toggle_cabin_seal')}
-        selected={cabin_sealed}
-      />
+        selected={cabin_sealed}>{cabin_sealed ? 'Sealed' : 'Exposed'}</Button>
     </LabeledList.Item>
   );
 };
@@ -316,23 +311,21 @@ const DNALock = (props) => {
     <LabeledList.Item label="DNA Lock">
       <Button
         onClick={() => act('dna_lock')}
-        icon="syringe"
-        content={dna_lock ? 'Enabled' : 'Unset'}
+        startIcon="syringe"
         tooltip="Set new DNA key"
         selected={!!dna_lock}
-        tooltipPosition="top"
-      />
+        tooltipPosition="top">{dna_lock ? 'Enabled' : 'Unset'}</Button>
       {!!dna_lock && (
         <>
           <Button
-            icon="key"
+            startIcon="key"
             tooltip={`Key enzyme: ${dna_lock}`}
             tooltipPosition="top"
             disabled={!dna_lock}
           />
           <Button
             onClick={() => act('reset_dna')}
-            icon="ban"
+            startIcon="ban"
             tooltip="Reset DNA lock"
             tooltipPosition="top"
             disabled={!dna_lock}

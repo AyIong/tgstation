@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Button, NoticeBox, Section, Stack } from 'tgui-core/components';
+import { Button, NoticeBox, Section, Stack } from 'tgui-modern/components';
 
 import { DOOR_JACK, HOST_SCAN, PHOTO_MODE, SOFTWARE_DESC } from './constants';
 import type { PaiData } from './types';
@@ -74,7 +74,7 @@ function SoftwareButtons(props: SoftwareButtonsProps) {
         <>
           <Button
             disabled={!!door_jack}
-            icon="plug"
+            startIcon="plug"
             onClick={() => act(currentSelection, { mode: DOOR_JACK.Cable })}
             tooltip="Drops a cable. Insert into a compatible airlock."
           >
@@ -83,7 +83,7 @@ function SoftwareButtons(props: SoftwareButtonsProps) {
           <Button
             color="bad"
             disabled={!door_jack}
-            icon="door-open"
+            startIcon="door-open"
             onClick={() => act(currentSelection, { mode: DOOR_JACK.Hack })}
             tooltip="Begins overriding the airlock security protocols."
           >
@@ -91,7 +91,7 @@ function SoftwareButtons(props: SoftwareButtonsProps) {
           </Button>
           <Button
             disabled={!door_jack}
-            icon="unlink"
+            startIcon="unlink"
             onClick={() => act(currentSelection, { mode: DOOR_JACK.Cancel })}
           >
             Cancel
@@ -102,7 +102,7 @@ function SoftwareButtons(props: SoftwareButtonsProps) {
       return (
         <>
           <Button
-            icon="hand-holding-heart"
+            startIcon="hand-holding-heart"
             onClick={() => act(currentSelection, { mode: HOST_SCAN.Target })}
             tooltip="Must be held or scooped up to scan."
           >
@@ -110,7 +110,7 @@ function SoftwareButtons(props: SoftwareButtonsProps) {
           </Button>
           <Button
             disabled={!master_name}
-            icon="user-cog"
+            startIcon="user-cog"
             onClick={() => act(currentSelection, { mode: HOST_SCAN.Master })}
             tooltip="Scans any bound masters."
           >
@@ -122,21 +122,21 @@ function SoftwareButtons(props: SoftwareButtonsProps) {
       return (
         <>
           <Button
-            icon="camera-retro"
+            startIcon="camera-retro"
             onClick={() => act(currentSelection, { mode: PHOTO_MODE.Camera })}
             tooltip="Toggles the camera. Click an area to take a photo."
           >
             Camera
           </Button>
           <Button
-            icon="print"
+            startIcon="print"
             onClick={() => act(currentSelection, { mode: PHOTO_MODE.Printer })}
             tooltip="Gives a list of stored photos."
           >
             Printer
           </Button>
           <Button
-            icon="search-plus"
+            startIcon="search-plus"
             onClick={() => act(currentSelection, { mode: PHOTO_MODE.Zoom })}
             tooltip="Adjusts zoom level on future photographs."
           >
@@ -147,7 +147,7 @@ function SoftwareButtons(props: SoftwareButtonsProps) {
     case 'Universal Translator':
       return (
         <Button
-          icon="download"
+          startIcon="download"
           onClick={() => act(currentSelection)}
           disabled={!!languages}
         >
@@ -157,12 +157,11 @@ function SoftwareButtons(props: SoftwareButtonsProps) {
     default:
       return (
         <Button
-          icon="power-off"
+          startIcon="power-off"
           onClick={() => act(currentSelection)}
           tooltip="Attempts to enable the module."
-        >
-          Toggle
-        </Button>
+        >Toggle
+                  </Button>
       );
   }
 }

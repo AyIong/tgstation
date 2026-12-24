@@ -1,4 +1,4 @@
-import { Icon, Stack, Tooltip } from 'tgui-core/components';
+import { Icon, Stack, Tooltip } from 'tgui-modern/components';
 
 export function ShowPing(props) {
   const { user } = props;
@@ -6,14 +6,14 @@ export function ShowPing(props) {
 
   return (
     <Stack wrap>
-      <Tooltip content="Текущий пинг" position="bottom-end">
+      <Tooltip content="Текущий пинг" position="bottom" align="end">
         <Stack.Item color="green">
           <Icon mr={1} name="clock-rotate-left" />
           {ping ? `${Math.round(ping.lastPing)}ms` : <Icon name="infinity" />}
         </Stack.Item>
       </Tooltip>
       <Stack.Divider />
-      <Tooltip content="Средний пинг" position="bottom-end">
+      <Tooltip content="Средний пинг" position="bottom" align="end">
         <Stack.Item color="orange">
           <Icon mr={1} name="chart-simple" />
           {ping ? `${Math.round(ping.avgPing)}ms` : <Icon name="infinity" />}

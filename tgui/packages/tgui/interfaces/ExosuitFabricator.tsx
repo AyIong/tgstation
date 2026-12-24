@@ -5,8 +5,8 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import { type BooleanLike, classes } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { type BooleanLike, classes } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -54,7 +54,7 @@ export const ExosuitFabricator = (props) => {
                   )}
                   categoryButtons={(category) => (
                     <Button
-                      color={'transparent'}
+                      variant="transparent"
                       onClick={() => {
                         act('build', {
                           designs: category.children.map(
@@ -222,24 +222,18 @@ const Queue = (props: QueueProps) => {
                 <Button.Confirm
                   disabled={!queue.length}
                   color="bad"
-                  icon="minus-circle"
-                  content="Очистить очередь"
-                  onClick={() => act('clear_queue')}
-                />
+                  startIcon="minus-circle"
+                  onClick={() => act('clear_queue')}>Очистить очередь</Button.Confirm>
                 {(!!processing && (
                   <Button
                     disabled={!queue.length}
-                    content="Остановить"
-                    icon="stop"
-                    onClick={() => act('stop_queue')}
-                  />
+                    startIcon="stop"
+                    onClick={() => act('stop_queue')}>Остановить</Button>
                 )) || (
                   <Button
                     disabled={!queue.length}
-                    content="Начать сборку"
-                    icon="play"
-                    onClick={() => act('build_queue')}
-                  />
+                    startIcon="play"
+                    onClick={() => act('build_queue')}>Начать сборку</Button>
                 )}
               </>
             }

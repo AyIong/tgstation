@@ -5,8 +5,8 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { createSearch } from 'tgui-modern/string';
 
 import { useBackend, useSharedState } from '../../backend';
 import { Window } from '../../layouts';
@@ -137,14 +137,18 @@ function TitleActions(props) {
       <Stack.Item grow>
         <Tabs m={-1}>
           <Tabs.Tab
-            icon="table"
+            icon={{
+              name: 'table'
+            }}
             selected={tab === 'List'}
             onClick={() => setTab('List')}
           >
             List
           </Tabs.Tab>
           <Tabs.Tab
-            icon="map"
+            icon={{
+              name: 'map'
+            }}
             selected={tab === 'Map'}
             onClick={() => setTab('Map')}
           >
@@ -163,12 +167,12 @@ function TitleActions(props) {
       {tab === 'Map' && (
         <Stack.Item>
           <Button
-            icon="wheelchair-move"
+            startIcon="wheelchair-move"
             tooltip="Показывать только глав"
-            tooltipPosition="bottom-end"
             selected={headsOnly}
             onClick={() => setHeadsOnly(!headsOnly)}
-          />
+            tooltipPosition="bottom"
+            tooltipAlign="end" />
         </Stack.Item>
       )}
       {tab === 'List' && (
@@ -182,7 +186,7 @@ function TitleActions(props) {
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon={sortAsc ? 'arrow-down-short-wide' : 'arrow-down-wide-short'}
+              startIcon={sortAsc ? 'arrow-down-short-wide' : 'arrow-down-wide-short'}
               onClick={() => setSortAsc(!sortAsc)}
             />
           </Stack.Item>

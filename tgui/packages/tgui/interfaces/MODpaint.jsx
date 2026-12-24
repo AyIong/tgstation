@@ -1,13 +1,5 @@
-import {
-  Box,
-  Button,
-  ByondUi,
-  Flex,
-  Section,
-  Slider,
-  Stack,
-} from 'tgui-core/components';
-import { capitalize } from 'tgui-core/string';
+import { Box, Button, ByondUi, Section, Slider, Stack } from 'tgui-modern/components';
+import { capitalize } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -71,13 +63,13 @@ export const MODpaint = (props) => {
                 title={`${displayText(prefixes[row])} turns to:`}
               >
                 {[0, 1, 2].map((col) => (
-                  <Flex key={col}>
-                    <Flex.Item align="left" width="30%">
+                  <Stack key={col}>
+                    <Stack.Item align="left" width="30%">
                       <Box inline textColor="label">
                         {`${displayText(prefixes[col])}:`}
                       </Box>
-                    </Flex.Item>
-                    <Flex.Item align="right" width="70%">
+                    </Stack.Item>
+                    <Stack.Item align="right" width="70%">
                       <Slider
                         inline
                         textAlign="right"
@@ -85,16 +77,14 @@ export const MODpaint = (props) => {
                         minValue={0}
                         maxValue={125}
                         step={1}
-                        stepPixelSize={0.75}
                         format={(value) => `${value}%`}
-                        onChange={(e, value) => {
+                        onChange={(value, e) => {
                           const retColor = currentColor;
                           retColor[row * 4 + col] = value / 100;
                           act('transition_color', { color: retColor });
-                        }}
-                      />
-                    </Flex.Item>
-                  </Flex>
+                        }} />
+                    </Stack.Item>
+                  </Stack>
                 ))}
               </Section>
             ))}
@@ -121,7 +111,7 @@ export const MODpaint = (props) => {
               <Button
                 height="50px"
                 width="50px"
-                icon="question"
+                startIcon="question"
                 color="average"
                 tooltipPosition="top"
                 tooltip="This is a color matrix. Think of it as editing the image in 3 layers, red, green, and blue, rather than editing the final image like with RGB."
@@ -129,7 +119,7 @@ export const MODpaint = (props) => {
               <Button
                 height="50px"
                 width="50px"
-                icon="check"
+                startIcon="check"
                 color="good"
                 tooltipPosition="top"
                 tooltip="Confirm changes!"

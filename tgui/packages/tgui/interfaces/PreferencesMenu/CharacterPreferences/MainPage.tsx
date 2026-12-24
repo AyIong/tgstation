@@ -5,12 +5,12 @@ import { useBackend } from 'tgui/backend';
 import { sendAct } from 'tgui/events/act';
 import {
   Button,
-  Floating,
+  Popup,
   Icon,
   ImageButton,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import {
   ChoicedSelection,
   MainFeatureButton,
@@ -51,13 +51,13 @@ function CharacterControls(props: CharacterControlsProps) {
   return (
     <Stack className="PreferencesMenu__CharacterControls">
       <Button
-        icon="undo"
+        startIcon="undo"
         tooltip="Повернуть"
         tooltipPosition="top"
         onClick={props.handleRotate}
       />
       <Button
-        icon="paw"
+        startIcon="paw"
         tooltip="Вид"
         tooltipPosition="top"
         onClick={props.handleOpenSpecies}
@@ -66,14 +66,14 @@ function CharacterControls(props: CharacterControlsProps) {
         <GenderButton gender={props.gender} handleSetGender={props.setGender} />
       )}
       <Button
-        icon="robot"
+        startIcon="robot"
         tooltip="Модификации тела"
         tooltipPosition="top"
         onClick={() => props.handleOpenAugmentations()}
       />
       <Button
         color="red"
-        icon="trash"
+        startIcon="trash"
         tooltip="Удалить персонажа"
         tooltipPosition="top"
         disabled={!props.canDeleteCharacter}
@@ -90,8 +90,7 @@ type GenderButtonProps = {
 
 function GenderButton(props: GenderButtonProps) {
   return (
-    <Floating
-      placement="top"
+    <Popup
       content={
         <Stack className="PreferencesMenu__CharacterControls Gender">
           <Section>
@@ -100,7 +99,7 @@ function GenderButton(props: GenderButtonProps) {
                 <Button
                   key={gender}
                   selected={gender === props.gender}
-                  icon={GENDERS[gender]?.icon || 'question'}
+                  startIcon={GENDERS[gender]?.icon || 'question'}
                   tooltip={GENDERS[gender]?.text || 'Кто ты, воин?'}
                   tooltipPosition="top"
                   onClick={() => {
@@ -112,15 +111,16 @@ function GenderButton(props: GenderButtonProps) {
           </Section>
         </Stack>
       }
+      position="top"
     >
       <div>
         <Button
-          icon={GENDERS[props.gender]?.icon || 'question'}
+          startIcon={GENDERS[props.gender]?.icon || 'question'}
           tooltip="Пол"
           tooltipPosition="top"
         />
       </div>
-    </Floating>
+    </Popup>
   );
 }
 
@@ -149,9 +149,7 @@ function MainFeature(props: MainFeatureProps) {
 
   const supplementalFeature = catalog.supplemental_feature;
   return (
-    <Floating
-      stopChildPropagation
-      placement="right-start"
+    <Popup
       content={
         <ChoicedSelection
           name={catalog.name}
@@ -174,6 +172,8 @@ function MainFeature(props: MainFeatureProps) {
           onSelect={handleSelect}
         />
       }
+      position="right"
+      align="start"
     >
       <MainFeatureButton
         asset={['preferences32x32', catalog.icons![currentValue]]}
@@ -186,7 +186,7 @@ function MainFeature(props: MainFeatureProps) {
           )
         }
       />
-    </Floating>
+    </Popup>
   );
 }
 

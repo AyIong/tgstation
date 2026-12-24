@@ -5,8 +5,8 @@ import {
   NoticeBox,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -56,12 +56,10 @@ export const ProcCallMenu = (props) => {
                 <Stack.Divider />
                 <Stack.Item>
                   <Button.Checkbox
-                    content="Resolve Weakref"
                     textAlign="center"
                     checked={resolve_weakref}
                     onClick={() => act('resolve_weakref')}
-                    fluid
-                  />
+                    fluid>Resolve Weakref</Button.Checkbox>
                 </Stack.Item>
                 <Stack.Item>
                   <NoticeBox info width="100%">
@@ -102,13 +100,7 @@ export const ProcCallMenu = (props) => {
                   />
                 ))}
                 <Stack.Item>
-                  <Button
-                    fluid
-                    content="Add Argument"
-                    color="good"
-                    icon="plus"
-                    onClick={() => act('add_argument')}
-                  />
+                  <Button fluid color="good" startIcon="plus" onClick={() => act('add_argument')}>Add Argument</Button>
                 </Stack.Item>
               </Stack>
             </Section>
@@ -146,7 +138,7 @@ const PortEntry = (props) => {
           />
         </Stack.Item>
         <Stack.Item>
-          <Button icon="times" color="red" onClick={onRemove} />
+          <Button startIcon="times" color="red" onClick={onRemove} />
         </Stack.Item>
       </Stack>
     </Stack.Item>

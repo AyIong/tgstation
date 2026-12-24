@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Button, Icon, ProgressBar } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, Icon, ProgressBar } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -163,7 +163,7 @@ function CombatPower({ data }: { data: Telemetry }) {
                 Сумма долей · {total}% / {allocationLimit}%
               </span>
               <Button
-                icon="check"
+                startIcon="check"
                 disabled={!currentDraft || !changed}
                 onClick={() => {
                   if (currentDraft) {
@@ -231,7 +231,7 @@ function CombatPower({ data }: { data: Telemetry }) {
                 {kilo(data.shield_capacity, 'кДж')}
               </ProgressBar>
               <Button
-                icon="power-off"
+                startIcon="power-off"
                 disabled={!data.shield_working}
                 onClick={() => act('toggle_shield')}
               >
@@ -300,7 +300,7 @@ function StealthControl({ stealth }: { stealth: Telemetry['stealth'] }) {
       {stealth && (
         <div className="ShipCombatPower__readout">
           <Button
-            icon="eye-slash"
+            startIcon="eye-slash"
             selected={!!stealth.requested}
             disabled={!stealth.requested && stealth.status !== 'ready'}
             onClick={() => act('stealth')}

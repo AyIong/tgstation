@@ -12,8 +12,8 @@ import {
   NumberInput,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { numberOfDecimalDigits, toFixed } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { numberOfDecimalDigits, toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -27,7 +27,6 @@ const FilterIntegerEntry = (props) => {
       minValue={-500}
       maxValue={500}
       step={1}
-      stepPixelSize={5}
       width="39px"
       onChange={(value) =>
         act('modify_filter_value', {
@@ -36,8 +35,7 @@ const FilterIntegerEntry = (props) => {
             [name]: value,
           },
         })
-      }
-    />
+      } />
   );
 };
 
@@ -52,7 +50,6 @@ const FilterFloatEntry = (props) => {
         value={value || 0}
         minValue={-500}
         maxValue={500}
-        stepPixelSize={4}
         step={step}
         format={(value) => toFixed(value, numberOfDecimalDigits(step))}
         width="80px"
@@ -63,8 +60,7 @@ const FilterFloatEntry = (props) => {
               [name]: value,
             },
           })
-        }
-      />
+        } />
       <Box inline ml={2} mr={1}>
         Step:
       </Box>
@@ -105,7 +101,7 @@ const FilterColorEntry = (props) => {
   return (
     <>
       <Button
-        icon="pencil-alt"
+        startIcon="pencil-alt"
         onClick={() =>
           act('modify_color_value', {
             name: filterName,
@@ -135,7 +131,7 @@ const FilterIconEntry = (props) => {
   return (
     <>
       <Button
-        icon="pencil-alt"
+        startIcon="pencil-alt"
         onClick={() =>
           act('modify_icon_value', {
             name: filterName,
@@ -211,7 +207,6 @@ const FilterTransformEntry = (props) => {
               minValue={letter_key === 'c' ? -480 : -4}
               maxValue={letter_key === 'c' ? 480 : 4}
               step={letter_key === 'c' ? 1 : 0.01}
-              stepPixelSize={5}
               width="39px"
               onChange={(value) =>
                 act('modify_transform_value', {
@@ -220,8 +215,7 @@ const FilterTransformEntry = (props) => {
                   transform_key: letter_key,
                   transform_value: value,
                 })
-              }
-            />
+              } />
           </Stack.Item>
         ))}
       </Stack>
@@ -236,7 +230,6 @@ const FilterTransformEntry = (props) => {
               minValue={letter_key === 'f' ? -480 : -4}
               maxValue={letter_key === 'f' ? 480 : 4}
               step={letter_key === 'f' ? 1 : 0.01}
-              stepPixelSize={5}
               width="39px"
               onChange={(value) =>
                 act('modify_transform_value', {
@@ -245,8 +238,7 @@ const FilterTransformEntry = (props) => {
                   transform_key: letter_key,
                   transform_value: value,
                 })
-              }
-            />
+              } />
           </Stack.Item>
         ))}
       </Stack>
@@ -328,7 +320,6 @@ const FilterMatrixEntry = (props) => {
                     minValue={-4}
                     maxValue={4}
                     step={0.01}
-                    stepPixelSize={5}
                     width="39px"
                     onChange={(value) => {
                       matrix[row_index * row_width + elem_index] = value;
@@ -338,8 +329,7 @@ const FilterMatrixEntry = (props) => {
                           [name]: matrix,
                         },
                       });
-                    }}
-                  />
+                    }} />
                 </Stack.Item>
               ))}
             </Stack>
@@ -425,15 +415,13 @@ const FilterEntry = (props) => {
           <NumberInput
             value={priority}
             step={1}
-            stepPixelSize={10}
             width="60px"
             onChange={(value) =>
               act('change_priority', {
                 name: name,
                 new_priority: value,
               })
-            }
-          />
+            } />
           <Button.Input
             buttonText="Rename"
             onCommit={(value) =>
@@ -445,7 +433,7 @@ const FilterEntry = (props) => {
             width="90px"
           />
           <Button.Confirm
-            icon="minus"
+            startIcon="minus"
             onClick={() => act('remove_filter', { name: name })}
           />
         </>
@@ -503,10 +491,8 @@ export const Filterrific = (props) => {
                   onChange={setMassApplyPath}
                 />
                 <Button.Confirm
-                  content="Apply"
-                  confirmContent="ARE YOU SURE?"
-                  onClick={() => act('mass_apply', { path: massApplyPath })}
-                />
+                  confirmedContent="ARE YOU SURE?"
+                  onClick={() => act('mass_apply', { path: massApplyPath })}>Apply</Button.Confirm>
               </>
             ) : (
               <Box inline onDoubleClick={() => setHiddenSecret(true)}>
@@ -516,9 +502,10 @@ export const Filterrific = (props) => {
           }
           buttons={
             <Dropdown
-              icon="plus"
+              icon={{
+                name: 'plus'
+              }}
               displayText="Add Filter"
-              noChevron
               options={Object.keys(filterDefaults)}
               onSelected={(value) =>
                 act('add_filter', {
@@ -526,8 +513,7 @@ export const Filterrific = (props) => {
                   priority: 10,
                   type: value,
                 })
-              }
-            />
+              } />
           }
         >
           {!hasFilters ? (

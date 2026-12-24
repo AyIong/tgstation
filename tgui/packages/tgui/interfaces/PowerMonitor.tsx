@@ -4,7 +4,6 @@ import {
   Button,
   Chart,
   ColorBox,
-  Flex,
   Icon,
   LabeledList,
   ProgressBar,
@@ -12,8 +11,8 @@ import {
   Stack,
   Table,
   Tooltip,
-} from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+} from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -97,11 +96,13 @@ export function PowerMonitorContent(props) {
     return <LoadingScreen />;
   }
 
+  // TODO(tgui-modern): Chart.Line `strokeColor` -> `color` (CssColors, not an arbitrary string).
+  // TODO(tgui-modern): Chart.Line `fillColor` was removed.
   return (
     <Stack fill vertical>
       <Stack.Item>
-        <Flex mx={-0.5}>
-          <Flex.Item mx={0.5} width="200px">
+        <Stack mx={-0.5}>
+          <Stack.Item mx={0.5} width="200px">
             <Section>
               <LabeledList>
                 <LabeledList.Item label="Supply">
@@ -126,8 +127,8 @@ export function PowerMonitorContent(props) {
                 </LabeledList.Item>
               </LabeledList>
             </Section>
-          </Flex.Item>
-          <Flex.Item mx={0.5} grow>
+          </Stack.Item>
+          <Stack.Item mx={0.5} grow>
             <Section position="relative" fill>
               <Chart.Line
                 fillPositionedParent
@@ -146,8 +147,8 @@ export function PowerMonitorContent(props) {
                 fillColor="rgba(224, 57, 151, 0.25)"
               />
             </Section>
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       </Stack.Item>
       <Stack.Item grow>
         <StationAreas />

@@ -1,4 +1,4 @@
-import { Box, Button, Stack } from 'tgui-core/components';
+import { Box, Button, Stack } from 'tgui-modern/components';
 
 import type { Category } from './types';
 

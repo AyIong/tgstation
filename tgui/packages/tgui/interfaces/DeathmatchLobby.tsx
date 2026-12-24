@@ -11,8 +11,8 @@ import {
   Stack,
   Table,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -98,7 +98,7 @@ export function DeathmatchLobby(props) {
                 <Stack.Item grow>
                   {!!admin && (
                     <Button
-                      icon="exclamation"
+                      startIcon="exclamation"
                       color="caution"
                       onClick={() => act('admin', { func: 'Force start' })}
                     >
@@ -324,7 +324,7 @@ const ModSelector = (props) => {
   const { modifiers = [] } = data;
 
   return (
-    <Modal>
+    <Modal.Inline>
       <Button fluid color="bad" onClick={() => act('exit_mod_menu')}>
         Go Back
       </Button>
@@ -345,7 +345,7 @@ const ModSelector = (props) => {
           {mod.name}
         </Button.Checkbox>
       ))}
-    </Modal>
+    </Modal.Inline>
   );
 };
 

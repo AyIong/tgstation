@@ -2,7 +2,7 @@ import { binaryInsertWith } from 'common/collections';
 import { sortBy } from 'es-toolkit';
 import type { ReactNode } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Stack } from 'tgui-core/components';
+import { Stack } from 'tgui-modern/components';
 
 import { Preference } from '../components/Preference';
 import { features } from '../preferences/features';

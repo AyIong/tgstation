@@ -5,9 +5,9 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { capitalize } from 'tgui-core/string';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { capitalize } from 'tgui-modern/string';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -58,12 +58,12 @@ const MuleControls = (props) => {
         buttons={
           <>
             {!!load && (
-              <Button icon="eject" onClick={() => act('unload')}>
+              <Button startIcon="eject" onClick={() => act('unload')}>
                 Unload
               </Button>
             )}
             {!!paiInserted && (
-              <Button icon="eject" onClick={() => act('eject_pai')}>
+              <Button startIcon="eject" onClick={() => act('eject_pai')}>
                 Eject PAI
               </Button>
             )}
@@ -79,12 +79,10 @@ const MuleControls = (props) => {
           </LabeledList.Item>
           <LabeledList.Item label="Destination">
             <Dropdown
-              over
               selected={destination || 'None'}
               options={destinationsList}
               width="188px"
-              onSelected={(value) => act('destination', { value })}
-            />
+              onSelected={(value) => act('destination', { value })} />
           </LabeledList.Item>
         </LabeledList>
       </Section>
@@ -93,7 +91,7 @@ const MuleControls = (props) => {
           <Stack.Item grow>
             <Button
               width="60px"
-              icon="stop"
+              startIcon="stop"
               color="bad"
               onClick={() => act('stop')}
             >
@@ -103,7 +101,7 @@ const MuleControls = (props) => {
           <Stack.Item grow>
             <Button
               width="60px"
-              icon="play"
+              startIcon="play"
               color="average"
               onClick={() => act('go')}
             >
@@ -111,7 +109,7 @@ const MuleControls = (props) => {
             </Button>
           </Stack.Item>
           <Stack.Item>
-            <Button width="60px" icon="home" onClick={() => act('home')}>
+            <Button width="60px" startIcon="home" onClick={() => act('home')}>
               Home
             </Button>
           </Stack.Item>
@@ -166,12 +164,12 @@ export const Mule = (props) => {
           title="Status"
           buttons={
             <>
-              <Button icon="fa-poll-h" onClick={() => act('rename')}>
+              <Button startIcon="fa-poll-h" onClick={() => act('rename')}>
                 Rename
               </Button>
               {!mulebotLocked && (
                 <Button
-                  icon={powerStatus ? 'power-off' : 'times'}
+                  startIcon={powerStatus ? 'power-off' : 'times'}
                   selected={powerStatus}
                   onClick={() => act('on')}
                 >

@@ -5,8 +5,8 @@ import {
   LabeledList,
   ProgressBar,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -86,7 +86,7 @@ export const ChemSeparator = (props) => {
                   width={6}
                   lineHeight={2}
                   align="center"
-                  icon="arrow-down"
+                  startIcon="arrow-down"
                   disabled={flask.total_volume <= 0 || !beaker}
                   onClick={() => act('drain')}
                 >
@@ -136,7 +136,7 @@ export const ChemSeparator = (props) => {
                     width={6}
                     lineHeight={2}
                     align="center"
-                    icon="filter"
+                    startIcon="filter"
                     disabled={beaker.total_volume <= 0}
                     onClick={() => act('filter')}
                   >
@@ -164,14 +164,11 @@ export const ChemSeparator = (props) => {
               minValue={1}
               maxValue={max_burner_knob_settings}
               step={1}
-              stepPixelSize={10}
               value={knob}
-              onChange={(_e, value) =>
-                act('knob', {
-                  amount: value,
-                })
-              }
-            />
+              onChange={value => act('knob', {
+                amount: value,
+              })
+              } />
           </LabeledList.Item>
           {fuel && (
             <LabeledList.Item
@@ -224,7 +221,7 @@ export const ChemSeparator = (props) => {
                 }
               >
                 <Button
-                  icon="thermometer-full"
+                  startIcon="thermometer-full"
                   disabled={burner_on}
                   selected={condenser_on}
                   fontSize="15px"

@@ -7,8 +7,8 @@ import {
   Stack,
   Table,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -82,7 +82,7 @@ const LangUnderstandIcon = (props: LanguageProps) => {
 const LanguageNameAndDesc = (props: LanguageProps) => {
   const { language } = props;
   return language.desc ? (
-    <Tooltip content={language.desc} position="bottom-start">
+    <Tooltip content={language.desc} position="bottom" align="start">
       <Box
         inline
         style={{
@@ -102,6 +102,7 @@ const LanguageRow = (props: LanguageProps) => {
   const { is_living, admin_mode } = data;
   const { language } = props;
 
+  // TODO(tgui-modern): Button.Checkbox: dynamic `color` contains "transparent"; use variant="transparent" instead.
   return (
     <Table.Row className="candystripe">
       <Table.Cell verticalAlign="middle">

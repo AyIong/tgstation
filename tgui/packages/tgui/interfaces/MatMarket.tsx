@@ -8,10 +8,10 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import { formatMoney } from 'tgui-core/format';
-import type { BooleanLike } from 'tgui-core/react';
-import { toTitleCase } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { formatMoney } from 'tgui-modern/format';
+import type { BooleanLike } from 'tgui-modern/react';
+import { toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -67,17 +67,13 @@ export const MatMarket = (props) => {
           buttons={
             !!canOrderCargo && (
               <Button.Checkbox
-                icon={orderingPrive ? "fa-regular fa-square" : "square-check"}
+                startIcon={orderingPrive ? "fa-regular fa-square" : "square-check"}
                 tooltip="Place order from cargo budget."
-                color={orderingPrive ? 'transparent' : 'green'}
+                color={!orderingPrive && 'green'}
                 checked={orderingPrive}
-                content={
-                  orderingPrive
-                    ? 'Order via Cargo Budget?'
-                    : 'Ordering via Cargo Budget'
-                }
-                onClick={() => act('toggle_budget')}
-              />
+                onClick={() => act('toggle_budget')}>{orderingPrive
+                  ? 'Order via Cargo Budget?'
+                  : 'Ordering via Cargo Budget'}</Button.Checkbox>
             )
           }
         >
@@ -98,8 +94,8 @@ export const MatMarket = (props) => {
               </Stack.Item>
               <Stack.Item>
                 <Button
-                  icon="times"
-                  color="transparent"
+                  startIcon="times"
+                  variant="transparent"
                   ml={66}
                   onClick={() => act('clear')}
                 >
@@ -186,7 +182,6 @@ export const MatMarket = (props) => {
                 <Stack.Item>
                   <Button
                     height="35px"
-                    verticalAlignContent="middle"
                     disabled={
                       catastrophe === 1 ||
                       material.price < material.min_threshold ||
@@ -200,13 +195,11 @@ export const MatMarket = (props) => {
                         quantity: 1,
                         material: material.name,
                       })
-                    }
-                  >
+                    }>
                     Buy 1
                   </Button>
                   <Button
                     height="35px"
-                    verticalAlignContent="middle"
                     disabled={
                       catastrophe === 1 ||
                       material.price < material.min_threshold ||
@@ -220,13 +213,11 @@ export const MatMarket = (props) => {
                         quantity: 5,
                         material: material.name,
                       })
-                    }
-                  >
+                    }>
                     5
                   </Button>
                   <Button
                     height="35px"
-                    verticalAlignContent="middle"
                     disabled={
                       catastrophe === 1 ||
                       material.price < material.min_threshold ||
@@ -240,13 +231,11 @@ export const MatMarket = (props) => {
                         quantity: 10,
                         material: material.name,
                       })
-                    }
-                  >
+                    }>
                     10
                   </Button>
                   <Button
                     height="35px"
-                    verticalAlignContent="middle"
                     disabled={
                       catastrophe === 1 ||
                       material.price < material.min_threshold ||
@@ -260,13 +249,11 @@ export const MatMarket = (props) => {
                         quantity: 25,
                         material: material.name,
                       })
-                    }
-                  >
+                    }>
                     25
                   </Button>
                   <Button
                     height="35px"
-                    verticalAlignContent="middle"
                     disabled={
                       catastrophe === 1 ||
                       material.price < material.min_threshold ||
@@ -280,8 +267,7 @@ export const MatMarket = (props) => {
                         quantity: 50,
                         material: material.name,
                       })
-                    }
-                  >
+                    }>
                     50
                   </Button>
                 </Stack.Item>
@@ -314,15 +300,12 @@ export const MatMarket = (props) => {
 
 const MarketCrashModal = (props) => {
   return (
-    <Modal textAlign="center" mr={1.5}>
-      ATTENTION! THE MARKET HAS CRASHED
-      <br /> <br />
-      ALL MATERIALS ARE NOW WORTHLESS
-      <br /> <br />
-      TRADING CIRCUIT BREAKER HAS BEEN ENGAGED FOR ALL TRADERS
-      <br /> <br />
+    <Modal.Inline textAlign="center" mr={1.5}>ATTENTION! THE MARKET HAS CRASHED
+            <br /> <br />ALL MATERIALS ARE NOW WORTHLESS
+            <br /> <br />TRADING CIRCUIT BREAKER HAS BEEN ENGAGED FOR ALL TRADERS
+            <br /> <br />
       <b>DO NOT PANIC, WE ARE FIXING THIS</b>
-    </Modal>
+    </Modal.Inline>
   );
 };
 

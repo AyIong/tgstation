@@ -4,8 +4,8 @@ import {
   LabeledList,
   NoticeBox,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -32,7 +32,7 @@ export const BluespaceArtillery = (props) => {
               title="Target"
               buttons={
                 <Button
-                  icon="crosshairs"
+                  startIcon="crosshairs"
                   disabled={!unlocked}
                   onClick={() => act('recalibrate')}
                 />
@@ -47,14 +47,12 @@ export const BluespaceArtillery = (props) => {
                 <Box style={{ margin: 'auto' }}>
                   <Button
                     fluid
-                    content="FIRE"
                     color="bad"
                     disabled={!target}
                     fontSize="30px"
                     textAlign="center"
                     lineHeight="46px"
-                    onClick={() => act('fire')}
-                  />
+                    onClick={() => act('fire')}>FIRE</Button>
                 </Box>
               ) : (
                 <>
@@ -83,7 +81,7 @@ export const BluespaceArtillery = (props) => {
                     </Button>
                   </>
                 ) : (
-                  <Button icon="wrench" onClick={() => act('visualize')}>
+                  <Button startIcon="wrench" onClick={() => act('visualize')}>
                     Begin Deployment
                   </Button>
                 )}

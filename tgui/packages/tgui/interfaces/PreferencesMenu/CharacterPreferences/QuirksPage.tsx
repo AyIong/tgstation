@@ -5,16 +5,16 @@ import { useBackend } from 'tgui/backend';
 import {
   Box,
   Button,
-  Floating,
+  Popup,
   Icon,
   Input,
   ProgressBar,
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
-import { createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
+import { createSearch } from 'tgui-modern/string';
 
 import {
   type PreferencesMenuData,
@@ -172,9 +172,7 @@ function QuirkPopper(props: QuirkPopperProps) {
     Object.entries(customization_options).length > 0;
 
   return (
-    <Floating
-      stopChildPropagation
-      placement="bottom-end"
+    <Popup
       onOpenChange={setCustomizationExpanded}
       content={
         hasExpandableCustomization && (
@@ -201,17 +199,19 @@ function QuirkPopper(props: QuirkPopperProps) {
           </Stack.Item>
         )
       }
+      position="bottom"
+      align="end"
     >
       <Box style={{ float: 'right' }}>
         {selected && (
           <Button
-            icon="cog"
+            startIcon="cog"
             tooltip="Настроить"
             selected={customizationExpanded}
           />
         )}
       </Box>
-    </Floating>
+    </Popup>
   );
 }
 

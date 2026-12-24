@@ -1,5 +1,5 @@
-import { Button, NumberInput, Section, Stack } from 'tgui-core/components';
-import { toFixed } from 'tgui-core/math';
+import { Button, NumberInput, Section, Stack } from 'tgui-modern/components';
+import { toFixed } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -35,11 +35,9 @@ export const SignalerContent = (props) => {
         <Stack.Item color="label">Frequency:</Stack.Item>
         <Stack.Item>
           <NumberInput
-            animated
             tickWhileDragging
             unit="kHz"
             step={0.2}
-            stepPixelSize={6}
             minValue={minFrequency / 10}
             maxValue={maxFrequency / 10}
             value={frequency / 10}
@@ -49,20 +47,17 @@ export const SignalerContent = (props) => {
               act('freq', {
                 freq: value,
               })
-            }
-          />
+            } />
         </Stack.Item>
         <Stack.Item>
           <Button
             ml={1.3}
-            icon="sync"
-            content="Reset"
+            startIcon="sync"
             onClick={() =>
               act('reset', {
                 reset: 'freq',
               })
-            }
-          />
+            }>Reset</Button>
         </Stack.Item>
       </Stack>
       <Stack mt={0.6}>
@@ -71,10 +66,8 @@ export const SignalerContent = (props) => {
         </Stack.Item>
         <Stack.Item>
           <NumberInput
-            animated
             tickWhileDragging
             step={1}
-            stepPixelSize={6}
             minValue={1}
             maxValue={100}
             value={code}
@@ -83,20 +76,17 @@ export const SignalerContent = (props) => {
               act('code', {
                 code: value,
               })
-            }
-          />
+            } />
         </Stack.Item>
         <Stack.Item>
           <Button
             ml={1.3}
-            icon="sync"
-            content="Reset"
+            startIcon="sync"
             onClick={() =>
               act('reset', {
                 reset: 'code',
               })
-            }
-          />
+            }>Reset</Button>
         </Stack.Item>
       </Stack>
       <Stack mt={0.8}>
@@ -105,11 +95,9 @@ export const SignalerContent = (props) => {
             mb={-0.1}
             fluid
             tooltip={cooldown && `Cooldown: ${cooldown * 0.1} seconds`}
-            icon="arrow-up"
-            content="Send Signal"
+            startIcon="arrow-up"
             textAlign="center"
-            onClick={() => act('signal')}
-          />
+            onClick={() => act('signal')}>Send Signal</Button>
         </Stack.Item>
       </Stack>
     </Section>

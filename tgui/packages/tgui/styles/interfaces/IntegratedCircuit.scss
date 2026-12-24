@@ -1,13 +1,14 @@
+// TODO(tgui-modern): check by hand: no equivalent for classes .Tooltip__Port; tgui-core component variables left as is, they do not exist in tgui-modern: --tooltip-blur, --tooltip-background, --tooltip-border-radius, --tooltip-color; selector with interpolation (#{...}), rename tgui-core classes by hand
 @use 'sass:map';
 @use '../colors.scss';
-@use '../base.scss';
+@use '~tgui-modern/styles/functions' as fn;
 
 $map-keys: colors.$color-map !default;
 
 .CircuitInfo__Examined {
-  background-color: var(--color-black);
+  background-color: black;
   padding: var(--space-ml);
-  border-radius: var(--border-radius-large);
+  border-radius: var(--border-radius-3);
 
   user-select: none;
   pointer-events: none;
@@ -18,8 +19,8 @@ $map-keys: colors.$color-map !default;
 }
 
 .ObjectComponent__Titlebar {
-  border-top-left-radius: var(--border-radius-huge);
-  border-top-right-radius: var(--border-radius-huge);
+  border-top-left-radius: var(--border-radius-4);
+  border-top-right-radius: var(--border-radius-4);
 
   white-space: nowrap;
 
@@ -60,7 +61,7 @@ $map-keys: colors.$color-map !default;
   border-radius: var(--tooltip-border-radius);
   box-shadow: 0.1em 0.1em 1.25em -0.1em hsla(0, 0%, 0%, 0.5);
   color: var(--tooltip-color);
-  max-width: base.em(250px);
+  max-width: fn.em(250px);
   padding: var(--space-m) var(--space-l);
   text-align: left;
 }
@@ -76,8 +77,8 @@ $map-keys: colors.$color-map !default;
 }
 
 .IntegratedCircuit__BlueBorder {
-  border: var(--border-thickness-tiny) solid var(--color-border-primary);
-  border-radius: var(--border-radius-small);
+  border: var(--border-width-1) solid var(--border-color-primary);
+  border-radius: var(--border-radius-2);
 }
 
 $category-colors: (

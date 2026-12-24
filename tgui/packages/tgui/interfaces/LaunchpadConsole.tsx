@@ -8,7 +8,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -145,7 +145,7 @@ function LaunchpadTitle(props) {
           />
         </Stack.Item>
         <Stack.Item>
-          <Button icon="times" color="bad" onClick={() => act('remove')}>
+          <Button startIcon="times" color="bad" onClick={() => act('remove')}>
             Remove
           </Button>
         </Stack.Item>
@@ -165,8 +165,10 @@ function LaunchpadButtonPad(props) {
             {buttonRow.map((buttonConfig, j) => (
               <Button
                 fluid
-                icon={buttonConfig.icon}
-                iconRotation={buttonConfig.iconRotation}
+                startIcon={{
+                  name: buttonConfig.icon,
+                  rotation: buttonConfig.iconRotation
+                }}
                 key={j}
                 mb={1}
                 onClick={() =>
@@ -174,8 +176,7 @@ function LaunchpadButtonPad(props) {
                     x: buttonConfig.x,
                     y: buttonConfig.y,
                   })
-                }
-              >
+                }>
                 {buttonConfig.text}
               </Button>
             ))}
@@ -217,10 +218,8 @@ function TargetingControls(props) {
                 })
               }
               step={1}
-              stepPixelSize={10}
               value={inputConfig.value}
-              width="90px"
-            />
+              width="90px" />
           </Stack.Item>
         </Stack>
       ))}
@@ -237,7 +236,7 @@ function DeliveryButtons(props) {
         <Stack.Item grow>
           <Button
             fluid
-            icon="upload"
+            startIcon="upload"
             onClick={() => act('launch')}
             textAlign="center"
           >
@@ -247,7 +246,7 @@ function DeliveryButtons(props) {
         <Stack.Item grow>
           <Button
             fluid
-            icon="download"
+            startIcon="download"
             onClick={() => act('pull')}
             textAlign="center"
           >

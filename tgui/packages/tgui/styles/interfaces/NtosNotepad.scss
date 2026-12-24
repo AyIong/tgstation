@@ -19,7 +19,7 @@
 }
 
 .NtosNotepad__textarea {
-  background-color: var(--color-section);
+  background-color: var(--section-background);
   height: 100%;
   resize: none;
   color: inherit;
@@ -37,7 +37,7 @@
 
 .NtosNotepad__StatusBar__entry {
   display: block;
-  border-left: var(--color-thickness-tiny) solid var(--color-border-dark);
+  border-left: var(--color-thickness-tiny) solid var(--border-color-dark);
   padding-left: var(--space-xl);
   padding-right: var(--space-s);
 }

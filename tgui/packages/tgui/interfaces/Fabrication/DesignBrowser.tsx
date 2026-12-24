@@ -6,8 +6,8 @@ import {
   Section,
   Stack,
   VirtualList,
-} from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { useSharedState } from '../../backend';
 import { SearchBar } from '../common/SearchBar';
@@ -333,7 +333,7 @@ export const DesignBrowser = <T extends Design = Design>(
                   textAlign: 'center',
                 }}
               >
-                <Icon name="cog" spin />
+                <Icon name="cog" animation="spin" />
                 {' Сборка предметов...'}
               </Dimmer>
             )}
@@ -505,7 +505,7 @@ const CategoryView = <T extends Design = Design>(
     <Section
       title={category.title}
       key={category.anchorKey}
-      container_id={category.anchorKey}
+      containerId={category.anchorKey}
       buttons={categoryButtons?.(category)}
     >
       {body}

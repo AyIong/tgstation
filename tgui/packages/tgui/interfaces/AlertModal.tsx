@@ -1,7 +1,7 @@
 import { type KeyboardEvent, useState } from 'react';
-import { Autofocus, Box, Button, Section, Stack } from 'tgui-core/components';
-import { isEscape, KEY } from 'tgui-core/keys';
-import type { BooleanLike } from 'tgui-core/react';
+import { Autofocus, Box, Button, Section, Stack } from 'tgui-modern/components';
+import { isEscape, KEY } from 'tgui-modern/keys';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

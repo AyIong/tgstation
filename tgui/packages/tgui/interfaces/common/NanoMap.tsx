@@ -16,10 +16,10 @@ import {
   TransformWrapper,
   useControls,
 } from 'react-zoom-pan-pinch';
-import { Button, Image, Stack } from 'tgui-core/components';
-import { clamp01 } from 'tgui-core/math';
-import { type BooleanLike, classes } from 'tgui-core/react';
-import { throttle } from 'tgui-core/timer';
+import { Button, Image, Stack } from 'tgui-modern/components';
+import { clamp01 } from 'tgui-modern/math';
+import { type BooleanLike, classes } from 'tgui-modern/react';
+import { throttle } from 'tgui-modern/timer';
 import { resolveAsset } from '../../assets';
 import { Direction } from '../../constants';
 
@@ -222,7 +222,7 @@ function NanoMapControls() {
 
   return (
     <div className="NanoMap__Controls">
-      <Button icon="minus" onClick={() => zoomOut(maxScale)} />
+      <Button startIcon="minus" onClick={() => zoomOut(maxScale)} />
       <Button fluid width="100%" onClick={() => centerView()}>
         <div
           className="NanoMap__Controls--zoom"
@@ -230,7 +230,7 @@ function NanoMapControls() {
         />
         Центр
       </Button>
-      <Button icon="plus" onClick={() => zoomIn(maxScale)} />
+      <Button startIcon="plus" onClick={() => zoomIn(maxScale)} />
     </div>
   );
 }
@@ -255,7 +255,7 @@ function NanoMapButtons(props) {
         <Stack.Item>
           <Button
             selected={!minimap}
-            icon={minimap ? 'eye' : 'eye-slash'}
+            startIcon={minimap ? 'eye' : 'eye-slash'}
             onClick={() =>
               setMapState((prev) => ({ ...prev, minimap: !minimap }))
             }
@@ -286,14 +286,14 @@ function NanoMapLevelSelector() {
         <>
           <Stack.Item>
             <Button
-              icon="chevron-up"
+              startIcon="chevron-up"
               disabled={currentLevel >= maxFloor}
               onClick={() => setLevel(currentLevel + 1)}
             />
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="chevron-down"
+              startIcon="chevron-down"
               disabled={currentLevel > maxFloor || currentLevel <= minFloor}
               onClick={() => setLevel(currentLevel - 1)}
             />
@@ -303,7 +303,7 @@ function NanoMapLevelSelector() {
       {lavalandLevel > maxFloor && (
         <Stack.Item>
           <Button
-            icon="volcano"
+            startIcon="volcano"
             selected={currentLevel === lavalandLevel}
             tooltip="Лаваленд"
             onClick={() =>
@@ -360,6 +360,7 @@ function MapButton(props) {
     }
   }, [posZ]);
 
+  // TODO(tgui-modern): `tooltipPosition` -> `tooltipPosition` (side) + `tooltipAlign` (start | end): migrate by hand.
   return (
     <div
       id={props.selected ? 'selected' : buttonId}

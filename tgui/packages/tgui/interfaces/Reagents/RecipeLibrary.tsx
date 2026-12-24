@@ -5,7 +5,7 @@ import {
   NumberInput,
   Section,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { bookmarkedReactions } from '.';
@@ -78,7 +78,7 @@ export function RecipeLibrary(props: ReagentsProps) {
         <>
           Beaker: {`${linkedBeaker}  `}
           <Button
-            icon="search"
+            startIcon="search"
             disabled={bookmarkMode}
             color={reagentFilter ? 'green' : 'red'}
             onClick={() => {
@@ -89,7 +89,7 @@ export function RecipeLibrary(props: ReagentsProps) {
             Filter by reagents in beaker
           </Button>
           <Button
-            icon="book"
+            startIcon="book"
             color={bookmarkMode ? 'green' : 'red'}
             onClick={() => {
               setBookmarkMode(!bookmarkMode);
@@ -99,7 +99,7 @@ export function RecipeLibrary(props: ReagentsProps) {
             Bookmarks
           </Button>
           <Button
-            icon="minus"
+            startIcon="minus"
             disabled={page === 1}
             onClick={() => setPage(Math.max(page - 1, 1))}
           />
@@ -107,14 +107,12 @@ export function RecipeLibrary(props: ReagentsProps) {
             tickWhileDragging
             width="25px"
             step={1}
-            stepPixelSize={3}
             value={page}
             minValue={1}
             maxValue={pageIndexMax}
-            onChange={(value) => setPage(value)}
-          />
+            onChange={(value) => setPage(value)} />
           <Button
-            icon="plus"
+            startIcon="plus"
             disabled={page === pageIndexMax}
             onClick={() => setPage(Math.min(page + 1, pageIndexMax))}
           />
@@ -141,7 +139,7 @@ export function RecipeLibrary(props: ReagentsProps) {
             <Table.Cell bold color="label">
               <Button
                 mt={0.5}
-                icon="flask"
+                startIcon="flask"
                 color="purple"
                 onClick={() =>
                   act('recipe_click', {
@@ -157,7 +155,7 @@ export function RecipeLibrary(props: ReagentsProps) {
                 <Button
                   key={reactant.id}
                   mt={0.1}
-                  icon="vial"
+                  startIcon="vial"
                   textColor="white"
                   color={currentReagents?.includes(reactant.id) && 'green'} // check here
                   onClick={() =>
@@ -179,7 +177,7 @@ export function RecipeLibrary(props: ReagentsProps) {
             <Table.Cell width="20px">
               {!bookmarkMode ? (
                 <Button
-                  icon="book"
+                  startIcon="book"
                   color="green"
                   disabled={bookmarkedReactions.has(reaction)}
                   onClick={() => {
@@ -189,7 +187,7 @@ export function RecipeLibrary(props: ReagentsProps) {
                 />
               ) : (
                 <Button
-                  icon="trash"
+                  startIcon="trash"
                   color="red"
                   onClick={() => bookmarkedReactions.delete(reaction)}
                 />

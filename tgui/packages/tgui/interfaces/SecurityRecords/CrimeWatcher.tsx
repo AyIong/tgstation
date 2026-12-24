@@ -15,7 +15,7 @@ import {
   Tabs,
   TextArea,
   Tooltip,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { getSecurityRecord } from './helpers';
 import { type Crime, SECURETAB, type SecurityRecordsData } from './types';
@@ -156,22 +156,20 @@ const CrimeDisplay = ({ item }: { item: Crime }) => {
           <Box mt={2}>
             <Button
               disabled={!valid || (!higher_access && author !== current_user)}
-              icon="pen"
+              startIcon="pen"
               onClick={() => setEditing(true)}
             >
               Изменить
             </Button>
             <Button.Confirm
-              content="Аннулировать"
               disabled={!valid || (!higher_access && author !== current_user)}
-              icon="ban"
+              startIcon="ban"
               onClick={() =>
                 act('invalidate_crime', {
                   crew_ref: crew_ref,
                   crime_ref: crime_ref,
                 })
-              }
-            />
+              }>Аннулировать</Button.Confirm>
           </Box>
         ) : (
           <>
@@ -284,7 +282,7 @@ const CrimeAuthor = (props) => {
       <Stack.Item>
         <Button.Confirm
           disabled={!nameMeetsReqs || !crimeFineIsValid}
-          icon="plus"
+          startIcon="plus"
           onClick={createCrime}
           tooltip={!nameMeetsReqs ? 'Имя состоит из менее 3-х символов.' : ''}
         >

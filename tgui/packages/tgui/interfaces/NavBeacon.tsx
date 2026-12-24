@@ -5,8 +5,8 @@ import {
   LabeledList,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -70,38 +70,30 @@ export const NavBeaconControlSection = (props: DisabledProps) => {
         <LabeledList.Item label="Location">
           <Button
             fluid
-            content={controls.location ?? 'None set'}
-            icon="pencil-alt"
+            startIcon="pencil-alt"
             disabled={props.disabled}
-            onClick={() => act('set_location')}
-          />
+            onClick={() => act('set_location')}>{controls.location ?? 'None set'}</Button>
         </LabeledList.Item>
         <LabeledList.Item label="Enable as Patrol Beacon">
           <Button.Checkbox
             fluid
             checked={controls.patrol_enabled}
-            content={controls.patrol_enabled ? 'Enabled' : 'Disabled'}
             disabled={props.disabled}
-            onClick={() => act('toggle_patrol')}
-          />
+            onClick={() => act('toggle_patrol')}>{controls.patrol_enabled ? 'Enabled' : 'Disabled'}</Button.Checkbox>
         </LabeledList.Item>
         <LabeledList.Item label="Next patrol">
           <Button
             fluid
-            content={controls.patrol_next ?? 'No next patrol location'}
-            icon="pencil-alt"
+            startIcon="pencil-alt"
             disabled={props.disabled}
-            onClick={() => act('set_patrol_next')}
-          />
+            onClick={() => act('set_patrol_next')}>{controls.patrol_next ?? 'No next patrol location'}</Button>
         </LabeledList.Item>
         <LabeledList.Item label="Enable as Delivery Beacon">
           <Button.Checkbox
             fluid
             checked={controls.delivery_enabled}
-            content={controls.delivery_enabled ? 'Enabled' : 'Disabled'}
             disabled={props.disabled}
-            onClick={() => act('toggle_delivery')}
-          />
+            onClick={() => act('toggle_delivery')}>{controls.delivery_enabled ? 'Enabled' : 'Disabled'}</Button.Checkbox>
         </LabeledList.Item>
         <LabeledList.Item label="Delivery Direction">
           <Dropdown
@@ -130,11 +122,9 @@ export const NavBeaconMaintenanceSection = (props: DisabledProps) => {
           {!!static_controls.has_codes && (
             <Button
               fluid
-              content={'Reset'}
-              icon="power-off"
+              startIcon="power-off"
               disabled={props.disabled}
-              onClick={() => act('reset_codes')}
-            />
+              onClick={() => act('reset_codes')}>Reset</Button>
           )}
           {!static_controls.has_codes && <Box>No backup codes found</Box>}
         </LabeledList.Item>
@@ -142,10 +132,8 @@ export const NavBeaconMaintenanceSection = (props: DisabledProps) => {
           <Button.Checkbox
             fluid
             checked={controls.cover_locked}
-            content={controls.cover_locked ? 'Locked' : 'Unlocked'}
             disabled={props.disabled}
-            onClick={() => act('toggle_cover')}
-          />
+            onClick={() => act('toggle_cover')}>{controls.cover_locked ? 'Locked' : 'Unlocked'}</Button.Checkbox>
         </LabeledList.Item>
       </LabeledList>
     </Section>

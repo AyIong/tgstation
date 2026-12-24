@@ -8,17 +8,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import {
-  Box,
-  Button,
-  Flex,
-  MenuBar,
-  ProgressBar,
-  Section,
-  Stack,
-  Tabs,
-  TextArea,
-} from 'tgui-core/components';
+import { Box, Button, MenuBar, ProgressBar, Section, Stack, Tabs, TextArea } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { Window } from '../../layouts';
@@ -177,37 +167,24 @@ export const LuaEditor = () => {
           }}
         />
         <MenuBar>
-          <MenuBar.Dropdown
-            entry="file"
-            openWidth="22rem"
-            display="File"
-            {...menuBarProps}
-          >
-            <MenuBar.Dropdown.MenuItem
-              displayText="States"
+          <MenuBar.Dropdown openWidth="22rem" display="File" {...menuBarProps}>
+            <MenuBar.Item
               onClick={closeMenuAndThen(() => {
                 setModal('states');
-              })}
-            />
-            <MenuBar.Dropdown.MenuItem
-              displayText="Open"
-              onClick={closeMenuAndThen(() => fileInputRef.current?.click())}
-            />
-            <MenuBar.Dropdown.MenuItem
-              displayText="Upload and Run"
-              onClick={closeMenuAndThen(() => act('runCodeFile'))}
-            />
+              })}>States</MenuBar.Item>
+            <MenuBar.Item onClick={closeMenuAndThen(() => fileInputRef.current?.click())}>Open</MenuBar.Item>
+            <MenuBar.Item onClick={closeMenuAndThen(() => act('runCodeFile'))}>Upload and Run</MenuBar.Item>
           </MenuBar.Dropdown>
         </MenuBar>
         {noStateYet ? (
-          <Flex
+          <Stack
             width="100%"
             height="100%"
             align="center"
             justify="space-around"
           >
             <h1>Please select or create a lua state to get started.</h1>
-          </Flex>
+          </Stack>
         ) : (
           <Stack height="calc(100% - 16px)">
             <Stack.Item grow shrink basis="55%">
@@ -297,7 +274,6 @@ export const LuaEditor = () => {
                       ref={sectionRef}
                       fill
                       scrollable
-                      scrollableHorizontal
                       onScroll={handleSectionScroll}
                       buttons={
                         activeTab === 'log' && (
@@ -311,27 +287,26 @@ export const LuaEditor = () => {
                             <Button.Confirm
                               color="red"
                               tooltip="Delete All Logs"
-                              icon="trash-alt"
-                              confirmIcon="trash-alt"
-                              confirmContent={null}
+                              startIcon="trash-alt"
+                              confirmedIcon="trash-alt"
+                              confirmedContent={null}
                               onClick={() => act('nukeLog')}
                             />
                           </Box>
                         )
                       }
-                      width="100%"
-                    >
+                      width="100%">
                       {tabContent}
                     </Section>
                     {activeTab === 'log' && showJumpToBottomButton && (
-                      <Flex
+                      <Stack
                         position="absolute"
                         bottom="2.5rem"
                         width="100%"
                         justify="center"
                       >
                         <Button
-                          icon="arrow-down"
+                          startIcon="arrow-down"
                           onClick={() => {
                             const sectionCurrent = sectionRef.current;
                             if (sectionCurrent) {
@@ -342,7 +317,7 @@ export const LuaEditor = () => {
                         >
                           Jump to Bottom
                         </Button>
-                      </Flex>
+                      </Stack>
                     )}
                   </Stack.Item>
                   {activeTab === 'log' && pageCount > 1 && (
@@ -352,7 +327,7 @@ export const LuaEditor = () => {
                           <Button
                             width="100%"
                             align="center"
-                            icon="arrow-left"
+                            startIcon="arrow-left"
                             disabled={page <= 0}
                             onClick={() => {
                               act('previousPage');
@@ -373,7 +348,7 @@ export const LuaEditor = () => {
                           <Button
                             width="100%"
                             align="center"
-                            icon="arrow-right"
+                            startIcon="arrow-right"
                             disabled={page >= pageCount - 1}
                             onClick={() => {
                               act('nextPage');

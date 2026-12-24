@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Box, Button, Floating, Stack } from 'tgui-core/components';
+import { Box, Button, Popup, Stack } from 'tgui-modern/components';
 import { findIcon } from '../helpers';
 import type { AtomData, CraftingData } from '../types';
 import { RecipeContent } from './RecipeContent';
@@ -37,20 +37,18 @@ export function AtomContent(props: Props) {
 
   // add a tooltip to recursively show the recipe for this atom
   return (
-    <Floating // `|| undefined` is used to avoid passing `false`.
+    <// `|| undefined` is used to avoid passing `false`.
+    Popup
       // The component treats `false` as `closed`,
       // whereas `undefined` means "not controlled",
       // allowing it to open and close normally.
-      handleOpen={forceFloating || undefined}
+      isOpen={forceFloating || undefined}
       // No similar handling is necessary for `disabled`.
       // If we don't disable it it will close on unhover, for some reason.
       disabled={forceFloating}
-      placement="bottom"
-      closeAfterInteract={false}
       // `hoverOpen` is obvious, but `hoverSafePolygon` is what is needed
       // to allow the user to move their mouse over to the floating window.
-      hoverOpen={true}
-      hoverSafePolygon={true}
+      openOnHover={true}
       // When the window state changes, we go up the chain to inform the parent.
       // At the same time we *always* reset forced state on close,
       // to prevent it from being stuck in limbo if it somehow closes otherwise.
@@ -76,7 +74,7 @@ export function AtomContent(props: Props) {
               <Stack.Item grow>
                 <Button
                   fluid
-                  icon="arrow-left"
+                  startIcon="arrow-left"
                   align="center"
                   onClick={() =>
                     setShownRecipe(
@@ -93,7 +91,7 @@ export function AtomContent(props: Props) {
               <Stack.Item grow>
                 <Button
                   fluid
-                  icon="arrow-right"
+                  startIcon="arrow-right"
                   align="center"
                   onClick={() =>
                     setShownRecipe(
@@ -114,7 +112,7 @@ export function AtomContent(props: Props) {
           />
         </Box>
       }
-    >
+      position="bottom">
       {/* hover doesn't work without this box wrapper */}
       <Box>
         <AtomContentInner
@@ -124,7 +122,7 @@ export function AtomContent(props: Props) {
           underline={true}
         />
       </Box>
-    </Floating>
+    </Popup>
   );
 }
 

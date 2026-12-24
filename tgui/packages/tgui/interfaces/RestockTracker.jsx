@@ -1,6 +1,6 @@
 import { sortBy } from 'es-toolkit';
-import { ColorBox, ProgressBar, Section, Stack } from 'tgui-core/components';
-import { round } from 'tgui-core/math';
+import { ColorBox, ProgressBar, Section, Stack } from 'tgui-modern/components';
+import { round } from 'tgui-modern/math';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

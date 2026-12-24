@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Box, Button, Flex, Stack } from 'tgui-core/components';
+import { Box, Button, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { processedText } from '../../process';
@@ -119,8 +119,8 @@ export function Evidence(props: Props) {
       <Stack vertical>
         <Stack.Item>
           <Box className="Evidence__Box">
-            <Flex justify="space-between" mt={0.5} align="top">
-              <Flex.Item align="left">
+            <Stack justify="space-between" mt={0.5} align="top">
+              <Stack.Item align="left">
                 <Pin
                   evidence={evidence}
                   onStartConnecting={(
@@ -139,16 +139,18 @@ export function Evidence(props: Props) {
                     props.onPinMouseUp(evidence, args);
                   }}
                 />
-              </Flex.Item>
-              <Flex.Item align="center">
+              </Stack.Item>
+              <Stack.Item align="center">
                 <Box className="Evidence__Box__TextBox title">
                   <b>{evidence.name}</b>
                 </Box>
-              </Flex.Item>
-              <Flex.Item align="right">
+              </Stack.Item>
+              <Stack.Item align="right">
                 <Button
-                  iconColor="red"
-                  icon="trash"
+                  startIcon={{
+                    name: 'trash',
+                    color: 'red'
+                  }}
                   color="white"
                   onClick={() => {
                     props.onEvidenceRemoved(evidence);
@@ -156,10 +158,9 @@ export function Evidence(props: Props) {
                       evidence_ref: evidence.ref,
                     });
                   }}
-                  onMouseDown={() => setCanDrag(false)}
-                />
-              </Flex.Item>
-            </Flex>
+                  onMouseDown={() => setCanDrag(false)} />
+              </Stack.Item>
+            </Stack>
             <Box
               onClick={() =>
                 act('look_evidence', {

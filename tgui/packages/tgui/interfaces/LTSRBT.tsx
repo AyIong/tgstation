@@ -6,7 +6,7 @@ import {
   Section,
   Stack,
   TextArea,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -84,10 +84,8 @@ export const LTSRBT = (props) => {
           <Stack.Item>
             <Button.Confirm
               fluid
-              icon="truck-arrow-right"
-              content="Place on Market"
-              onClick={() => act('place_on_market')}
-            />
+              startIcon="truck-arrow-right"
+              onClick={() => act('place_on_market')}>Place on Market</Button.Confirm>
           </Stack.Item>
         </Stack>
       </Window.Content>

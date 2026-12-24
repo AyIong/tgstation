@@ -1,5 +1,5 @@
-import { Box, Button, Floating, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Button, Popup, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import { BlendColors, type Filter, type Plane, type Relay } from './types';
@@ -23,7 +23,7 @@ export function Port(props: PortProps) {
     source ? connection.target : connection.source
   ) as Plane;
   return (
-    <Floating
+    <Popup
       content={
         <Stack fill vertical>
           <Stack.Item>Connected to {connectedPlane.name}</Stack.Item>
@@ -54,8 +54,8 @@ export function Port(props: PortProps) {
           </Button>
         </Stack>
       }
-      placement="bottom"
-      contentClasses="Tooltip__Port"
+      className="Tooltip__Port"
+      position="bottom"
     >
       <Box
         className={classes(['ObjectComponent__Port'])}
@@ -112,6 +112,6 @@ export function Port(props: PortProps) {
         </svg>
         <span ref={target_ref} className="ObjectComponent__PortPos" />
       </Box>
-    </Floating>
+    </Popup>
   );
 }

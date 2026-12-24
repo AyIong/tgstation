@@ -7,7 +7,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import {
@@ -47,12 +47,10 @@ export const DnaConsoleStorage = (props) => {
           <>
             <GeneticMakeupInfo makeup={diskMakeupBuffer} />
             <Button
-              icon="times"
+              startIcon="times"
               color="red"
               disabled={!diskHasMakeup}
-              content={'Удалить'}
-              onClick={() => act('del_makeup_disk')}
-            />
+              onClick={() => act('del_makeup_disk')}>Удалить</Button>
           </>
         )}
       {storageMode === STORAGE_MODE_ADVINJ && <DnaConsoleAdvancedInjectors />}
@@ -74,19 +72,17 @@ const DnaConsoleAdvancedInjectors = (props) => {
           buttons={
             <>
               <Button
-                icon="syringe"
+                startIcon="syringe"
                 disabled={!isInjectorReady}
-                content="Изготовить"
                 onClick={() =>
                   act('print_adv_inj', {
                     name: injector.name,
                   })
-                }
-              />
+                }>Изготовить</Button>
               <Button
                 ml={1}
                 color="red"
-                icon="times"
+                startIcon="times"
                 onClick={() =>
                   act('del_adv_inj', {
                     name: injector.name,
@@ -131,49 +127,40 @@ const StorageButtons = (props) => {
         <>
           <Button
             selected={storageConsSubMode === STORAGE_CONS_SUBMODE_MUTATIONS}
-            content="Мутации"
             onClick={() =>
               act('set_view', {
                 storageConsSubMode: STORAGE_CONS_SUBMODE_MUTATIONS,
               })
-            }
-          />
+            }>Мутации</Button>
           <Button
             selected={storageConsSubMode === STORAGE_CONS_SUBMODE_CHROMOSOMES}
-            content="Хромосомы"
             onClick={() =>
               act('set_view', {
                 storageConsSubMode: STORAGE_CONS_SUBMODE_CHROMOSOMES,
               })
-            }
-          />
+            }>Хромосомы</Button>
         </>
       )}
       {storageMode === STORAGE_MODE_DISK && (
         <>
           <Button
             selected={storageDiskSubMode === STORAGE_CONS_SUBMODE_MUTATIONS}
-            content="Мутации"
             onClick={() =>
               act('set_view', {
                 storageDiskSubMode: STORAGE_CONS_SUBMODE_MUTATIONS,
               })
-            }
-          />
+            }>Мутации</Button>
           <Button
             selected={storageDiskSubMode === STORAGE_DISK_SUBMODE_ENZYMES}
-            content="Образец ДНК"
             onClick={() =>
               act('set_view', {
                 storageDiskSubMode: STORAGE_DISK_SUBMODE_ENZYMES,
               })
-            }
-          />
+            }>Образец ДНК</Button>
         </>
       )}
       <Box inline mr={1} />
       <Button
-        content="Консоль"
         selected={storageMode === STORAGE_MODE_CONSOLE}
         onClick={() =>
           act('set_view', {
@@ -181,10 +168,8 @@ const StorageButtons = (props) => {
             storageConsSubMode:
               STORAGE_CONS_SUBMODE_MUTATIONS ?? storageConsSubMode,
           })
-        }
-      />
+        }>Консоль</Button>
       <Button
-        content="Диск"
         disabled={!hasDisk}
         selected={storageMode === STORAGE_MODE_DISK}
         onClick={() =>
@@ -193,17 +178,14 @@ const StorageButtons = (props) => {
             storageDiskSubMode:
               STORAGE_DISK_SUBMODE_MUTATIONS ?? storageDiskSubMode,
           })
-        }
-      />
+        }>Диск</Button>
       <Button
-        content="Инъекторы"
         selected={storageMode === STORAGE_MODE_ADVINJ}
         onClick={() =>
           act('set_view', {
             storageMode: STORAGE_MODE_ADVINJ,
           })
-        }
-      />
+        }>Инъекторы</Button>
     </>
   );
 };
@@ -260,14 +242,12 @@ const StorageChromosomes = (props) => {
               </LabeledList>
               <Button
                 mt={2}
-                icon="eject"
-                content={'Извлечь хромосому'}
+                startIcon="eject"
                 onClick={() =>
                   act('eject_chromo', {
                     chromo: chromo.Name,
                   })
-                }
-              />
+                }>Извлечь хромосому</Button>
             </>
           )}
         </Section>

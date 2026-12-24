@@ -7,7 +7,7 @@ import {
   Table,
   Tabs,
   Tooltip,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';

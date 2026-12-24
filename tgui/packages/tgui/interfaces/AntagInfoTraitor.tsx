@@ -1,5 +1,5 @@
-import { BlockQuote, Box, Button, Section, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { BlockQuote, Box, Button, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -91,13 +91,13 @@ const EmployerSection = (props) => {
       scrollable
       buttons={
         <Button
-          icon="hammer"
+          startIcon="hammer"
           tooltip={`
             Это внутриигровое предложение для заскучавших предателей.
             Вы не обязаны следовать ему, если только вы не хотите
             использовать это для генерации идей для раунда.`}
-          tooltipPosition="bottom-start"
-        >
+          tooltipPosition="bottom"
+          tooltipAlign="start">
           Политика
         </Button>
       }

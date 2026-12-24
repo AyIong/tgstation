@@ -1,5 +1,5 @@
 import { loadStyleSheet } from 'common/assets';
-import { EventBus } from 'tgui-core/eventbus';
+import { EventBus } from 'tgui-modern/eventbus';
 import { setWindowPosition, storeWindowGeometry } from '../drag';
 import { handleLoadAssets } from './handlers/assets';
 import {

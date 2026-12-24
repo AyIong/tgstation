@@ -1,5 +1,5 @@
 import { storage } from 'common/storage';
-import { fetchRetry } from 'tgui-core/http';
+import { fetchRetry } from 'tgui-modern/http';
 import {
   ARG_SOURCE_LIST,
   ARG_TYPE_MESSAGE,
@@ -23,7 +23,7 @@ import {
   Stack,
   Table,
   TextArea,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
@@ -271,21 +271,21 @@ export function AdminVerbPanel() {
                   <Stack.Item grow>
                     <Button
                       fluid
-                      color={selectedCategory === cat ? 'good' : 'transparent'}
+                      color={selectedCategory === cat && 'good'}
+                      variant="transparent"
                       textAlign="left"
                       onClick={() => {
                         setSelectedCategory(cat);
                         setSelectedVerb(null);
                         setSelectedTarget(null);
-                      }}
-                    >
+                      }}>
                       {cat}
                     </Button>
                   </Stack.Item>
                   <Stack.Item>
                     <Button
-                      icon="times"
-                      color="transparent"
+                      startIcon="times"
+                      variant="transparent"
                       onClick={() => removeUserCategory(cat)}
                     />
                   </Stack.Item>
@@ -294,15 +294,15 @@ export function AdminVerbPanel() {
               {uncategorizedFavs.length > 0 && (
                 <Button
                   fluid
-                  icon="star"
-                  color={isFavouritesSelected ? 'good' : 'transparent'}
+                  startIcon="star"
+                  color={isFavouritesSelected && 'good'}
+                  variant="transparent"
                   textAlign="left"
                   onClick={() => {
                     setSelectedCategory('\0favourites');
                     setSelectedVerb(null);
                     setSelectedTarget(null);
-                  }}
-                >
+                  }}>
                   Favourites
                 </Button>
               )}
@@ -321,14 +321,14 @@ export function AdminVerbPanel() {
                 <Button
                   key={cat}
                   fluid
-                  color={cat === activeCategory ? 'good' : 'transparent'}
+                  color={cat === activeCategory && 'good'}
+                  variant="transparent"
                   textAlign="left"
                   onClick={() => {
                     setSelectedCategory(cat);
                     setSelectedVerb(null);
                     setSelectedTarget(null);
-                  }}
-                >
+                  }}>
                   {cat}
                 </Button>
               ))}
@@ -345,7 +345,7 @@ export function AdminVerbPanel() {
                   </Stack.Item>
                   <Stack.Item>
                     <Button
-                      icon="plus"
+                      startIcon="plus"
                       disabled={!newCategoryName.trim()}
                       onClick={addUserCategory}
                     />
@@ -374,12 +374,8 @@ export function AdminVerbPanel() {
                     <div key={verb.type} style={{ display: 'flex' }}>
                       <Button
                         fluid
-                        ellipsis
-                        color={
-                          selectedVerb?.type === verb.type
-                            ? 'good'
-                            : 'transparent'
-                        }
+                        color={selectedVerb?.type === verb.type && 'good'}
+                        variant="transparent"
                         textAlign="left"
                         onClick={() => selectVerb(verb)}
                         style={{ flex: '1 1 0', minWidth: 0 }}
@@ -387,16 +383,14 @@ export function AdminVerbPanel() {
                         {verb.name}
                       </Button>
                       <Button
-                        icon="star"
-                        color={
-                          verb.type in favourites ? 'yellow' : 'transparent'
-                        }
+                        startIcon="star"
+                        color={verb.type in favourites && 'yellow'}
+                        variant="transparent"
                         onClick={(e) => {
                           e.stopPropagation();
                           toggleFavourite(verb.type);
                         }}
-                        style={{ flex: '0 0 auto' }}
-                      />
+                        style={{ flex: '0 0 auto' }} />
                     </div>
                   ))}
                 </Section>
@@ -487,16 +481,12 @@ export function AdminVerbPanel() {
                             </span>
                           )}
                         <Button
-                          icon="star"
-                          color={
-                            selectedVerb.type in favourites
-                              ? 'yellow'
-                              : 'transparent'
-                          }
+                          startIcon="star"
+                          color={selectedVerb.type in favourites && 'yellow'}
+                          variant="transparent"
                           onClick={() => toggleFavourite(selectedVerb.type)}
-                          mr={0.5}
-                        />
-                        <Button icon="play" color="good" onClick={invokeVerb} />
+                          mr={0.5} />
+                        <Button startIcon="play" color="good" onClick={invokeVerb} />
                       </>
                     }
                   >
@@ -677,7 +667,7 @@ function TypepathInput(props: TypepathInputProps) {
               <Button
                 key={path}
                 fluid
-                color="transparent"
+                variant="transparent"
                 textAlign="left"
                 onClick={() => selectPath(path)}
               >

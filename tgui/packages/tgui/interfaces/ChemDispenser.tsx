@@ -4,7 +4,7 @@ import {
   Box,
   Button,
   Collapsible,
-  Floating,
+  Popup,
   Icon,
   Input,
   LabeledList,
@@ -13,9 +13,9 @@ import {
   Section,
   Stack,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { createSearch, toTitleCase } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { createSearch, toTitleCase } from 'tgui-modern/string';
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
 import { type Beaker, BeakerDisplay } from './common/BeakerDisplay';
@@ -182,30 +182,30 @@ export const ChemDispenser = (props) => {
                         </Box>
                       )}
                       <Button
-                        icon="cog"
+                        startIcon="cog"
                         tooltip="Color code the reagents by pH"
-                        tooltipPosition="bottom-start"
                         selected={showPhCol}
                         onClick={() => setShowPhCol(!showPhCol)}
-                      />
+                        tooltipPosition="bottom"
+                        tooltipAlign="start" />
                       <Button
-                        icon="book"
+                        startIcon="book"
                         disabled={!beaker}
                         tooltip={
                           beaker
                             ? 'Look up recipes and reagents!'
                             : 'Please insert a beaker!'
                         }
-                        tooltipPosition="bottom-start"
                         onClick={() => act('reaction_lookup')}
-                      >
+                        tooltipPosition="bottom"
+                        tooltipAlign="start">
                         Reactions
                       </Button>
                       <Button
-                        icon={showReactionList ? 'arrow-left' : 'arrow-right'}
-                        tooltipPosition="bottom-start"
+                        startIcon={showReactionList ? 'arrow-left' : 'arrow-right'}
                         onClick={() => setShowReactionList(!showReactionList)}
-                      >
+                        tooltipPosition="bottom"
+                        tooltipAlign="start">
                         Recipes
                       </Button>
                     </>
@@ -231,7 +231,7 @@ export const ChemDispenser = (props) => {
                       {!recording && (
                         <Box inline mx={1}>
                           <Button
-                            color="transparent"
+                            variant="transparent"
                             onClick={() => act('clear_recipes')}
                           >
                             Clear recipes
@@ -240,7 +240,7 @@ export const ChemDispenser = (props) => {
                       )}
                       {!recording && (
                         <Button
-                          icon="circle"
+                          startIcon="circle"
                           disabled={!beaker}
                           onClick={() => act('record_recipe')}
                         >
@@ -249,8 +249,8 @@ export const ChemDispenser = (props) => {
                       )}
                       {recording && (
                         <Button
-                          icon="ban"
-                          color="transparent"
+                          startIcon="ban"
+                          variant="transparent"
                           onClick={() => act('cancel_recording')}
                         >
                           Discard
@@ -258,7 +258,7 @@ export const ChemDispenser = (props) => {
                       )}
                       {recording && (
                         <Button
-                          icon="save"
+                          startIcon="save"
                           color="green"
                           onClick={() => act('save_recording')}
                         >
@@ -272,7 +272,7 @@ export const ChemDispenser = (props) => {
                     {Object.keys(recipes).map((recipe) => (
                       <Button
                         key={recipe}
-                        icon="tint"
+                        startIcon="tint"
                         width="129.5px"
                         lineHeight={1.75}
                         onClick={() =>
@@ -296,7 +296,7 @@ export const ChemDispenser = (props) => {
                   buttons={beakerTransferAmounts.map((amount) => (
                     <Button
                       key={amount}
-                      icon="plus"
+                      startIcon="plus"
                       selected={amount === data.amount}
                       onClick={() =>
                         act('amount', {
@@ -328,7 +328,7 @@ export const ChemDispenser = (props) => {
                   buttons={beakerTransferAmounts.map((amount) => (
                     <Button
                       key={amount}
-                      icon="minus"
+                      startIcon="minus"
                       disabled={recording}
                       onClick={() => act('remove', { amount })}
                     >
@@ -353,15 +353,15 @@ export const ChemDispenser = (props) => {
                     >
                       <Box color="label">No beaker loaded.</Box>
                       <Button
-                        icon="eject"
+                        startIcon="eject"
                         onClick={() => act('insert')}
                         disabled={!hasBeakerInHand}
                         tooltip={
                           !hasBeakerInHand &&
                           'You need to hold a container in your hand!'
                         }
-                        tooltipPosition="left-start"
-                      >
+                        tooltipPosition="left"
+                        tooltipAlign="start">
                         Insert
                       </Button>
                     </Box>
@@ -386,14 +386,14 @@ export const ChemDispenser = (props) => {
                       </Stack.Item>
                       <Stack.Item>
                         <Button
-                          icon="times"
+                          startIcon="times"
                           disabled={searchTerm === ''}
                           onClick={() => setSearchTerm('')}
                         />
                       </Stack.Item>
                       <Stack.Item>
                         <Button
-                          icon="thumbtack"
+                          startIcon="thumbtack"
                           disabled={pinnedReactions.length === 0}
                           onClick={() => setPinnedReactions([])}
                         />
@@ -476,7 +476,7 @@ const ReagentDispenseButton = (props: ReagentDispenseButtonProps) => {
   return (
     <Button
       key={chemical.id}
-      icon="tint"
+      startIcon="tint"
       fluid
       textColor={showPhCol ? chemical.pHCol : chemical.color}
       lineHeight={1.75}
@@ -601,7 +601,7 @@ const ReactionDisplay = (props: ReactionDisplayProps) => {
         <Stack align="center">
           <Stack.Item>
             <Button
-              icon="thumbtack"
+              startIcon="thumbtack"
               onClick={() => {
                 if (pinnedReactions.includes(reaction.name)) {
                   setPinnedReactions(
@@ -742,7 +742,7 @@ const ReactionComponentDisplay = (props: ReactionComponentDisplayProps) => {
 
   if (!foundRecipe)
     return (
-      <Button fluid ellipsis disabled icon="question">
+      <Button fluid disabled startIcon="question">
         {formatReagentName(reagentComponent.amount, reagentComponent.name)}
       </Button>
     );
@@ -750,21 +750,18 @@ const ReactionComponentDisplay = (props: ReactionComponentDisplayProps) => {
   const [forceFloating, setForceFloating] = useState(false);
 
   return (
-    <Floating
+    <Popup
       // `|| undefined` is used to avoid passing `false`.
       // The component treats `false` as `closed`,
       // whereas `undefined` means "not controlled",
       // allowing it to open and close normally.
-      handleOpen={forceFloating || undefined}
+      isOpen={forceFloating || undefined}
       // No similar handling is necessary for `disabled`.
       // If we don't disable it it will close on unhover, for some reason.
       disabled={forceFloating}
-      placement="left"
-      closeAfterInteract={false}
       // `hoverOpen` is obvious, but `hoverSafePolygon` is what is needed
       // to allow the user to move their mouse over to the floating window.
-      hoverOpen={true}
-      hoverSafePolygon={true}
+      openOnHover={true}
       // When the window state changes, we go up the chain to inform the parent.
       // At the same time we *always* reset forced state on close,
       // to prevent it from being stuck in limbo if it somehow closes otherwise.
@@ -805,11 +802,11 @@ const ReactionComponentDisplay = (props: ReactionComponentDisplayProps) => {
           </Stack>
         </Box>
       }
-    >
-      <Button icon="book" fluid ellipsis backgroundColor="default">
+      position="left">
+      <Button startIcon="book" fluid backgroundColor="default">
         {formatReagentName(reagentComponent.amount, reagentComponent.name)}
       </Button>
-    </Floating>
+    </Popup>
   );
 };
 

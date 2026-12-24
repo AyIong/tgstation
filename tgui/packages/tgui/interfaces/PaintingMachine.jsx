@@ -1,4 +1,4 @@
-import { Button, Dropdown, Section, Stack } from 'tgui-core/components';
+import { Button, Dropdown, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
@@ -27,22 +27,18 @@ export const PaintingMachine = (props) => {
             <>
               <Button.Confirm
                 disabled={!hasPDA}
-                content="Paint PDA"
-                confirmContent="Confirm?"
+                confirmedContent="Confirm?"
                 onClick={() =>
                   act('trim_pda', {
                     selection: selectedPDA,
                   })
-                }
-              />
+                }>Paint PDA</Button.Confirm>
               <Button.Confirm
                 disabled={!hasPDA}
-                content="Reset Imprint"
-                confirmContent="Confirm?"
+                confirmedContent="Confirm?"
                 onClick={() => {
                   act('reset_pda');
-                }}
-              />
+                }}>Reset Imprint</Button.Confirm>
             </>
           }
         >
@@ -64,22 +60,18 @@ export const PaintingMachine = (props) => {
             <>
               <Button.Confirm
                 disabled={!hasID}
-                content="Reset ID Account"
-                confirmContent="Confirm?"
-                onClick={() => act('reset_card')}
-              />
+                confirmedContent="Confirm?"
+                onClick={() => act('reset_card')}>Reset ID Account</Button.Confirm>
               <Button.Confirm
                 disabled={!hasID}
-                content="Imprint ID Trim"
-                confirmContent="Confirm?"
+                confirmedContent="Confirm?"
                 onClick={(sel) =>
                   act('trim_card', {
                     selection: selectedTrim,
                   })
-                }
-              />
+                }>Imprint ID Trim</Button.Confirm>
               <Button
-                icon="question-circle"
+                startIcon="question-circle"
                 tooltip={
                   'WARNING: This is destructive' +
                   ' and will wipe ALL access on the card.'
@@ -109,15 +101,7 @@ export const PaintingMachine = (props) => {
 export const EjectButton = (props) => {
   const { name, onClickEject } = props;
 
-  return (
-    <Button
-      fluid
-      ellipsis
-      icon="eject"
-      content={name}
-      onClick={() => onClickEject()}
-    />
-  );
+  return (<Button fluid startIcon="eject" onClick={() => onClickEject()}>{name}</Button>);
 };
 
 export const PainterDropdown = (props) => {

@@ -6,7 +6,7 @@ import {
   Stack,
   Table,
   Tooltip,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { NEW_ACCOUNT_AGE, NEW_ACCOUNT_NOTICE, sortTypes } from './constants';
@@ -35,11 +35,11 @@ export function UserInfo(props) {
         </Stack.Item>
         <Stack.Item>
           <Button
-            icon={'arrows-rotate'}
+            startIcon="arrows-rotate"
             tooltip={'Обновить'}
-            tooltipPosition={'top-end'}
             onClick={() => act('update')}
-          />
+            tooltipPosition="top"
+            tooltipAlign="end" />
         </Stack.Item>
       </Stack>
     </Section>
@@ -71,17 +71,17 @@ export function Clients(props) {
           <>
             {!moreInfo && (
               <Button
-                icon={'question'}
+                startIcon="question"
                 tooltip={'ПКМ позволяет обсёрвить моба клиента.'}
-                tooltipPosition={'bottom-end'}
-              />
+                tooltipPosition="bottom"
+                tooltipAlign="end" />
             )}
             <Button
-              icon={moreInfo ? 'compress' : 'expand'}
+              startIcon={moreInfo ? 'compress' : 'expand'}
               tooltip={moreInfo ? 'Меньше информации' : 'Больше информации'}
-              tooltipPosition={'bottom-end'}
               onClick={() => setMoreInfo(!moreInfo)}
-            />
+              tooltipPosition="bottom"
+              tooltipAlign="end" />
           </>
         )
       }
@@ -176,14 +176,14 @@ function ClientsTable(props) {
             </Table.Cell>
             <Table.Cell collapsing>
               <Button
-                icon="bars"
+                startIcon="bars"
                 tooltip="Подробнее"
-                tooltipPosition={'bottom-end'}
                 onClick={() => {
                   setSubjectRef(client.mobRef);
                   act('show_more_info', { ref: client.mobRef });
                 }}
-              />
+                tooltipPosition="bottom"
+                tooltipAlign="end" />
             </Table.Cell>
           </Table.Row>
         );
@@ -219,7 +219,6 @@ function ClientsCompact(props) {
                 </Stack>
               )
             }
-            tooltipPosition={'bottom-start'}
             onClick={() => {
               if (!data.user.admin) {
                 return;
@@ -234,7 +233,8 @@ function ClientsCompact(props) {
               e.preventDefault();
               act('follow', { ref: client.mobRef });
             }}
-          >
+            tooltipPosition="bottom"
+            tooltipAlign="start">
             <Stack align="center">
               {client.accountAge < NEW_ACCOUNT_AGE && <Icon name="baby" />}
               <Stack.Item>{client.key}</Stack.Item>

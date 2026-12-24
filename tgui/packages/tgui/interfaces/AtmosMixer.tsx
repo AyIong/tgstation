@@ -3,8 +3,8 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -34,15 +34,12 @@ export const AtmosMixer = (props) => {
           <LabeledList>
             <LabeledList.Item label="Power">
               <Button
-                icon={on ? 'power-off' : 'times'}
-                content={on ? 'On' : 'Off'}
+                startIcon={on ? 'power-off' : 'times'}
                 selected={on}
-                onClick={() => act('power')}
-              />
+                onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Output Pressure">
               <NumberInput
-                animated
                 value={set_pressure}
                 unit="kPa"
                 width="75px"
@@ -53,23 +50,19 @@ export const AtmosMixer = (props) => {
                   act('pressure', {
                     pressure: value,
                   })
-                }
-              />
+                } />
               <Button
                 ml={1}
-                icon="plus"
-                content="Max"
+                startIcon="plus"
                 disabled={set_pressure === max_pressure}
                 onClick={() =>
                   act('pressure', {
                     pressure: 'max',
                   })
-                }
-              />
+                }>Max</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Main Node" labelColor="green">
               <NumberInput
-                animated
                 tickWhileDragging
                 value={node1_concentration}
                 step={1}
@@ -77,17 +70,14 @@ export const AtmosMixer = (props) => {
                 width="60px"
                 minValue={0}
                 maxValue={100}
-                stepPixelSize={2}
                 onChange={(value) =>
                   act('node1', {
                     concentration: value,
                   })
-                }
-              />
+                } />
             </LabeledList.Item>
             <LabeledList.Item label="Side Node" labelColor="blue">
               <NumberInput
-                animated
                 tickWhileDragging
                 value={node2_concentration}
                 step={1}
@@ -95,13 +85,11 @@ export const AtmosMixer = (props) => {
                 width="60px"
                 minValue={0}
                 maxValue={100}
-                stepPixelSize={2}
                 onChange={(value) =>
                   act('node2', {
                     concentration: value,
                   })
-                }
-              />
+                } />
             </LabeledList.Item>
           </LabeledList>
         </Section>

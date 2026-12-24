@@ -4,8 +4,8 @@ import {
   LabeledList,
   NoticeBox,
   Section,
-} from 'tgui-core/components';
-import { decodeHtmlEntities } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { decodeHtmlEntities } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -38,23 +38,19 @@ export const RemoteRobotControlContent = (props) => {
         buttons={
           <>
             <Button
-              icon="tools"
-              content="Interface"
+              startIcon="tools"
               onClick={() =>
                 act('interface', {
                   ref: robot.ref,
                 })
-              }
-            />
+              }>Interface</Button>
             <Button
-              icon="phone-alt"
-              content="Call"
+              startIcon="phone-alt"
               onClick={() =>
                 act('callbot', {
                   ref: robot.ref,
                 })
-              }
-            />
+              }>Call</Button>
           </>
         }
       >

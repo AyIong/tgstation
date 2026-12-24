@@ -1,16 +1,7 @@
 import { atom, useAtom } from 'jotai';
 import { type ReactNode, useState } from 'react';
-import {
-  Button,
-  Flex,
-  Input,
-  LabeledList,
-  Section,
-  Stack,
-  Tabs,
-  Tooltip,
-} from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
+import { Button, Input, LabeledList, Section, Stack, Tabs, Tooltip } from 'tgui-modern/components';
+import { useFuzzySearch } from 'tgui-modern/hooks';
 import { useBackend } from '../../backend';
 
 /**
@@ -85,8 +76,8 @@ function GasSearchBar(props: GasSearchProps) {
   } = props;
 
   return (
-    <Flex align="center">
-      <Flex.Item grow>
+    <Stack align="center">
+      <Stack.Item grow>
         <Input
           fluid
           placeholder={placeholder}
@@ -99,11 +90,11 @@ function GasSearchBar(props: GasSearchProps) {
             onChange(value);
           }}
         />
-      </Flex.Item>
-      <Flex.Item>
-        <Button icon="search" onClick={() => setActiveInput(!activeInput)} />
-      </Flex.Item>
-    </Flex>
+      </Stack.Item>
+      <Stack.Item>
+        <Button startIcon="search" onClick={() => setActiveInput(!activeInput)} />
+      </Stack.Item>
+    </Stack>
   );
 }
 
@@ -249,12 +240,10 @@ function GasHandbook(props: GasHandbookProps) {
                             <Stack.Item key={reaction_id}>
                               <Button
                                 fluid
-                                ellipsis
                                 onClick={() => {
                                   setActiveReactionId(reaction_id);
                                   setTab?.(HandbookTab.Reactions);
-                                }}
-                              >
+                                }}>
                                 {reaction_name}
                               </Button>
                             </Stack.Item>
@@ -412,11 +401,7 @@ function ReactionHandbook(props: ReactionHandbookProps) {
                 .sort((a, b) => (a.name > b.name ? 1 : -1))
                 .map((reaction) => (
                   <Stack.Item key={reaction.id}>
-                    <Button
-                      fluid
-                      ellipsis
-                      onClick={() => setActiveReactionId(reaction.id)}
-                    >
+                    <Button fluid onClick={() => setActiveReactionId(reaction.id)}>
                       {reaction.name}
                     </Button>
                   </Stack.Item>

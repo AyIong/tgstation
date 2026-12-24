@@ -1,4 +1,4 @@
-import { Button, Section } from 'tgui-core/components';
+import { Button, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -23,11 +23,9 @@ export const AtmosAlertConsole = (props) => {
             {priority.map((alert) => (
               <li key={alert}>
                 <Button
-                  icon="times"
-                  content={alert}
+                  startIcon="times"
                   color="bad"
-                  onClick={() => act('clear', { zone: alert })}
-                />
+                  onClick={() => act('clear', { zone: alert })}>{alert}</Button>
               </li>
             ))}
             {minor.length === 0 && (
@@ -36,11 +34,9 @@ export const AtmosAlertConsole = (props) => {
             {minor.map((alert) => (
               <li key={alert}>
                 <Button
-                  icon="times"
-                  content={alert}
+                  startIcon="times"
                   color="average"
-                  onClick={() => act('clear', { zone: alert })}
-                />
+                  onClick={() => act('clear', { zone: alert })}>{alert}</Button>
               </li>
             ))}
           </ul>

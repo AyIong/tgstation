@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { Box, Button, LabeledList, Section, Stack } from 'tgui-core/components';
+import { Box, Button, LabeledList, Section, Stack } from 'tgui-modern/components';
 
 import type { PaiData } from './types';
 
@@ -72,14 +72,14 @@ function SystemInfo(props) {
         <>
           <Button
             disabled={!master_dna}
-            icon="dna"
+            startIcon="dna"
             onClick={() => act('check dna')}
             tooltip="Verifies your master's DNA. Must be carried in hand."
           >
             Verify
           </Button>
           <Button
-            icon={screen_image_interface_icon}
+            startIcon={screen_image_interface_icon}
             onClick={() => act('change image')}
             tooltip="Change your display image."
           >

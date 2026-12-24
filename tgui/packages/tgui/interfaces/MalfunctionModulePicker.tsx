@@ -1,4 +1,4 @@
-import { Box, Icon, Section, Stack } from 'tgui-core/components';
+import { Box, Icon, Section, Stack } from 'tgui-modern/components';
 
 import { Window } from '../layouts';
 import { useBackend } from '../backend';

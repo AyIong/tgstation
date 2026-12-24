@@ -13,9 +13,9 @@ import {
   Table,
   Tabs,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { capitalize, createSearch } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { capitalize, createSearch } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -146,15 +146,15 @@ function ShoppingTab(props) {
                       verticalAlign="middle"
                       height="36px"
                       width="36px"
-                      fallback={<Icon name="spinner" size={2} spin />}
+                      fallback={<Icon name="spinner" size={2} animation="spin" />}
                     />
                   </Table.Cell>
                 )}
                 <Table.Cell color="label">{capitalize(item.name)}</Table.Cell>
                 <Table.Cell color="label" fontSize="10px" collapsing>
                   <Button
-                    color="transparent"
-                    icon="info"
+                    variant="transparent"
+                    startIcon="info"
                     tooltipPosition="top"
                     tooltip={item.desc}
                   />
@@ -169,7 +169,7 @@ function ShoppingTab(props) {
                 </Table.Cell>
                 <Table.Cell collapsing>
                   <Button
-                    icon="minus"
+                    startIcon="minus"
                     disabled={findAmount(item_amts, item.name) <= 0}
                     onClick={() =>
                       act('remove_one', {
@@ -178,7 +178,7 @@ function ShoppingTab(props) {
                     }
                   />
                   <Button
-                    icon="plus"
+                    startIcon="plus"
                     disabled={findAmount(item_amts, item.name) >= item.max}
                     onClick={() =>
                       act('add_one', {
@@ -354,7 +354,7 @@ function CheckoutTab(props) {
               <Stack.Item grow textAlign="center">
                 <Button
                   fluid
-                  icon="plane-departure"
+                  startIcon="plane-departure"
                   disabled={total_cargo_cost < cargo_value}
                   tooltip={
                     total_cargo_cost < cargo_value
@@ -372,7 +372,7 @@ function CheckoutTab(props) {
             <Stack.Item grow textAlign="center">
               <Button
                 fluid
-                icon="parachute-box"
+                startIcon="parachute-box"
                 color="yellow"
                 disabled={total_item_count <= 0}
                 tooltip={
@@ -380,9 +380,9 @@ function CheckoutTab(props) {
                     ? 'Order at least 1 item'
                     : express_tooltip
                 }
-                tooltipPosition="top-start"
                 onClick={() => act('express')}
-              >
+                tooltipPosition="top"
+                tooltipAlign="start">
                 Экспресс: {total_cost * express_cost_multiplier}{' '}
                 <CreditIcon credit_type={credit_type} color="black" />
               </Button>
@@ -448,7 +448,7 @@ export function ProduceConsole(props) {
                         fluid
                         color="green"
                         lineHeight={buttonWidth}
-                        icon="cart-plus"
+                        startIcon="cart-plus"
                         onClick={() => setTabIndex(Tab.Shopping)}
                       >
                         Покупки
@@ -459,7 +459,7 @@ export function ProduceConsole(props) {
                         fluid
                         color="green"
                         lineHeight={buttonWidth}
-                        icon="dollar-sign"
+                        startIcon="dollar-sign"
                         onClick={() => setTabIndex(Tab.Checkout)}
                       >
                         Оплата

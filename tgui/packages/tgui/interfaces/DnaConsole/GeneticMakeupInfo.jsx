@@ -1,4 +1,4 @@
-import { Box, LabeledList, Section } from 'tgui-core/components';
+import { Box, LabeledList, Section } from 'tgui-modern/components';
 
 export const AppearanceSequences = ({ makeup }) => (
   <>

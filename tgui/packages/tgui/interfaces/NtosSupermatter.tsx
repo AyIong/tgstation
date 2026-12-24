@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, ProgressBar, Section, Table } from 'tgui-core/components';
+import { Button, ProgressBar, Section, Table } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -21,7 +21,7 @@ export const NtosSupermatter = (props) => {
             {...activeSM}
             gas_metadata={gas_metadata}
             sectionButton={
-              <Button icon="arrow-left" onClick={() => setActiveUID(0)}>
+              <Button startIcon="arrow-left" onClick={() => setActiveUID(0)}>
                 Назад
               </Button>
             }
@@ -30,11 +30,7 @@ export const NtosSupermatter = (props) => {
           <Section
             title="Detected Supermatters"
             buttons={
-              <Button
-                icon="sync"
-                content="Обновить"
-                onClick={() => act('PRG_refresh')}
-              />
+              <Button startIcon="sync" onClick={() => act('PRG_refresh')}>Обновить</Button>
             }
           >
             <Table>
@@ -56,16 +52,13 @@ export const NtosSupermatter = (props) => {
                   </Table.Cell>
                   <Table.Cell collapsing>
                     <Button
-                      icon="bell"
+                      startIcon="bell"
                       color={focus_uid === sm.uid && 'yellow'}
                       onClick={() => act('PRG_focus', { focus_uid: sm.uid })}
                     />
                   </Table.Cell>
                   <Table.Cell collapsing>
-                    <Button
-                      content="Детали"
-                      onClick={() => setActiveUID(sm.uid)}
-                    />
+                    <Button onClick={() => setActiveUID(sm.uid)}>Детали</Button>
                   </Table.Cell>
                 </Table.Row>
               ))}

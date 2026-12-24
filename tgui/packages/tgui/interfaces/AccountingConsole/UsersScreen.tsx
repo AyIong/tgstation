@@ -6,7 +6,7 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useBackend, useSharedState } from '../../backend';
 import { getRandomDoomMessage } from './helpers';
 import { SortButton } from './Sort';
@@ -49,11 +49,11 @@ export const UsersScreen = () => {
   return (
     <Section scrollable fill>
       {!!crashing && (
-        <Modal width="300px" align="center">
+        <Modal.Inline width="300px" align="center">
           <Blink time={500} interval={500}>
             {getRandomDoomMessage()}
           </Blink>
-        </Modal>
+        </Modal.Inline>
       )}
       <Table>
         <Table.Row>

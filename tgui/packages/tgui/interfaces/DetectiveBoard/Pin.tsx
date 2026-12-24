@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Box, Stack } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Box, Stack } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import type { Coordinates } from '../common/Connections';
 import type { DataEvidence } from './types';

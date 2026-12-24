@@ -5,9 +5,9 @@ import {
   RestrictedInput,
   Section,
   Stack,
-} from 'tgui-core/components';
-import { isEscape, KEY } from 'tgui-core/keys';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { isEscape, KEY } from 'tgui-modern/keys';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -70,7 +70,7 @@ export function NumberInputModal(props) {
                 <Stack.Item>
                   <Button
                     disabled={value === min_value}
-                    icon="angle-double-left"
+                    startIcon="angle-double-left"
                     onClick={() => setValue(min_value ?? 0)}
                     tooltip={min_value ? `Min (${min_value})` : 'Min'}
                   />
@@ -78,7 +78,7 @@ export function NumberInputModal(props) {
 
                 <Stack.Item>
                   <Button
-                    icon="angle-down"
+                    startIcon="angle-down"
                     disabled={value <= min_value}
                     onClick={() => setValue((value) => value - 1)}
                   />
@@ -100,7 +100,7 @@ export function NumberInputModal(props) {
 
                 <Stack.Item>
                   <Button
-                    icon="angle-up"
+                    startIcon="angle-up"
                     disabled={value >= max_value}
                     onClick={() => setValue((value) => value + 1)}
                   />
@@ -109,7 +109,7 @@ export function NumberInputModal(props) {
                 <Stack.Item>
                   <Button
                     disabled={value === max_value}
-                    icon="angle-double-right"
+                    startIcon="angle-double-right"
                     onClick={() => setValue(max_value ?? 10000)}
                     tooltip={max_value ? `Max (${max_value})` : 'Max'}
                   />
@@ -117,7 +117,7 @@ export function NumberInputModal(props) {
                 <Stack.Item>
                   <Button
                     disabled={value === init_value}
-                    icon="redo"
+                    startIcon="redo"
                     onClick={() => setValue(init_value ?? 0)}
                     tooltip={init_value ? `Reset (${init_value})` : 'Reset'}
                   />

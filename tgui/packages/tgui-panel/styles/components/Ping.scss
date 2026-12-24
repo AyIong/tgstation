@@ -8,9 +8,9 @@
 .Ping {
   position: relative;
   padding: var(--space-xs) var(--space-sm);
-  border: var(--border-thickness-tiny) solid
-    hsl(from var(--color-border-primary) h 10 50 / 0.33);
-  border-radius: var(--border-radius-medium);
+  border: var(--border-width-1) solid
+    hsl(from var(--border-color-primary) h 10 50 / 0.33);
+  border-radius: var(--border-radius-2);
   min-width: 4em;
   max-width: 5em;
   text-align: right;
@@ -24,5 +24,5 @@
   width: 0.5em;
   height: 0.5em;
   background-color: hsl(0, 0%, 53.3%);
-  border-radius: var(--border-radius-medium);
+  border-radius: var(--border-radius-2);
 }

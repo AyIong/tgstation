@@ -7,8 +7,8 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -61,11 +61,7 @@ const RequestLogsScreen = (props) => {
           scrollable
           title="Requests"
           buttons={
-            <Button
-              content="Main Menu"
-              icon="home"
-              onClick={() => act('return_home')}
-            />
+            <Button startIcon="home" onClick={() => act('return_home')}>Main Menu</Button>
           }
         >
           <Table>
@@ -80,7 +76,7 @@ const RequestLogsScreen = (props) => {
               <Table.Row key={request.ref} className="candystripe">
                 <Table.Cell>
                   <Button
-                    icon="trash"
+                    startIcon="trash"
                     color="red"
                     onClick={() => act('delete_request', { ref: request.ref })}
                   />
@@ -109,11 +105,7 @@ const MessageLogsScreen = (props) => {
           scrollable
           title="Stored Messages"
           buttons={
-            <Button
-              content="Main Menu"
-              icon="home"
-              onClick={() => act('return_home')}
-            />
+            <Button startIcon="home" onClick={() => act('return_home')}>Main Menu</Button>
           }
         >
           <Table>
@@ -127,7 +119,7 @@ const MessageLogsScreen = (props) => {
               <Table.Row key={message.ref} className="candystripe">
                 <Table.Cell>
                   <Button
-                    icon="trash"
+                    startIcon="trash"
                     color="red"
                     onClick={() => act('delete_message', { ref: message.ref })}
                   />
@@ -182,24 +174,13 @@ const MainScreenAuth = (props: AuthScreenProps) => {
             onChange={setPassword}
             placeholder="Password"
           />
+          <Button onClick={() => act('auth', { auth_password: auth_password })}>Logout</Button>
           <Button
-            content={'Logout'}
-            onClick={() => act('auth', { auth_password: auth_password })}
-          />
-          <Button
-            icon={status ? 'power-off' : 'times'}
-            content={status ? 'ON' : 'OFF'}
+            startIcon={status ? 'power-off' : 'times'}
             color={status ? 'green' : 'red'}
-            onClick={() => act('turn_server')}
-          />
+            onClick={() => act('turn_server')}>{status ? 'ON' : 'OFF'}</Button>
           {is_malf === 1 && (
-            <Button
-              icon="terminal"
-              content="Hack"
-              color="red"
-              disabled
-              onClick={() => act('hack')}
-            />
+            <Button startIcon="terminal" color="red" disabled onClick={() => act('hack')}>Hack</Button>
           )}
         </Section>
       </Stack.Item>
@@ -210,19 +191,13 @@ const MainScreenAuth = (props: AuthScreenProps) => {
         </Table.Row>
         <Table.Row>
           <Table.Cell>
-            <Button
-              content={'View Message Logs'}
-              onClick={() => act('view_message_logs')}
-            />
+            <Button onClick={() => act('view_message_logs')}>View Message Logs</Button>
           </Table.Cell>
           <Table.Cell>Shows all messages that have been sent</Table.Cell>
         </Table.Row>
         <Table.Row>
           <Table.Cell>
-            <Button
-              content={'View Request Console Logs'}
-              onClick={() => act('view_request_logs')}
-            />
+            <Button onClick={() => act('view_request_logs')}>View Request Console Logs</Button>
           </Table.Cell>
           <Table.Cell>
             Shows all orders that were made in the cargo department
@@ -230,39 +205,27 @@ const MainScreenAuth = (props: AuthScreenProps) => {
         </Table.Row>
         <Table.Row>
           <Table.Cell>
-            <Button.Confirm
-              content={'Clear Message Logs'}
-              onClick={() => act('clear_message_logs')}
-            />
+            <Button.Confirm onClick={() => act('clear_message_logs')}>Clear Message Logs</Button.Confirm>
           </Table.Cell>
           <Table.Cell>Clears message logs</Table.Cell>
         </Table.Row>
         <Table.Row>
           <Table.Cell>
-            <Button.Confirm
-              content={'Clear Request Console Logs'}
-              onClick={() => act('clear_request_logs')}
-            />
+            <Button.Confirm onClick={() => act('clear_request_logs')}>Clear Request Console Logs</Button.Confirm>
           </Table.Cell>
           <Table.Cell>Clears request console logs</Table.Cell>
         </Table.Row>
         {!!is_on_station && (
           <Table.Row>
             <Table.Cell>
-              <Button
-                content={'Set Custom Key'}
-                onClick={() => act('set_key')}
-              />
+              <Button onClick={() => act('set_key')}>Set Custom Key</Button>
             </Table.Cell>
             <Table.Cell>Changes decryption key</Table.Cell>
           </Table.Row>
         )}
         <Table.Row>
           <Table.Cell>
-            <Button
-              content={'Send Admin Message'}
-              onClick={() => act('send_fake_message')}
-            />
+            <Button onClick={() => act('send_fake_message')}>Send Admin Message</Button>
           </Table.Cell>
           <Table.Cell>Sends a custom message to the user&apos;s PDA</Table.Cell>
         </Table.Row>
@@ -294,7 +257,7 @@ const MainScreenNotAuth = (props: AuthScreenProps) => {
             Auth
           </Button>
           <Button
-            icon={status ? 'power-off' : 'times'}
+            startIcon={status ? 'power-off' : 'times'}
             color={status ? 'green' : 'red'}
             disabled
             onClick={() => act('turn_server')}
@@ -317,10 +280,7 @@ const MainScreenNotAuth = (props: AuthScreenProps) => {
             </Table.Row>
             <Table.Row>
               <Table.Cell>
-                <Button
-                  content={'Link Server'}
-                  onClick={() => act('link_server')}
-                />
+                <Button onClick={() => act('link_server')}>Link Server</Button>
               </Table.Cell>
               <Table.Cell>Connects to the server</Table.Cell>
             </Table.Row>
@@ -403,10 +363,7 @@ export const MessageMonitor = (props) => {
                 </NoticeBox>
               </Stack.Item>
               <Stack.Item>
-                <Button
-                  content="Connect to server"
-                  onClick={() => act('connect_server')}
-                />
+                <Button onClick={() => act('connect_server')}>Connect to server</Button>
               </Stack.Item>
             </>
           )}

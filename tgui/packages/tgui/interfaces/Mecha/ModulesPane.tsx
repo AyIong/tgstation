@@ -10,11 +10,11 @@ import {
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 import { useSharedState } from '../../backend';
-import { formatPower } from 'tgui-core/format';
-import { toFixed } from 'tgui-core/math';
-import { classes } from 'tgui-core/react';
+import { formatPower } from 'tgui-modern/format';
+import { toFixed } from 'tgui-modern/math';
+import { classes } from 'tgui-modern/react';
 
 import { useBackend } from '../../backend';
 import type { MainData, MechModule } from './data';
@@ -70,25 +70,19 @@ export const ModulesPane = (props) => {
       buttons={
         <>
         <Button
-          icon={!weapons_safety ? 'triangle-exclamation' : 'helmet-safety'}
-          color={!weapons_safety ? 'red' : 'default'}
-          onClick={() => act('toggle_safety')}
-          content={ showModuleList ? <> {
+          startIcon={!weapons_safety ? 'triangle-exclamation' : 'helmet-safety'}
+          color={!weapons_safety ? 'red' : 'primary'}
+          onClick={() => act('toggle_safety')}>{showModuleList ? <> {
             !weapons_safety
               ? 'Safety Protocols Disabled'
               : 'Safety Protocols Enabled'
           }
               </> :
-           null
-          }
-        />
+           null}</Button>
         <Button
-          icon={showModuleList ? 'arrow-left' : 'arrow-right'}
-          content={ showModuleList ?
-            'Minimize' : 'Max'
-          }
-          onClick={() => setShowModuleList(!showModuleList)}
-        />
+          startIcon={showModuleList ? 'arrow-left' : 'arrow-right'}
+          onClick={() => setShowModuleList(!showModuleList)}>{showModuleList ?
+            'Minimize' : 'Max'}</Button>
         </>
       }
     >
@@ -102,7 +96,7 @@ export const ModulesPane = (props) => {
                 pr="8px"
                 fluid
                 key={i}
-                color="transparent"
+                variant="transparent"
               >
                 <Stack>
                   <Stack.Item width="32px" height="32px" textAlign="center">
@@ -196,8 +190,8 @@ export const ModuleDetails = (props) => {
               {!!detachable && (
                 <Stack.Item>
                   <Button
-                    color="transparent"
-                    icon="eject"
+                    variant="transparent"
+                    startIcon="eject"
                     tooltip="Detach"
                     fontSize={1.5}
                     onClick={() =>
@@ -255,15 +249,13 @@ const ModuleDetailsBasic = (props) => {
           label="Integrity"
           buttons={
             <Button
-              content="Repair"
-              icon="wrench"
+              startIcon="wrench"
               onClick={() =>
                 act('equip_act', {
                   ref: ref,
                   gear_action: 'repair',
                 })
-              }
-            />
+              }>Repair</Button>
           }
         >
           <ProgressBar
@@ -294,31 +286,27 @@ const ModuleDetailsBasic = (props) => {
       {!!can_be_toggled && (
         <LabeledList.Item label={active_label}>
           <Button
-            icon="power-off"
-            content={active ? 'Enabled' : 'Disabled'}
+            startIcon="power-off"
             onClick={() =>
               act('equip_act', {
                 ref: ref,
                 gear_action: 'toggle',
               })
             }
-            selected={active}
-          />
+            selected={active}>{active ? 'Enabled' : 'Disabled'}</Button>
         </LabeledList.Item>
       )}
       {!!can_be_triggered && (
         <LabeledList.Item label={active_label}>
           <Button
-            icon="power-off"
-            content="Activate"
+            startIcon="power-off"
             disabled={active}
             onClick={() =>
               act('equip_act', {
                 ref: ref,
                 gear_action: 'toggle',
               })
-            }
-          />
+            }>Activate</Button>
         </LabeledList.Item>
       )}
     </>
@@ -390,7 +378,7 @@ const SnowflakeWeaponBallistic = (props) => {
           !disabledreload &&
           projectiles_cache > 0 && (
             <Button
-              icon="redo"
+              startIcon="redo"
               disabled={projectiles >= max_magazine}
               onClick={() =>
                 act('equip_act', {
@@ -438,7 +426,7 @@ const SnowflakeSleeper = (props) => {
         label="Patient"
         buttons={
           <Button
-            icon="eject"
+            startIcon="eject"
             tooltip="Eject"
             onClick={() =>
               act('equip_act', {
@@ -566,14 +554,12 @@ const SnowflakeSyringe = (props) => {
       </LabeledList.Item>
       <LabeledList.Item label="Mode">
         <Button
-          content={mode}
           onClick={() =>
             act('equip_act', {
               ref: ref,
               gear_action: 'change_mode',
             })
-          }
-        />
+          }>{mode}</Button>
       </LabeledList.Item>
       <LabeledList.Item label="Synthesizing">
         {analyzed_reagents.map((reagent) => (
@@ -629,14 +615,12 @@ const SnowflakeMode = (props) => {
   return (
     <LabeledList.Item label={mode_label}>
       <Button
-        content={mode}
         onClick={() =>
           act('equip_act', {
             ref: ref,
             gear_action: 'change_mode',
           })
-        }
-      />
+        }>{mode}</Button>
     </LabeledList.Item>
   );
 };
@@ -657,7 +641,7 @@ const SnowflakeRadio = (props) => {
             })
           }
           selected={microphone}
-          icon={microphone ? 'microphone' : 'microphone-slash'}
+          startIcon={microphone ? 'microphone' : 'microphone-slash'}
         >
           {`${microphone ? 'En' : 'Dis'}abled`}
         </Button>
@@ -671,18 +655,16 @@ const SnowflakeRadio = (props) => {
             })
           }
           selected={speaker}
-          icon={speaker ? 'volume-up' : 'volume-mute'}
+          startIcon={speaker ? 'volume-up' : 'volume-mute'}
         >
           {`${speaker ? 'En' : 'Dis'}abled`}
         </Button>
       </LabeledList.Item>
       <LabeledList.Item label="Frequency">
         <NumberInput
-          animated
           tickWhileDragging
           unit="kHz"
           step={0.2}
-          stepPixelSize={10}
           minValue={minFrequency / 10}
           maxValue={maxFrequency / 10}
           value={frequency / 10}
@@ -693,8 +675,7 @@ const SnowflakeRadio = (props) => {
               gear_action: 'set_frequency',
               new_frequency: value * 10,
             })
-          }
-        />
+          } />
       </LabeledList.Item>
     </>
   );
@@ -726,15 +707,13 @@ const SnowflakeAirTank = (props) => {
             label="Integrity"
             buttons={
               <Button
-                content="Repair"
-                icon="wrench"
+                startIcon="wrench"
                 onClick={() =>
                   act('equip_act', {
                     ref: ref,
                     gear_action: 'repair',
                   })
-                }
-              />
+                }>Repair</Button>
             }
           >
             <ProgressBar
@@ -752,38 +731,30 @@ const SnowflakeAirTank = (props) => {
         title="Tank"
         buttons={
           <Button
-            icon="power-off"
-            content={
-              active
-                ? !cabin_sealed
-                  ? 'Release Paused'
-                  : 'Pressurizing Cabin'
-                : 'Release Off'
-            }
+            startIcon="power-off"
             onClick={() =>
               act('equip_act', {
                 ref: ref,
                 gear_action: 'toggle',
               })
             }
-            selected={active}
-          />
+            selected={active}>{active
+              ? !cabin_sealed
+                ? 'Release Paused'
+                : 'Pressurizing Cabin'
+              : 'Release Off'}</Button>
         }
       >
         <LabeledList>
           <LabeledList.Item label="Automation">
             <Button
-              content={
-                auto_pressurize_on_seal ? 'Pressurize on Seal' : 'Manual'
-              }
               selected={auto_pressurize_on_seal}
               onClick={() =>
                 act('equip_act', {
                   ref: ref,
                   gear_action: 'toggle_auto_pressurize',
                 })
-              }
-            />
+              }>{auto_pressurize_on_seal ? 'Pressurize on Seal' : 'Manual'}</Button>
           </LabeledList.Item>
           <LabeledList.Item label="Cabin Pressure">
             <NumberInput
@@ -802,7 +773,7 @@ const SnowflakeAirTank = (props) => {
               }
             />
             <Button
-              icon="sync"
+              startIcon="sync"
               disabled={tank_release_pressure === Math.round(one_atmosphere)}
               onClick={() =>
                 act('equip_act', {
@@ -817,8 +788,8 @@ const SnowflakeAirTank = (props) => {
             label="Pipenet Port"
             buttons={
               <Button
-                icon="info"
-                color="transparent"
+                startIcon="info"
+                variant="transparent"
                 tooltip="Park above atmospherics connector port to connect inernal air tank with a gas network."
               />
             }
@@ -841,28 +812,24 @@ const SnowflakeAirTank = (props) => {
         title="External Pump"
         buttons={
           <Button
-            icon="power-off"
-            content={tank_pump_active ? 'On' : 'Off'}
+            startIcon="power-off"
             selected={tank_pump_active}
             onClick={() =>
               act('equip_act', {
                 ref: ref,
                 gear_action: 'toggle_tank_pump',
               })
-            }
-          />
+            }>{tank_pump_active ? 'On' : 'Off'}</Button>
         }
       >
         <LabeledList.Item label="Direction">
           <Button
-            content={tank_pump_direction ? 'Area → Tank' : 'Tank → Area'}
             onClick={() =>
               act('equip_act', {
                 ref: ref,
                 gear_action: 'toggle_tank_pump_direction',
               })
-            }
-          />
+            }>{tank_pump_direction ? 'Area → Tank' : 'Tank → Area'}</Button>
         </LabeledList.Item>
         <LabeledList.Item label="Target Pressure">
           <NumberInput
@@ -882,7 +849,7 @@ const SnowflakeAirTank = (props) => {
             }
           />
           <Button
-            icon="sync"
+            startIcon="sync"
             disabled={tank_pump_pressure === Math.round(one_atmosphere)}
             onClick={() =>
               act('equip_act', {
@@ -922,16 +889,14 @@ const SnowflakeOrebox = (props) => {
       title="Contents"
       buttons={
         <Button
-          icon="arrows-down-to-line"
-          content="Dump"
+          startIcon="arrows-down-to-line"
           onClick={() =>
             act('equip_act', {
               ref: ref,
               gear_action: 'dump',
             })
           }
-          disabled={!Object.keys(contents).length}
-        />
+          disabled={!Object.keys(contents).length}>Dump</Button>
       }
     >
       {Object.keys(contents).length ? (
@@ -983,7 +948,7 @@ const SnowflakeCargo = (props) => {
               fluid
               py={0.2}
               key={i}
-              icon="eject"
+              startIcon="eject"
               onClick={() =>
                 act('equip_act', {
                   ref: ref,
@@ -1015,15 +980,13 @@ const SnowflakeExtinguisher = (props) => {
         label="Water"
         buttons={
           <Button
-            content="Refill"
-            icon="fill"
+            startIcon="fill"
             onClick={() =>
               act('equip_act', {
                 ref: ref,
                 gear_action: 'refill',
               })
-            }
-          />
+            }>Refill</Button>
         }
       >
         <ProgressBar value={reagents} minValue={0} maxValue={total_reagents}>
@@ -1032,17 +995,15 @@ const SnowflakeExtinguisher = (props) => {
       </LabeledList.Item>
       <LabeledList.Item label="Extinguisher">
         <Button
-          content="Activate"
           color="red"
           disabled={reagents < reagents_required}
-          icon="fire-extinguisher"
+          startIcon="fire-extinguisher"
           onClick={() =>
             act('equip_act', {
               ref: ref,
               gear_action: 'activate',
             })
-          }
-        />
+          }>Activate</Button>
       </LabeledList.Item>
     </>
   );
@@ -1073,16 +1034,16 @@ const SnowflakeOreScanner = (props) => {
         <Button
           my={1}
           width="100%"
-          icon="satellite-dish"
-          color={cooldown <= 0 ? 'green' : 'transparent'}
+          startIcon="satellite-dish"
+          color={cooldown <= 0 && 'green'}
+          variant="transparent"
           onClick={() =>
             act('equip_act', {
               ref: ref,
               gear_action: 'area_scan',
             })
           }
-          disabled={!(cooldown <= 0)}
-        >
+          disabled={!(cooldown <= 0)}>
           Scan all nearby vents
         </Button>
       </NoticeBox>
@@ -1099,16 +1060,14 @@ const SnowflakeLawClaw = (props) => {
       label="Handcuff Suspects"
       buttons={
         <Button
-          content="Toggle"
           color={autocuff ? 'green' : 'blue'}
-          icon="handcuffs"
+          startIcon="handcuffs"
           onClick={() =>
             act('equip_act', {
               ref: ref,
               gear_action: 'togglecuff',
             })
-          }
-        />
+          }>Toggle</Button>
       }
     />
   );
@@ -1122,39 +1081,35 @@ const SnowflakeRCD = (props) => {
     <>
       <LabeledList.Item label="Destruction Scan">
         <Button
-          icon="satellite-dish"
-          color={scan_ready ? 'green' : 'transparent'}
+          startIcon="satellite-dish"
+          color={scan_ready && 'green'}
+          variant="transparent"
           onClick={() =>
             act('equip_act', {
               ref: ref,
               gear_action: 'rcd_scan',
             })
-          }
-        />
+          } />
       </LabeledList.Item>
       <LabeledList.Item label="Deconstructing">
         <Button
-          icon="power-off"
-          content={deconstructing ? 'On' : 'Off'}
+          startIcon="power-off"
           color={deconstructing ? 'green' : 'blue'}
           onClick={() =>
             act('equip_act', {
               ref: ref,
               gear_action: 'toggle_deconstruct',
             })
-          }
-        />
+          }>{deconstructing ? 'On' : 'Off'}</Button>
       </LabeledList.Item>
       <LabeledList.Item label="Construction Mode">
         <Button
-          content={mode}
           onClick={() =>
             act('equip_act', {
               ref: ref,
               gear_action: 'change_mode',
             })
-          }
-        />
+          }>{mode}</Button>
       </LabeledList.Item>
     </>
   );

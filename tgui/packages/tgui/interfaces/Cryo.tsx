@@ -4,9 +4,9 @@ import {
   LabeledList,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
-import { round } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { round } from 'tgui-modern/math';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -116,7 +116,7 @@ export const Cryo = () => {
           <LabeledList>
             <LabeledList.Item label="Power">
               <Button
-                icon={isOperating ? 'power-off' : 'times'}
+                startIcon={isOperating ? 'power-off' : 'times'}
                 disabled={isOpen}
                 onClick={() => act('power')}
                 color={isOperating && 'green'}
@@ -129,13 +129,13 @@ export const Cryo = () => {
             </LabeledList.Item>
             <LabeledList.Item label="Door">
               <Button
-                icon={isOpen ? 'unlock' : 'lock'}
+                startIcon={isOpen ? 'unlock' : 'lock'}
                 onClick={() => act('door')}
               >
                 {isOpen ? 'Open' : 'Closed'}
               </Button>
               <Button
-                icon={data.autoEject ? 'sign-out-alt' : 'sign-in-alt'}
+                startIcon={data.autoEject ? 'sign-out-alt' : 'sign-in-alt'}
                 onClick={() => act('autoeject')}
               >
                 {data.autoEject ? 'Auto' : 'Manual'}

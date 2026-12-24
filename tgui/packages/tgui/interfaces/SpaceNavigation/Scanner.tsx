@@ -1,4 +1,4 @@
-import { Button } from 'tgui-core/components';
+import { Button } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import {
@@ -197,7 +197,7 @@ export function Scanner({ data, focusedContact }: Props) {
         <>
           {!tracking && !!selectedContact?.trackable && (
             <Button
-              icon="crosshairs"
+              startIcon="crosshairs"
               disabled={!!trackingBlocked}
               onClick={() => act('radar_lock', { value: selectedContact.id })}
             >
@@ -206,7 +206,7 @@ export function Scanner({ data, focusedContact }: Props) {
           )}
           {(tracking || lost) && (
             <Button
-              icon="xmark"
+              startIcon="xmark"
               disabled={!!trackingBlocked}
               onClick={() => act('radar_unlock')}
             >
@@ -218,7 +218,7 @@ export function Scanner({ data, focusedContact }: Props) {
       {contact?.fauna && (
         <Button
           className="SpaceNavigation__approach-biosignature"
-          icon="location-arrow"
+          startIcon="location-arrow"
           disabled={!data.can_approach_biosignature}
           onClick={() =>
             act('approach_biosignature', {

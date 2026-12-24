@@ -2,13 +2,13 @@ import {
   AnimatedNumber,
   Box,
   Button,
-  Flex,
   Icon,
   LabeledList,
   ProgressBar,
   Section,
   Stack,
-} from 'tgui-core/components';
+  Divider,
+} from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../backend';
 import { Window } from '../layouts';
@@ -21,8 +21,8 @@ export const MedicalKiosk = (props) => {
   return (
     <Window width={575} height={420}>
       <Window.Content scrollable>
-        <Flex mb={1}>
-          <Flex.Item mr={1}>
+        <Stack mb={1}>
+          <Stack.Item mr={1}>
             <Section minHeight="100%">
               <MedicalKioskScanButton
                 index={1}
@@ -59,11 +59,11 @@ export const MedicalKiosk = (props) => {
                 `}
               />
             </Section>
-          </Flex.Item>
-          <Flex.Item grow={1} basis={0}>
+          </Stack.Item>
+          <Stack.Item grow={1} basis={0}>
             <MedicalKioskInstructions />
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
         {!!active_status_1 && scanIndex === 1 && <MedicalKioskScanResults1 />}
         {!!active_status_2 && scanIndex === 2 && <MedicalKioskScanResults2 />}
         {!!active_status_3 && scanIndex === 3 && <MedicalKioskScanResults3 />}
@@ -89,18 +89,16 @@ const MedicalKioskScanButton = (props) => {
       <Stack.Item grow basis="content">
         <Button
           fluid
-          icon={icon}
+          startIcon={icon}
           selected={paid && scanIndex === index}
           tooltip={description}
           tooltipPosition="right"
-          content={name}
           onClick={() => {
             if (!paid) {
               act(`beginScan_${index}`);
             }
             setScanIndex(index);
-          }}
-        />
+          }}>{name}</Button>
       </Stack.Item>
     </Stack>
   );
@@ -126,11 +124,9 @@ const MedicalKioskInstructions = (props) => {
         tooltip={`
           Resets the current scanning target, cancelling current scans.
         `}
-        icon="sync"
+        startIcon="sync"
         color="average"
-        onClick={() => act('clearTarget')}
-        content="Reset Scanner"
-      />
+        onClick={() => act('clearTarget')}>Reset Scanner</Button>
     </Section>
   );
 };
@@ -152,7 +148,7 @@ const MedicalKioskScanResults1 = (props) => {
             <AnimatedNumber value={patient_health} />%
           </ProgressBar>
         </LabeledList.Item>
-        <LabeledList.Divider />
+        <Divider />
         <LabeledList.Item label="Brute Damage">
           <ProgressBar value={brute_health / 100} color="bad">
             <AnimatedNumber value={brute_health} />
@@ -195,14 +191,14 @@ const MedicalKioskScanResults2 = (props) => {
         <LabeledList.Item label="Patient Status" color="good">
           {patient_status}
         </LabeledList.Item>
-        <LabeledList.Divider />
+        <Divider />
         <LabeledList.Item label="Disease Status">
           {patient_illness}
         </LabeledList.Item>
         <LabeledList.Item label="Disease information">
           {illness_info}
         </LabeledList.Item>
-        <LabeledList.Divider />
+        <Divider />
         <LabeledList.Item label={`${blood_name} Levels`}>
           <ProgressBar value={blood_levels / 100} color="bad">
             <AnimatedNumber value={blood_levels} />

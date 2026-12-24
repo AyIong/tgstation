@@ -1,4 +1,4 @@
-import { Button, LabeledList, Section } from 'tgui-core/components';
+import { Button, LabeledList, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -69,11 +69,7 @@ export const CodexGigas = (props) => {
             <Names />
             <Suffixes />
             <LabeledList.Item label="Submit">
-              <Button
-                content="Search"
-                disabled={currentSection < 4}
-                onClick={() => act('search')}
-              />
+              <Button disabled={currentSection < 4} onClick={() => act('search')}>Search</Button>
             </LabeledList.Item>
           </LabeledList>
         </Section>
@@ -91,10 +87,8 @@ const Prefixes = (props) => {
       {PREFIXES.map((prefix) => (
         <Button
           key={prefix.toLowerCase()}
-          content={prefix}
           disabled={currentSection !== 1}
-          onClick={() => act(`${prefix} `)}
-        />
+          onClick={() => act(`${prefix} `)}>{prefix}</Button>
       ))}
     </LabeledList.Item>
   );
@@ -109,10 +103,8 @@ const Titles = (props) => {
       {TITLES.map((title) => (
         <Button
           key={title.toLowerCase()}
-          content={title}
           disabled={currentSection !== 2}
-          onClick={() => act(title)}
-        />
+          onClick={() => act(title)}>{title}</Button>
       ))}
     </LabeledList.Item>
   );
@@ -127,10 +119,8 @@ const Names = (props) => {
       {NAMES.map((name) => (
         <Button
           key={name.toLowerCase()}
-          content={name}
           disabled={currentSection !== 3}
-          onClick={() => act(name)}
-        />
+          onClick={() => act(name)}>{name}</Button>
       ))}
     </LabeledList.Item>
   );
@@ -145,10 +135,8 @@ const Suffixes = (props) => {
       {SUFFIXES.map((suffix) => (
         <Button
           key={suffix.toLowerCase()}
-          content={suffix}
           disabled={currentSection !== 4}
-          onClick={() => act(` ${suffix}`)}
-        />
+          onClick={() => act(` ${suffix}`)}>{suffix}</Button>
       ))}
     </LabeledList.Item>
   );

@@ -1,4 +1,4 @@
-import { Box, Button, Divider, Section, Stack } from 'tgui-core/components';
+import { Box, Button, Divider, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -124,11 +124,9 @@ const AdventureStatus = (props) => {
             fluid
             color="black"
             textAlign="center"
-            icon="skull"
-            content="RANDOM KILL"
+            startIcon="skull"
             disabled={eventname}
-            onClick={() => act('random_kill')}
-          />
+            onClick={() => act('random_kill')}>RANDOM KILL</Button>
         )
       }
     >
@@ -142,15 +140,13 @@ const AdventureStatus = (props) => {
                   fluid
                   color="red"
                   textAlign="center"
-                  icon="skull"
-                  content="KILL"
+                  startIcon="skull"
                   disabled={lings_suspected || eventname}
                   onClick={() =>
                     act('target_kill', {
                       who: settler,
                     })
-                  }
-                />
+                  }>KILL</Button>
               </Stack.Item>
               <Stack.Item
                 className={`moods32x32 mood${settlermoods[settler] + 1}`}
@@ -162,44 +158,19 @@ const AdventureStatus = (props) => {
         <Stack.Item>
           <Stack vertical fill justify="center">
             <Stack.Item>
-              <Button
-                fluid
-                icon="hamburger"
-                content={`Food Left: ${food}`}
-                color="green"
-              />
+              <Button fluid startIcon="hamburger" color="green">{`Food Left: ${food}`}</Button>
             </Stack.Item>
             <Stack.Item>
-              <Button
-                fluid
-                icon="gas-pump"
-                content={`Fuel Left: ${fuel}`}
-                color="olive"
-              />
+              <Button fluid startIcon="gas-pump" color="olive">{`Fuel Left: ${fuel}`}</Button>
             </Stack.Item>
             <Stack.Item>
-              <Button
-                fluid
-                icon="wrench"
-                content={`Hull Parts: ${hull}`}
-                color="average"
-              />
+              <Button fluid startIcon="wrench" color="average">{`Hull Parts: ${hull}`}</Button>
             </Stack.Item>
             <Stack.Item>
-              <Button
-                fluid
-                icon="server"
-                content={`Electronics: ${electronics}`}
-                color="blue"
-              />
+              <Button fluid startIcon="server" color="blue">{`Electronics: ${electronics}`}</Button>
             </Stack.Item>
             <Stack.Item>
-              <Button
-                fluid
-                icon="rocket"
-                content={`Engine Parts: ${engine}`}
-                color="violet"
-              />
+              <Button fluid startIcon="rocket" color="violet">{`Engine Parts: ${engine}`}</Button>
             </Stack.Item>
           </Stack>
         </Stack.Item>
@@ -220,22 +191,10 @@ const ORION_STATUS_START = (props) => {
           {'"Experience the journey of your ancestors!"'}
         </Stack.Item>
         <Stack.Item fontSize="15px">
-          <Button
-            lineHeight={2}
-            fluid
-            icon="play"
-            content="Begin Game"
-            onClick={() => act('start_game')}
-          />
+          <Button lineHeight={2} fluid startIcon="play" onClick={() => act('start_game')}>Begin Game</Button>
         </Stack.Item>
         <Stack.Item fontSize="15px">
-          <Button
-            lineHeight={2}
-            fluid
-            icon="info"
-            content="Instructions"
-            onClick={() => act('instructions')}
-          />
+          <Button lineHeight={2} fluid startIcon="info" onClick={() => act('instructions')}>Instructions</Button>
         </Stack.Item>
         <Stack.Item grow={3} />
       </Stack>
@@ -252,10 +211,7 @@ const ORION_STATUS_INSTRUCTIONS = (props) => {
         color="label"
         title="Objective"
         buttons={
-          <Button
-            content="Back to Main Menu"
-            onClick={() => act('back_to_menu')}
-          />
+          <Button onClick={() => act('back_to_menu')}>Back to Main Menu</Button>
         }
       >
         <Box fontSize="11px">
@@ -272,13 +228,7 @@ const ORION_STATUS_INSTRUCTIONS = (props) => {
               <Stack key={settler} align="center">
                 <Stack.Item grow>{settler}</Stack.Item>
                 <Stack.Item>
-                  <Button
-                    fluid
-                    color="red"
-                    textAlign="center"
-                    icon="skull"
-                    content="KILL"
-                  />
+                  <Button fluid color="red" textAlign="center" startIcon="skull">KILL</Button>
                 </Stack.Item>
                 <Stack.Item className={'moods32x32 mood5'} />
               </Stack>
@@ -316,44 +266,19 @@ const ORION_STATUS_INSTRUCTIONS = (props) => {
           <Stack.Item>
             <Stack vertical fill justify="center">
               <Stack.Item>
-                <Button
-                  fluid
-                  icon="hamburger"
-                  content={'Food Left: 80'}
-                  color="green"
-                />
+                <Button fluid startIcon="hamburger" color="green">Food Left: 80</Button>
               </Stack.Item>
               <Stack.Item>
-                <Button
-                  fluid
-                  icon="gas-pump"
-                  content={'Fuel Left: 60'}
-                  color="olive"
-                />
+                <Button fluid startIcon="gas-pump" color="olive">Fuel Left: 60</Button>
               </Stack.Item>
               <Stack.Item>
-                <Button
-                  fluid
-                  icon="wrench"
-                  content={'Hull Parts: 1'}
-                  color="average"
-                />
+                <Button fluid startIcon="wrench" color="average">Hull Parts: 1</Button>
               </Stack.Item>
               <Stack.Item>
-                <Button
-                  fluid
-                  icon="server"
-                  content={'Electronics: 1'}
-                  color="blue"
-                />
+                <Button fluid startIcon="server" color="blue">Electronics: 1</Button>
               </Stack.Item>
               <Stack.Item mb={-0.3}>
-                <Button
-                  fluid
-                  icon="rocket"
-                  content={'Engine Parts: 1'}
-                  color="violet"
-                />
+                <Button fluid startIcon="rocket" color="violet">Engine Parts: 1</Button>
               </Stack.Item>
             </Stack>
           </Stack.Item>
@@ -400,20 +325,16 @@ const ORION_STATUS_NORMAL = (props) => {
                       mb={1}
                       lineHeight={3}
                       width={16}
-                      icon={variousButtonIcons[button]}
-                      content={button}
-                      onClick={() => act(button)}
-                    />
+                      startIcon={variousButtonIcons[button]}
+                      onClick={() => act(button)}>{button}</Button>
                   </Stack.Item>
                 ))) || (
                 <Button
                   mb={1}
                   lineHeight={3}
                   width={16}
-                  icon="arrow-right"
-                  content="Continue"
-                  onClick={() => act('continue')}
-                />
+                  startIcon="arrow-right"
+                  onClick={() => act('continue')}>Continue</Button>
               )}
             </Stack.Item>
           </Stack>
@@ -443,10 +364,8 @@ const ORION_STATUS_GAMEOVER = (props) => {
           <Button
             lineHeight={2}
             fluid
-            icon="arrow-left"
-            content="Main Menu"
-            onClick={() => act('back_to_menu')}
-          />
+            startIcon="arrow-left"
+            onClick={() => act('back_to_menu')}>Main Menu</Button>
         </Stack.Item>
         <Stack.Item grow={3} />
       </Stack>
@@ -468,17 +387,11 @@ const ORION_STATUS_MARKET = (props) => {
           buttons={
             <>
               <Button
-                content="Raid"
-                icon="skull"
+                startIcon="skull"
                 color="black"
                 disabled={spaceport_raided}
-                onClick={() => act('raid_spaceport')}
-              />
-              <Button
-                content="Leave"
-                icon="arrow-right"
-                onClick={() => act('leave_spaceport')}
-              />
+                onClick={() => act('raid_spaceport')}>Raid</Button>
+              <Button startIcon="arrow-right" onClick={() => act('leave_spaceport')}>Leave</Button>
             </>
           }
         >
@@ -517,56 +430,48 @@ const ORION_STATUS_MARKET = (props) => {
                         <Stack.Item>
                           <Button
                             fluid
-                            icon="gas-pump"
-                            content={'5 Food -> 5 Fuel'}
+                            startIcon="gas-pump"
                             color="green"
                             onClick={() =>
                               act('trade', {
                                 what: 2,
                               })
-                            }
-                          />
+                            }>{'5 Food -> 5 Fuel'}</Button>
                         </Stack.Item>
                         <Divider />
                         <Stack.Item mt={0}>Port Hangar Bay:</Stack.Item>
                         <Stack.Item mb={marketButtonSpacing}>
                           <Button
                             fluid
-                            icon="wrench"
-                            content={'5 Fuel for Hull Plates'}
+                            startIcon="wrench"
                             color="average"
                             onClick={() =>
                               act('buyparts', {
                                 part: 2,
                               })
-                            }
-                          />
+                            }>5 Fuel for Hull Plates</Button>
                         </Stack.Item>
                         <Stack.Item mb={marketButtonSpacing}>
                           <Button
                             fluid
-                            icon="server"
-                            content={'5 Fuel for Electronics'}
+                            startIcon="server"
                             color="blue"
                             onClick={() =>
                               act('buyparts', {
                                 part: 3,
                               })
-                            }
-                          />
+                            }>5 Fuel for Electronics</Button>
                         </Stack.Item>
                         <Stack.Item mb={marketButtonSpacing}>
                           <Button
                             fluid
-                            icon="rocket"
-                            content={'5 Fuel for Engine Parts'}
+                            startIcon="rocket"
                             color="violet"
                             onClick={() =>
                               act('buyparts', {
                                 part: 1,
                               })
-                            }
-                          />
+                            }>5 Fuel for Engine Parts</Button>
                         </Stack.Item>
                       </Stack>
                     </Stack.Item>
@@ -575,48 +480,36 @@ const ORION_STATUS_MARKET = (props) => {
                         <Stack.Item>
                           <Button
                             fluid
-                            icon="hamburger"
-                            content={'5 Fuel -> 5 Food'}
+                            startIcon="hamburger"
                             color="olive"
                             onClick={() =>
                               act('trade', {
                                 what: 1,
                               })
-                            }
-                          />
+                            }>{'5 Fuel -> 5 Food'}</Button>
                         </Stack.Item>
                         <Divider />
                         <Stack.Item mt={0}>Port Bar:</Stack.Item>
                         <Stack.Item mb={marketButtonSpacing}>
-                          <Button
-                            fluid
-                            icon="user-plus"
-                            content={'10 Food, 10 Fuel for Crew'}
-                            color="white"
-                            onClick={() => act('buycrew')}
-                          />
+                          <Button fluid startIcon="user-plus" color="white" onClick={() => act('buycrew')}>10 Food, 10 Fuel for Crew</Button>
                         </Stack.Item>
                         <Stack.Item mb={marketButtonSpacing}>
                           <Button
                             fluid
-                            icon="user-minus"
-                            content={'Crew for 7 Food, 7 Fuel'}
+                            startIcon="user-minus"
                             color="black"
-                            onClick={() => act('sellcrew')}
-                          />
+                            onClick={() => act('sellcrew')}>Crew for 7 Food, 7 Fuel</Button>
                         </Stack.Item>
                         <Stack.Item mb={marketButtonSpacing}>
                           <Button
                             fluid
-                            icon="meteor"
-                            content={'Odd Crew (Same Price)'}
+                            startIcon="meteor"
                             color="purple"
                             onClick={() =>
                               act('buycrew', {
                                 odd: 1,
                               })
-                            }
-                          />
+                            }>Odd Crew (Same Price)</Button>
                         </Stack.Item>
                       </Stack>
                     </Stack.Item>

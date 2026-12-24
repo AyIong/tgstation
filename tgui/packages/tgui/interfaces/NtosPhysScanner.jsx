@@ -1,4 +1,4 @@
-import { Box, Section } from 'tgui-core/components';
+import { Box, Section } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { NtosWindow } from '../layouts';

@@ -7,8 +7,8 @@ import {
   LabeledControls,
   LabeledList,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -44,18 +44,14 @@ export const Jukebox = () => {
           buttons={
             <>
               <Button
-                icon={active ? 'pause' : 'play'}
-                content={active ? 'Stop' : 'Play'}
+                startIcon={active ? 'pause' : 'play'}
                 selected={active}
-                onClick={() => act('toggle')}
-              />
+                onClick={() => act('toggle')}>{active ? 'Stop' : 'Play'}</Button>
               <Button.Checkbox
-                icon={'arrow-rotate-left'}
-                content="Repeat"
+                startIcon="arrow-rotate-left"
                 disabled={active}
                 checked={looping}
-                onClick={() => act('loop', { looping: !looping })}
-              />
+                onClick={() => act('loop', { looping: !looping })}>Repeat</Button.Checkbox>
             </>
           }
         >
@@ -94,20 +90,18 @@ export const Jukebox = () => {
                   minValue={0}
                   maxValue={50}
                   step={1}
-                  stepPixelSize={1}
-                  onChange={(e, value) =>
+                  onChange={(value, e) =>
                     act('set_volume', {
                       volume: value,
                     })
-                  }
-                />
+                  } />
                 <Button
                   fluid
                   position="absolute"
                   top="-2px"
                   right="-22px"
-                  color="transparent"
-                  icon="fast-backward"
+                  variant="transparent"
+                  startIcon="fast-backward"
                   onClick={() =>
                     act('set_volume', {
                       volume: 'min',
@@ -119,8 +113,8 @@ export const Jukebox = () => {
                   position="absolute"
                   top="16px"
                   right="-22px"
-                  color="transparent"
-                  icon="fast-forward"
+                  variant="transparent"
+                  startIcon="fast-forward"
                   onClick={() =>
                     act('set_volume', {
                       volume: 'max',
@@ -132,8 +126,8 @@ export const Jukebox = () => {
                   position="absolute"
                   top="34px"
                   right="-22px"
-                  color="transparent"
-                  icon="undo"
+                  variant="transparent"
+                  startIcon="undo"
                   onClick={() =>
                     act('set_volume', {
                       volume: 'reset',

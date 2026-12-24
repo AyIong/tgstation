@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { AnimatedNumber, Button, Icon, ProgressBar } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { AnimatedNumber, Button, Icon, ProgressBar } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 
@@ -90,7 +90,7 @@ export const SpacepodStatus = () => {
           {data.pilot_controls && (
             <section aria-label="Управление челноком">
               <Button
-                icon="square-parking"
+                startIcon="square-parking"
                 selected={data.parking}
                 tooltip="Гасит движение и вращение. После остановки фиксирует челнок и освобождает руки пилота."
                 onClick={() => act('parking')}
@@ -102,7 +102,7 @@ export const SpacepodStatus = () => {
                     : 'Парковка'}
               </Button>
               <Button
-                icon="gauge-high"
+                startIcon="gauge-high"
                 selected={data.turbo}
                 disabled={data.parking}
                 tooltip="Удваивает скорость и ускорение. Тяга расходует вдвое больше заряда."
@@ -111,28 +111,28 @@ export const SpacepodStatus = () => {
                 Турбо
               </Button>
               <Button
-                icon={data.locked ? 'lock-open' : 'lock'}
+                startIcon={data.locked ? 'lock-open' : 'lock'}
                 onClick={() => act('lock')}
               >
                 {data.locked ? 'Разблокировать двери' : 'Заблокировать двери'}
               </Button>
-              <Button icon="door-open" onClick={() => act('doors')}>
+              <Button startIcon="door-open" onClick={() => act('doors')}>
                 Шлюз отсека
               </Button>
-              <Button icon="box" onClick={() => act('unload')}>
+              <Button startIcon="box" onClick={() => act('unload')}>
                 Сбросить груз
               </Button>
-              <Button icon="chair" onClick={() => act('check_seat')}>
+              <Button startIcon="chair" onClick={() => act('check_seat')}>
                 Проверить под сиденьем
               </Button>
-              <Button icon="satellite-dish" onClick={() => act('scan')}>
+              <Button startIcon="satellite-dish" onClick={() => act('scan')}>
                 Сканировать сектор
               </Button>
               {data.passengers.map((passenger) => (
                 <Button.Confirm
                   key={passenger.ref}
-                  icon="person-walking-arrow-right"
-                  confirmContent="Подтвердить высадку"
+                  startIcon="person-walking-arrow-right"
+                  confirmedContent="Подтвердить высадку"
                   onClick={() =>
                     act('eject_passenger', { passenger: passenger.ref })
                   }

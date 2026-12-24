@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Input, Section, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Input, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import type { Objective } from './common/Objectives';

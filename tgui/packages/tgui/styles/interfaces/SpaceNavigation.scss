@@ -1,3 +1,4 @@
+// TODO(tgui-modern): check by hand: tgui-core component variables left as is, they do not exist in tgui-modern: --button-background-disabled
 .SpaceNavigation {
   &__chart .nav-ship-silhouette {
     fill: none;
@@ -125,9 +126,9 @@
     z-index: 1;
     padding: 0.4rem;
     color: var(--color-bad);
-    background: var(--color-base);
+    background: var(--background-color);
     border: var(--border-thickness-thin, 0.0625rem) solid currentColor;
-    border-radius: var(--border-radius-small, 0.2rem);
+    border-radius: var(--border-radius-2, 0.2rem);
     text-align: center;
     pointer-events: none;
   }
@@ -148,19 +149,19 @@
     color: var(--nav-amber);
     letter-spacing: 1px;
   }
-  .Button,
-  .Dropdown {
+  .button,
+  .dropdown {
     font: inherit;
     margin: 0;
     box-sizing: border-box;
   }
-  .Button:focus-visible,
-  .Dropdown:focus-visible,
+  .button:focus-visible,
+  .dropdown:focus-visible,
   [role='slider']:focus-visible {
     outline: 2px solid #e9d49c;
     outline-offset: 3px;
   }
-  .Button--disabled {
+  .button.disabled {
     cursor: default;
     opacity: 0.48;
   }
@@ -169,7 +170,7 @@
     gap: 0;
     padding: 0 6px;
     border-bottom: 1px solid #34514b;
-    .Button {
+    .button {
       flex: 1;
       padding: 10px 2px;
       background: transparent;
@@ -181,12 +182,12 @@
       text-align: center;
       line-height: 1;
     }
-    .Button--selected {
+    .button.selected {
       color: #d3f1dd;
       border-bottom-color: #9cceba;
       background: #192a25;
     }
-    .Button:hover:not(.Button--disabled) {
+    .button:hover:not(.disabled) {
       background: #213931;
     }
   }
@@ -195,7 +196,7 @@
     min-height: 0;
     overflow-y: auto;
     padding: 6px;
-    .Button {
+    .button {
       display: block;
       width: 100%;
       padding: 9px 7px;
@@ -209,32 +210,32 @@
       text-align: left;
       font-size: 12px;
     }
-    .Button__content {
+    .button-content {
       display: flex;
       flex-direction: row;
       align-items: baseline;
       gap: 8px;
       min-width: 0;
     }
-    .Button span:first-child {
+    .button span:first-child {
       flex: 1;
       min-width: 0;
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
     }
-    .Button span:last-child {
+    .button span:last-child {
       flex-shrink: 0;
       color: #96b2a5;
       font-size: 10px;
       white-space: nowrap;
     }
-    .Button--selected {
+    .button.selected {
       background: #19332c;
       border-left-color: #b6dfc1;
       color: #e0efcf;
     }
-    .Button:hover:not(.Button--disabled) {
+    .button:hover:not(.disabled) {
       background: #192b28;
     }
   }
@@ -312,8 +313,8 @@
     span {
       flex: 1;
     }
-    .Button,
-    .Dropdown {
+    .button,
+    .dropdown {
       padding: 4px 6px;
       color: #b6d7c8;
       background: #152923;
@@ -409,7 +410,7 @@
     letter-spacing: 1.2px;
     border-top: 1px solid #59615e;
   }
-  &__telemetry .Button {
+  &__telemetry .button {
     position: relative;
     display: inline-flex;
     justify-content: center;
@@ -438,7 +439,7 @@
     transition:
       filter 100ms,
       box-shadow 100ms;
-    .Button__content {
+    .button-content {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -447,20 +448,20 @@
       height: 100%;
       padding: 0;
     }
-    .Icon {
+    .icon {
       font-size: 20px;
       margin: 0;
       line-height: 1;
     }
-    &:hover:not(.Button--disabled) {
+    &:hover:not(.disabled) {
       filter: brightness(1.12);
     }
-    &:active:not(.Button--disabled) {
+    &:active:not(.disabled) {
       box-shadow:
         0 1px 0 #13191a,
         inset 0 2px 4px #303733;
     }
-    &.Button--selected {
+    &.button.selected {
       box-shadow:
         0 2px 0 #111718,
         inset 0 2px 5px #3c4540;
@@ -482,20 +483,20 @@
     padding: 4px 2px 6px;
     gap: 10px;
   }
-  &__engine-control .Button {
+  &__engine-control .button {
     width: 66px;
     height: 58px;
   }
-  &__engine-control .Button:nth-child(2) {
+  &__engine-control .button:nth-child(2) {
     --key-face: #d3a26d;
     --key-edge: #ffe0ac;
   }
-  &__engine-control .Button:nth-child(3) {
+  &__engine-control .button:nth-child(3) {
     --key-face: #9cbabc;
     --key-edge: #cfecdf;
   }
-  &__engine-control .Button--selected::after,
-  &__auto.Button--selected::after {
+  &__engine-control .button.selected::after,
+  &__auto.button.selected::after {
     content: '';
     position: absolute;
     top: 6px;
@@ -601,7 +602,7 @@
     [data-low='true'] {
       --readout: #ff8473;
     }
-    .Icon,
+    .icon,
     strong {
       color: var(--readout);
       font-size: 12px;
@@ -841,7 +842,7 @@
     border: 1px solid var(--nav-border);
     border-radius: 0.3rem;
     background: linear-gradient(145deg, #273c48, #101c24);
-    box-shadow: inset 0 1px var(--nav-border), 0 2px 2px var(--color-black);
+    box-shadow: inset 0 1px var(--nav-border), 0 2px 2px black;
   }
   &__mode-control {
     display: grid;
@@ -853,17 +854,17 @@
     font-weight: 600;
     text-transform: uppercase;
   }
-  &__telemetry .Button.SpaceNavigation__mode-switch {
+  &__telemetry .button.SpaceNavigation__mode-switch {
     display: block;
     width: 2.1rem;
     height: 3.85rem;
     padding: 0.22rem;
-    border: 1px solid var(--color-black);
+    border: 1px solid black;
     border-radius: 0.25rem;
-    background: linear-gradient(var(--color-black), var(--color-base));
-    box-shadow: inset 0 1px 3px var(--color-black), 0 1px var(--nav-border);
+    background: linear-gradient(black, var(--background-color));
+    box-shadow: inset 0 1px 3px black, 0 1px var(--nav-border);
 
-    .Button__content {
+    .button-content {
       display: block;
       width: 100%;
       height: 100%;
@@ -875,29 +876,29 @@
     height: 100%;
     border-radius: 0.22rem;
     background: linear-gradient(
-      color-mix(in srgb, var(--color-bad), var(--color-black) 14%) 0%,
-      color-mix(in srgb, var(--color-bad), var(--color-black) 45%) 48%,
+      color-mix(in srgb, var(--color-bad), black 14%) 0%,
+      color-mix(in srgb, var(--color-bad), black 45%) 48%,
       var(--color-bad) 55%,
-      color-mix(in srgb, var(--color-bad), var(--color-black) 22%) 100%
+      color-mix(in srgb, var(--color-bad), black 22%) 100%
     );
-    box-shadow: inset 0 1px color-mix(in srgb, var(--color-bad), var(--color-white) 30%),
-      inset 0 -0.22rem color-mix(in srgb, var(--color-bad), var(--color-black) 55%),
-      0 0.08rem 0.12rem var(--color-black);
+    box-shadow: inset 0 1px color-mix(in srgb, var(--color-bad), white 30%),
+      inset 0 -0.22rem color-mix(in srgb, var(--color-bad), black 55%),
+      0 0.08rem 0.12rem black;
     transform: perspective(4rem) rotateX(-12deg);
   }
   &__rocker-lamp {
     width: 0.65rem;
     height: 0.65rem;
-    border: 1px solid var(--color-black);
+    border: 1px solid black;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--color-bad), var(--color-black) 69%);
+    background: color-mix(in srgb, var(--color-bad), black 69%);
     box-shadow: 0 1px var(--nav-border);
   }
   &__mode-switch[aria-pressed='true'] &__rocker {
     transform: perspective(4rem) rotateX(12deg);
   }
   &__mode-switch[aria-pressed='true'] + &__rocker-lamp {
-    background: radial-gradient(circle at 32% 28%, var(--color-white), var(--color-bad) 53%);
+    background: radial-gradient(circle at 32% 28%, white, var(--color-bad) 53%);
     box-shadow: 0 0 0.45rem var(--color-bad);
   }
   &__dock-plate-label {
@@ -912,17 +913,17 @@
     justify-content: center;
     gap: 5px;
   }
-  &__dock-bank .Button {
+  &__dock-bank .button {
     width: 35px;
     height: 35px;
     --key-face: #97b6ad;
     --key-edge: #d1e2cb;
 
-    .Button__content {
+    .button-content {
       gap: 2px;
     }
 
-    .Icon {
+    .icon {
       font-size: 14px;
     }
 
@@ -931,15 +932,15 @@
       letter-spacing: 0;
     }
   }
-  &__dock-bank .Button.SpaceNavigation__boarding-key {
+  &__dock-bank .button.SpaceNavigation__boarding-key {
     --key-face: #ae6357;
     --key-edge: #e0a091;
   }
-  &__request .Button {
+  &__request .button {
     width: 26px;
     height: 26px;
   }
-  &__request .Button:last-child {
+  &__request .button:last-child {
     --key-face: #bc9c8b;
     --key-edge: #e7cbb1;
   }
@@ -953,10 +954,10 @@
     gap: 5px;
   }
 
-  &__left-bank &__routes > .Button {
+  &__left-bank &__routes > .button {
     padding-block: 6px;
   }
-  &__left-bank &__directory > .Button {
+  &__left-bank &__directory > .button {
     padding-block: clamp(2px, 5vh - 36px, 4px);
   }
 
@@ -969,7 +970,7 @@
 
   &__thruster-marker {
     fill: var(--color-good);
-    stroke: var(--color-black);
+    stroke: black;
     stroke-width: 0.22;
 
     &[data-fault='true'] {
@@ -977,7 +978,7 @@
     }
   }
 
-  header .Button.SpaceNavigation__utility-key {
+  header .button.SpaceNavigation__utility-key {
     display: grid;
     place-items: center;
     width: 34px;
@@ -992,7 +993,7 @@
     flex: none;
     justify-self: start;
 
-    .Button__content {
+    .button-content {
       display: grid;
       place-items: center;
       width: 100%;
@@ -1001,7 +1002,7 @@
       line-height: 1;
     }
 
-    &.Button--selected {
+    &.button.selected {
       background: #bbd7aa;
     }
 
@@ -1096,7 +1097,7 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .Button {
+    .button {
       transition: none;
     }
     .SpaceNavigation__sos {
@@ -1125,7 +1126,7 @@
     gap: 8px;
   }
 
-  &.SpaceNavigation &__footer .Button {
+  &.SpaceNavigation &__footer .button {
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -1155,7 +1156,7 @@
       margin-top: 3px;
     }
 
-    .Button {
+    .button {
       display: block;
       width: 100%;
       min-height: 32px;
@@ -1167,14 +1168,14 @@
       text-align: left;
     }
 
-    .Button[aria-pressed='true'],
-    .Button:hover {
+    .button[aria-pressed='true'],
+    .button:hover {
       border-color: #629383;
       background: #19332e;
       color: var(--nav-phosphor);
     }
 
-    .Button:focus-visible {
+    .button:focus-visible {
       outline-offset: -2px;
     }
   }
@@ -1352,7 +1353,7 @@
     overflow-y: auto;
     padding: 4px 8px 6px;
 
-    .Button.SpaceNavigation__approach-biosignature {
+    .button.SpaceNavigation__approach-biosignature {
       margin: 2px 0 5px;
       padding: 5px 8px;
       border: 1px solid #527e6e;
@@ -1458,7 +1459,7 @@
     right: 12px;
     z-index: 3;
   }
-  &__map-controls .Button {
+  &__map-controls .button {
     padding: 5px 7px;
     border: 1px solid #557969;
     background: #152b24;
@@ -1538,7 +1539,7 @@
     align-items: start;
     gap: 6px;
   }
-  &__left-bank > &__tabs .Button {
+  &__left-bank > &__tabs .button {
     height: 28px;
     min-height: 0;
     flex: 1;
@@ -1554,13 +1555,13 @@
       sans-serif;
     letter-spacing: 0.2px;
   }
-  &__left-bank > &__tabs .Button--selected,
-  &__left-bank > &__tabs .Button--selected:hover {
+  &__left-bank > &__tabs .button.selected,
+  &__left-bank > &__tabs .button.selected:hover {
     background: linear-gradient(#b1f2eb, #65bdb8);
     border-color: #a4e7e1;
     color: #08282b;
   }
-  &__left-bank > &__tabs .Button:hover {
+  &__left-bank > &__tabs .button:hover {
     filter: brightness(1.2);
   }
   &__contacts,
@@ -1637,7 +1638,7 @@
     padding: 2px 12px;
     filter: drop-shadow(0 0 2px #91b78955);
   }
-  &__telemetry .Button--selected {
+  &__telemetry .button.selected {
     background: linear-gradient(160deg, #d8eed1, #87c5a5);
     border-color: #c7f4c9;
     box-shadow:
@@ -1645,8 +1646,8 @@
       0 0 10px #95f6b66b,
       inset 0 0 12px #d6ffd687;
   }
-  &__engine-control .Button:nth-child(2).Button--selected,
-  &__stop.Button--selected {
+  &__engine-control .button:nth-child(2).button.selected,
+  &__stop.button.selected {
     background: linear-gradient(160deg, #ffe4a6, #e9b454);
     border-color: #ffe9aa;
     box-shadow:
@@ -1654,9 +1655,9 @@
       0 0 12px #ffc75c88,
       inset 0 0 10px #ffebac99;
   }
-  &__auto.Button--selected,
-  &__stabilize.Button--selected,
-  &__scan.Button--selected {
+  &__auto.button.selected,
+  &__stabilize.button.selected,
+  &__scan.button.selected {
     background: linear-gradient(160deg, #daf7ec, #86d2d6);
     border-color: #d3fff3;
     box-shadow:
@@ -1994,7 +1995,7 @@
     justify-items: center;
     gap: 12px 4px;
   }
-  &__survey-keys .Button {
+  &__survey-keys .button {
     width: 58px;
     height: 52px;
   }
@@ -2015,7 +2016,7 @@
   }
   &__locked {
     color: #8a8068;
-    .Icon {
+    .icon {
       font-size: 8px;
     }
   }
@@ -2260,7 +2261,7 @@
     gap: 16px;
     border-top: 1px solid #365566;
     padding: 9px 16px;
-    .Icon {
+    .icon {
       font-size: 21px;
       color: var(--nav-amber);
     }
@@ -2294,19 +2295,19 @@
   }
   .SpaceNavigation__directory {
     padding: 3px;
-    .Button {
+    .button {
       padding-inline: 5px;
       border-bottom-color: #203339;
       color: #d9e9ef;
     }
-    .Button__content {
+    .button-content {
       display: grid;
       grid-template-columns: 24px minmax(0, 1fr) auto;
       align-items: center;
       gap: 2px 6px;
       line-height: 15px;
     }
-    .Icon {
+    .icon {
       grid-row: span 2;
       justify-self: center;
       margin: 0;
@@ -2324,16 +2325,16 @@
       font: 13px/15px Arial, sans-serif;
     }
     small,
-    .Button span:last-child {
+    .button span:last-child {
       color: #97b4c0;
       font-size: 11px;
     }
-    .Button--selected,
+    .button.selected,
     [data-destination='true'] {
       background: #193840;
       color: var(--nav-phosphor);
       border-left-color: currentColor;
-      .Icon, small, span:last-child {
+      .icon, small, span:last-child {
         color: inherit;
       }
     }
@@ -2343,14 +2344,14 @@
     }
     .is-distress {
       color: #ff9988;
-      .Icon, small {
+      .icon, small {
         color: #ff816d;
       }
     }
-    .Button:hover:not(.Button--disabled) {
+    .button:hover:not(.disabled) {
       background: #1b3741;
     }
-    .Button--disabled:not([data-destination='true']) {
+    .button.disabled:not([data-destination='true']) {
       background: transparent;
       opacity: 0.65;
     }
@@ -2449,34 +2450,34 @@
     border-left-color: #43565f;
     border-right-color: #0d191e;
     padding-inline: 6px;
-    .Button:not(.SpaceNavigation__mode-switch) {
+    .button:not(.SpaceNavigation__mode-switch) {
       color: #d3e2e8;
       background: linear-gradient(#3a4c57, #20313d);
       border: 1px solid #0b151c;
       border-top-color: #617682;
       box-shadow: inset 0 -2px #17232c, 0 2px #091116;
       border-radius: 4px;
-      &.Button--selected {
+      &.button.selected {
         color: #8ffff0;
         border-color: #50b6ad;
         background: linear-gradient(#1e4a4b, #103339);
         box-shadow: inset 0 -2px #5fead9, 0 0 6px #65e9e72b;
       }
-      &:active:not(.Button--disabled) {
+      &:active:not(.disabled) {
         box-shadow: inset 0 2px 6px #040911;
       }
     }
-    .Button.SpaceNavigation__stop {
+    .button.SpaceNavigation__stop {
       color: var(--nav-amber);
       border-color: #ad7d39;
       background: linear-gradient(#564637, #372821);
-      &.Button--selected {
+      &.button.selected {
         background: var(--nav-amber);
         color: #311d10;
         box-shadow: 0 0 7px #ffcd7b66;
       }
     }
-    .Button.SpaceNavigation__boarding-key {
+    .button.SpaceNavigation__boarding-key {
       color: #ff9586;
     }
   }
@@ -2489,20 +2490,20 @@
   .SpaceNavigation__engine-control,
   .SpaceNavigation__helm-buttons,
   .SpaceNavigation__yaw {
-    .Button {
+    .button {
       width: 100%;
       height: 44px;
-      .Icon {
+      .icon {
         font-size: 16px;
       }
-      .Button__content {
+      .button-content {
         gap: 4px;
       }
     }
   }
-  .SpaceNavigation__yaw .Button {
+  .SpaceNavigation__yaw .button {
     height: 100%;
-    .Button__content {
+    .button-content {
       flex-direction: row;
       gap: 10px;
     }
@@ -2513,7 +2514,7 @@
       --grip-color: #697e88;
       cursor: not-allowed;
     }
-    .Button {
+    .button {
       z-index: 1;
       width: 35%;
       height: 100%;
@@ -2526,27 +2527,27 @@
       border: 0;
       background: transparent;
       cursor: inherit;
-      &:hover:not(.Button--disabled),
-      &.Button--selected {
+      &:hover:not(.disabled),
+      &.button.selected {
         color: var(--nav-phosphor);
         text-shadow: 0 0 7px #50eeed80;
       }
-      .Button__content {
+      .button-content {
         flex-direction: row;
       }
     }
-    &.is-horizontal .Button:nth-child(2) {
+    &.is-horizontal .button:nth-child(2) {
       justify-content: end;
     }
-    &.is-vertical .Button {
+    &.is-vertical .button {
       width: 100%;
       height: 35%;
       padding-block: 4px;
       justify-content: center;
-      .Button__content {
+      .button-content {
         align-items: start;
       }
-      &:nth-child(2) .Button__content {
+      &:nth-child(2) .button-content {
         align-items: end;
       }
     }
@@ -2556,18 +2557,18 @@
     flex-wrap: wrap;
     gap: 6px;
     margin-bottom: 5px;
-    .Button {
+    .button {
       flex: 1 1 112px;
       height: 28px;
       padding-inline: 5px;
       font-size: 11px;
-      .Button__content {
+      .button-content {
         display: block;
         overflow: hidden;
         text-overflow: ellipsis;
         line-height: 26px;
       }
-      .Icon {
+      .icon {
         font-size: 12px;
         margin-right: 5px;
       }
@@ -2576,12 +2577,12 @@
   .SpaceNavigation__telemetry:has(> .SpaceNavigation__relay) {
     .SpaceNavigation__engine-control,
     .SpaceNavigation__helm-buttons {
-      .Button {
+      .button {
         height: 29px;
-        .Button__content {
+        .button-content {
           flex-direction: row;
         }
-        .Icon, svg {
+        .icon, svg {
           font-size: 13px;
           width: 14px;
         }
@@ -2668,8 +2669,8 @@
       padding-block: 3px;
       row-gap: 1px;
     }
-    .SpaceNavigation__engine-control .Button,
-    .SpaceNavigation__helm-buttons .Button {
+    .SpaceNavigation__engine-control .button,
+    .SpaceNavigation__helm-buttons .button {
       height: 38px;
     }
     .SpaceNavigation__gauges {

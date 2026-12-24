@@ -1,6 +1,6 @@
 import { Component } from 'react';
-import { Box, Button, Stack } from 'tgui-core/components';
-import { classes, shallowDiffers } from 'tgui-core/react';
+import { Box, Button, Stack } from 'tgui-modern/components';
+import { classes, shallowDiffers } from 'tgui-modern/react';
 
 import { ABSOLUTE_Y_OFFSET, noop } from './constants';
 import { Port } from './Port';
@@ -153,16 +153,14 @@ export class ObjectComponent extends Component {
               Object.keys(ui_buttons).map((icon) => (
                 <Stack.Item key={icon}>
                   <Button
-                    icon={icon}
-                    compact
+                    startIcon={icon}
                     className={`ObjectComponent__Category__${category}`}
                     onClick={() =>
                       act('perform_action', {
                         component_id: index,
                         action_name: ui_buttons[icon],
                       })
-                    }
-                  />
+                    } />
                 </Stack.Item>
               ))}
             {!!ui_alerts &&
@@ -170,16 +168,13 @@ export class ObjectComponent extends Component {
                 <Stack.Item key={icon}>
                   <Button
                     className={`ObjectComponent__Category__${category}`}
-                    icon={icon}
-                    compact
-                    tooltip={ui_alerts[icon]}
-                  />
+                    startIcon={icon}
+                    tooltip={ui_alerts[icon]} />
                 </Stack.Item>
               ))}
             <Stack.Item>
               <Button
-                icon="info"
-                compact
+                startIcon="info"
                 className={`ObjectComponent__Category__${category}`}
                 onClick={(e) =>
                   act('set_examined_component', {
@@ -187,19 +182,16 @@ export class ObjectComponent extends Component {
                     x: e.pageX,
                     y: e.pageY + ABSOLUTE_Y_OFFSET,
                   })
-                }
-              />
+                } />
             </Stack.Item>
             {!!removable && (
               <Stack.Item>
                 <Button
-                  icon="times"
-                  compact
+                  startIcon="times"
                   className={`ObjectComponent__Category__${category}`}
                   onClick={() =>
                     act('detach_component', { component_id: index })
-                  }
-                />
+                  } />
               </Stack.Item>
             )}
           </Stack>

@@ -1,5 +1,5 @@
 import { type CSSProperties, useEffect, useState } from 'react';
-import { Color } from 'tgui-core/color';
+import { Color } from 'tgui-modern/color';
 import {
   Box,
   Button,
@@ -8,8 +8,8 @@ import {
   Section,
   Stack,
   StyleableSection,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import {

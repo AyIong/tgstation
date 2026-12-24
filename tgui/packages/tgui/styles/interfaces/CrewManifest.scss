@@ -1,11 +1,11 @@
 .CrewManifest {
   &--Section {
-    .Section {
-      &__title {
+    .section {
+      &-title {
         border-color: var(--department-color);
       }
 
-      &__titleText {
+      &-title .left-side {
         color: var(--department-color);
       }
     }

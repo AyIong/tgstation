@@ -1,6 +1,6 @@
 import { sortBy } from 'es-toolkit';
 import { useState } from 'react';
-import { Button, Section, Stack, Tabs } from 'tgui-core/components';
+import { Button, Section, Stack, Tabs } from 'tgui-modern/components';
 
 type BaseProps = {
   accessMod: (ref: string) => void;
@@ -100,10 +100,10 @@ export function AccessConfig(props: ConfigProps) {
       title="Access"
       buttons={
         <>
-          <Button icon="check-double" color="good" onClick={grantAll}>
+          <Button startIcon="check-double" color="good" onClick={grantAll}>
             Grant All
           </Button>
-          <Button icon="undo" color="bad" onClick={denyAll}>
+          <Button startIcon="undo" color="bad" onClick={denyAll}>
             Deny All
           </Button>
         </>
@@ -120,7 +120,9 @@ export function AccessConfig(props: ConfigProps) {
                 <Tabs.Tab
                   key={access.name}
                   color={color as string}
-                  icon={icon}
+                  icon={{
+                    name: icon
+                  }}
                   selected={access.name === selectedAccessName}
                   onClick={() => setSelectedAccessName(access.name)}
                 >
@@ -163,7 +165,7 @@ function AccessButtons(props: AccessButtonProps) {
           <Stack.Item grow>
             <Button
               fluid
-              icon="check"
+              startIcon="check"
               color="good"
               onClick={() => grantDep(selectedAccess.name)}
             >
@@ -173,7 +175,7 @@ function AccessButtons(props: AccessButtonProps) {
           <Stack.Item grow>
             <Button
               fluid
-              icon="times"
+              startIcon="times"
               color="bad"
               onClick={() => denyDep(selectedAccess.name)}
             >

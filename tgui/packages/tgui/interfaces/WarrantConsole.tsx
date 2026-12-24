@@ -10,7 +10,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend, useLocalState } from '../backend';
 import { Window } from '../layouts';
@@ -81,11 +81,11 @@ const RecordList = (props) => {
     <Section
       buttons={
         <Button
-          icon="sync"
+          startIcon="sync"
           onClick={() => act('refresh')}
           tooltip="Refresh"
-          tooltipPosition="bottom-start"
-        />
+          tooltipPosition="bottom"
+          tooltipAlign="start" />
       }
       fill
       scrollable
@@ -153,7 +153,7 @@ const CitationManager = (props) => {
       buttons={
         <Button
           disabled={fine <= 0}
-          icon="print"
+          startIcon="print"
           onClick={() =>
             act('print', { crew_ref: crew_ref, fine_ref: fine_ref })
           }

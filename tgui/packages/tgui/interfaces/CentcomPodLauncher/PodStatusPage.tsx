@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Box, Button, Section, Stack } from 'tgui-core/components';
+import { Box, Button, Section, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../../backend';
 import { EFFECTS_ALL, POD_GREY } from './constants';
@@ -57,9 +57,10 @@ function EffectDisplay(props: EffectDisplayProps) {
     );
   }
 
+  // TODO(tgui-modern): `tooltipPosition` -> `tooltipPosition` (side) + `tooltipAlign` (start | end): migrate by hand.
   return (
     <Button
-      icon={effect.icon}
+      startIcon={effect.icon}
       onClick={() =>
         payload ? act(effect.act, effect.payload) : act(effect.act)
       }
@@ -103,26 +104,26 @@ function Extras(props) {
       </Box>
       <Box>
         <Button
-          color="transparent"
-          icon="list-alt"
+          variant="transparent"
+          startIcon="list-alt"
           inline
           m={0}
           onClick={() => act('gamePanel')}
           tooltip="Game Panel"
-          tooltipPosition="top-start"
-        />
+          tooltipPosition="top"
+          tooltipAlign="start" />
         <Button
-          color="transparent"
-          icon="hammer"
+          variant="transparent"
+          startIcon="hammer"
           inline
           m={0}
           onClick={() => act('buildMode')}
           tooltip="Build Mode"
-          tooltipPosition="top-start"
-        />
+          tooltipPosition="top"
+          tooltipAlign="start" />
         <Button
-          color="transparent"
-          icon={compact ? 'expand' : 'compress'}
+          variant="transparent"
+          startIcon={compact ? 'expand' : 'compress'}
           inline
           m={0}
           onClick={() => {
@@ -130,8 +131,8 @@ function Extras(props) {
             compact && act('refreshView');
           }}
           tooltip={compact ? 'Expand mode' : 'Compact mode'}
-          tooltipPosition="top-start"
-        />
+          tooltipPosition="top"
+          tooltipAlign="start" />
       </Box>
     </Stack.Item>
   );

@@ -1,4 +1,4 @@
-import { Blink, Modal, Section, Table } from 'tgui-core/components';
+import { Blink, Modal, Section, Table } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import { getRandomDoomMessage } from './helpers';
 import type { Data } from './types';
@@ -10,11 +10,11 @@ export const AuditScreen = () => {
   return (
     <Section scrollable fill>
       {!!crashing && (
-        <Modal width="300px" align="center">
+        <Modal.Inline width="300px" align="center">
           <Blink time={500} interval={500}>
             {getRandomDoomMessage()}
           </Blink>
-        </Modal>
+        </Modal.Inline>
       )}
       <Table>
         <Table.Row>

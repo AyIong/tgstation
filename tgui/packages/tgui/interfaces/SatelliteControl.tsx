@@ -4,8 +4,8 @@ import {
   LabeledList,
   ProgressBar,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -72,13 +72,11 @@ const SatelliteDisplay = (props) => {
           <Button.Checkbox
             key={satellite.id}
             checked={satellite.active}
-            content={`#${satellite.id} ${satellite.mode}`}
             onClick={() =>
               act('toggle', {
                 id: satellite.id,
               })
-            }
-          />
+            }>{`#${satellite.id} ${satellite.mode}`}</Button.Checkbox>
         ))}
       </Box>
     </Section>

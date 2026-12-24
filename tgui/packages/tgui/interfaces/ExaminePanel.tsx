@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from 'react';
-import { Box, Button, Section, Stack, Tabs } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Box, Button, Section, Stack, Tabs } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -63,30 +63,26 @@ export const ExaminePanel = () => {
                   <Stack align="center" g={0.5}>
                     <Stack.Item>
                       <Button
-                        compact
-                        icon="chevron-left"
+                        startIcon="chevron-left"
                         {...buttonRole}
                         aria-label="Предыдущий портрет"
                         onClick={() =>
                           setSelectedIndex(
                             (index + portraits.length - 1) % portraits.length,
                           )
-                        }
-                      />
+                        } />
                     </Stack.Item>
                     <Stack.Item aria-live="polite">
                       {index + 1} / {portraits.length}
                     </Stack.Item>
                     <Stack.Item>
                       <Button
-                        compact
-                        icon="chevron-right"
+                        startIcon="chevron-right"
                         {...buttonRole}
                         aria-label="Следующий портрет"
                         onClick={() =>
                           setSelectedIndex((index + 1) % portraits.length)
-                        }
-                      />
+                        } />
                     </Stack.Item>
                   </Stack>
                 )

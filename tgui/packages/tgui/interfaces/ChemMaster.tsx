@@ -14,9 +14,9 @@ import {
   Stack,
   Table,
   Tooltip,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { capitalize } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { capitalize } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -134,7 +134,6 @@ const ChemMasterContent = (props: {
                   width="55px"
                   unit="u"
                   step={5}
-                  stepPixelSize={3}
                   value={customTransferAmount}
                   minValue={0}
                   maxValue={beaker.maxVolume}
@@ -142,16 +141,15 @@ const ChemMasterContent = (props: {
                     act('setCustomTransfer', {
                       target: value,
                     })
-                  }
-                />
+                  } />
               </Box>
-              <Button icon="eject" onClick={() => act('eject')}>
+              <Button startIcon="eject" onClick={() => act('eject')}>
                 Eject
               </Button>
             </Box>
           ) : (
             <Button
-              icon="eject"
+              startIcon="eject"
               onClick={() => act('insert')}
               style={{
                 opacity: hasBeakerInHand ? 1 : 0.5,
@@ -159,8 +157,8 @@ const ChemMasterContent = (props: {
               tooltip={
                 !hasBeakerInHand && 'You need to hold a container in your hand'
               }
-              tooltipPosition="bottom-start"
-            >
+              tooltipPosition="bottom"
+              tooltipAlign="start">
               Insert
             </Button>
           )
@@ -197,7 +195,7 @@ const ChemMasterContent = (props: {
             </Box>
             <Button
               color={isTransfering ? 'good' : 'bad'}
-              icon={isTransfering ? 'exchange-alt' : 'trash'}
+              startIcon={isTransfering ? 'exchange-alt' : 'trash'}
               onClick={() => act('toggleTransferMode')}
             >
               {isTransfering ? 'Moving reagents' : 'Destroying reagents'}
@@ -271,7 +269,7 @@ const ChemMasterContent = (props: {
                   } u. each`}
                 </Box>
                 <Button
-                  icon="flask"
+                  startIcon="flask"
                   onClick={() =>
                     act('create', {
                       itemCount: itemCount,
@@ -305,7 +303,7 @@ const ChemMasterContent = (props: {
           buttons={
             <Button
               color="bad"
-              icon="times"
+              startIcon="times"
               onClick={() => act('stopPrinting')}
             >
               Stop
@@ -412,7 +410,7 @@ const ReagentEntry = (props: ReagentProps) => {
           All
         </Button>
         <Button
-          icon="ellipsis-h"
+          startIcon="ellipsis-h"
           tooltip="Custom amount"
           disabled={isPrinting}
           onClick={() =>
@@ -424,7 +422,7 @@ const ReagentEntry = (props: ReagentProps) => {
           }
         />
         <Button
-          icon="question"
+          startIcon="question"
           tooltip="Analyze"
           onClick={() => analyze(chemical)}
         />
@@ -444,8 +442,8 @@ const ContainerButton = (props: CategoryButtonProps) => {
   const { isPrinting, selectedContainerRef, suggestedContainerRef } = data;
   const { category, container, showPreferredContainer } = props;
   const isPillPatch = ['pills', 'patches'].includes(category.name);
-  const fallback = <Icon m="18px" name="spinner" spin />;
-  const fallbackPillPatch = <Icon m="10px" name="spinner" spin />;
+  const fallback = <Icon m="18px" name="spinner" animation="spin" />;
+  const fallbackPillPatch = <Icon m="10px" name="spinner" animation="spin" />;
 
   return (
     <Tooltip
@@ -453,9 +451,11 @@ const ContainerButton = (props: CategoryButtonProps) => {
       content={`${capitalize(container.name)}\xa0(${container.volume}u)`}
     >
       <ImageButton
-        dmIcon={container.icon}
-        dmIconState={container.icon_state}
-        dmFallback={isPillPatch ? fallbackPillPatch : fallback}
+        dmIcon={container.icon && container.icon_state ? {
+          icon: container.icon,
+          icon_state: container.icon_state,
+          fallback: isPillPatch ? fallbackPillPatch : fallback
+        } : undefined}
         imageSize={isPillPatch ? 48 : 64}
         color={
           showPreferredContainer &&
@@ -472,8 +472,7 @@ const ContainerButton = (props: CategoryButtonProps) => {
           act('selectContainer', {
             ref: container.ref,
           });
-        }}
-      />
+        }} />
     </Tooltip>
   );
 };
@@ -500,7 +499,7 @@ const AnalysisResults = (props: {
     <Section
       title="Analysis Results"
       buttons={
-        <Button icon="arrow-left" onClick={() => props.onExit()}>
+        <Button startIcon="arrow-left" onClick={() => props.onExit()}>
           Back
         </Button>
       }

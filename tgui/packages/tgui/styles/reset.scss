@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 
-@use 'base';
+@use '~tgui-modern/styles/functions' as fn;
 
 html,
 body {
@@ -11,8 +11,8 @@ body {
   height: 100%;
   margin: 0;
   font-size: var(--font-size, 12px);
-  color: var(--color-text, hsl(0, 0%, 100%));
-  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-base);
+  color: var(--text-color, hsl(0, 0%, 100%));
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 html {

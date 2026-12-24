@@ -1,8 +1,8 @@
 // BANDASTATION EDIT - Russian emote-panel labels.
 import { useMemo, useState } from 'react';
-import { Box, Button, Flex, Icon, Section, Stack } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { capitalizeFirst } from 'tgui-core/string';
+import { Box, Button, Icon, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { capitalizeFirst } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -77,9 +77,9 @@ export const EmotePanelContent = (props) => {
       <Section
         title="Фильтры"
         buttons={
-          <Flex>
+          <Stack>
             <Button
-              icon="eye"
+              startIcon="eye"
               width="100%"
               height="100%"
               align="center"
@@ -88,7 +88,7 @@ export const EmotePanelContent = (props) => {
               onClick={() => toggleVisualFilter(!filterVisible)}
             />
             <Button
-              icon="comment"
+              startIcon="comment"
               width="100%"
               height="100%"
               align="center"
@@ -97,7 +97,7 @@ export const EmotePanelContent = (props) => {
               onClick={() => toggleAudibleFilter(!filterAudible)}
             />
             <Button
-              icon="volume-up"
+              startIcon="volume-up"
               width="100%"
               height="100%"
               align="center"
@@ -106,7 +106,7 @@ export const EmotePanelContent = (props) => {
               onClick={() => toggleSoundFilter(!filterSound)}
             />
             <Button
-              icon="hand-paper"
+              startIcon="hand-paper"
               width="100%"
               height="100%"
               align="center"
@@ -115,7 +115,7 @@ export const EmotePanelContent = (props) => {
               onClick={() => toggleHandsFilter(!filterHands)}
             />
             <Button
-              icon="crosshairs"
+              startIcon="crosshairs"
               width="100%"
               height="100%"
               align="center"
@@ -123,7 +123,7 @@ export const EmotePanelContent = (props) => {
               selected={filterUseParams}
               onClick={() => toggleUseParamsFilter(!filterUseParams)}
             />
-          </Flex>
+          </Stack>
         }
       >
         <SearchBar
@@ -139,8 +139,8 @@ export const EmotePanelContent = (props) => {
             : `Все эмоции`
         }
         buttons={
-          <Flex>
-            <Flex.Item>
+          <Stack>
+            <Stack.Item>
               <Button onClick={() => toggleShowNames(!showNames)}>
                 {showNames ? 'Названия' : 'Команды'}
               </Button>
@@ -150,21 +150,21 @@ export const EmotePanelContent = (props) => {
               >
                 Значки
               </Button>
-            </Flex.Item>
-            <Flex.Item>
+            </Stack.Item>
+            <Stack.Item>
               <Button
-                icon="crosshairs"
+                startIcon="crosshairs"
                 selected={useParams}
                 onClick={() => toggleUseParams(!useParams)}
               >
                 Дополнять эмоции
               </Button>
-            </Flex.Item>
-          </Flex>
+            </Stack.Item>
+          </Stack>
         }
       >
-        <Flex>
-          <Flex.Item>
+        <Stack>
+          <Stack.Item>
             {filteredEmotes.map((emote) => (
               <EmoteButton
                 emote={emote}
@@ -184,8 +184,8 @@ export const EmotePanelContent = (props) => {
                 }
               />
             ))}
-          </Flex.Item>
-        </Flex>
+          </Stack.Item>
+        </Stack>
       </Section>
     </Section>
   );
@@ -249,7 +249,7 @@ const EmoteButton = (props: EmoteButtonProps) => {
         <Stack.Item width={1.75}>
           <Button
             fluid
-            icon="volume-up"
+            startIcon="volume-up"
             tooltip="Прослушать звук"
             onClick={onPreview}
           />

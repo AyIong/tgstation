@@ -1,6 +1,6 @@
 import { Lexer } from 'marked';
 import type { RefObject } from 'react';
-import { Icon } from 'tgui-core/components';
+import { Icon } from 'tgui-modern/components';
 
 const tools = [
   { format: 'bold', label: 'Жирный', icon: 'bold' },

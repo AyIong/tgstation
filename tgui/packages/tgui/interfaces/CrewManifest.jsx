@@ -1,5 +1,5 @@
-import { Icon, Section, Table, Tooltip } from 'tgui-core/components';
-import { classes } from 'tgui-core/react';
+import { Icon, Section, Table, Tooltip } from 'tgui-modern/components';
+import { classes } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { DEPARTMENTS_RU, JOBS_RU } from '../bandastation/ru_jobs';

@@ -7,9 +7,9 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
-import { formatSiUnit } from 'tgui-core/format';
-import { toTitleCase } from 'tgui-core/string';
+} from 'tgui-modern/components';
+import { formatSiUnit } from 'tgui-modern/format';
+import { toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -60,16 +60,17 @@ export const ProcessingConsole = (props: any) => {
           </Stack.Item>
           <Stack.Item>
             <Button
-              icon="arrows-spin"
-              iconSpin={state}
+              startIcon={{
+                name: 'arrows-spin',
+                animation: state ? 'spin' : undefined
+              }}
               color={state ? 'bad' : 'good'}
               textAlign="center"
               fontSize={1.25}
               py={1}
               fluid
               bold
-              onClick={() => act('toggle')}
-            >
+              onClick={() => act('toggle')}>
               {state ? 'Deactivate' : 'Activate'}
             </Button>
           </Stack.Item>
@@ -158,11 +159,7 @@ const DisplayRow = (props: DisplayRowProps) => {
         </Box>
       ) : null}
       <Table.Cell collapsing pr={1} textAlign="right">
-        <Button.Checkbox
-          color="transparent"
-          checked={selected}
-          onClick={() => onSelect()}
-        />
+        <Button.Checkbox checked={selected} onClick={() => onSelect()} />
       </Table.Cell>
     </Table.Row>
   );

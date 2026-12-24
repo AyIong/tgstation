@@ -1,9 +1,10 @@
+// TODO(tgui-modern): check by hand: /styles/components/Tooltip.scss
 @use 'sass:meta';
 
 @include meta.load-css('~tgui/styles/reset');
-@include meta.load-css('~tgui-core/styles/base.scss');
-@include meta.load-css('~tgui-core/styles/colors.scss');
-@include meta.load-css('~tgui-core/styles/vars-components.scss');
+@include meta.load-css('~tgui-modern/styles/base.scss');
+@include meta.load-css('~tgui-modern/styles/colors.scss');
+@include meta.load-css('~tgui-modern/styles/components.scss');
 @include meta.load-css('~tgui-core/styles/components/Tooltip.scss');
 
 html,
@@ -24,7 +25,7 @@ body,
   user-select: none;
 }
 
-.Tooltip {
+.tooltip {
   font-family: 'Pixellari', monospace;
   transform: translateY(-1.5rem);
   z-index: 3;

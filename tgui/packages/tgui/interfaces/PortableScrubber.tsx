@@ -1,5 +1,5 @@
-import { Button, Section } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { Button, Section } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { getGasLabel } from '../constants';
@@ -29,15 +29,13 @@ export const PortableScrubber = (props) => {
           {filterTypes.map((filter) => (
             <Button
               key={filter.id}
-              icon={filter.enabled ? 'check-square-o' : 'square-o'}
-              content={getGasLabel(filter.gasId, filter.gasName)}
+              startIcon={filter.enabled ? 'check-square-o' : 'square-o'}
               selected={filter.enabled}
               onClick={() =>
                 act('toggle_filter', {
                   val: filter.gasId,
                 })
-              }
-            />
+              }>{getGasLabel(filter.gasId, filter.gasName)}</Button>
           ))}
         </Section>
       </Window.Content>

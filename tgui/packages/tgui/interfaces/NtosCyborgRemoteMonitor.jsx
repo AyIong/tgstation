@@ -7,7 +7,7 @@ import {
   Section,
   Stack,
   Tabs,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { useBackend, useSharedState } from '../backend';
 import { NtosWindow } from '../layouts';
@@ -54,7 +54,9 @@ export const NtosCyborgRemoteMonitorContent = (props) => {
       <Stack.Item>
         <Tabs>
           <Tabs.Tab
-            icon="robot"
+            icon={{
+              name: 'robot'
+            }}
             lineHeight="23px"
             selected={tab_main === 1}
             onClick={() => setTab_main(1)}
@@ -62,7 +64,9 @@ export const NtosCyborgRemoteMonitorContent = (props) => {
             Борги
           </Tabs.Tab>
           <Tabs.Tab
-            icon="clipboard"
+            icon={{
+              name: 'clipboard'
+            }}
             lineHeight="23px"
             selected={tab_main === 2}
             onClick={() => setTab_main(2)}
@@ -86,16 +90,14 @@ export const NtosCyborgRemoteMonitorContent = (props) => {
                   title={cyborg.name}
                   buttons={
                     <Button
-                      icon="terminal"
-                      content="Отправить сообщение"
+                      startIcon="terminal"
                       color="blue"
                       disabled={!card}
                       onClick={() =>
                         act('messagebot', {
                           ref: cyborg.ref,
                         })
-                      }
-                    />
+                      }>Отправить сообщение</Button>
                   }
                 >
                   <LabeledList>

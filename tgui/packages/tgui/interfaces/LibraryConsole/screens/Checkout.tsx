@@ -10,7 +10,7 @@ import {
   NumberInput,
   Stack,
   Table,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import { PageSelect } from '../components/PageSelect';
 import { ScrollableSection } from '../components/ScrollableSection';
@@ -51,7 +51,7 @@ export function Checkout(props) {
       <Stack.Item>
         <Button
           fluid
-          icon="barcode"
+          startIcon="barcode"
           fontSize="20px"
           onClick={() => setCheckoutBook(true)}
         >
@@ -82,14 +82,13 @@ function CheckoutModal(props) {
   const [checkoutPeriod, setCheckoutPeriod] = useState(5);
 
   return (
-    <Modal width="500px" py={4}>
+    <Modal.Inline width="500px" py={4}>
       <Stack fill vertical>
         <Stack.Item fontSize="20px">
           Are you sure you want to loan out this book?
         </Stack.Item>
         <Stack.Item>
           <Dropdown
-            over
             width="100%"
             selected={checkout_title}
             placeholder="Insert Book name..."
@@ -99,8 +98,7 @@ function CheckoutModal(props) {
               act('set_checkout', {
                 book_name: e,
               });
-            }}
-          />
+            }} />
         </Stack.Item>
         <Stack.Item>
           <LabeledList>
@@ -118,9 +116,7 @@ function CheckoutModal(props) {
                 minValue={1}
                 maxValue={120}
                 step={1}
-                stepPixelSize={10}
-                onChange={(value) => setCheckoutPeriod(value)}
-              />
+                onChange={(value) => setCheckoutPeriod(value)} />
             </LabeledList.Item>
           </LabeledList>
         </Stack.Item>
@@ -128,7 +124,7 @@ function CheckoutModal(props) {
           <Stack justify="center" align="center" pt={1}>
             <Stack.Item>
               <Button
-                icon="upload"
+                startIcon="upload"
                 fontSize="16px"
                 color="good"
                 onClick={() => {
@@ -145,7 +141,7 @@ function CheckoutModal(props) {
             </Stack.Item>
             <Stack.Item>
               <Button
-                icon="times"
+                startIcon="times"
                 fontSize="16px"
                 color="bad"
                 onClick={() => setCheckoutBook(false)}
@@ -157,7 +153,7 @@ function CheckoutModal(props) {
           </Stack>
         </Stack.Item>
       </Stack>
-    </Modal>
+    </Modal.Inline>
   );
 }
 
@@ -197,7 +193,7 @@ export function CheckoutEntries(props) {
                     checked_out_id: entry.ref,
                   })
                 }
-                icon="box-open"
+                startIcon="box-open"
               />
             </Table.Cell>
           </Table.Row>

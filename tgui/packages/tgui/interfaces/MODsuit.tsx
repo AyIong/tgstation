@@ -15,9 +15,9 @@ import {
   Section,
   Stack,
   Table,
-} from 'tgui-core/components';
-import { formatSiUnit } from 'tgui-core/format';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import { formatSiUnit } from 'tgui-modern/format';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -178,7 +178,6 @@ const ConfigureNumberEntry = (props) => {
       minValue={-50}
       maxValue={50}
       step={1}
-      stepPixelSize={5}
       width="39px"
       onChange={(value) =>
         act('configure', {
@@ -186,8 +185,7 @@ const ConfigureNumberEntry = (props) => {
           value: value,
           ref: module_ref,
         })
-      }
-    />
+      } />
   );
 };
 
@@ -214,7 +212,7 @@ const ConfigureColorEntry = (props) => {
   return (
     <>
       <Button
-        icon="paint-brush"
+        startIcon="paint-brush"
         onClick={() =>
           act('configure', {
             key: name,
@@ -253,7 +251,7 @@ const ConfigurePinEntry = (props) => {
       onClick={() =>
         act('configure', { key: name, value: !value, ref: module_ref })
       }
-      icon="thumbtack"
+      startIcon="thumbtack"
       selected={value}
       tooltip="Pin"
       tooltipPosition="left"
@@ -270,7 +268,7 @@ const ConfigureButtonEntry = (props) => {
   return (
     <Button
       onClick={() => act('configure', { key: name, ref: module_ref })}
-      icon={value}
+      startIcon={value}
     />
   );
 };
@@ -395,11 +393,9 @@ const SuitStatusSection = (props) => {
       fill
       buttons={
         <Button
-          icon="power-off"
-          color={active ? 'good' : 'default'}
-          content={status}
-          onClick={() => act('activate')}
-        />
+          startIcon="power-off"
+          color={active ? 'good' : 'primary'}
+          onClick={() => act('activate')}>{status}</Button>
       }
     >
       <LabeledList>
@@ -416,27 +412,21 @@ const SuitStatusSection = (props) => {
         </LabeledList.Item>
         <LabeledList.Item label="ID Lock">
           <Button
-            icon={locked ? 'lock' : 'lock-open'}
-            color={locked ? 'good' : 'default'}
-            content={locked ? 'Locked' : 'Unlocked'}
-            onClick={() => act('lock')}
-          />
+            startIcon={locked ? 'lock' : 'lock-open'}
+            color={locked ? 'good' : 'primary'}
+            onClick={() => act('lock')}>{locked ? 'Locked' : 'Unlocked'}</Button>
         </LabeledList.Item>
         <LabeledList.Item label="MODLink">
           <Button
-            icon={'wifi'}
-            color={link_call ? 'good' : 'default'}
+            startIcon="wifi"
+            color={link_call ? 'good' : 'primary'}
             disabled={!link_freq}
             tooltip={link_freq ? '' : 'Set a frequency with a multitool!'}
-            content={
-              link_freq
-                ? link_call
-                  ? `Calling (${link_call})`
-                  : `Call (${link_id})`
-                : 'Frequency Unset'
-            }
-            onClick={() => act('call')}
-          />
+            onClick={() => act('call')}>{link_freq
+              ? link_call
+                ? `Calling (${link_call})`
+                : `Call (${link_id})`
+              : 'Frequency Unset'}</Button>
         </LabeledList.Item>
         {!!open && (
           <LabeledList.Item label="Cover">
@@ -451,12 +441,7 @@ const SuitStatusSection = (props) => {
         {!!ai_name && (
           <LabeledList.Item label="pAI Control">
             {has_pai && (
-              <Button
-                icon="eject"
-                content="Eject pAI"
-                disabled={is_ai}
-                onClick={() => act('eject_pai')}
-              />
+              <Button startIcon="eject" disabled={is_ai} onClick={() => act('eject_pai')}>Eject pAI</Button>
             )}
           </LabeledList.Item>
         )}
@@ -509,10 +494,8 @@ const ModParts = (props) => {
             buttons={
               <Button
                 selected={part.deployed}
-                icon={part.deployed ? 'arrow-down' : 'arrow-up'}
-                content={part.deployed ? 'Retract' : 'Deploy'}
-                onClick={() => act('deploy', { ref: part.ref })}
-              />
+                startIcon={part.deployed ? 'arrow-down' : 'arrow-up'}
+                onClick={() => act('deploy', { ref: part.ref })}>{part.deployed ? 'Retract' : 'Deploy'}</Button>
             }
           >
             {part.name}
@@ -714,32 +697,32 @@ const ModuleSection = (props) => {
             <Table.Cell>Name</Table.Cell>
             <Table.Cell width={1} textAlign="center">
               <Button
-                color="transparent"
-                icon="plug"
+                variant="transparent"
+                startIcon="plug"
                 tooltip="Idle Power Cost (Watts)"
                 tooltipPosition="top"
               />
             </Table.Cell>
             <Table.Cell width={1} textAlign="center">
               <Button
-                color="transparent"
-                icon="lightbulb"
+                variant="transparent"
+                startIcon="lightbulb"
                 tooltip="Active Power Cost (Watts)"
                 tooltipPosition="top"
               />
             </Table.Cell>
             <Table.Cell width={1} textAlign="center">
               <Button
-                color="transparent"
-                icon="bolt"
+                variant="transparent"
+                startIcon="bolt"
                 tooltip="Use Energy Cost (Joules)"
                 tooltipPosition="top"
               />
             </Table.Cell>
             <Table.Cell width={1} textAlign="center">
               <Button
-                color="transparent"
-                icon="save"
+                variant="transparent"
+                startIcon="save"
                 tooltip="Complexity"
                 tooltipPosition="top"
               />
@@ -751,13 +734,11 @@ const ModuleSection = (props) => {
                 <Table.Cell width={1}>
                   <Button
                     onClick={() => act('select', { ref: module.ref })}
-                    icon={
-                      module.module_type === 3
-                        ? module.module_active
-                          ? 'check-square-o'
-                          : 'square-o'
-                        : 'power-off'
-                    }
+                    startIcon={module.module_type === 3
+                      ? module.module_active
+                        ? 'check-square-o'
+                        : 'square-o'
+                      : 'power-off'}
                     selected={module.module_active}
                     tooltip={moduleTypeAction(module.module_type)}
                     tooltipPosition="left"
@@ -771,7 +752,7 @@ const ModuleSection = (props) => {
                         configureState === module.ref ? '' : module.ref,
                       )
                     }
-                    icon="cog"
+                    startIcon="cog"
                     selected={configureState === module.ref}
                     tooltip="Configure"
                     tooltipPosition="left"
@@ -781,7 +762,7 @@ const ModuleSection = (props) => {
                 <Table.Cell width={1}>
                   <Button
                     onClick={() => act('pin', { ref: module.ref })}
-                    icon="thumbtack"
+                    startIcon="thumbtack"
                     selected={module.pinned}
                     tooltip="Pin"
                     tooltipPosition="left"
@@ -791,7 +772,7 @@ const ModuleSection = (props) => {
                 <Table.Cell>
                   <Collapsible
                     title={module.module_name}
-                    color={module.module_active ? 'green' : 'default'}
+                    color={module.module_active ? 'green' : 'primary'}
                   >
                     <Section mr={-19}>{module.description}</Section>
                   </Collapsible>

@@ -3,8 +3,8 @@ import {
   LabeledList,
   NumberInput,
   Section,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { getGasLabel } from '../constants';
@@ -32,11 +32,9 @@ export const AtmosFilter = (props) => {
         <Section
           buttons={
             <Button
-              icon={on ? 'power-off' : 'times'}
-              content={on ? 'On' : 'Off'}
+              startIcon={on ? 'power-off' : 'times'}
               selected={on}
-              onClick={() => act('power')}
-            />
+              onClick={() => act('power')}>{on ? 'On' : 'Off'}</Button>
           }
           fill
           title="Gas Filter"
@@ -44,7 +42,6 @@ export const AtmosFilter = (props) => {
           <LabeledList>
             <LabeledList.Item label="Transfer Rate">
               <NumberInput
-                animated
                 tickWhileDragging
                 step={1}
                 value={rate}
@@ -56,25 +53,22 @@ export const AtmosFilter = (props) => {
                   act('rate', {
                     rate: value,
                   })
-                }
-              />
+                } />
               <Button
                 ml={1}
-                icon="plus"
-                content="Max"
+                startIcon="plus"
                 disabled={rate === max_rate}
                 onClick={() =>
                   act('rate', {
                     rate: 'max',
                   })
-                }
-              />
+                }>Max</Button>
             </LabeledList.Item>
             <LabeledList.Item label="Filter Types">
               {filter_types.map(({ enabled, gas_id }, index) => (
                 <Button
                   key={index}
-                  icon={enabled ? 'check-square-o' : 'square-o'}
+                  startIcon={enabled ? 'check-square-o' : 'square-o'}
                   selected={enabled}
                   onClick={() =>
                     act('toggle_filter', {

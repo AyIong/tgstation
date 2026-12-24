@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Icon } from 'tgui-core/components';
+import { Icon } from 'tgui-modern/components';
 import { useBackend } from '../backend';
 import { NtosWindow, Window } from '../layouts';
 import { Access } from './CommandTablet/Access';

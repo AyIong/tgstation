@@ -4,8 +4,8 @@ import {
   LabeledList,
   Section,
   Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+} from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -61,7 +61,7 @@ export function AirLockMainSection(props) {
             </LabeledList.Item>
             <LabeledList.Item label="Access Required">
               <Button
-                icon={oneAccess ? 'unlock' : 'lock'}
+                startIcon={oneAccess ? 'unlock' : 'lock'}
                 onClick={() => act('one_access')}
               >
                 {oneAccess ? 'One' : 'All'}
@@ -69,7 +69,7 @@ export function AirLockMainSection(props) {
             </LabeledList.Item>
             <LabeledList.Item label="Unrestricted Access">
               <Button
-                icon={unres_direction & 1 ? 'check-square-o' : 'square-o'}
+                startIcon={unres_direction & 1 ? 'check-square-o' : 'square-o'}
                 selected={unres_direction & 1}
                 onClick={() =>
                   act('direc_set', {
@@ -80,7 +80,7 @@ export function AirLockMainSection(props) {
                 North
               </Button>
               <Button
-                icon={unres_direction & 2 ? 'check-square-o' : 'square-o'}
+                startIcon={unres_direction & 2 ? 'check-square-o' : 'square-o'}
                 selected={unres_direction & 2}
                 onClick={() =>
                   act('direc_set', {
@@ -91,7 +91,7 @@ export function AirLockMainSection(props) {
                 South
               </Button>
               <Button
-                icon={unres_direction & 4 ? 'check-square-o' : 'square-o'}
+                startIcon={unres_direction & 4 ? 'check-square-o' : 'square-o'}
                 selected={unres_direction & 4}
                 onClick={() =>
                   act('direc_set', {
@@ -102,7 +102,7 @@ export function AirLockMainSection(props) {
                 East
               </Button>
               <Button
-                icon={unres_direction & 8 ? 'check-square-o' : 'square-o'}
+                startIcon={unres_direction & 8 ? 'check-square-o' : 'square-o'}
                 selected={unres_direction & 8}
                 onClick={() =>
                   act('direc_set', {

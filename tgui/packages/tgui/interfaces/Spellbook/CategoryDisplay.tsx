@@ -1,4 +1,4 @@
-import { Box, Dimmer, Icon, Stack } from 'tgui-core/components';
+import { Box, Dimmer, Icon, Stack } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import { SpellTabDisplay } from './SpellTabDisplay';
 import type { SpellbookData, TabType } from './types';

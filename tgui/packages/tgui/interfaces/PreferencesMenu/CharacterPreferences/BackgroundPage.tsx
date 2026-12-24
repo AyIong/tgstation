@@ -10,7 +10,7 @@ import {
   Section,
   Stack,
   TextArea,
-} from 'tgui-core/components';
+} from 'tgui-modern/components';
 
 import type {
   AntagonistBackground,
@@ -164,17 +164,15 @@ function BackgroundCategory(props: {
         </Box>
         <Button
           className="Background__current"
-          icon="chevron-right"
-          iconPosition="right"
+          endIcon="chevron-right"
           aria-label={`Выбор: ${preference.label}`}
-          onClick={() => setChoosing(true)}
-        >
+          onClick={() => setChoosing(true)}>
           {childName ? `${name} · ${childName}` : name || 'Не выбрано'}
         </Button>
         {preference.notes_preference && (
           <Button
-            color="transparent"
-            icon="pen"
+            variant="transparent"
+            startIcon="pen"
             aria-label={`Личные подробности: ${preference.label}`}
             aria-expanded={showNotes}
             tooltip="Личные подробности"
@@ -319,7 +317,7 @@ function BackgroundPicker(props: {
     preference.choices.some((id) => !contextChoices.includes(id));
 
   return (
-    <Modal className="BackgroundPicker" onEscape={close}>
+    <Modal.Inline className="BackgroundPicker" onEscape={close}>
       <div
         className="BackgroundPicker__dialog"
         role="dialog"
@@ -331,8 +329,8 @@ function BackgroundPicker(props: {
             {preference.label}
           </Box>
           <Button
-            icon="times"
-            color="transparent"
+            startIcon="times"
+            variant="transparent"
             aria-label="Закрыть выбор"
             onClick={close}
           />
@@ -350,7 +348,7 @@ function BackgroundPicker(props: {
             {hasOther && (
               <Button
                 fluid
-                icon={showOther ? 'chevron-down' : 'chevron-right'}
+                startIcon={showOther ? 'chevron-down' : 'chevron-right'}
                 aria-expanded={showOther}
                 onClick={() => setShowOther(!showOther)}
               >
@@ -382,8 +380,8 @@ function BackgroundPicker(props: {
                     <Box className="BackgroundPicker__branch">
                       {!!childIds.length && (
                         <Button
-                          color="transparent"
-                          icon={opened ? 'chevron-down' : 'chevron-right'}
+                          variant="transparent"
+                          startIcon={opened ? 'chevron-down' : 'chevron-right'}
                           aria-label={`Подразделения: ${nameFor(id, root)}`}
                           aria-expanded={opened}
                           onClick={() =>
@@ -402,14 +400,12 @@ function BackgroundPicker(props: {
                           preview === root &&
                           (hasChild ? child === id : id === root)
                         }
-                        icon={
-                          preference.value === root &&
-                          (subfaction && subfaction.value !== 'none'
-                            ? subfaction.value === id
-                            : id === root)
-                            ? 'check'
-                            : undefined
-                        }
+                        startIcon={preference.value === root &&
+                        (subfaction && subfaction.value !== 'none'
+                          ? subfaction.value === id
+                          : id === root)
+                          ? 'check'
+                          : undefined}
                         aria-label={`Просмотреть: ${nameFor(id, root)}`}
                         onClick={() => {
                           setPreview(root);
@@ -502,7 +498,7 @@ function BackgroundPicker(props: {
         <Box className="BackgroundPicker__footer">
           <Button onClick={close}>Отмена</Button>
           <Button
-            icon="check"
+            startIcon="check"
             selected={current && valid}
             disabled={!valid || current}
             onClick={() => {
@@ -522,7 +518,7 @@ function BackgroundPicker(props: {
           </Button>
         </Box>
       </div>
-    </Modal>
+    </Modal.Inline>
   );
 }
 
@@ -537,8 +533,8 @@ function PrivateAntagonist(props: { profile: AntagonistBackground }) {
       data-background-private="antagonist"
       title={
         <Button
-          color="transparent"
-          icon={expanded ? 'chevron-down' : 'chevron-right'}
+          variant="transparent"
+          startIcon={expanded ? 'chevron-down' : 'chevron-right'}
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
         >

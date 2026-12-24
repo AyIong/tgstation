@@ -1,4 +1,4 @@
-import { capitalizeFirst } from 'tgui-core/string';
+import { capitalizeFirst } from 'tgui-modern/string';
 import type { OperationData } from './types';
 
 export function extractSurgeryName(

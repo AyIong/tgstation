@@ -4,7 +4,7 @@
  * tab to choose which line to set, then click a word.
  */
 import { useState } from 'react';
-import { Box, Button, Stack } from 'tgui-core/components';
+import { Box, Button, Stack } from 'tgui-modern/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -190,7 +190,7 @@ export const XenoarchLabeler = () => {
             <Stack justify="flex-end">
               <Stack.Item>
                 <Button
-                  icon="eraser"
+                  startIcon="eraser"
                   disabled={!anySet}
                   onClick={() => act('clear')}
                 >

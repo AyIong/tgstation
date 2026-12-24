@@ -1,4 +1,4 @@
-import { Box, Button, Divider, Section, Stack } from 'tgui-core/components';
+import { Box, Button, Divider, Section, Stack } from 'tgui-modern/components';
 import { useBackend } from '../../backend';
 import { PointLocked } from './Locked';
 import type { SpellbookData } from './types';
@@ -90,17 +90,15 @@ function SingleLoadout(props: Props) {
         {blurb}
         <Divider />
         <Button.Confirm
-          confirmContent="Подтвердить покупку?"
-          confirmIcon="dollar-sign"
-          confirmColor="good"
+          confirmedContent="Подтвердить покупку?"
+          confirmedIcon="dollar-sign"
           fluid
-          icon={icon}
+          startIcon={icon}
           onClick={() =>
             act('purchase_loadout', {
               id: loadoutId,
             })
-          }
-        >
+          }>
           Приобрести набор
         </Button.Confirm>
         <Divider />

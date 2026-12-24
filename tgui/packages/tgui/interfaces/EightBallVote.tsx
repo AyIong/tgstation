@@ -1,14 +1,6 @@
-import {
-  Box,
-  Button,
-  Divider,
-  Flex,
-  NoticeBox,
-  Section,
-  Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
-import { toTitleCase } from 'tgui-core/string';
+import { Box, Button, Divider, NoticeBox, Section, Stack } from 'tgui-modern/components';
+import type { BooleanLike } from 'tgui-modern/react';
+import { toTitleCase } from 'tgui-modern/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -56,11 +48,11 @@ function EightBallVoteQuestion(props) {
 
   return (
     <Section height="100%">
-      <Flex bold align="start" textAlign="center" fontSize="16px" m={1}>
-        <Flex.Item>&quot;</Flex.Item>
-        <Flex.Item grow>{question}</Flex.Item>
-        <Flex.Item>&quot;</Flex.Item>
-      </Flex>
+      <Stack bold align="start" textAlign="center" fontSize="16px" m={1}>
+        <Stack.Item>&quot;</Stack.Item>
+        <Stack.Item grow>{question}</Stack.Item>
+        <Stack.Item>&quot;</Stack.Item>
+      </Stack>
 
       <Divider />
 
