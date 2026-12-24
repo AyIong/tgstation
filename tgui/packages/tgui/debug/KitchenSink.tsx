@@ -8,11 +8,7 @@ import { JSONTree } from 'react-json-tree';
 import { Divider, NoticeBox, Section, Stack, Tabs } from 'tgui-modern/components';
 import { useBackend } from '../backend';
 import { tgui16 } from '../constants/theme';
-import { Pane, Window } from '../layouts';
-
-type Props = {
-	panel?: boolean;
-};
+import { Window } from '../layouts';
 
 enum Tab {
 	Config = 'config',
@@ -29,16 +25,12 @@ const tabs = [
 	{ name: 'Chunks', value: Tab.Chunks },
 ] as const;
 
-export function KitchenSink(props: Props) {
-	const { panel } = props;
-
+export function KitchenSink() {
 	const [activeTab, setActiveTab] = useState(Tab.Config);
 
-	const Layout = panel ? Pane : Window;
-
 	return (
-		<Layout title="Kitchen Sink" width={600} height={500}>
-			<Layout.Content>
+		<Window title="Kitchen Sink" width={600} height={500}>
+			<Window.Content>
 				<Stack fill>
 					<Stack.Item grow>
 						<Tabs vertical>
@@ -65,8 +57,8 @@ export function KitchenSink(props: Props) {
 						{activeTab === Tab.Components ? <ComponentsPage /> : <TreePage tab={activeTab} />}
 					</Stack.Item>
 				</Stack>
-			</Layout.Content>
-		</Layout>
+			</Window.Content>
+		</Window>
 	);
 }
 
