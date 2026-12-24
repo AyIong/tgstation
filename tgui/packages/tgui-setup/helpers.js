@@ -381,7 +381,7 @@
 // ------------------------------------------------------
 
 window.onerror = function (msg, url, line, col, error) {
-	if(msg === "ResizeObserver loop completed with undelivered notifications") {
+	if(msg === "ResizeObserver loop completed with undelivered notifications.") {
 		return true // Ignore that. Harmless.
 	}
 
