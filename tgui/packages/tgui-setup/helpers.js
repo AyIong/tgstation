@@ -381,6 +381,10 @@
 // ------------------------------------------------------
 
 window.onerror = function (msg, url, line, col, error) {
+	if(msg === "ResizeObserver loop completed with undelivered notifications") {
+		return true // Ignore that. Harmless.
+	}
+
   window.onerror.errorCount = (window.onerror.errorCount || 0) + 1;
   // Proper stacktrace
   var stack = error && error.stack;
