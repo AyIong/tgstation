@@ -417,10 +417,11 @@ GLOBAL_LIST_INIT(achievements_unlocked, list())
 		fdel(filename)
 		text2file(content, filename)
 
+	var/datum/asset/fontawesome = get_asset_datum(/datum/asset/simple/namespaced/fontawesome)
+	fontawesome.send(C)
 	roundend_report.set_content(content)
 	roundend_report.stylesheets = list()
 	roundend_report.add_stylesheet("roundend", 'html/browser/roundend.css')
-	roundend_report.add_stylesheet("FontAwesome", 'tgui/public/fonts/FontAwesome.css')
 	roundend_report.open(FALSE)
 
 /datum/controller/subsystem/ticker/proc/personal_report(client/C, popcount)

@@ -46,13 +46,13 @@ function getCutterPath() {
 
 const cutter_path = getCutterPath();
 
-const define_params_file = 'data/last_define_params.json';
+const define_params_file = 'data/last_define_params.json'
 
 // Have compilation defines changed since last build?
 async function defineParametersChanged(defines: string[]): Promise<boolean> {
   const defines_string = JSON.stringify(defines);
   const params_file = Bun.file(define_params_file);
-  if (!(await params_file.exists())) {
+  if(!await params_file.exists()) {
     await params_file.write(defines_string);
     return true;
   }
@@ -151,9 +151,7 @@ type PackageManifest = {
 };
 
 function readPackageManifest(packageJsonPath: string): PackageManifest {
-  return JSON.parse(
-    fs.readFileSync(packageJsonPath, 'utf-8'),
-  ) as PackageManifest;
+  return JSON.parse(fs.readFileSync(packageJsonPath, 'utf-8')) as PackageManifest;
 }
 
 function getWorkspaceManifestPaths(packageJsonPath: string): string[] {
@@ -190,8 +188,7 @@ function getWorkspaceManifestPaths(packageJsonPath: string): string[] {
   return [...manifests]
     .filter(
       (manifest) =>
-        manifest === normalizedRoot ||
-        !exclusions.some((g) => g.match(manifest)),
+        manifest === normalizedRoot || !exclusions.some((g) => g.match(manifest)),
     )
     .sort();
 }
@@ -467,7 +464,6 @@ export const DmTarget = new Juke.Target({
     SkipIconCutter,
   ],
   dependsOn: ({ get }) => [
-    TguiTarget,
     RuNamesMergeTarget, // BANDASTATION EDIT: Merge ru_names
     get(DefineParameter).includes('ALL_TEMPLATES') && DmMapsIncludeTarget,
     !get(SkipIconCutter) && IconCutterTarget,
@@ -490,10 +486,7 @@ export const DmTarget = new Juke.Target({
     'sound/**',
   ],
   outputs: async ({ get }) => {
-    if (
-      get(DmVersionParameter) ||
-      (await defineParametersChanged(get(DefineParameter)))
-    ) {
+    if (get(DmVersionParameter) || await defineParametersChanged(get(DefineParameter))) {
       // Always rebuild when a dm version is provided or CLI defines have changed from last run
       return [];
     }
@@ -730,7 +723,7 @@ export const LintTarget = new Juke.Target({
 });
 
 export const BuildTarget = new Juke.Target({
-  dependsOn: [DmTarget],
+  dependsOn: [TguiTarget, DmTarget],
 });
 
 export const ServerTarget = new Juke.Target({
@@ -753,11 +746,13 @@ export const AllTarget = new Juke.Target({
 export const TguiCleanTarget = new Juke.Target({
   executes: async () => {
     Juke.rm('node_modules', { recursive: true });
+    Juke.rm('tgui/node_modules', { recursive: true });
+    Juke.rm('tgui/packages/*/node_modules', { recursive: true });
     Juke.rm('tgui/public/.tmp', { recursive: true });
     Juke.rm('tgui/public/*.map');
     Juke.rm('tgui/public/*.{chunk,bundle,hot-update}.*');
-    Juke.rm('tgui/node_modules', { recursive: true });
-    Juke.rm('tgui/packages/*/node_modules', { recursive: true });
+    Juke.rm('tgui/public/fonts', { recursive: true });
+    Juke.rm('tgui/public/*.svg', { recursive: true });
   },
 });
 

@@ -6,7 +6,7 @@
 	var/list/allowed_icons
 
 /datum/unit_test/font_awesome_icons/Run()
-	var/font_awesome_file = file('tgui/public/fonts/FontAwesome.css')
+	var/font_awesome_file = file("tgui/public/fonts/FontAwesome.css")
 	if(isnull(font_awesome_file))
 		TEST_FAIL("Font Awesome CSS file could not be found!")
 		return
