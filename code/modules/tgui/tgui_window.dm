@@ -14,7 +14,6 @@
 	var/visible = FALSE
 	var/datum/tgui/locked_by
 	var/datum/subscriber_object
-	var/datum/asset/dependencies
 	var/subscriber_delegate
 	var/fatally_errored = FALSE
 	var/message_queue
@@ -43,7 +42,6 @@
 	src.pooled = pooled
 	if(pooled)
 		src.pool_index = TGUI_WINDOW_INDEX(id)
-	dependencies = get_asset_datum(/datum/asset/simple/tgui_dependencies)
 
 /**
  * public
@@ -69,9 +67,7 @@
 		window = src)
 	if(QDELETED(client))
 		return
-
-	var/list/combined_assets = list(dependencies) | assets
-	src.initial_assets = combined_assets
+	src.initial_assets = assets
 	src.initial_inline_html = inline_html
 	src.initial_inline_js = inline_js
 	src.initial_inline_css = inline_css
@@ -85,7 +81,7 @@
 	html = replacetextEx(html, "\[tgui:strictMode]", strict_mode)
 	// Inject assets
 	var/inline_assets_str = ""
-	for(var/datum/asset/asset in combined_assets)
+	for(var/datum/asset/asset in assets)
 		var/mappings = asset.get_url_mappings()
 		for(var/name in mappings)
 			var/url = mappings[name]

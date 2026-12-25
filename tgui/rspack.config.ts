@@ -1,27 +1,10 @@
 import path from 'node:path';
-import { RsdoctorRspackPlugin } from '@rsdoctor/core';
+
 import { defineConfig } from '@rspack/cli';
-import rspack, { type Compiler, type StatsOptions } from '@rspack/core';
+import rspack, { type StatsOptions } from '@rspack/core';
 
 const dirname = path.resolve();
-const cssOnlyEntries = ['tgui-chat-dark', 'Fonts', 'FontAwesome'];
 const isFontChunk = (name?: string) => Boolean(name?.startsWith('Font'));
-class RemoveStyleOnlyJsPlugin {
-	apply(compiler: Compiler) {
-		const name = 'RemoveStyleOnlyJsPlugin';
-
-		compiler.hooks.thisCompilation.tap(name, (compilation) => {
-			compilation.hooks.processAssets.tap(
-				{ name, stage: rspack.Compilation.PROCESS_ASSETS_STAGE_SUMMARIZE },
-				() => {
-					for (const entry of cssOnlyEntries) {
-						compilation.deleteAsset(`${entry}.bundle.js`);
-					}
-				},
-			);
-		});
-	}
-}
 
 export function createStats(verbose: boolean): StatsOptions {
 	return {
@@ -123,7 +106,6 @@ export default defineConfig({
 		],
 	},
 	plugins: [
-		process.env.RSDOCTOR && new RsdoctorRspackPlugin(),
 		new rspack.CssExtractRspackPlugin({
 			filename: ({ chunk }) =>
 				isFontChunk(chunk?.name) ? 'fonts/[name].css' : '[name].bundle.css',
@@ -137,7 +119,6 @@ export default defineConfig({
 			resourceRegExp: /\.test\.tsx?$/,
 			contextRegExp: /__mocks__/,
 		}),
-		new RemoveStyleOnlyJsPlugin(),
 	],
 	resolve: {
 		extensions: ['.tsx', '.ts', '.js', '.jsx'],
@@ -151,17 +132,6 @@ export default defineConfig({
 	},
 	optimization: {
 		emitOnErrors: false,
-		splitChunks: {
-			cacheGroups: {
-				dependencies: {
-					name: 'dependencies',
-					test: /[\\/]node_modules[\\/]/,
-					chunks: 'all',
-					minChunks: 2,
-					enforce: true,
-				},
-			},
-		},
 	},
 	performance: {
 		hints: false,
