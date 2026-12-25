@@ -128,6 +128,8 @@ export default defineConfig({
 			'tgui-say': path.resolve(dirname, './packages/tgui-say'),
 			'tgui-escape-menu': path.resolve(dirname, './packages/tgui-escape-menu'),
 			'tgui-dev-server': path.resolve(dirname, './packages/tgui-dev-server'),
+			react: path.resolve('./node_modules/react'),
+			'react-dom': path.resolve('./node_modules/react-dom'),
 		},
 	},
 	optimization: {
